@@ -1708,6 +1708,22 @@
           el("path", { d: "M6 92 L14 88 L22 92 L30 88 M90 92 L98 88 L106 92 L114 88", class: "s-thin o" }),
         ]),
       },
+      {
+        id: "war-camera",
+        after: "g9-l48",
+        title: "ომის ფოტოგრაფის კამერა",
+        fact: "ნინო ჯორჯაძე — პირველი ქართველი ქალი ფოტოგრაფი — კავკასიის ფრონტზე მოწყალების დად მსახურობდა და ფრონტის ყოველდღიურობას იღებდა.",
+        shapes: [
+          ground(92),
+          el("path", { d: "M60 62 L38 92 M60 62 L82 92 M60 62 V92", class: "s-ink w4 o" }),
+          el("path", { d: "M36 30 H84 V62 H36 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M84 34 H96 V58 H84", class: "f-sand s-ink" }),
+          el("path", { d: "M96 38 H104 V54 H96 Z", class: "f-ink s-ink" }),
+          el("path", { d: "M44 22 H60 V30 H44 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M40 36 H62 M40 42 H62", class: "s-thin o" }),
+          el("circle", { cx: 72, cy: 46, r: 6, class: "f-sand s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
