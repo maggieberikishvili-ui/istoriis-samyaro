@@ -262,7 +262,7 @@
 
   // innerHTML/insertAdjacentHTML — მხოლოდ ჩვენს, კოდში ჩაწერილ SVG-ზე, მხოლოდ ამ ფაილებში.
   // ახალი ფაილი აქ ემატება მხოლოდ მაშინ, თუ HTML-ში მომხმარებლის/URL-ის ტექსტი არ ხვდება.
-  const HTML_OK = { "js/beads.js": 1, "js/treasury.js": 1, "js/treasure.js": 1, "js/icons.js": 1, "js/ur-game.js": 1 };
+  const HTML_OK = { "js/beads.js": 1, "js/treasury.js": 1, "js/treasure.js": 1, "js/icons.js": 1, "js/ur-game.js": 1, "js/exhibits.js": 1 };
   new Set([...core, ...linked]).forEach((f) => {
     if (!/^js\/.*\.js$/.test(f) || /^js\/data\//.test(f) || !exists(f)) return;
     const src = readText(f);

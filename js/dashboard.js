@@ -376,33 +376,43 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     const section = createEl("section", "chapter chapter--" + chapterState);
     section.dataset.color = course.color;
+    // მუზეუმის ვიტრინა (js/exhibits.js): თითო თავს თავისი ექსპონატი და ფერი
+    const exhibits = window.IMS_EXHIBITS;
+    const exhibit = exhibits ? exhibits.info(chapter.id) : null;
+    if (exhibit) section.dataset.acc = exhibit.acc;
     const titleId = "chapter-title-" + chapter.id;
     section.setAttribute("aria-labelledby", titleId);
 
-    // --- პერგამენტის ბანერი ---
+    // --- ბანერი: ვიტრინა (ექსპონატი) + მუზეუმის ეტიკეტი ---
     const banner = createEl("header", "chapter-banner");
+    const vitrine = exhibits ? exhibits.vitrine(chapter.id, chapterState === "locked") : null;
+    if (vitrine) banner.append(vitrine);
 
     const body = createEl("div", "chapter-banner__body");
-    body.append(createEl("p", "chapter-banner__eyebrow", "თავი " + toRoman(chapter.number) + " · " + course.title));
+    const inv = (/^\d+$/.test(course.badge) ? course.badge.padStart(2, "0") : "აბ") + "." + String(chapter.number).padStart(2, "0");
+    body.append(createEl("p", "chapter-banner__eyebrow", "ექსპონატი № " + inv + " · თავი " + toRoman(chapter.number)));
     const title = createEl("h2", "chapter-banner__title", chapter.title);
     title.id = titleId;
     body.append(title);
+    if (exhibit) body.append(createEl("p", "chapter-banner__object", chapterState === "locked" ? "ექსპონატი ჯერ დაფარულია" : exhibit.obj));
+    let status = "ახალი თავი — დაიწყე";
+    if (chapterState === "completed") status = "✓ დასრულებულია";
+    else if (chapterState === "locked") status = total ? "🔒 დალუქულია" : "⏳ მალე გამოიფინება";
+    else if (completed) status = "მიმდინარე · " + Math.round((completed / total) * 100) + "%";
+    body.append(createEl("span", "chapter-banner__status", status));
+    if (exhibit && exhibit.period) body.append(createEl("p", "chapter-banner__period", "პერიოდი: " + exhibit.period));
     if (chapter.description) body.append(createEl("p", "chapter-banner__desc", chapter.description));
 
+    // პროგრესი: თითო ნიშანი = ერთი გაკვეთილი
     const progressBox = createEl("div", "chapter-banner__progress");
-    if (chapterState === "completed") progressBox.append(createEl("span", "chapter-banner__status", "✓ დასრულებული"));
-    if (chapterState === "locked") progressBox.append(createEl("span", "chapter-banner__status", total ? "🔒 დაბლოკილი" : "⏳ მალე დაემატება"));
-    progressBox.append(createEl("div", "", completed + " / " + total + " გაკვეთილი"));
     const bar = createEl("div", "chapter-progress");
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-label", chapter.title + " — პროგრესი");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(total));
     bar.setAttribute("aria-valuenow", String(completed));
-    const fill = createEl("div", "chapter-progress__fill");
-    fill.style.width = (total ? Math.round((completed / total) * 100) : 0) + "%";
-    bar.append(fill);
-    progressBox.append(bar);
+    bar.append(progressTicks(total, completed));
+    progressBox.append(bar, createEl("span", "chapter-progress__count", completed + " / " + total));
 
     // --- დაკეცვა: ბანერზე დაჭერა თავის ბილიკს მალავს/აჩენს (ყველა კლასში) ---
     // დასრულებული თავი თავიდან დაკეცილია; მოსწავლის არჩევანი ინახება.
@@ -432,6 +442,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       section.dataset.open = String(next);
       toggle.setAttribute("aria-expanded", String(next));
       path.hidden = !next;
+      if (next && vitrine) exhibits.reveal(vitrine);
       saveFold(chapter.id, next);
       scheduleRoutes();
     }
@@ -477,6 +488,29 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     section.append(path);
     return section;
+  }
+
+  // თავის პროგრესის ნიშნები (SVG): შესრულებული — მაღალი, დარჩენილი — დაბალი
+  function progressTicks(total, completed) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "chapter-ticks");
+    svg.setAttribute("viewBox", "0 0 200 12");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const n = Math.max(total, 1);
+    const step = 200 / n;
+    for (let k = 0; k < n; k++) {
+      const on = k < completed;
+      const r = document.createElementNS(SVG_NS, "rect");
+      r.setAttribute("class", on ? "chapter-ticks__on" : "chapter-ticks__off");
+      r.setAttribute("x", (k * step).toFixed(2));
+      r.setAttribute("y", on ? "1" : "4");
+      r.setAttribute("width", Math.max(1, step - (n > 40 ? 0.8 : 1.6)).toFixed(2));
+      r.setAttribute("height", on ? "10" : "4");
+      svg.append(r);
+    }
+    return svg;
   }
 
   /* ---------- ქვეთავები: ფერადი ზოლი, დაკეცვა, „თემები“ ---------- */

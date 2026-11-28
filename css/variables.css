@@ -58,6 +58,17 @@
   --mortar: #ddd2c1;                 /* აგურებს შორის ხსნარი */
   --ground: #8c8273;                 /* საძირკვლის ხაზი */
   --map-max-height: 360px;           /* რუკა გაკვეთილის ბარათზე */
+  /* --- თავის ბარათი: მუზეუმის ვიტრინა (js/exhibits.js) --- */
+  --acc-ochre: #b8742f;  --acc-lapis: #2f5fb8;  --acc-terra: #c4542a;  --acc-purple: #86408f;
+  --acc-green: #2c7f5a;  --acc-bronze: #9a6b25; --acc-olive: #6f7d22;  --acc-teal: #2a7f86;
+  --vit: #1d140e;                    /* ვიტრინის სიბნელე */
+  --vit-hi: #5b3a1f;                 /* სინათლის ლაქა ფონზე */
+  --plinth: #e3dbcf;  --plinth-side: #b9ae9c;
+  --vit-beam: rgba(255, 210, 138, 0.55);     /* თბილი სხივი (ფიზიკური სინათლე — ორივე რეჟიმში ერთი) */
+  --vit-beam-end: rgba(255, 183, 96, 0.12);
+  --vit-lamp: #fff1cf;  --vit-lamp-glow: rgba(255, 200, 120, 0.55);  --vit-mote: #ffe2a8;
+  --card-shadow: rgba(60, 35, 15, 0.08);  --card-shadow-hover: rgba(60, 35, 15, 0.18);
+  --vitrine-w: 150px;  --vitrine-w-sm: 104px;  --vitrine-min-h: 190px;  --vitrine-min-h-sm: 160px;
   --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (dashboard/lesson ცვლის) */
 
   /* --- ძვირფასი ქვები ბილიკზე (js/gems.js, css/gems.css) ---
@@ -248,6 +259,10 @@
     --color-brand-tag: #C98A64;
     --stone: #3a3630;
     --stone-ink: #9c9284;
+    --acc-ochre: #d79a55;  --acc-lapis: #7c9fe6;  --acc-terra: #e07d55;  --acc-purple: #c08ad0;
+    --acc-green: #5fbf92;  --acc-bronze: #cfa055; --acc-olive: #a9b85a;  --acc-teal: #5fbcc2;
+    --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6a6157;  --plinth-side: #4a433b;
+    --card-shadow: rgba(0, 0, 0, 0.3);  --card-shadow-hover: rgba(0, 0, 0, 0.5);
     --gem-glow: rgba(217, 174, 53, 0.5);
     --gem-glow-ring: rgba(217, 174, 53, 0.22);
     --gem-socket: #2f2822;
@@ -321,6 +336,10 @@
   --color-brand-tag: #C98A64;
   --stone: #3a3630;
   --stone-ink: #9c9284;
+  --acc-ochre: #d79a55;  --acc-lapis: #7c9fe6;  --acc-terra: #e07d55;  --acc-purple: #c08ad0;
+  --acc-green: #5fbf92;  --acc-bronze: #cfa055; --acc-olive: #a9b85a;  --acc-teal: #5fbcc2;
+  --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6a6157;  --plinth-side: #4a433b;
+  --card-shadow: rgba(0, 0, 0, 0.3);  --card-shadow-hover: rgba(0, 0, 0, 0.5);
   --gem-glow: rgba(217, 174, 53, 0.5);
   --gem-glow-ring: rgba(217, 174, 53, 0.22);
   --gem-socket: #2f2822;

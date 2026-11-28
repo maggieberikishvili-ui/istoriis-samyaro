@@ -832,23 +832,132 @@
 }
 
 .chapter-list {
+  container-type: inline-size; /* ბარათი სვეტის სიგანეს ეწყობა, არა ეკრანისას */
   display: grid;
   gap: var(--space-6);
 }
 
+/* თავის ფერი (ვიტრინის ექსპონატის მიხედვით, js/exhibits.js) */
+.chapter { --acc: var(--c); }
+[data-acc="ochre"]  { --acc: var(--acc-ochre); }
+[data-acc="lapis"]  { --acc: var(--acc-lapis); }
+[data-acc="terra"]  { --acc: var(--acc-terra); }
+[data-acc="purple"] { --acc: var(--acc-purple); }
+[data-acc="green"]  { --acc: var(--acc-green); }
+[data-acc="bronze"] { --acc: var(--acc-bronze); }
+[data-acc="olive"]  { --acc: var(--acc-olive); }
+[data-acc="teal"]   { --acc: var(--acc-teal); }
+
+/* ბანერი = ვიტრინა (მარცხნივ) + მუზეუმის ეტიკეტი */
 .chapter-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: var(--vitrine-w) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   color: var(--color-text);
-  background-color: var(--parchment);
-  border: 1px solid var(--color-border);
-  border-left: 6px solid var(--c);
-  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 13%, var(--color-surface)), var(--color-surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--color-border));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--acc) 35%, transparent), 0 8px 20px var(--card-shadow);
+  overflow: hidden;
   cursor: pointer;
   position: relative;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.chapter-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--acc) 55%, transparent), 0 16px 30px var(--card-shadow-hover);
+}
+
+/* --- ვიტრინა --- */
+.exhibit-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.chapter-vitrine {
+  grid-row: 1 / span 2;
+  position: relative;
+  min-height: var(--vitrine-min-h);
+  background: radial-gradient(ellipse 62% 70% at 50% 14%, var(--vit-hi), var(--vit) 72%);
+}
+
+.chapter-vitrine svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* თბილი სხივი და ნათურა */
+.chapter-vitrine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  pointer-events: none;
+  background: linear-gradient(var(--vit-beam), var(--vit-beam-end) 75%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  transition: opacity 300ms ease;
+}
+
+.chapter-vitrine::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 34px;
+  height: 9px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: var(--vit-lamp);
+  box-shadow: 0 0 14px 4px var(--vit-lamp-glow);
+  pointer-events: none;
+}
+
+.chapter-banner:hover .chapter-vitrine::before { opacity: 1; }
+
+.vit-plinth { fill: var(--plinth); }
+.vit-plinth-side { fill: var(--plinth-side); }
+.vit-obj { transition: transform 350ms ease-out; }
+.chapter-banner:hover .vit-obj { transform: translateY(-2px); }
+
+.vit-glow { animation: vit-glow 4.5s ease-in-out infinite; }
+@keyframes vit-glow { 50% { opacity: 0.75; } }
+
+/* მტვრის ნაწილაკები სხივში */
+.vit-mote {
+  fill: var(--vit-mote);
+  opacity: 0;
+  animation: vit-mote 7s linear infinite;
+}
+.vit-mote:nth-of-type(2) { animation-delay: 1.1s; }
+.vit-mote:nth-of-type(3) { animation-delay: 2.2s; }
+.vit-mote:nth-of-type(4) { animation-delay: 3.3s; }
+.vit-mote:nth-of-type(5) { animation-delay: 4.4s; }
+.vit-mote:nth-of-type(6) { animation-delay: 5.5s; }
+.vit-mote:nth-of-type(7) { animation-delay: 6.6s; }
+.vit-mote:nth-of-type(8) { animation-delay: 0.5s; }
+@keyframes vit-mote {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.6; }
+  100% { transform: translate(6px, -60px); opacity: 0; }
+}
+
+/* თავის გახსნისას ექსპონატი ხელახლა ჩნდება */
+.chapter-vitrine.is-revealing .vit-obj { animation: vit-reveal 700ms ease-out; }
+@keyframes vit-reveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vit-glow, .vit-mote, .chapter-vitrine.is-revealing .vit-obj { animation: none; }
+  .vit-mote { opacity: 0.5; }
+  .chapter-banner, .chapter-banner:hover { transform: none; }
 }
 
 /* თავის დაკეცვის ღილაკი (ყველა კლასში) — ბანერის ზედა მარჯვენა კუთხეში */
@@ -869,64 +978,86 @@
   cursor: pointer;
 }
 
-
+/* --- ეტიკეტი --- */
 .chapter-banner__body {
-  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
   min-width: 0;
-  padding-right: var(--space-6); /* ადგილი დაკეცვის ღილაკისთვის */
+  padding: var(--space-5) var(--space-7) var(--space-2) var(--space-5);
 }
 
 .chapter-banner__eyebrow {
-  margin: 0 0 var(--space-1);
+  margin: 0;
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--acc) 75%, var(--color-text-muted));
 }
 
 .chapter-banner__title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+  font-size: clamp(1.2rem, 4.2vw, 1.5rem);
   font-weight: var(--fw-bold);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
+.chapter-banner__object {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.chapter-banner__status {
+  margin: var(--space-1) 0;
+  padding: 2px var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: color-mix(in srgb, var(--acc) 80%, var(--color-text));
+  background-color: color-mix(in srgb, var(--acc) 16%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.chapter--completed .chapter-banner__status {
+  color: var(--color-text-inverse);
+  background-color: var(--acc);
+}
+
+.chapter--locked .chapter-banner__status {
+  color: var(--stone-ink);
+  background: none;
+  border: 1.5px dashed var(--color-border-strong);
+}
+
+.chapter-banner__period {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
 .chapter-banner__desc {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
 .chapter-banner__progress {
-  flex: 0 1 200px;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-5);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   color: var(--color-text-muted);
 }
 
-.chapter-banner__status {
-  display: inline-block;
-  margin-bottom: var(--space-1);
-  padding: 1px var(--space-2);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  border-radius: var(--radius-sm);
-}
-
-.chapter--completed .chapter-banner__status {
-  color: var(--color-primary);
-  background-color: var(--color-primary-light);
-}
-
-.chapter--locked .chapter-banner__status {
-  color: var(--stone-ink);
-  background-color: var(--stone);
-}
-
-/* პროგრესი: თხელი, ბრტყელი ზოლი */
+/* პროგრესი ქვეთავის ზოლზე: თხელი, ბრტყელი ზოლი */
 .chapter-progress {
   height: 6px;
   margin-top: var(--space-2);
@@ -943,9 +1074,27 @@
   transition: width 400ms ease;
 }
 
-/* დაბლოკილი თავი — ნეიტრალური აქცენტი და ჩამქრალი ტექსტი */
+/* თავის პროგრესი: თითო ნიშანი = ერთი გაკვეთილი */
+.chapter-banner .chapter-progress {
+  flex: 1;
+  height: 12px;
+  margin: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.chapter-ticks {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chapter-ticks__on { fill: var(--acc); }
+.chapter-ticks__off { fill: var(--color-border-strong); }
+
+/* დაბლოკილი თავი — ნეიტრალური ფერი და ჩამქრალი ტექსტი */
 .chapter--locked .chapter-banner {
-  border-left-color: var(--color-border-strong);
+  --acc: var(--color-border-strong);
 }
 
 .chapter--locked .chapter-banner__title,
@@ -953,13 +1102,25 @@
   color: var(--color-text-muted);
 }
 
-@media (max-width: 420px) {
+@container (max-width: 480px) {
   .chapter-banner {
-    padding: var(--space-4);
+    grid-template-columns: var(--vitrine-w-sm) minmax(0, 1fr);
+  }
+
+  .chapter-vitrine {
+    min-height: var(--vitrine-min-h-sm);
+  }
+
+  .chapter-banner__body {
+    padding: var(--space-4) var(--space-6) var(--space-2) var(--space-4);
   }
 
   .chapter-banner__progress {
-    flex-basis: 100%;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .chapter-banner__desc {
+    display: none;
   }
 }
 

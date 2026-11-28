@@ -72,6 +72,7 @@ const CORE_FILES = [
   "./js/audio-manifest.js",
   "./js/timeline-board.js",
   "./js/illustrations.js",
+  "./js/exhibits.js",
   "./js/gems.js",
   "./js/auth.js",
   "./js/dashboard.js",
