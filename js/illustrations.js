@@ -1724,6 +1724,23 @@
           el("circle", { cx: 72, cy: 46, r: 6, class: "f-sand s-ink" }),
         ],
       },
+      {
+        id: "winter-palace",
+        after: "g9-l50",
+        title: "ზამთრის სასახლე",
+        fact: "1917 წლის 25 ოქტომბერს ბოლშევიკებმა ზამთრის სასახლე აიღეს, სადაც დროებითი მთავრობა იმყოფებოდა.",
+        shapes: [
+          ground(88),
+          el("path", { d: "M10 88 V44 H110 V88 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M6 44 H114 V38 H6 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M44 38 L60 26 L76 38 Z", class: "f-sand s-ink" }),
+        ].concat([18, 30, 42, 54, 66, 78, 90, 102].map((x) =>
+          el("path", { d: "M" + x + " 50 V84", class: "s-thin o" }))).concat([
+          el("path", { d: "M54 88 V68 Q60 62 66 68 V88 Z", class: "f-ink" }),
+          el("path", { d: "M60 26 V12 M60 12 H72 V18 H60", class: "s-ink o" }),
+          el("path", { d: "M60 12 H72 V18 H60 Z", class: "f-terra" }),
+        ]),
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
