@@ -564,6 +564,23 @@
   function registerServiceWorker() {
     // SW მუშაობს მხოლოდ უსაფრთხო კონტექსტში (HTTPS ან localhost), file://-ზე — არა
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+
+    // ახალი ვერსია → გვერდი თავად განახლდეს, მაგრამ მხოლოდ თუ მოსწავლეს ჯერ არაფრისთვის
+    // შეუხებია (გაკვეთილი ან თამაში შუაში არ გაწყდეს). თუ უკვე მუშაობს — არ ვაწყვეტინებთ:
+    // შემდეგი გვერდი ისედაც ახალი ვერსიიდან გაიხსნება.
+    const hadController = Boolean(navigator.serviceWorker.controller); // პირველ ვიზიტზე — არა
+    let touched = false;
+    let reloading = false;
+    const markTouched = () => { touched = true; };
+    ["pointerdown", "keydown", "touchstart"].forEach((type) =>
+      window.addEventListener(type, markTouched, { capture: true, once: true, passive: true })
+    );
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || touched || reloading) return;
+      reloading = true;
+      window.location.reload();
+    });
+
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {
         /* რეგისტრაცია ვერ მოხერხდა — საიტი ჩვეულებრივად მუშაობს ქეშის გარეშე */
