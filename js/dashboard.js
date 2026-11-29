@@ -372,7 +372,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     let chapterState = "active";
     if (total === 0) chapterState = "locked"; // გაკვეთილები ჯერ არ დამატებულა
     else if (completed === total) chapterState = "completed";
-    else if (currentIndex !== -1 && firstIndex > currentIndex) chapterState = "locked";
+    // ავტორის რეჟიმში ყველა გაკვეთილი ღიაა — თავიც არ ილუქება (ცარიელი თავი კი „მალე“ რჩება)
+    else if (!store.isAuthor() && currentIndex !== -1 && firstIndex > currentIndex) chapterState = "locked";
 
     const section = createEl("section", "chapter chapter--" + chapterState);
     section.dataset.color = course.color;
@@ -549,7 +550,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const firstIndex = total ? course.lessons.indexOf(section.lessons[0]) : -1;
     let state = "active";
     if (total && completed === total) state = "completed";
-    else if (!total || (currentIndex !== -1 && firstIndex > currentIndex)) state = "locked";
+    else if (!total || (!store.isAuthor() && currentIndex !== -1 && firstIndex > currentIndex)) state = "locked";
 
     const saved = readFolds()[section.id];
     const open = typeof saved === "boolean" ? saved : state !== "completed";
