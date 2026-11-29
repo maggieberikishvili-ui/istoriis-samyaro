@@ -2,7 +2,7 @@
    ისტორიის სამყარო — დიზაინის ცვლადები
    აკადემიურ-ისტორიული (მუზეუმი / ძველი რუკა) მქრქალი პალიტრა
    — მეტალის გრადიენტებისა და ბზინვარების გარეშე.
-   ნათელი რეჟიმი მთავარია; Dark Mode — მქრქალი ფიქალი.
+   ნათელი რეჟიმი მთავარია; Dark Mode — „არქივი ღამით“ (მუქი ყავისფერი, ოქრო).
    ========================================================== */
 
 :root {
@@ -222,57 +222,59 @@
   --transition-fast: 100ms ease;
   --transition: 200ms ease;
 
+  --page-lamp: none;                 /* ბნელ რეჟიმში — თბილი ლამპის შუქი კუთხიდან */
+
   color-scheme: light;
 }
 
-/* --- Dark Mode: სისტემური პარამეტრი (თუ მომხმარებელმა ხელით არ აირჩია ნათელი) --- */
+/* --- Dark Mode („არქივი ღამით“: მუქი ყავისფერი, ოქრო, ლამპის შუქი): სისტემური პარამეტრი (თუ მომხმარებელმა ხელით არ აირჩია ნათელი) --- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-primary: #4a8f7b;
     --color-primary-dark: #2e6f5e;
-    --color-primary-light: #233630;
+    --color-primary-light: #1f3226;
 
     --color-secondary: #cf7a55;
     --color-secondary-dark: #a85e3e;
-    --color-secondary-light: #3a2a22;
+    --color-secondary-light: #3d281b;
 
-    --color-accent: #d1ab66;
-    --color-accent-dark: #a5844a;
+    --color-accent: #e0b563;
+    --color-accent-dark: #b08a45;
 
     --color-danger: #cc5f52;
     --color-danger-dark: #a3443a;
-    --color-danger-light: #3a2522;
+    --color-danger-light: #3d221b;
 
     --color-streak: #d68a52;
 
-    --color-bg: #1c1b19;
-    --color-bg-soft: #262420;
-    --color-surface: #23211e;
-    --color-border: #3b3732;
-    --color-border-strong: #4d4740;
+    --color-bg: #17110c;
+    --color-bg-soft: #201811;
+    --color-surface: #221a12;
+    --color-border: #3d2e1f;
+    --color-border-strong: #54412d;
 
-    --color-text: #ede6d9;
-    --color-text-muted: #a99f90;
+    --color-text: #f1e3c8;
+    --color-text-muted: #b9a283;
 
-    --parchment: #2a2723;
+    --parchment: #2a1f15;
     --color-brand-ink: #F5E6D8;
     --color-brand-tag: #C98A64;
-    --stone: #3a3630;
-    --stone-ink: #9c9284;
+    --stone: #3a2c1f;
+    --stone-ink: #a8916f;
     --acc-ochre: #d79a55;  --acc-lapis: #7c9fe6;  --acc-terra: #e07d55;  --acc-purple: #c08ad0;
     --acc-green: #5fbf92;  --acc-bronze: #cfa055; --acc-olive: #a9b85a;  --acc-teal: #5fbcc2;
-    --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6a6157;  --plinth-side: #4a433b;
-    --card-shadow: rgba(0, 0, 0, 0.3);  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+    --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6e5f4c;  --plinth-side: #4b3f31;
+    --card-shadow: rgba(0, 0, 0, 0.4);  --card-shadow-hover: rgba(0, 0, 0, 0.6);
     --gem-glow: rgba(217, 174, 53, 0.5);
     --gem-glow-ring: rgba(217, 174, 53, 0.22);
-    --gem-socket: #2f2822;
+    --gem-socket: #2e2218;
     --polish-bg: #4a2a20;
     --polish-ink: #f0a98a;
-    --dust-bg: #3a332c;
-    --dust-ink: #cfc2b2;
-    --gem-socket-edge: #6b5d4e;
+    --dust-bg: #3b2d20;
+    --dust-ink: #d6c2a3;
+    --gem-socket-edge: #6e5539;
     --wedge-done: #e3cdb4;
-    --wedge-ahead: #51473c;
+    --wedge-ahead: #54412d;
     --wedge-bg: #e8d5bf;
     --wedge-bg-opacity: 0.06;
     --frieze-lapis: #9fb4f2;
@@ -281,23 +283,25 @@
     --frieze-clay: #d0a07c;
     --frieze-opacity: 0.22;
     --route-done: #cf7a55;
-    --route-ahead: #4c463e;
-    --brick: #4a3a30;
-    --brick-edge: #7d5c48;
-    --mortar: #2f2b26;
-    --ground: #9c9284;
+    --route-ahead: #4f3d2a;
+    --brick: #4c3626;
+    --brick-edge: #82603f;
+    --mortar: #2c2117;
+    --ground: #a8916f;
 
     --sheet-shadow: rgba(0, 0, 0, 0.5);
-    --scrim: rgba(0, 0, 0, 0.6);
-    --tr-plinth: #1f1c18;
-    --tr-sil: #3a342d;
-    --tr-sil-edge: #4a433a;
+    --scrim: rgba(10, 6, 2, 0.65);
+    --tr-plinth: #1f170f;
+    --tr-sil: #3b2e20;
+    --tr-sil-edge: #4d3c29;
     --bead-cord: #b08a64;
     --color-hearts: #9fb4f2;
     --switch-track: #2f2b26;
     --switch-knob-bg: #45403a;
     --switch-shadow: rgba(0, 0, 0, 0.5);
     --menu-shadow: rgba(0, 0, 0, 0.5);
+
+    --page-lamp: radial-gradient(120% 60% at 90% -10%, rgba(255, 176, 84, 0.10), rgba(255, 176, 84, 0.03) 45%, transparent 70%);
 
     color-scheme: dark;
   }
@@ -307,49 +311,49 @@
 :root[data-theme="dark"] {
   --color-primary: #4a8f7b;
   --color-primary-dark: #2e6f5e;
-  --color-primary-light: #233630;
+  --color-primary-light: #1f3226;
 
   --color-secondary: #cf7a55;
   --color-secondary-dark: #a85e3e;
-  --color-secondary-light: #3a2a22;
+  --color-secondary-light: #3d281b;
 
-  --color-accent: #d1ab66;
-  --color-accent-dark: #a5844a;
+  --color-accent: #e0b563;
+  --color-accent-dark: #b08a45;
 
   --color-danger: #cc5f52;
   --color-danger-dark: #a3443a;
-  --color-danger-light: #3a2522;
+  --color-danger-light: #3d221b;
 
   --color-streak: #d68a52;
 
-  --color-bg: #1c1b19;
-  --color-bg-soft: #262420;
-  --color-surface: #23211e;
-  --color-border: #3b3732;
-  --color-border-strong: #4d4740;
+  --color-bg: #17110c;
+  --color-bg-soft: #201811;
+  --color-surface: #221a12;
+  --color-border: #3d2e1f;
+  --color-border-strong: #54412d;
 
-  --color-text: #ede6d9;
-  --color-text-muted: #a99f90;
+  --color-text: #f1e3c8;
+  --color-text-muted: #b9a283;
 
-  --parchment: #2a2723;
+  --parchment: #2a1f15;
   --color-brand-ink: #F5E6D8;
   --color-brand-tag: #C98A64;
-  --stone: #3a3630;
-  --stone-ink: #9c9284;
+  --stone: #3a2c1f;
+  --stone-ink: #a8916f;
   --acc-ochre: #d79a55;  --acc-lapis: #7c9fe6;  --acc-terra: #e07d55;  --acc-purple: #c08ad0;
   --acc-green: #5fbf92;  --acc-bronze: #cfa055; --acc-olive: #a9b85a;  --acc-teal: #5fbcc2;
-  --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6a6157;  --plinth-side: #4a433b;
-  --card-shadow: rgba(0, 0, 0, 0.3);  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+  --vit: #140d08;  --vit-hi: #4a2e17;  --plinth: #6e5f4c;  --plinth-side: #4b3f31;
+  --card-shadow: rgba(0, 0, 0, 0.4);  --card-shadow-hover: rgba(0, 0, 0, 0.6);
   --gem-glow: rgba(217, 174, 53, 0.5);
   --gem-glow-ring: rgba(217, 174, 53, 0.22);
-  --gem-socket: #2f2822;
+  --gem-socket: #2e2218;
   --polish-bg: #4a2a20;
   --polish-ink: #f0a98a;
-  --dust-bg: #3a332c;
-  --dust-ink: #cfc2b2;
-  --gem-socket-edge: #6b5d4e;
+  --dust-bg: #3b2d20;
+  --dust-ink: #d6c2a3;
+  --gem-socket-edge: #6e5539;
   --wedge-done: #e3cdb4;
-  --wedge-ahead: #51473c;
+  --wedge-ahead: #54412d;
   --wedge-bg: #e8d5bf;
   --wedge-bg-opacity: 0.06;
   --frieze-lapis: #9fb4f2;
@@ -358,23 +362,25 @@
   --frieze-clay: #d0a07c;
   --frieze-opacity: 0.22;
   --route-done: #cf7a55;
-  --route-ahead: #4c463e;
-  --brick: #4a3a30;
-  --brick-edge: #7d5c48;
-  --mortar: #2f2b26;
-  --ground: #9c9284;
+  --route-ahead: #4f3d2a;
+  --brick: #4c3626;
+  --brick-edge: #82603f;
+  --mortar: #2c2117;
+  --ground: #a8916f;
 
   --sheet-shadow: rgba(0, 0, 0, 0.5);
-  --scrim: rgba(0, 0, 0, 0.6);
-  --tr-plinth: #1f1c18;
-  --tr-sil: #3a342d;
-  --tr-sil-edge: #4a433a;
+  --scrim: rgba(10, 6, 2, 0.65);
+  --tr-plinth: #1f170f;
+  --tr-sil: #3b2e20;
+  --tr-sil-edge: #4d3c29;
   --bead-cord: #b08a64;
   --color-hearts: #9fb4f2;
   --switch-track: #2f2b26;
   --switch-knob-bg: #45403a;
   --switch-shadow: rgba(0, 0, 0, 0.5);
   --menu-shadow: rgba(0, 0, 0, 0.5);
+
+  --page-lamp: radial-gradient(120% 60% at 90% -10%, rgba(255, 176, 84, 0.10), rgba(255, 176, 84, 0.03) 45%, transparent 70%);
 
   color-scheme: dark;
 }

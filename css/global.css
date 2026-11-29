@@ -39,6 +39,8 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-bg);
+  background-image: var(--page-lamp);
+  background-attachment: fixed;
   transition: background-color var(--transition), color var(--transition);
 }
 
