@@ -1006,13 +1006,6 @@
   overflow-wrap: anywhere;
 }
 
-.chapter-banner__object {
-  margin: 0;
-  font-size: var(--fs-sm);
-  font-style: italic;
-  color: var(--color-text-muted);
-}
-
 .chapter-banner__status {
   margin: var(--space-1) 0;
   padding: 2px var(--space-3);

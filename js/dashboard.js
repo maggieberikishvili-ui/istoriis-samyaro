@@ -390,12 +390,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (vitrine) banner.append(vitrine);
 
     const body = createEl("div", "chapter-banner__body");
-    const inv = (/^\d+$/.test(course.badge) ? course.badge.padStart(2, "0") : "აბ") + "." + String(chapter.number).padStart(2, "0");
-    body.append(createEl("p", "chapter-banner__eyebrow", "ექსპონატი № " + inv + " · თავი " + toRoman(chapter.number)));
+    body.append(createEl("p", "chapter-banner__eyebrow", "თავი " + toRoman(chapter.number)));
     const title = createEl("h2", "chapter-banner__title", chapter.title);
     title.id = titleId;
     body.append(title);
-    if (exhibit) body.append(createEl("p", "chapter-banner__object", chapterState === "locked" ? "ექსპონატი ჯერ დაფარულია" : exhibit.obj));
     let status = "ახალი თავი — დაიწყე";
     if (chapterState === "completed") status = "✓ დასრულებულია";
     else if (chapterState === "locked") status = total ? "🔒 დალუქულია" : "⏳ მალე გამოიფინება";
