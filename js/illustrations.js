@@ -1741,6 +1741,20 @@
           el("path", { d: "M60 12 H72 V18 H60 Z", class: "f-terra" }),
         ]),
       },
+      {
+        id: "independence-act",
+        after: "g9-l52",
+        title: "დამოუკიდებლობის აქტი",
+        fact: "1918 წლის 26 მაისს თბილისში ეროვნულმა საბჭომ საქართველოს დამოუკიდებლობის აქტი მიიღო.",
+        shapes: [
+          el("path", { d: "M30 14 H90 V92 H30 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M26 10 H94 V18 H26 Z M26 88 H94 V96 H26 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M44 28 H76", class: "s-ink o w4" }),
+          el("path", { d: "M40 40 H80 M40 48 H80 M40 56 H80 M40 64 H70", class: "s-thin o" }),
+          el("circle", { cx: 74, cy: 76, r: 7, class: "f-terra s-ink" }),
+          el("path", { d: "M40 78 Q48 72 56 78", class: "s-ink o" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
