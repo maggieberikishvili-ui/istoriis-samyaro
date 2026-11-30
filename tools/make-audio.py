@@ -191,6 +191,7 @@ REPLACE = [
     (r"\bius\b", "იუს"), (r"\bgladius\b", "გლადიუს"), (r"\bimperator\b", "იმპერატორ"),
     (r"\bentente cordiale\b", "ანტანტ კორდიალ"),
     (r"\btank\b", "ტენკ"),
+    (r"\bde jure\b", "დე იურე"), (r"\bde facto\b", "დე ფაქტო"),
     (r"(?<![\d.,])\b1 (?=(?:იანვ|თებერვ|მარტ|აპრილ|მაის|ივნის|ივლის|აგვისტო|სექტემბ|ოქტომბ|ნოემბ|დეკემბ))", "პირველ "),  # „1 აგვისტოს“
     (r"\bMare Nostrum\b", "მარე ნოსტრუმ"), (r"\bPax Romana\b", "პაქს რომანა"),
     (r"\s*/\s*", " ან "),
@@ -249,6 +250,8 @@ def number_forms(t):
     t = re.sub(N + r"-მდე\b", lambda m: terminative(num(m)), t)
     t = re.sub(N + r"-დან\b", lambda m: ablative(num(m)), t)
     t = re.sub(N + r"-ზე\b", lambda m: stem(num(m)) + "ზე", t)
+    # „10-მა სახელმწიფომ“ → „ათმა“ (მოთხრობითი ბრუნვა)
+    t = re.sub(N + r"-მა\b", lambda m: stem(num(m)) + "მა", t)
     # „2 000-ს“ → „ორი ათასს“, „300-ს“ → „სამასს“
     t = re.sub(N + r"-ს(?![ა-ჰ])", lambda m: short_form(num(m)) + "ს", t)
     # „18-მეტრიანი“ → „თვრამეტმეტრიანი“, „8000-წლოვანი“, „365-დღიანი“, „12-მაგ“
