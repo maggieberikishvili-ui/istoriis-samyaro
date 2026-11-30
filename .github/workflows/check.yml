@@ -1,6 +1,8 @@
 # შემოწმება + ტესტები + გამოქვეყნება GitHub Pages-ზე.
 # ყოველ push-ზე main-ში ეშვება tools/check.js და ბრაუზერის ტესტები (tests/);
 # საიტი ქვეყნდება მხოლოდ მაშინ, თუ ორივე გავიდა. (Settings → Pages → Source: "GitHub Actions".)
+# შეფუთვა (package) და გამოქვეყნება (deploy) ცალ-ცალკე ნაბიჯებია: ერთ ნაბიჯში GitHub ზოგჯერ
+# ახლახან ატვირთულ პაკეტს ვერ ხედავს (actions/deploy-pages#451).
 name: check-and-deploy
 
 on:
@@ -38,19 +40,12 @@ jobs:
       - name: ბრაუზერის ტესტები (Playwright — დეტალები tests/run.sh-ში)
         run: bash tests/run.sh
 
-  deploy:
+  package:
     needs: [check, test]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
       - name: საიტის შეფუთვა (tools/ გამოქვეყნებას არ სჭირდება)
         run: |
           mkdir -p _site
@@ -64,6 +59,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: პაკეტის გამოჩენის მოლოდინი
+        run: sleep 10
       - id: deployment
         uses: actions/deploy-pages@v4
-
