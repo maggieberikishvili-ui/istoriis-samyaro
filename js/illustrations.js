@@ -1809,6 +1809,25 @@
           el("path", { d: "M30 54 Q60 42 90 54", class: "s-thin o" }),
         ],
       },
+      {
+        id: "khevsur-shield",
+        after: "g9-l62",
+        title: "ხევსურული ფარი და ხმალი",
+        fact: "ხევსურმა დიმიტრი ჭინჭარაულმა ქაქუცა ჩოლოყაშვილის რაზმის წევრები ხევსურული წესით დააფიცა — ასე გაჩნდა სახელი „შეფიცულები“.",
+        shapes: [
+          el("path", { d: "M38 85 L91 22 L98 16 L95 25 L43 89 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M30 80 L34 77 L51 91 L47 94 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M38 90 L27 101 L31 104 L42 93 Z", class: "f-emerald s-ink" }),
+          el("circle", { cx: 27, cy: 104, r: 3.5, class: "f-ochre s-ink" }),
+          el("circle", { cx: 54, cy: 62, r: 28, class: "f-terra s-ink" }),
+          el("circle", { cx: 54, cy: 62, r: 20, class: "s-thin o" }),
+          el("circle", { cx: 54, cy: 62, r: 8, class: "f-ochre s-ink" }),
+          el("circle", { cx: 54, cy: 38, r: 2.5, class: "f-sand s-ink" }),
+          el("circle", { cx: 54, cy: 86, r: 2.5, class: "f-sand s-ink" }),
+          el("circle", { cx: 30, cy: 62, r: 2.5, class: "f-sand s-ink" }),
+          el("circle", { cx: 78, cy: 62, r: 2.5, class: "f-sand s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
