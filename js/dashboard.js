@@ -555,6 +555,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     const item = createEl("li", "path__section path__section--" + state + " sec-" + (k % SECTION_COLORS));
     item.dataset.open = String(open);
+    pinInfo.set(item, { number: section.number, title: section.title, k: k, completed: completed, total: total });
 
     const head = createEl("button", "path__section-head");
     head.type = "button";
@@ -895,8 +896,70 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     cancelAnimationFrame(routeFrame);
     routeFrame = requestAnimationFrame(() => {
       el.chapterList.querySelectorAll(".path").forEach(drawRoute);
+      updatePin();
     });
   }
+
+  /* ---------- ჩარჩენილი ქვეთავი: სქროლვისას გახსნილი ქვეთავის თხელი ზოლი ზემოთ ---------- */
+
+  // ქვეთავის ზოლი (li) → { number, title, k, completed, total } (buildSectionBanner ავსებს)
+  const pinInfo = new WeakMap();
+  const pin = createEl("div", "section-pin");
+  const pinBar = createEl("button", "section-pin__bar");
+  pinBar.type = "button";
+  pinBar.tabIndex = -1; // ეკრანის წამკითხველისთვის ქვეთავის ზოლი ისედაც ბილიკშია
+  pinBar.setAttribute("aria-hidden", "true");
+  const pinBadge = createEl("span", "section-pin__badge");
+  const pinTitle = createEl("span", "section-pin__title");
+  const pinCount = createEl("span", "section-pin__count");
+  pinBar.append(pinBadge, pinTitle, pinCount);
+  pin.append(pinBar);
+  el.chapterList.before(pin);
+  let pinned = null; // რომელი ქვეთავის ზოლი ჩანს ახლა
+
+  // ზოლზე დაჭერა — ქვეთავის დასაწყისთან დაბრუნება
+  pinBar.addEventListener("click", () => {
+    if (pinned) pinned.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function updatePin() {
+    // pin თავად sticky-ა: მისი ზედა კიდე = ხაზი, რომლის ზემოთაც ქვეთავის ზოლი „წავიდა“
+    const line = pin.getBoundingClientRect().top;
+    let found = null;
+    el.chapterList.querySelectorAll('.path__section[data-open="true"]').forEach((head) => {
+      if (found || head.closest("[hidden]")) return;
+      const info = pinInfo.get(head);
+      if (!info || head.getBoundingClientRect().bottom > line) return;
+      // ქვეთავის ბოლო ხილული ელემენტი (გაკვეთილი ან ილუსტრაცია) — შემდეგ ქვეთავამდე
+      let last = null;
+      for (let node = head.nextElementSibling; node && !node.classList.contains("path__section"); node = node.nextElementSibling) {
+        if (node.dataset.section && !node.hidden) last = node;
+      }
+      if (!last) return;
+      if (last.getBoundingClientRect().bottom > line + pinBar.offsetHeight + 16) found = head;
+    });
+    if (found !== pinned) {
+      pinned = found;
+      if (found) {
+        const info = pinInfo.get(found);
+        pinBar.className = "section-pin__bar sec-" + (info.k % SECTION_COLORS);
+        pinBadge.textContent = info.number;
+        pinTitle.textContent = info.title;
+        pinCount.textContent = info.completed + " / " + info.total;
+        pinBar.style.setProperty("--p", String(info.total ? info.completed / info.total : 0));
+      }
+      pin.classList.toggle("is-shown", Boolean(found));
+    }
+  }
+
+  let pinFrame = 0;
+  window.addEventListener("scroll", () => {
+    if (pinFrame) return;
+    pinFrame = requestAnimationFrame(() => {
+      pinFrame = 0;
+      updatePin();
+    });
+  }, { passive: true });
 
   // ზომის/შრიფტის ცვლილებისას მარშრუტის თავიდან დახატვა
   if ("ResizeObserver" in window) {

@@ -1593,6 +1593,111 @@
    ---------------------------------------------------------- */
 
 /* ქვეთავის ფერი რიგრიგობით: ზოლი და ნომერი */
+/* ----------------------------------------------------------
+   ჩარჩენილი ქვეთავი (js/dashboard.js → updatePin): სქროლვისას გახსნილი
+   ქვეთავის თხელი ზოლი ზემოთ რჩება. თავად .section-pin ნულოვანი სიმაღლისაა
+   და sticky — განლაგებას არ ცვლის; ზოლი მასზე „კიდია“.
+   ---------------------------------------------------------- */
+.section-pin {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 0;
+}
+
+.section-pin__bar {
+  position: absolute;
+  top: var(--space-2);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--layout-center-max);
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: left;
+  background-color: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--sec) 14%, transparent), transparent 70%);
+  border: 1px solid color-mix(in srgb, var(--sec) 35%, var(--color-border));
+  border-left: 4px solid var(--sec);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 16px var(--card-shadow);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  overflow: hidden;
+  /* დამალული მდგომარეობა */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-1 * var(--space-2)));
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+}
+
+.section-pin.is-shown .section-pin__bar {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* პროგრესი — თხელი ხაზი ზოლის ძირში */
+.section-pin__bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--p, 0) * 100%);
+  height: 3px;
+  background-color: var(--sec);
+}
+
+.section-pin__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--space-6);
+  height: var(--space-6);
+  padding-inline: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heavy);
+  color: var(--color-text-inverse);
+  background-color: var(--sec);
+  border-radius: var(--radius-pill);
+}
+
+.section-pin__title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.section-pin__count {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* ზოლზე დაჭერისას ქვეთავი ზოლის ქვეშ არ უნდა მოექცეს */
+.path__section { scroll-margin-top: var(--space-4); }
+
+@media (max-width: 759px) {
+  .section-pin { top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px)); }
+  .path__section { scroll-margin-top: calc(var(--topbar-height) + var(--space-4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-pin__bar { transition: none; }
+}
+
 .sec-0 { --sec: var(--color-primary); --sec-dark: var(--color-primary-dark); }
 .sec-1 { --sec: var(--color-slate);   --sec-dark: var(--color-slate-dark); }
 .sec-2 { --sec: var(--color-purple);  --sec-dark: var(--color-purple-dark); }

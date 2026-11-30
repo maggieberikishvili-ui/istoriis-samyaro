@@ -112,3 +112,31 @@ test("ტელეფონი: გვერდები ეკრანზე �
   }
   expect(errors).toEqual([]);
 });
+
+/** ჩარჩენილი ქვეთავი: ზოლი ჩნდება, სწორ სათაურს აჩვენებს და დაჭერით უკან აბრუნებს. */
+async function checkSectionPin({ page }) {
+  const errors = watchErrors(page);
+  await register(page);
+  // მე-9 კლასს ქვეთავები აქვს; ავტორის რეჟიმში ყველა თავი გახსნილია
+  await page.evaluate(() => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, "grade-9"));
+  await page.goto("dashboard.html?author=1");
+  await page.waitForLoadState("networkidle");
+  const pin = page.locator(".section-pin");
+  await expect(pin).not.toHaveClass(/is-shown/);
+  // პირველი ხილული გახსნილი ქვეთავის ზოლი ეკრანის ზემოთ გავიდეს
+  const title = await page.evaluate(() => {
+    const head = [...document.querySelectorAll('#chapterList .path__section[data-open="true"]')]
+      .find((h) => !h.closest("[hidden]"));
+    window.scrollTo(0, head.getBoundingClientRect().bottom + window.scrollY + 40);
+    return head.querySelector(".path__section-title").textContent;
+  });
+  await expect(pin).toHaveClass(/is-shown/);
+  await expect(page.locator(".section-pin__title")).toHaveText(title);
+  // ზოლზე დაჭერა ქვეთავის დასაწყისთან აბრუნებს
+  await page.click(".section-pin__bar");
+  await expect(pin).not.toHaveClass(/is-shown/);
+  expect(errors).toEqual([]);
+}
+
+test("დაფა: სქროლვისას გახსნილი ქვეთავის თხელი ზოლი ზემოთ რჩება", checkSectionPin);
+test("ტელეფონი: ჩარჩენილი ქვეთავის ზოლი @phone", checkSectionPin);
