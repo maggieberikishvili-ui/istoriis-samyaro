@@ -1149,7 +1149,7 @@ window.IMS_AUDIO = Object.freeze(/* DATA */{
     "0": "assets/audio/g9-l52/0-6163ef10da.mp3",
     "1": "assets/audio/g9-l52/1-ed562953b2.mp3",
     "2": "assets/audio/g9-l52/2-859d8647cf.mp3",
-    "3": "assets/audio/g9-l52/3-a0b6676229.mp3",
+    "3": "assets/audio/g9-l52/3-a6806de974.mp3",
     "4": "assets/audio/g9-l52/4-3b7850a252.mp3"
   },
   "g9-l6": {
