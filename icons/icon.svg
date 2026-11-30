@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <title>Edubba</title>
-  <!-- აპის ხატულა: თიხისფერი ფონი მთელ კვადრატზე (maskable-ისთვის) და ლურსმნული ნიშანი DINGIR
-       უსაფრთხო ზონაში (ცენტრიდან ≤ 40%). წყარო: brand/edubba/b-clay-icon.svg -->
-  <rect width="512" height="512" fill="#B5653A"/>
+  <!-- ბრაუზერის ჩანართის ხატულა: თიხის ფირფიტა მომრგვალებული კუთხეებით — ისევე, როგორც ლოგოს
+       ნიშანს (icons/logo-mark.svg: rx 9 სიგანე 46-ზე ≈ 1/5) — და ლურსმნული ნიშანი DINGIR.
+       maskable ხატულები (მთელ კვადრატზე) — icon-192.png / icon-512.png. წყარო: brand/edubba/b-clay-icon.svg -->
+  <rect width="512" height="512" rx="100" fill="#B5653A"/>
   <g transform="translate(256 256) scale(6.4)" fill="#3B2A20">
     <path fill="none" stroke="#3B2A20" stroke-width="2.9" stroke-linecap="round" d="M0 -12 V24 M-12 0 H24 M-8.5 -8.5 L19 19 M-8.5 8.5 L19 -19"/>
     <path fill-rule="evenodd" transform="rotate(0)" d="M-6.8 -24 Q0 -22.6 6.8 -24 Q2.2 -19 1 -11 H-1 Q-2.2 -19 -6.8 -24 Z M-3.3 -21.6 L3.3 -21.6 L0 -15.4 Z"/>
