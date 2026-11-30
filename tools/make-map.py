@@ -1897,6 +1897,49 @@ MAPS = {
             ("modern", None, "დღევანდელი საქართველო"),
         ],
     },
+    "g9-l65": {
+        "file": "map-g9-l65.svg",
+        "title": "გულაგის ბანაკები და სამშენებლო ობიექტები (1930-იანი წლების დასაწყისი)",
+        "base": "europe",
+        "caspian": True,
+        "frame": {"lon": (13.0, 92.0), "lat": (40.0, 70.0), "width": 560},
+        "lakes": [
+            [(62.85, 34.85), (62.7, 35.6), (62.3, 35.9), (61.8, 36.3), (61.2, 36.5), (60.95, 35.9),
+             (61.1, 35.3), (61.6, 34.9), (62.2, 34.6)],
+            [(61.75, 30.6), (61.5, 31.8), (61.0, 32.8), (60.3, 32.8), (60.0, 32.0), (59.95, 31.2),
+             (60.3, 30.6), (60.9, 30.0), (61.4, 30.0)],
+        ],
+        "seas": [
+            {"text": "თეთრი ზღვა", "at": (67.4, 41.5)},
+            {"text": "შავი ზღვა", "at": (43.3, 34.0)},
+            {"text": "კასპიის ზღვა", "at": (43.4, 52.4)},
+        ],
+        "regions": [
+            {"text": "ს ა ბ ჭ ო თ ა   კ ა ვ შ ი რ ი", "at": (56.0, 64.0)},
+            {"text": "ურალი", "at": (64.0, 59.5), "small": True},
+            {"text": "ციმბირი", "at": (58.0, 79.0), "small": True},
+        ],
+        "routes": [
+            {"color": "red", "arrow": False,
+             "points": [(62.85, 34.85), (63.3, 34.5), (63.9, 34.6), (64.52, 34.77)],
+             "label": "არხი", "label_at": (63.7, 33.6), "anchor": "end"},
+        ],
+        "camps": [
+            {"kind": "gulag", "at": (65.03, 35.71), "name": "სოლოვკი", "dx": 9, "dy": -6},
+            {"kind": "gulag", "at": (61.67, 50.84), "name": "ჩრდილოეთის ბანაკები: რკინიგზა", "dx": 9, "dy": 4},
+            {"kind": "gulag", "at": (59.41, 56.78), "name": "ქიმიური კომბინატი", "dx": 9, "dy": 4},
+            {"kind": "gulag", "at": (53.76, 87.12), "name": "მეტალურგიული კომბინატი", "dx": -9, "dy": -10, "anchor": "end"},
+        ],
+        "cities": [
+            {"name": "მოსკოვი", "at": (55.76, 37.62), "capital": True, "dx": 8, "dy": 4},
+            {"name": "ლენინგრადი", "at": (59.94, 30.31), "dx": -8, "dy": 14, "anchor": "end"},
+            {"name": "თბილისი", "at": (41.72, 44.79), "dx": -8, "dy": 4, "anchor": "end"},
+        ],
+        "legend": [
+            ("gulag", None, "გულაგის ბანაკი / პატიმრების სამშენებლო ობიექტი"),
+            ("red", "solid", "თეთრი და ბალტიის ზღვების არხი (გაიხსნა 1933)"),
+        ],
+    },
     "g9-l60": {
         "file": "map-g9-l60.svg",
         "title": "საბჭოთა რუსეთის შემოჭრა და რესპუბლიკის დაცემა (1921 წლის თებერვალი–მარტი)",
@@ -2332,7 +2375,8 @@ def build(spec):
         if spec.get("caspian"):
             out.append(f'<path d="{path_d(proj, CASPIAN, True)}" fill="{P["sea"]}" stroke="{P["sea_edge"]}" '
                        f'stroke-width="0.9" stroke-linejoin="round"/>')
-        for ring in geo.get("lakes", []):
+        # "lakes" — ხელით დახატული სქემატური ტბები, რომლებიც ფონის მონაცემებში არ არის
+        for ring in list(geo.get("lakes", [])) + [list(r) for r in spec.get("lakes", [])]:
             pts = clip_ring(ring, *box)
             if len(pts) >= 3:
                 out.append(f'<path d="{path_d(proj, pts, True)}" fill="{P["sea"]}" stroke="{P["sea_edge"]}" '
@@ -2423,6 +2467,13 @@ def build(spec):
 
     for c in spec.get("camps", []):
         x, y = proj(*c["at"])
+        if c.get("kind") == "gulag":
+            out.append(f'<rect x="{x - 5}" y="{y - 5}" width="10" height="10" fill="{P["ink"]}" '
+                       f'stroke="{P["halo"]}" stroke-width="1.5"/>')
+            if c.get("name"):
+                out.append(text(x + c.get("dx", 9), y + c.get("dy", 4), c["name"], 12, P["ink"], weight=600,
+                                anchor=c.get("anchor", "start")))
+            continue
         out.append(f'<path d="M{x - 7} {y + 5} L{x} {y - 7} L{x + 7} {y + 5} Z" fill="{P["green"]}" '
                    f'stroke="{P["halo"]}" stroke-width="1.2"/>')
 
@@ -2470,6 +2521,8 @@ def build(spec):
                        f'stroke="{P["halo"]}" stroke-width="1.5"/>')
         elif color == "camp":
             out.append(f'<path d="M{lx + 4} {ly + 1} L{lx + 11} {ly - 11} L{lx + 18} {ly + 1} Z" fill="{P["green"]}"/>')
+        elif color == "gulag":
+            out.append(f'<rect x="{lx + 6}" y="{ly - 9}" width="10" height="10" fill="{P["ink"]}"/>')
         else:
             # dashed: False — ისარი, True — წყვეტილი ისარი, "line" — წყვეტილი ხაზი ისრის გარეშე
             # "solid" — მთლიანი ხაზი ისრის გარეშე (მაგ. რკინიგზა)
