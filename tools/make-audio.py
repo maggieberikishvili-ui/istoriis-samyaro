@@ -108,6 +108,9 @@ def number_words(n):
     if n == 0:
         return "ნული"
     parts = []
+    millions, n = divmod(n, 1000000)
+    if millions:
+        parts.append(("" if millions == 1 else number_words(millions) + " ") + "მილიონ")
     thousands, n = divmod(n, 1000)
     if thousands:
         parts.append(("" if thousands == 1 else number_words(thousands) + " ") + "ათას")
@@ -240,6 +243,10 @@ def number_forms(t):
         words = number_words(int(m.group(1) + m.group(2)))
         nxt = m.group(3)
         return (short_form(words) if nxt.endswith("ს") and not nxt.endswith("ის") else words) + " " + nxt  # მიცემითი: „ჰექტარს“; ნათესაობითი „წლის“ — სრული
+    # „1 803 392“ → „მილიონ რვაას სამი ათას სამას ოთხმოცდათორმეტი“ (მილიონები ორი ჰარით)
+    t = re.sub(r"\b(\d{1,3})[ \u00a0](\d{3})[ \u00a0](\d{3})\b", lambda m: number_words(int(m.group(1) + m.group(2) + m.group(3))), t)
+    # „3,9 მილიონი“ → „სამი მთელი ცხრა მეათედი მილიონი“
+    t = re.sub(r"\b(\d{1,3}),(\d) (მილიონ|მილიარდ)", lambda m: number_words(int(m.group(1))) + " მთელი " + number_words(int(m.group(2))) + " მეათედი " + m.group(3), t)
     t = re.sub(r"\b(\d{1,3})[  ](\d{3}) ([ა-ჰ]+)", thousands, t)
     # „დაახლოებით 600 000.“ — ათასეულები ჰარით, შემდეგ სიტყვის გარეშე
     t = re.sub(r"\b(\d{1,3})[ \u00a0](\d{3})\b(?![\d-])", lambda m: number_words(int(m.group(1) + m.group(2))), t)
