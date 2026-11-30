@@ -1769,6 +1769,19 @@
           el("circle", { cx: 98, cy: 40, r: 10, class: "f-terra s-ink" }),
         ],
       },
+      {
+        id: "flag-1918",
+        after: "g9-l56",
+        title: "რესპუბლიკის დროშა",
+        fact: "საქართველოს დემოკრატიული რესპუბლიკის დროშის ძირითადი ფერი ქართლის სამეფოს დროშიდან აიღეს, შავი და თეთრი კი ისტორიკოსების რჩევით დაემატა.",
+        shapes: [
+          el("path", { d: "M18 12 L18 104", class: "s-ink w5 o" }),
+          el("rect", { x: 18, y: 16, width: 86, height: 56, class: "f-terra s-ink" }),
+          el("rect", { x: 18, y: 16, width: 34, height: 12, class: "f-ink s-thin" }),
+          el("rect", { x: 18, y: 28, width: 34, height: 12, class: "f-paper s-thin" }),
+          el("circle", { cx: 18, cy: 10, r: 4, class: "f-ochre s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
