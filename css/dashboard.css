@@ -851,12 +851,13 @@
 /* ბანერი = ვიტრინა (მარცხნივ) + მუზეუმის ეტიკეტი */
 .chapter-banner {
   display: grid;
-  grid-template-columns: var(--vitrine-w) minmax(0, 1fr);
+  grid-template-columns: calc(var(--medal-d) + 2 * var(--medal-pad)) minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   color: var(--color-text);
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 13%, var(--color-surface)), var(--color-surface) 60%);
   border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--color-border));
-  border-radius: var(--radius-lg);
+  /* ზედა მარცხენა კუთხე მედალიონის კონცენტრულია („კუთხის ბეჭედი“) */
+  border-radius: calc(var(--medal-d) / 2 + var(--medal-pad)) var(--radius-xl) var(--radius-xl) var(--radius-xl);
   box-shadow: 0 2px 0 color-mix(in srgb, var(--acc) 35%, transparent), 0 8px 20px var(--card-shadow);
   overflow: hidden;
   cursor: pointer;
@@ -879,9 +880,34 @@
 
 .chapter-vitrine {
   grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: center;
   position: relative;
-  min-height: var(--vitrine-min-h);
+  width: var(--medal-d);
+  height: var(--medal-d);
+  margin: var(--medal-pad) 0;
   background: radial-gradient(ellipse 62% 70% at 50% 14%, var(--vit-hi), var(--vit) 72%);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  /* რგოლი თავის ფერში + თხელი გარე რგოლი (მონეტა/ბეჭედი) */
+  box-shadow:
+    0 0 0 3px var(--acc),
+    0 0 0 6px var(--color-surface),
+    0 0 0 7px color-mix(in srgb, var(--acc) 45%, transparent),
+    0 8px 18px color-mix(in srgb, var(--vit) 35%, transparent);
+}
+
+.chapter-banner:hover .chapter-vitrine {
+  box-shadow:
+    0 0 0 3px var(--acc),
+    0 0 0 6px var(--color-surface),
+    0 0 0 7px var(--acc),
+    0 10px 22px color-mix(in srgb, var(--vit) 45%, transparent);
+}
+
+.chapter--locked .chapter-vitrine {
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-border-strong);
 }
 
 .chapter-vitrine svg {
@@ -907,7 +933,7 @@
   content: "";
   position: absolute;
   left: 50%;
-  top: -4px;
+  top: -2px;
   width: 34px;
   height: 9px;
   margin-left: -17px;
@@ -963,8 +989,8 @@
 /* თავის დაკეცვის ღილაკი (ყველა კლასში) — ბანერის ზედა მარჯვენა კუთხეში */
 .chapter-banner__toggle {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: var(--space-3);
+  right: var(--space-3);
   display: grid;
   place-items: center;
   width: var(--space-7);
@@ -985,7 +1011,7 @@
   align-items: flex-start;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-5) var(--space-7) var(--space-2) var(--space-5);
+  padding: var(--space-5) var(--space-7) var(--space-2) var(--space-3);
 }
 
 .chapter-banner__eyebrow {
@@ -1044,7 +1070,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 0 var(--space-5) var(--space-5) var(--space-3);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   color: var(--color-text-muted);
@@ -1097,19 +1123,22 @@
 
 @container (max-width: 480px) {
   .chapter-banner {
-    grid-template-columns: var(--vitrine-w-sm) minmax(0, 1fr);
+    grid-template-columns: calc(var(--medal-d-sm) + 2 * var(--medal-pad-sm)) minmax(0, 1fr);
+    border-radius: calc(var(--medal-d-sm) / 2 + var(--medal-pad-sm)) var(--radius-xl) var(--radius-xl) var(--radius-xl);
   }
 
   .chapter-vitrine {
-    min-height: var(--vitrine-min-h-sm);
+    width: var(--medal-d-sm);
+    height: var(--medal-d-sm);
+    margin: var(--medal-pad-sm) 0;
   }
 
   .chapter-banner__body {
-    padding: var(--space-4) var(--space-6) var(--space-2) var(--space-4);
+    padding: var(--space-4) var(--space-6) var(--space-2) var(--space-2);
   }
 
   .chapter-banner__progress {
-    padding: 0 var(--space-4) var(--space-4);
+    padding: 0 var(--space-4) var(--space-4) var(--space-2);
   }
 
   .chapter-banner__desc {

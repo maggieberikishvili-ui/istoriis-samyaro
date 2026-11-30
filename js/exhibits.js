@@ -353,8 +353,9 @@
     box.className = "chapter-vitrine";
     box.setAttribute("aria-hidden", "true");
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 100 150");
-    svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
+    // მედალიონი (წრე): ჩანს ნივთი და კვარცხლბეკის ზედაპირი
+    svg.setAttribute("viewBox", "8 30 84 92");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.setAttribute("focusable", "false");
     let motes = "";
     for (let k = 0; k < (locked ? 3 : 7); k++) {

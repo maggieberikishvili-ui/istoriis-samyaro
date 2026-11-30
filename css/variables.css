@@ -68,7 +68,8 @@
   --vit-beam-end: rgba(255, 183, 96, 0.12);
   --vit-lamp: #fff1cf;  --vit-lamp-glow: rgba(255, 200, 120, 0.55);  --vit-mote: #ffe2a8;
   --card-shadow: rgba(60, 35, 15, 0.08);  --card-shadow-hover: rgba(60, 35, 15, 0.18);
-  --vitrine-w: 150px;  --vitrine-w-sm: 104px;  --vitrine-min-h: 190px;  --vitrine-min-h-sm: 160px;
+  --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
+  --medal-pad: 14px;  --medal-pad-sm: 10px;
   --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (dashboard/lesson ცვლის) */
 
   /* --- ძვირფასი ქვები ბილიკზე (js/gems.js, css/gems.css) ---
@@ -200,6 +201,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   --border-width: 2px;
