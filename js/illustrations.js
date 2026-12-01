@@ -1943,6 +1943,28 @@
           el("path", { d: "M58 49 L62 53 M70 61 L74 57", class: "s-thin o" }),
         ],
       },
+      {
+        id: "typewriter",
+        after: "g9-l82",
+        title: "საბეჭდი მანქანა",
+        fact: "დისიდენტები აკრძალულ ტექსტებს საბეჭდი მანქანით ამრავლებდნენ — ასე ვრცელდებოდა სამიზდატი.",
+        shapes: [
+          el("path", { d: "M44 18 H84 V52 H44 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M50 28 H78 M50 36 H78 M50 44 H70", class: "s-thin o" }),
+          el("path", { d: "M26 50 H102 Q106 50 106 56 V62 H22 V56 Q22 50 26 50 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M20 62 H108 L116 100 Q117 106 110 106 H18 Q11 106 12 100 Z", class: "f-terra s-ink" }),
+          el("circle", { cx: 32, cy: 76, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 46, cy: 76, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 60, cy: 76, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 74, cy: 76, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 88, cy: 76, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 39, cy: 88, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 53, cy: 88, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 67, cy: 88, r: 4, class: "f-sand s-ink" }),
+          el("circle", { cx: 81, cy: 88, r: 4, class: "f-sand s-ink" }),
+          el("path", { d: "M40 98 H88", class: "s-ink w6" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
