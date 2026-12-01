@@ -539,7 +539,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   /**
-   * ქვეთავის ზოლი: ფერადი ნომერი, სათაური, პროგრესი, 🏅 დასრულებისას.
+   * ქვეთავის ზოლი: ნომერი რგოლში (თავის ფერით), სათაური, სტატუსი, პროგრესის ნიშნები.
    * დასრულებული ქვეთავი თავიდან დაკეცილია; მოსწავლის არჩევანი ინახება.
    */
   function buildSectionBanner(course, section, k, done, currentIndex) {
@@ -553,7 +553,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const saved = readFolds()[section.id];
     const open = typeof saved === "boolean" ? saved : state !== "completed";
 
-    const item = createEl("li", "path__section path__section--" + state + " sec-" + (k % SECTION_COLORS));
+    // ფერი — თავისი (--acc, .chapter-იდან), როგორც თავის ბარათზე
+    const item = createEl("li", "path__section path__section--" + state);
     item.dataset.open = String(open);
     pinInfo.set(item, { number: section.number, title: section.title, k: k, completed: completed, total: total });
 
@@ -564,13 +565,23 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const badge = createEl("span", "path__section-badge", section.number);
     badge.setAttribute("aria-hidden", "true");
 
+    // სტატუსი ნომრის გვერდით; ტელეფონზე მოკლე ფორმა (data-short, css)
+    const percent = total ? Math.round((completed / total) * 100) : 0;
+    let status = "დაიწყე";
+    let short = "დაიწყე";
+    if (state === "completed") { status = "✓ დასრულებულია"; short = "✓"; }
+    else if (state === "locked") { status = "🔒 დალუქულია"; short = "🔒"; }
+    else if (completed) { status = "მიმდინარე · " + percent + "%"; short = percent + "%"; }
+    const statusEl = createEl("span", "path__section-status", status);
+    statusEl.dataset.short = short;
+    const eyebrow = createEl("span", "path__section-eyebrow", "ქვეთავი " + section.number);
+    eyebrow.append(statusEl);
+
     const text = createEl("span", "path__section-text");
-    text.append(createEl("span", "path__section-eyebrow", "ქვეთავი " + section.number));
+    text.append(eyebrow);
     text.append(createEl("span", "path__section-title", section.title));
 
     const side = createEl("span", "path__section-side");
-    if (state === "completed") side.append(createEl("span", "path__section-medal", "🏅"));
-    if (state === "locked") side.append(createEl("span", "path__section-lock", "🔒"));
     side.append(foldChevron());
 
     head.append(badge, text, side);
@@ -595,9 +606,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(total));
     bar.setAttribute("aria-valuenow", String(completed));
-    const fill = createEl("div", "chapter-progress__fill");
-    fill.style.width = (total ? Math.round((completed / total) * 100) : 0) + "%";
-    bar.append(fill);
+    // თითო ნიშანი = ერთი გაკვეთილი (როგორც თავის ბარათზე)
+    bar.append(progressTicks(total, completed));
     meta.append(bar, createEl("span", "path__section-count", completed + " / " + total));
     item.append(meta);
 
@@ -943,6 +953,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       if (found) {
         const info = pinInfo.get(found);
         pinBar.className = "section-pin__bar sec-" + (info.k % SECTION_COLORS);
+        // ზოლის ფერი — თავისი, როგორც ქვეთავის ბარათზე
+        const chapterEl = found.closest(".chapter");
+        if (chapterEl && chapterEl.dataset.acc) pinBar.dataset.acc = chapterEl.dataset.acc;
+        else delete pinBar.dataset.acc;
         pinBadge.textContent = info.number;
         pinTitle.textContent = info.title;
         pinCount.textContent = info.completed + " / " + info.total;

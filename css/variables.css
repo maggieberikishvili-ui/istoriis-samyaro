@@ -69,6 +69,7 @@
   --vit-lamp: #fff1cf;  --vit-lamp-glow: rgba(255, 200, 120, 0.55);  --vit-mote: #ffe2a8;
   --card-shadow: rgba(60, 35, 15, 0.08);  --card-shadow-hover: rgba(60, 35, 15, 0.18);
   --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
+  --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
   --medal-pad: 14px;  --medal-pad-sm: 10px;
   --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (dashboard/lesson ცვლის) */
 

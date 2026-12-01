@@ -1704,19 +1704,24 @@
 .sec-3 { --sec: var(--color-teal);    --sec-dark: var(--color-teal-dark); }
 .sec-4 { --sec: var(--color-accent);  --sec-dark: var(--color-accent-dark); }
 
+/* ქვეთავის ბარათი — თავის ბარათის სტილში და თავის ფერით (--acc) */
 .path__section {
+  --sec: var(--acc);
   position: relative;
   z-index: 2;                        /* მარშრუტის ხაზს ფარავს */
   align-self: stretch;
   margin-inline: var(--space-2);
   padding: var(--space-3);
   background-color: var(--color-surface);
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--sec) 12%, transparent), transparent 70%);
-  border: 1px solid color-mix(in srgb, var(--sec) 35%, var(--color-border));
-  border-left: 6px solid var(--sec);
-  border-radius: var(--radius-md);
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--sec) 9%, transparent), transparent 55%);
+  border: 1px solid color-mix(in srgb, var(--sec) 24%, var(--color-border));
+  border-radius: var(--radius-xl);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--sec) 28%, transparent);
   list-style: none;
 }
+
+/* მიმაგრებული ზოლიც თავის ფერისაა */
+.section-pin__bar[data-acc] { --sec: var(--acc); }
 
 .path__section-head {
   display: flex;
@@ -1736,14 +1741,16 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--section-badge-d);
+  height: var(--section-badge-d);
   font-family: var(--font-serif);
   font-size: var(--fs-md, 1rem);
   font-weight: var(--fw-heavy);
-  color: #fffdf9;
+  color: var(--color-text-inverse);
   background-color: var(--sec);
   border-radius: 50%;
+  /* რგოლი, როგორც თავის მედალიონზე */
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px color-mix(in srgb, var(--sec) 45%, transparent);
 }
 
 .path__section-text {
@@ -1753,11 +1760,34 @@
 }
 
 .path__section-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sec);
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--sec) 75%, var(--color-text-muted));
+}
+
+.path__section-status {
+  padding: 0 var(--space-2);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--sec) 80%, var(--color-text));
+  background-color: color-mix(in srgb, var(--sec) 15%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.path__section--completed .path__section-status {
+  color: var(--color-text-inverse);
+  background-color: var(--sec);
+}
+
+.path__section--locked .path__section-status {
+  color: var(--stone-ink);
+  background: none;
+  border: 1px dashed var(--color-border-strong);
 }
 
 .path__section-title {
@@ -1773,10 +1803,6 @@
   flex: none;
   align-items: center;
   gap: var(--space-1);
-}
-
-.path__section-medal {
-  font-size: 1.3rem;
 }
 
 /* დაკეცვის ისარი — ერთი სტილი თავისა და ქვეთავის ზოლისთვის, ყველა კლასში */
@@ -1808,24 +1834,24 @@
   align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-2);
-  padding-left: calc(44px + var(--space-3));
+  padding-left: calc(var(--section-badge-d) + var(--space-3));
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   color: var(--color-text-muted);
 }
 
+/* პროგრესი: ნიშნები (.chapter-ticks), როგორც თავის ბარათზე */
 .path__section-progress {
   flex: 1;
+  height: 10px;
   margin-top: 0;
-}
-
-.path__section-progress .chapter-progress__fill {
-  background-color: var(--sec);
+  background: none;
+  border-radius: 0;
 }
 
 .path__section-topics {
   margin-top: var(--space-2);
-  padding-left: calc(44px + var(--space-3));
+  padding-left: calc(var(--section-badge-d) + var(--space-3));
   font-size: var(--fs-sm);
 }
 
@@ -1843,12 +1869,16 @@
 }
 
 .path__section--locked {
-  border-left-color: var(--color-border-strong);
+  --sec: var(--color-border-strong);
   background-image: none;
 }
 
 .path__section--locked .path__section-badge {
-  background-color: var(--color-border-strong);
+  color: var(--color-surface);
+}
+
+.path__section--locked .path__section-eyebrow {
+  color: var(--color-text-muted);
 }
 
 .path__section--locked .path__section-title {
@@ -1859,6 +1889,13 @@
   .path__section-meta,
   .path__section-topics {
     padding-left: 0;
+  }
+
+  /* ვიწრო ეკრანზე სტატუსი მოკლედ (✓ / 🔒 / 67%), რომ ბარათი არ გაიზარდოს */
+  .path__section-status { font-size: 0; }
+  .path__section-status::after {
+    content: attr(data-short);
+    font-size: var(--fs-xs);
   }
 }
 
