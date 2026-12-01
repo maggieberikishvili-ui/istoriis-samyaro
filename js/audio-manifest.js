@@ -1345,6 +1345,14 @@ window.IMS_AUDIO = Object.freeze(/* DATA */{
     "4": "assets/audio/g9-l77/4-bdf1907c9a.mp3",
     "5": "assets/audio/g9-l77/5-32736773f8.mp3"
   },
+  "g9-l78": {
+    "0": "assets/audio/g9-l78/0-bb8f4655b6.mp3",
+    "1": "assets/audio/g9-l78/1-80728ad616.mp3",
+    "2": "assets/audio/g9-l78/2-478b3d6e47.mp3",
+    "3": "assets/audio/g9-l78/3-0429cbad97.mp3",
+    "4": "assets/audio/g9-l78/4-1bfc1e8d41.mp3",
+    "5": "assets/audio/g9-l78/5-948fa8018f.mp3"
+  },
   "g9-l8": {
     "0": "assets/audio/g9-l8/0-547f3002f6.mp3",
     "1": "assets/audio/g9-l8/1-a58a2861a9.mp3",

@@ -1916,6 +1916,19 @@
           el("path", { d: "M66 28 L56 40 L53 36 Z", class: "f-ochre s-ink" }),
         ],
       },
+      {
+        id: "un-charter",
+        after: "g9-l78",
+        title: "გაეროს წესდება",
+        fact: "1945 წლის 26 ივნისს სან-ფრანცისკოში 50 სახელმწიფომ გაეროს წესდებას მოაწერა ხელი.",
+        shapes: [
+          el("path", { d: "M30 20 H84 Q92 20 92 28 V96 Q92 104 84 104 H30 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M24 20 Q30 14 36 20 V104 Q30 110 24 104 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M44 36 H82 M44 46 H82 M44 56 H78 M44 66 H82 M44 76 H70", class: "s-thin o" }),
+          el("circle", { cx: 74, cy: 90, r: 9, class: "f-terra s-ink" }),
+          el("path", { d: "M68 98 L64 110 L70 106 L74 112 L76 99", class: "f-terra s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
