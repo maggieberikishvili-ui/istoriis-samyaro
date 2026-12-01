@@ -245,6 +245,8 @@ def number_forms(t):
         return (short_form(words) if nxt.endswith("ს") and not nxt.endswith("ის") else words) + " " + nxt  # მიცემითი: „ჰექტარს“; ნათესაობითი „წლის“ — სრული
     # „1 803 392“ → „მილიონ რვაას სამი ათას სამას ოთხმოცდათორმეტი“ (მილიონები ორი ჰარით)
     t = re.sub(r"\b(\d{1,3})[ \u00a0](\d{3})[ \u00a0](\d{3})\b", lambda m: number_words(int(m.group(1) + m.group(2) + m.group(3))), t)
+    # „24,5 მეტრი“ → „ოცდაოთხნახევარი მეტრი“
+    t = re.sub(r"\b(\d{1,3}),5 (მეტრ|კილომეტრ|ტონ|საათ|წელ)", lambda m: number_words(int(m.group(1))).rstrip("ი") + "ნახევარი " + m.group(2), t)
     # „3,5-ჯერ“ → „სამნახევარჯერ“
     t = re.sub(r"\b(\d{1,2}),5-ჯერ", lambda m: number_words(int(m.group(1))).rstrip("ი") + "ნახევარჯერ", t)
     # „3,9 მილიონი“ → „სამი მთელი ცხრა მეათედი მილიონი“
