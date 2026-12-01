@@ -259,6 +259,8 @@ def number_forms(t):
                lambda m: short_form(number_words(int(m.group(1)))) + "-" + number_words(int(m.group(1))), t)
     # „96%-ის“ → „ოთხმოცდათექვსმეტი პროცენტის“, „5%“ → „ხუთი პროცენტი“
     t = re.sub(r"(\d{1,3})%-ის", lambda m: number_words(int(m.group(1))) + " პროცენტის", t)
+    # „45%-ით“ → „ორმოცდახუთი პროცენტით“
+    t = re.sub(r"(\d{1,3})%-ით", lambda m: number_words(int(m.group(1))) + " პროცენტით", t)
     t = re.sub(r"(\d{1,3})%", lambda m: number_words(int(m.group(1))) + " პროცენტი", t)
     # „მე-8 ხარისხი“ → „მერვე ხარისხი“
     t = re.sub(r"მე-(\d{1,2})(?![\d-])", lambda m: ordinal(int(m.group(1))), t)
@@ -303,6 +305,10 @@ def number_forms(t):
     t = re.sub(N + r"-ზე\b", lambda m: stem(num(m)) + "ზე", t)
     # „10-მა სახელმწიფომ“ → „ათმა“ (მოთხრობითი ბრუნვა)
     t = re.sub(N + r"-მა\b", lambda m: stem(num(m)) + "მა", t)
+    # „30-ჯერ“ → „ოცდაათჯერ“, „150-ჯერ“ → „ას ორმოცდაათჯერ“
+    t = re.sub(N + r"-ჯერ\b", lambda m: short_form(num(m)) + "ჯერ", t)
+    # „8-ის“ → „რვის“, „10-ის“ → „ათის“ (ნათესაობითი ბრუნვა)
+    t = re.sub(N + r"-ის\b", lambda m: (num(m)[:-1] if num(m)[-1] in "ია" else num(m)) + "ის", t)
     # „2 000-ს“ → „ორი ათასს“, „300-ს“ → „სამასს“
     t = re.sub(N + r"-ს(?![ა-ჰ])", lambda m: short_form(num(m)) + "ს", t)
     # „18-მეტრიანი“ → „თვრამეტმეტრიანი“, „8000-წლოვანი“, „365-დღიანი“, „12-მაგ“
