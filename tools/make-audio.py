@@ -149,7 +149,8 @@ def say_numbers(t):
         nxt = m.group(2)
         # მიცემითი („125 ვაჭარს“) → მოკლე ფორმა; ნათესაობითი („1330 წლის“) — სრული
         dative = nxt.endswith("ს") and not nxt.endswith("ის")
-        return (short_form(words) if nxt.startswith(SHORT_BEFORE) or dative else words) + " " + nxt
+        upto = nxt.endswith("მდე")  # „6 იანვრამდე“ → „ექვს იანვრამდე“
+        return (short_form(words) if nxt.startswith(SHORT_BEFORE) or dative or upto else words) + " " + nxt
 
     # რიცხვი + შემდეგი სიტყვა; „1204-ში“-ის მსგავს ფორმებს Azure-ს ვუტოვებთ
     t = re.sub(r"\b(\d{1,4}) ([ა-ჰ]+)", one, t)

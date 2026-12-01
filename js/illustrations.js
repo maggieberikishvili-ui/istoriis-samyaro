@@ -1981,6 +1981,20 @@
           el("path", { d: "M12 22 H116 V106 H12 Z", class: "s-ink o" }),
         ],
       },
+      {
+        id: "first-gymnasium",
+        after: "g9-l86",
+        title: "პირველი გიმნაზია",
+        fact: "„თბილისის ომის“ დროს რუსთაველის გამზირზე დაიწვა და დაინგრა ისტორიული შენობები, მათ შორის — პირველი გიმნაზია.",
+        shapes: [
+          el("path", { d: "M16 46 L64 22 L112 46 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M16 46 H112 V54 H16 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M26 54 V96 M42 54 V96 M58 54 V96 M70 54 V96 M86 54 V96 M102 54 V96", class: "s-ink w5" }),
+          el("path", { d: "M12 96 H116 V106 H12 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M92 40 L98 48 L94 56 L100 64", class: "s-terra o" }),
+          el("path", { d: "M72 18 C68 12 76 8 72 2 M84 24 C80 16 90 12 86 4", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
