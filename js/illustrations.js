@@ -1929,6 +1929,20 @@
           el("path", { d: "M68 98 L64 110 L70 106 L74 112 L76 99", class: "f-terra s-ink" }),
         ],
       },
+      {
+        id: "hungary-flag",
+        after: "g9-l80",
+        title: "დროშა ამოჭრილი გერბით",
+        fact: "1956 წელს უნგრელმა მეამბოხეებმა დროშებიდან კომუნისტური გერბი ამოჭრეს.",
+        shapes: [
+          el("path", { d: "M28 14 H33 V114 H28 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M33 22 H98 V44 H33 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M33 44 H98 V66 H33 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M33 66 H98 V88 H33 Z", class: "f-emerald s-ink" }),
+          el("circle", { cx: 66, cy: 55, r: 12, class: "f-sand s-ink" }),
+          el("path", { d: "M58 49 L62 53 M70 61 L74 57", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
