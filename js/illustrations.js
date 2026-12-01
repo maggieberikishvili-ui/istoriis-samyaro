@@ -1999,6 +1999,23 @@
           el("path", { d: "M72 18 C68 12 76 8 72 2 M84 24 C80 16 90 12 86 4", class: "s-thin o" }),
         ],
       },
+      {
+        id: "ergneti-scales",
+        after: "g9-l88",
+        title: "ბაზრის სასწორი",
+        fact: "ომის შემდეგაც ქართველები და ოსები ერგნეთის ბაზარზე ერთმანეთთან ვაჭრობდნენ.",
+        shapes: [
+          el("path", { d: "M64 20 V104 M44 108 H84", class: "s-ink w6" }),
+          el("path", { d: "M24 34 H104", class: "s-ink w5" }),
+          el("path", { d: "M24 34 L12 70 M24 34 L36 70 M104 34 L92 70 M104 34 L116 70", class: "s-thin" }),
+          el("path", { d: "M8 70 H40 C38 82 10 82 8 70 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M88 70 H120 C118 82 90 82 88 70 Z", class: "f-ochre s-ink" }),
+          el("circle", { cx: 64, cy: 18, r: 5, class: "f-terra s-ink" }),
+          el("circle", { cx: 18, cy: 66, r: 4, class: "f-emerald s-ink" }),
+          el("circle", { cx: 28, cy: 66, r: 4, class: "f-terra s-ink" }),
+          el("path", { d: "M96 70 L104 60 L112 70 Z", class: "f-sand s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
