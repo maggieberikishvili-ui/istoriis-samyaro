@@ -1867,6 +1867,18 @@
           el("circle", { cx: 60, cy: 88, r: 3, class: "f-terra s-ink" }),
         ],
       },
+      {
+        id: "fasces",
+        after: "g9-l70",
+        title: "წკნელების კონა",
+        fact: "სიტყვა „ფაშიზმი“ ლათინური fasces-დან მოდის — წკნელების კონა ძველ რომში ხელისუფლების სიმბოლო იყო.",
+        shapes: [
+          el("path", { d: "M44 20 L52 20 L52 100 L44 100 Z M54 18 L62 18 L62 102 L54 102 Z M64 20 L72 20 L72 100 L64 100 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M40 34 H76 M40 62 H76 M40 90 H76", class: "s-terra w5" }),
+          el("path", { d: "M58 18 V8", class: "s-ink" }),
+          el("path", { d: "M58 8 Q76 2 82 18 Q70 14 58 16 Z", class: "f-ochre s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
