@@ -1965,6 +1965,22 @@
           el("path", { d: "M40 98 H88", class: "s-ink w6" }),
         ],
       },
+      {
+        id: "ration-coupon",
+        after: "g9-l84",
+        title: "ტალონი",
+        fact: "1980-იანი წლების ბოლოს ბევრ პროდუქტზე ტალონები დაწესდა — ისინი განსაზღვრავდა, რამდენი შაქარი თუ ხორცი ეკუთვნოდა ოჯახის ერთ წევრს.",
+        shapes: [
+          el("path", { d: "M20 30 H108 V98 H20 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M64 30 V98 M20 64 H108", class: "s-thin o" }),
+          el("path", { d: "M28 40 H56 M28 48 H50 M72 40 H100 M72 48 H94 M28 74 H56 M28 82 H50 M72 74 H100 M72 82 H94", class: "s-thin" }),
+          el("circle", { cx: 42, cy: 56, r: 3, class: "f-terra" }),
+          el("circle", { cx: 86, cy: 56, r: 3, class: "f-terra" }),
+          el("circle", { cx: 42, cy: 90, r: 3, class: "f-terra" }),
+          el("circle", { cx: 86, cy: 90, r: 3, class: "f-terra" }),
+          el("path", { d: "M12 22 H116 V106 H12 Z", class: "s-ink o" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
