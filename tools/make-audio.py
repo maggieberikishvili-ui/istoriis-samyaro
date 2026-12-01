@@ -211,6 +211,13 @@ def stem(words):
 
 def number_forms(t):
     """რიცხვი სუფიქსით/შემოკლებით — say_numbers-მდე."""
+    # „ბრძანება #00447“ → „ნომერი ნული ნული ოთხას ორმოცდაშვიდი“
+    t = re.sub(r"#(0*)(\d+)", lambda m: "ნომერი " + "ნული " * len(m.group(1)) + number_words(int(m.group(2))), t)
+    # „1 700–1 800“ → „1700–1800“ (დიაპაზონის წესი ქვემოთ წაიკითხავს)
+    t = re.sub(r"\b(\d{1,3})[ \u00a0](\d{3})(?=\s*[–-]\s*\d)", r"\1\2", t)
+    t = re.sub(r"(?<=[–-])(\d{1,3})[ \u00a0](\d{3})\b", r"\1\2", t)
+    # „1,7 მილიონი“ → „ერთი მილიონ შვიდასი ათასი“
+    t = re.sub(r"\b(\d{1,3}),(\d) მილიონ([ა-ჰ]*)", lambda m: number_words(int(m.group(1))) + " მილიონ " + number_words(int(m.group(2)) * 100) + " ათას" + m.group(3), t)
     # „527–565 წწ.“ → „ხუთას ოცდაშვიდიდან ხუთას სამოცდახუთ წლამდე“
     t = re.sub(r"(\d{1,4})\s*[–-]\s*(\d{1,4}) (?:წწ\.|წლებში)",
                lambda m: ablative(number_words(int(m.group(1)))) + " " + short_form(number_words(int(m.group(2)))) + " წლამდე", t)

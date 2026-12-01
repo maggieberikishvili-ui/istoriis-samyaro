@@ -1853,6 +1853,20 @@
           el("path", { d: "M24 42 L42 24 L54 36 L36 54 Z", class: "f-sand s-ink" }),
         ],
       },
+      {
+        id: "case-file-1937",
+        after: "g9-l68",
+        title: "საქმის საქაღალდე",
+        fact: "1937–1938 წლებში საქმეებს ხშირად „სამეულები“ იხილავდნენ — განაჩენი ბრალდებულის დასწრების გარეშე, რამდენიმე წუთში გამოჰქონდათ.",
+        shapes: [
+          el("path", { d: "M22 30 L48 30 L54 24 L98 24 L98 92 L22 92 Z", class: "f-ochre s-ink" }),
+          el("rect", { x: 26, y: 36, width: 68, height: 52, rx: 2, class: "f-sand s-ink" }),
+          el("rect", { x: 38, y: 44, width: 44, height: 12, rx: 1, class: "f-paper s-ink" }),
+          el("path", { d: "M44 50 H76 M36 66 H84 M36 74 H84 M36 82 H70", class: "s-thin o" }),
+          el("path", { d: "M60 88 Q64 100 58 106 M60 88 Q54 98 62 104", class: "s-terra o" }),
+          el("circle", { cx: 60, cy: 88, r: 3, class: "f-terra s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
