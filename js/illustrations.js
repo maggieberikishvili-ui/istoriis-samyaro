@@ -2047,6 +2047,20 @@
           el("path", { d: "M50 30 C54 38 66 38 70 30 M54 24 C56 30 64 30 66 24", class: "s-thin o" }),
         ],
       },
+      {
+        id: "six-point-plan",
+        after: "g9-l94",
+        title: "ექვსპუნქტიანი გეგმა",
+        fact: "2008 წლის 12 აგვისტოს ცეცხლის შეწყვეტის ექვსპუნქტიანი გეგმა საფრანგეთის პრეზიდენტის შუამავლობით შეთანხმდა.",
+        shapes: [
+          el("path", { d: "M34 8 H80 L90 18 V92 H34 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M80 8 V18 H90", class: "s-thin o" }),
+          el("path", { d: "M42 24 h3 M42 34 h3 M42 44 h3 M42 54 h3 M42 64 h3 M42 74 h3", class: "s-ink w4" }),
+          el("path", { d: "M50 24 H80 M50 34 H76 M50 44 H82 M50 54 H74 M50 64 H80 M50 74 H70", class: "s-thin o" }),
+          el("path", { d: "M82 80 a9 9 0 1 0 0.1 0 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M77 80 h10 M82 75 v10", class: "s-sand" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
