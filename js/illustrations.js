@@ -1944,6 +1944,22 @@
         ],
       },
       {
+        id: "charkha",
+        after: "g9-l99",
+        title: "ჩარხა",
+        fact: "განდი ინდოელებს მოუწოდებდა, ბრიტანული საქონლისთვის ბოიკოტი გამოეცხადებინათ და ძაფი თავად დაერთოთ ხელის სართავ დაზგაზე — ჩარხაზე.",
+        shapes: [
+          el("path", { d: "M14 88 H108", class: "s-ink w5 o" }),
+          el("path", { d: "M30 74 L24 88 M50 74 L56 88 M100 46 V88", class: "s-ink w4 o" }),
+          el("path", { d: "M40 18 V82 M8 50 H72 M17 27 L63 73 M63 27 L17 73", class: "s-ochre w4 o" }),
+          el("path", { d: "M8 50 A32 32 0 1 0 72 50 A32 32 0 1 0 8 50 Z", class: "o s-ink w6" }),
+          el("path", { d: "M34 50 A6 6 0 1 0 46 50 A6 6 0 1 0 34 50 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M40 18 Q70 22 92 44", class: "s-thin o" }),
+          el("path", { d: "M80 46 H114", class: "s-ink w4 o" }),
+          el("path", { d: "M86 40 L102 46 L86 52 Z", class: "f-sand s-ink" }),
+        ],
+      },
+      {
         id: "typewriter",
         after: "g9-l82",
         title: "საბეჭდი მანქანა",
