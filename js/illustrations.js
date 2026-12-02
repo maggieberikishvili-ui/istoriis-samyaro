@@ -2078,6 +2078,20 @@
           el("path", { d: "M69 41 L80 52 M103 41 L92 52 M69 75 L80 64 M103 75 L92 64", class: "s-thin o" }),
         ],
       },
+      {
+        id: "vote-board",
+        after: "g9-l98",
+        title: "კენჭისყრის დაფა",
+        fact: "2022 წლის 2 მარტს გაეროს გენერალურმა ასამბლეამ 141 ხმით მოითხოვა, რომ რუსეთს ჯარი უკრაინიდან გაეყვანა.",
+        shapes: [
+          el("path", { d: "M40 82 L34 94 M80 82 L86 94", class: "s-ink w4 o" }),
+          el("path", { d: "M10 14 H110 V82 H10 Z", class: "f-ink s-ink" }),
+          el("path", { d: "M15 19 H105 V77 H15 Z", class: "f-paper s-thin" }),
+          el("path", { d: "M22 28 H98 V38 H22 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M22 46 H26 V56 H22 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M22 64 H41 V74 H22 Z", class: "f-sand s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
