@@ -6,6 +6,14 @@
    ========================================================== */
 
 window.IMS_AUDIO = Object.freeze(/* DATA */{
+  "g10-l1": {
+    "0": "assets/audio/g10-l1/0-180cc64c83.mp3",
+    "1": "assets/audio/g10-l1/1-fe3774deea.mp3",
+    "2": "assets/audio/g10-l1/2-9415110ae2.mp3",
+    "3": "assets/audio/g10-l1/3-1701cf4eae.mp3",
+    "4": "assets/audio/g10-l1/4-e9fbdd0044.mp3",
+    "5": "assets/audio/g10-l1/5-db14dc0025.mp3"
+  },
   "g7-l1": {
     "0": "assets/audio/g7-l1/0-f32d39c5b8.mp3",
     "1": "assets/audio/g7-l1/1-50ea0b8c58.mp3",

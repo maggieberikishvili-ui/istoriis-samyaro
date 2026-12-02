@@ -25,7 +25,7 @@
     "g9-c1": { art: "inkwell", obj: "სამელნე და ბატის ფრთა", period: "XVII–XIX საუკუნეები", acc: "lapis" },
     "g9-c2": { art: "helmet", obj: "პირველი მსოფლიო ომის ჩაფხუტი", period: "1914–1991", acc: "olive" },
     "g9-c3": { art: "radio", obj: "ძველი რადიომიმღები", period: "1991 — დღემდე", acc: "teal" },
-    "g10-c1": { art: "inkwell", obj: "სამელნე და ბატის ფრთა", period: "XVII–XIX საუკუნეები", acc: "terra" },
+    "g10-c1": { art: "coin", obj: "ქართული მონეტა მეფის სახელით", period: "უძველესი დროიდან დღემდე", acc: "terra" },
     "g11-c1": { art: "helmet", obj: "პირველი მსოფლიო ომის ჩაფხუტი", period: "1914–1918", acc: "olive" },
     "g12-c1": { art: "radio", obj: "ძველი რადიომიმღები", period: "1945–1991", acc: "teal" },
     "ne-c1": { art: "scroll", obj: "ხელნაწერი გრაგნილი", period: "ყველა ეპოქა", acc: "ochre" },

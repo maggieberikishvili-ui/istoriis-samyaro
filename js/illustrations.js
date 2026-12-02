@@ -2110,23 +2110,20 @@
       },
     ],
 
-    /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
+    /* ===== მე-10 კლასი — საქართველოს ისტორია: ძალაუფლება, საზოგადოება და მმართველობა ===== */
     "g10-c1": [
       {
-        id: "bastille",
-        title: "ბასტილიის ციხე",
-        fact: "1789 წლის 14 ივლისს პარიზელებმა ბასტილიის ციხე-სიმაგრე აიღეს — ეს დღე დღემდე საფრანგეთის ეროვნული დღესასწაულია.",
+        id: "armazi-bilingual",
+        after: "g10-l1",
+        title: "არმაზის ბილინგვა",
+        fact: "II საუკუნის საფლავის ქვა არმაზისხევიდან, რომელზეც ერთი ტექსტი ბერძნულად და არამეულად წერია.",
         shapes: [
-          ground(90),
-          el("rect", { x: 30, y: 40, width: 60, height: 50, class: "f-sand s-ink" }),
-          el("rect", { x: 18, y: 28, width: 20, height: 62, class: "f-sand s-ink" }),
-          el("rect", { x: 82, y: 28, width: 20, height: 62, class: "f-sand s-ink" }),
-          el("path", { d: "M18 28 V22 H23 V28 M33 28 V22 H38 V28 M82 28 V22 H87 V28 M97 28 V22 H102 V28", class: "s-ink o" }),
-          el("path", { d: "M44 40 V35 H49 V40 M58 40 V35 H63 V40 M72 40 V35 H77 V40", class: "s-ink o" }),
-          el("path", { d: "M28 44 V52 M92 44 V52 M28 64 V72 M92 64 V72", class: "s-ink o" }),
-          el("path", { d: "M52 90 V72 A8 8 0 0 1 68 72 V90 Z", class: "f-ink" }),
-          el("path", { d: "M28 22 V4", class: "s-ink o" }),
-          el("path", { d: "M28 4 H44 L40 8 L44 12 H28 Z", class: "f-terra" }),
+          ground(92),
+          el("path", { d: "M34 92 V24 Q60 8 86 24 V92 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M42 28 H78 M42 34 H78 M42 40 H78 M42 46 H72", class: "s-ink o" }),
+          el("path", { d: "M40 52 H80", class: "s-thin o" }),
+          el("path", { d: "M78 58 H42 M78 64 H42 M78 70 H42 M78 76 H48", class: "s-terra o" }),
+          el("path", { d: "M28 92 H92 V88 H28 Z", class: "f-ochre s-ink" }),
         ],
       },
     ],
