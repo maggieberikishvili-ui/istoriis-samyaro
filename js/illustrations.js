@@ -2061,6 +2061,23 @@
           el("path", { d: "M77 80 h10 M82 75 v10", class: "s-sand" }),
         ],
       },
+      {
+        id: "memorial-pools",
+        after: "g9-l96",
+        title: "11 სექტემბრის მემორიალი",
+        fact: "ნიუ-იორკში, ტყუპი კოშკების ადგილზე, ორი მემორიალური აუზია, რომელთა კიდეებზე დაღუპულთა სახელებია ამოკვეთილი.",
+        shapes: [
+          el("path", { d: "M6 18 H114 V86 H6 Z", class: "f-sand s-thin" }),
+          el("path", { d: "M14 26 H54 V66 H14 Z", class: "o s-ochre w4" }),
+          el("path", { d: "M17 29 H51 V63 H17 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M28 40 H40 V52 H28 Z", class: "f-ink" }),
+          el("path", { d: "M17 29 L28 40 M51 29 L40 40 M17 63 L28 52 M51 63 L40 52", class: "s-thin o" }),
+          el("path", { d: "M66 38 H106 V78 H66 Z", class: "o s-ochre w4" }),
+          el("path", { d: "M69 41 H103 V75 H69 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M80 52 H92 V64 H80 Z", class: "f-ink" }),
+          el("path", { d: "M69 41 L80 52 M103 41 L92 52 M69 75 L80 64 M103 75 L92 64", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-10 კლასი — რევოლუციების ეპოქა ===== */
