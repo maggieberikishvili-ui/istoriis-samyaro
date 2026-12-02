@@ -62,6 +62,21 @@ def roman_to_int(s):
     return total
 
 
+def big_ordinal(n):
+    """124 → „ას ოცდამეოთხე“, 68 → „სამოცდამერვე“, 112 → „ას მეთორმეტე“ (21–999)."""
+    words = number_words(n).split(" ")
+    last = words[-1]
+    small = n % 20 if "და" in last else n % 100
+    if "და" in last:
+        head = last.rsplit("და", 1)[0]
+        last = head + "და" + ("მეერთე" if small == 1 else ORDINALS[small])
+    elif 0 < small < 20:
+        last = "მეერთე" if small == 1 else ORDINALS[small]
+    else:
+        last = "მე" + last[:-1] + "ე" if last.endswith("ი") else "მე" + last + "ე"
+    return " ".join(words[:-1] + [last])
+
+
 def ordinal(n, suffix=""):
     word = ORDINALS[n] if 0 < n < len(ORDINALS) else str(n)
     if not suffix:
@@ -264,6 +279,8 @@ def number_forms(t):
     # „45%-ით“ → „ორმოცდახუთი პროცენტით“
     t = re.sub(r"(\d{1,3})%-ით", lambda m: number_words(int(m.group(1))) + " პროცენტით", t)
     t = re.sub(r"(\d{1,3})%", lambda m: number_words(int(m.group(1))) + " პროცენტი", t)
+    # „124-ე ადგილზე“ → „ას ოცდამეოთხე ადგილზე“ (21-დან ზემოთ; „მე-8“ ცალკე წესითაა)
+    t = re.sub(r"(?<![\d-])(\d{2,3})-ე(?![ა-ჰ])", lambda m: big_ordinal(int(m.group(1))) if int(m.group(1)) > 20 else m.group(0), t)
     # „მე-8 ხარისხი“ → „მერვე ხარისხი“
     t = re.sub(r"მე-(\d{1,2})(?![\d-])", lambda m: ordinal(int(m.group(1))), t)
     # „35 000-იანი“ → „ოცდათხუთმეტი ათასიანი“ (ათასეულები ჰარით)

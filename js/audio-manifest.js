@@ -1480,5 +1480,13 @@ window.IMS_AUDIO = Object.freeze(/* DATA */{
     "2": "assets/audio/g9-l92/2-e2e8501a8b.mp3",
     "3": "assets/audio/g9-l92/3-ebc9ee506c.mp3",
     "4": "assets/audio/g9-l92/4-12034a92c5.mp3"
+  },
+  "g9-l93": {
+    "0": "assets/audio/g9-l93/0-70c6fd54dd.mp3",
+    "1": "assets/audio/g9-l93/1-ad09755fa3.mp3",
+    "2": "assets/audio/g9-l93/2-0fe34d5ee0.mp3",
+    "3": "assets/audio/g9-l93/3-90a13d04b5.mp3",
+    "4": "assets/audio/g9-l93/4-046b8edde7.mp3",
+    "5": "assets/audio/g9-l93/5-5f65ae983c.mp3"
   }
 }/* END */);
