@@ -2138,6 +2138,21 @@
           el("path", { d: "M24 92 H96 V87 H24 Z", class: "f-ochre s-ink" }),
         ],
       },
+      {
+        id: "royal-charter",
+        after: "g10-l5",
+        title: "სამეფო სიგელი",
+        fact: "მეფის სიგელს მწიგნობრები ორ ეგზემპლარად წერდნენ: ერთი სამეფო არქივში რჩებოდა, მეორე კი მიმღებს ეძლეოდა.",
+        shapes: [
+          ground(92),
+          el("path", { d: "M30 20 H86 V70 H30 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M26 14 H90 Q96 17 90 20 H26 Q20 17 26 14 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M26 70 H90 Q96 73 90 76 H26 Q20 73 26 70 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M38 30 H78 M38 37 H78 M38 44 H78 M38 51 H70", class: "s-ink o" }),
+          el("path", { d: "M58 76 V84", class: "s-terra o" }),
+          el("circle", { cx: 58, cy: 87, r: 5, class: "f-terra s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
