@@ -2153,6 +2153,23 @@
           el("circle", { cx: 58, cy: 87, r: 5, class: "f-terra s-ink" }),
         ],
       },
+      {
+        id: "dzeglisdzera",
+        after: "g10-l7",
+        title: "ძეგლისწერა",
+        fact: "რუის-ურბნისის კრებამ თავისი დადგენილებები წერილობით — „ძეგლისწერად“ — ჩამოაყალიბა.",
+        shapes: [
+          ground(92),
+          el("path", { d: "M60 30 Q44 22 24 26 V80 Q44 76 60 84 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M60 30 Q76 22 96 26 V80 Q76 76 60 84 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M60 30 V84", class: "s-ink o" }),
+          el("path", { d: "M36 32 V48 M30 38 H42", class: "s-terra o" }),
+          el("path", { d: "M30 54 H54 M30 60 H54 M30 66 H54 M30 72 H48", class: "s-thin o" }),
+          el("rect", { x: 66, y: 32, width: 9, height: 10, class: "f-terra" }),
+          el("path", { d: "M78 36 H90 M66 48 H90 M66 54 H90 M66 60 H90 M66 66 H90 M66 72 H84", class: "s-thin o" }),
+          el("path", { d: "M20 84 H100 V88 H20 Z", class: "f-ochre s-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
