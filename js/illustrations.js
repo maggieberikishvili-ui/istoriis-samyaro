@@ -2217,6 +2217,19 @@
           el("path", { d: "M36 56 H88 M50 32 H70", class: "s-thin o" }),
         ],
       },
+      {
+        id: "david-coin",
+        after: "g10-l14",
+        title: "დავითის მონეტა",
+        fact: "დავითის სპილენძის მონეტაზე არაბულად ეწერა: „მეფეთა მეფე დავით, ძე გიორგისა, მესიის მახვილი“.",
+        shapes: [
+          el("circle", { cx: 60, cy: 52, r: 36, class: "f-ochre s-ink" }),
+          el("circle", { cx: 60, cy: 52, r: 29, class: "s-thin o" }),
+          el("path", { d: "M42 40 H78 M38 50 H82 M40 60 H80 M46 70 H74", class: "s-ink o" }),
+          el("path", { d: "M50 40 q3 -4 6 0 M64 50 q3 -4 6 0 M54 60 q3 -4 6 0", class: "s-thin o" }),
+          el("path", { d: "M10 100 H110", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
