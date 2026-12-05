@@ -2245,6 +2245,22 @@
           el("path", { d: "M4 92 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0", class: "s-thin o" }),
         ],
       },
+      {
+        id: "svetitskhoveli-drum",
+        after: "g10-l18",
+        title: "სვეტიცხოვლის გუმბათი",
+        fact: "თემურ-ლენგის შემოსევებისას დაზიანებულ სვეტიცხოველს ალექსანდრე I-ის დროს გუმბათის ყელი ხელახლა აუგეს.",
+        shapes: [
+          el("path", { d: "M10 100 H110", class: "s-thin o" }),
+          el("rect", { x: 22, y: 60, width: 76, height: 40, class: "f-sand s-ink" }),
+          el("path", { d: "M18 60 L60 46 L102 60 Z", class: "f-terra s-ink" }),
+          el("rect", { x: 48, y: 26, width: 24, height: 22, class: "f-ochre s-ink" }),
+          el("path", { d: "M46 26 L60 10 L74 26 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M54 32 V44 M60 32 V44 M66 32 V44", class: "s-ink o" }),
+          el("path", { d: "M56 100 V84 Q60 78 64 84 V100", class: "s-ink o" }),
+          el("path", { d: "M34 72 V82 M86 72 V82", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
