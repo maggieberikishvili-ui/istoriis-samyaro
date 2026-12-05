@@ -2202,6 +2202,21 @@
           el("path", { d: "M20 92 Q40 74 56 70", class: "s-thin o" }),
         ],
       },
+      {
+        id: "anakopia-fortress",
+        after: "g10-l12",
+        title: "ანაკოფიის ციხე",
+        fact: "VIII საუკუნის 30-იან წლებში ანაკოფიის ციხესთან მურვან ყრუს არაბული ლაშქარი დამარცხდა.",
+        shapes: [
+          ground(92),
+          el("path", { d: "M8 92 Q34 46 62 44 Q90 46 112 92 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M30 64 L36 50 H88 L94 64 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M50 50 V24 H70 V50 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M50 24 V18 H55 V24 M57.5 24 V18 H62.5 V24 M65 24 V18 H70 V24", class: "f-sand s-ink" }),
+          el("path", { d: "M57 50 V40 Q60 36 63 40 V50 Z", class: "f-ink s-ink" }),
+          el("path", { d: "M36 56 H88 M50 32 H70", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
