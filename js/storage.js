@@ -206,7 +206,20 @@
       beads: normalizeGemSeen(raw.beads),
       beadsNew: Array.isArray(raw.beadsNew) ? raw.beadsNew.filter((id) => typeof id === "string").slice(-20) : [],
       fixedCount: toCount(raw.fixedCount, 0),
+      chapterTests: normalizeChapterTests(raw.chapterTests),
     };
+  }
+
+  /* თავის გამოცდა („კარიბჭე“, js/chapter-test.js): profile.chapterTests =
+     { "<თავის id>": საუკეთესო შედეგი 0–100 } — მხოლოდ უმჯობესდება. */
+  function normalizeChapterTests(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((id) => {
+      const v = raw[id];
+      if (typeof v === "number" && v >= 0 && v <= 100) out[id] = Math.round(v);
+    });
+    return out;
   }
 
   /* ---------- ძვირფასი ქვები: ხარისხი თითო გაკვეთილზე ----------

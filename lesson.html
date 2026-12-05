@@ -38,6 +38,7 @@
   <script src="js/audio-manifest.js" defer></script>
   <script src="js/gems.js" defer></script>
   <script src="js/beads.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
   <script src="js/lesson.js" defer></script>
 </head>
 <body>
@@ -80,6 +81,8 @@
     <!-- გამარჯვების ეკრანი -->
     <section class="result" id="victoryScreen" aria-labelledby="victoryTitle" hidden>
       <div class="result__emblem result__emblem--win" id="victoryEmblem" aria-hidden="true">🏆</div>
+      <!-- თავის გამოცდა: იშთარის კარიბჭე (js/chapter-test.js) -->
+      <img class="result__gate" id="victoryGate" alt="" hidden>
       <h2 class="result__title" id="victoryTitle">გაკვეთილი დასრულდა!</h2>
       <p class="result__subtitle" id="victorySubtitle"></p>
       <div class="result__stats">
@@ -90,6 +93,10 @@
         <div class="result-stat result-stat--accuracy">
           <span class="result-stat__label">სიზუსტე</span>
           <span class="result-stat__value" id="victoryAccuracy"></span>
+        </div>
+        <div class="result-stat result-stat--seal" id="victorySealStat" hidden>
+          <span class="result-stat__label">ბეჭედი</span>
+          <span class="result-stat__value" id="victorySeal"></span>
         </div>
         <div class="result-stat result-stat--hearts" id="victoryHeartsStat" hidden>
           <span class="result-stat__label">სიცოცხლე</span>

@@ -2135,3 +2135,69 @@ body::before {
     display: flex;
   }
 }
+
+/* ----------------------------------------------------------
+   თავის გამოცდა — იშთარის კარიბჭე ბილიკის ბოლოს (js/chapter-test.js)
+   ---------------------------------------------------------- */
+.path__item--gate {
+  max-width: none;
+  margin-top: var(--space-5);
+}
+
+.path__gate-btn {
+  display: block;
+  width: var(--gate-width);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.path__gate-btn:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 6px;
+}
+
+.path__gate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.path__item--gate[data-status="locked"] .path__gate-img {
+  filter: var(--gate-dim);
+}
+
+.path__item--gate[data-status="current"] .path__gate-btn {
+  animation: gate-pulse 2s ease-in-out infinite;
+}
+
+.path__item--gate[data-status="completed"] .path__gate-img {
+  filter: drop-shadow(0 0 14px var(--gate-glow));
+}
+
+@keyframes gate-pulse {
+  50% { transform: scale(1.03); }
+}
+
+.path__gate-note {
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 420px) {
+  .path__gate-btn {
+    width: var(--gate-width-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path__item--gate[data-status="current"] .path__gate-btn {
+    animation: none;
+  }
+}

@@ -485,8 +485,58 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       }
     });
 
+    // თავის გამოცდა — იშთარის კარიბჭე ბილიკის ბოლოს (js/chapter-test.js)
+    const exam = window.IMS_CHAPTER_TEST;
+    if (exam && exam.hasTest(chapter)) path.append(buildGateNode(course, chapter, exam));
+
     section.append(path);
     return section;
+  }
+
+  /** კარიბჭე: ჩაკეტილი (გაკვეთილები დარჩა) → მზადაა (ანათებს) → გავლილი (ბეჭედი). */
+  function buildGateNode(course, chapter, exam) {
+    const author = store.isAuthor();
+    const gate = exam.status(state.profile, chapter, author);
+    const pct = exam.best(state.profile, chapter.id);
+    const routeStatus = { locked: "locked", ready: "current", passed: "completed" }[gate];
+
+    const item = createEl("li", "path__item path__item--gate");
+    item.dataset.status = routeStatus;
+    if (gate === "ready") item.append(createEl("span", "path__start", "გამოცდა!"));
+
+    const btn = createEl("button", "path__gate-btn");
+    btn.type = "button";
+    const img = document.createElement("img");
+    img.className = "path__gate-img";
+    img.src = exam.gateSrc(gate);
+    img.alt = "";
+    img.decoding = "async";
+    btn.append(img);
+
+    const name = "თავი " + toRoman(chapter.number) + " — შემაჯამებელი გამოცდა";
+    const doneCount = chapter.lessons.filter((l) => state.profile.completedLessons.includes(l.id)).length;
+    const seal = pct !== null ? exam.seal(pct) : null;
+    let note = exam.SIZE + " კითხვა · სიცოცხლე არ აკლდება";
+    if (gate === "locked") note = "გაიხსნება " + chapter.lessons.length + "/" + chapter.lessons.length + "-ზე · ახლა " + doneCount;
+    else if (seal) note = seal.label + " · " + pct + "%";
+    else if (pct !== null) note = "ბოლო ცდა: " + pct + "% · სცადე თავიდან";
+    btn.setAttribute("aria-label", name + " — " + note);
+    if (gate === "locked" && !author) btn.setAttribute("aria-disabled", "true");
+
+    btn.addEventListener("click", () => {
+      if (gate === "locked" && !author) {
+        showToast("🔒 კარიბჭე გაიხსნება, როცა თავის ყველა გაკვეთილს გაივლი");
+        return;
+      }
+      window.location.href = exam.url(course.id, chapter.id);
+    });
+
+    const label = createEl("span", "path__label" + (gate === "locked" ? " path__label--locked" : ""), name);
+    label.setAttribute("aria-hidden", "true");
+    const sub = createEl("span", "path__gate-note", note);
+    sub.setAttribute("aria-hidden", "true");
+    item.append(btn, label, sub);
+    return item;
   }
 
   // თავის პროგრესის ნიშნები (SVG): შესრულებული — მაღალი, დარჩენილი — დაბალი
@@ -861,7 +911,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const free = (p) => !zones.some((z) => p.x > z.left && p.x < z.right && p.y > z.top && p.y < z.bottom);
 
     const points = items.map((item) => {
-      const r = item.querySelector(".medallion").getBoundingClientRect();
+      const r = item.querySelector(".medallion, .path__gate-btn").getBoundingClientRect();
       return {
         x: r.left + r.width / 2 - box.left,
         y: r.top + r.height / 2 - box.top,

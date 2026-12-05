@@ -506,6 +506,22 @@
   animation: pop 500ms cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 
+/* თავის გამოცდა: კარიბჭე ემბლემის ნაცვლად */
+.result__gate {
+  width: min(300px, 80vw);
+  height: auto;
+  margin-bottom: var(--space-5);
+  animation: pop 500ms cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.result__gate[src$="passed.svg"] {
+  filter: drop-shadow(0 0 18px var(--gate-glow));
+}
+
+.result__gate[src$="locked.svg"] {
+  filter: var(--gate-dim);
+}
+
 .result__emblem--win {
   background-color: var(--color-primary-light);
   border: var(--border-width) solid var(--color-border);
@@ -587,6 +603,8 @@
 .result-stat--xp       { --rs-color: var(--color-accent); }
 .result-stat--accuracy { --rs-color: var(--color-primary); }
 .result-stat--hearts   { --rs-color: var(--color-hearts); }
+.result-stat--seal     { --rs-color: var(--color-purple); }
+.result-stat--seal .result-stat__value { font-size: var(--fs-lg); } /* „ვერცხლის“ — გრძელი სიტყვა */
 
 .result-stat__label {
   padding: var(--space-1) var(--space-2);

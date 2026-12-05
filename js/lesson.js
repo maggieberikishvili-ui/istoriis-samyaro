@@ -18,6 +18,9 @@
    - ყოველი პასუხი აღირიცხება (store.recordAnswer): დღიური
      სტატისტიკა (progress.html) და შეცდომების სია
    - Pro (isPro: true): ∞ სიცოცხლე, შეცდომაზე არ აკლდება
+   - თავის გამოცდა — „კარიბჭე“ (lesson.html?mode=test&course=…&chapter=…):
+     SIZE კითხვა მთელი თავიდან, სიცოცხლე არ აკლდება, ბოლოს — % და ბეჭედი
+     (წესები — js/chapter-test.js)
    - „← წინა“ (ჩვეულებრივ გაკვეთილში): უკვე გავლილი ბარათის ნახვა —
      მხოლოდ სანახავად (კითხვაზე თავიდან პასუხი არ შეიძლება, XP/სიცოცხლე
      არ იცვლება); „გაგრძელება“ აბრუნებს იქ, სადაც მოსწავლე გაჩერდა
@@ -29,7 +32,7 @@
 window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   "use strict";
 
-  const { createEl, shuffle, confirmAction } = window.IMS_UTILS; // js/utils.js
+  const { createEl, shuffle, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
 
   const store = window.IMS_STORE;
 
@@ -64,6 +67,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const isPractice = params.get("mode") === "practice";
   const isMistakes = params.get("mode") === "mistakes";
   const isClean = params.get("mode") === "clean"; // მტვრიანი ქვის გაწმენდა
+  const isTest = params.get("mode") === "test";   // თავის გამოცდა („კარიბჭე“)
+  const exam = window.IMS_CHAPTER_TEST;           // js/chapter-test.js
+  let testChapter = null;
   // გამეორების რეჟიმი: სიცოცხლე არ აკლდება, არასწორი კითხვა ბოლოს მეორდება
   const isReview = isPractice || isMistakes || isClean;
   // ავტორის რეჟიმი: ჩვეულებრივი გაკვეთილი ნებისმიერ დროს, პროფილში არაფერი ინახება
@@ -130,6 +136,21 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }
     practiceTarget = steps.length; // ჩვეულებრივ ზუსტად 3
     document.title = "სიცოცხლის აღდგენა — Edubba";
+  } else if (isTest) {
+    // თავი — მხოლოდ ამ კურსის თავებიდან; ჩაკეტილ კარიბჭეზე პირდაპირი ბმულით შესვლა არ შეიძლება
+    practiceCourse = window.IMS_DATA.getCourse(params.get("course"));
+    lessonCourse = practiceCourse;
+    testChapter = practiceCourse ? practiceCourse.chapters.find((c) => c.id === params.get("chapter")) || null : null;
+    if (!testChapter || !exam.hasTest(testChapter) ||
+        exam.status(initialProfile, testChapter, store.isAuthor()) === "locked") {
+      store.redirect(DASHBOARD_URL);
+      return;
+    }
+    steps = exam.buildSteps(testChapter, shuffle).map((item) => {
+      rememberStep(practiceCourse.id, item.lessonId, item.step, item.index);
+      return item.step;
+    });
+    document.title = "თავის გამოცდა — Edubba";
   } else {
     const course = window.IMS_DATA.getCourse(params.get("course"));
     lesson = course ? window.IMS_DATA.getLesson(course.id, params.get("lesson")) : null;
@@ -228,7 +249,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /** სიცოცხლეები ამოიწურა? (Pro-სა და სავარჯიშოში — არასდროს) */
   function isOutOfHearts() {
-    return !unlimited && !isReview && !isPreview && state.hearts <= 0;
+    return !unlimited && !isReview && !isTest && !isPreview && state.hearts <= 0;
   }
 
   const el = {
@@ -252,6 +273,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     victoryAccuracy: document.getElementById("victoryAccuracy"),
     victoryHeartsStat: document.getElementById("victoryHeartsStat"),
     victoryHearts: document.getElementById("victoryHearts"),
+    victoryGate: document.getElementById("victoryGate"),
+    victorySealStat: document.getElementById("victorySealStat"),
+    victorySeal: document.getElementById("victorySeal"),
     victoryGem: document.getElementById("victoryGem"),
     victoryBeads: document.getElementById("victoryBeads"),
     gameOver: document.getElementById("gameOverScreen"),
@@ -279,7 +303,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function loseHeart() {
-    if (unlimited || isReview || isPreview) return; // Pro, გამეორება და ავტორი — სიცოცხლე არ აკლდება
+    if (unlimited || isReview || isTest || isPreview) return; // Pro, გამეორება, გამოცდა და ავტორი — სიცოცხლე არ აკლდება
     const profile = store.updateProfile((p) => {
       p.hearts = Math.max(0, p.hearts - 1);
     });
@@ -653,7 +677,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function exerciseHeader(label, question, image) {
-    el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : "") + label));
+    el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? "თავის გამოცდა · " + (state.index + 1) + " / " + steps.length + " · " : "") + label));
     if (question) el.stage.append(createEl("h1", "exercise__question", question));
     const figure = buildFigure(image);
     if (figure) el.stage.append(figure);
@@ -836,7 +860,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      დაწყებული წყვილებიდან უკან გასვლა არ შეიძლება (თორემ თავიდან დაიწყებოდა).
      ========================================================== */
 
-  const canGoBack = !isReview;
+  const canGoBack = !isReview && !isTest;
 
   function updateBackBtn() {
     const pos = state.view === null ? state.index : state.view;
@@ -966,6 +990,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       finishClean();
       return;
     }
+    if (isTest) {
+      finishTest();
+      return;
+    }
     if (isPreview) {
       finishPreview();
       return;
@@ -1051,6 +1079,51 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
     el.victory.hidden = false;
+    el.victory.querySelector(".result__btn").focus();
+  }
+
+  /**
+   * თავის გამოცდის დასრულება: % → ბეჭედი; საუკეთესო შედეგი ინახება (არ ჩამოდის).
+   * XP: პირველი ჩაბარება — XP_FIRST, ბეჭდის გაუმჯობესება — XP_UPGRADE, სხვა — XP_REPEAT.
+   */
+  function finishTest() {
+    const pct = steps.length ? Math.round((state.correct / steps.length) * 100) : 0;
+    const got = exam.seal(pct);
+    let xpGain = 0;
+    let prevBest = exam.best(initialProfile, testChapter.id);
+    if (!isPreview) {
+      const profile = store.updateProfile((p) => {
+        prevBest = exam.best(p, testChapter.id);
+        const before = prevBest === null ? null : exam.seal(prevBest);
+        if (got) {
+          if (!before) xpGain = exam.XP_FIRST;
+          else if (pct > prevBest && got.id !== before.id) xpGain = exam.XP_UPGRADE;
+          else xpGain = exam.XP_REPEAT;
+        }
+        if (prevBest === null || pct > prevBest) p.chapterTests[testChapter.id] = pct;
+        p.xp += xpGain;
+      });
+      if (!profile) return;
+    }
+
+    hideLesson();
+    el.victoryEmblem.hidden = true;
+    el.victoryGate.src = exam.gateSrc(got ? "passed" : "locked");
+    el.victoryGate.hidden = false;
+    el.victoryTitle.textContent = got ? "კარიბჭე გავლილია!" : "კარიბჭე ჯერ დაკეტილია";
+    const chapterName = "თავი " + toRoman(testChapter.number) + " · " + testChapter.title;
+    el.victorySubtitle.textContent = isPreview
+      ? chapterName + " — ავტორის რეჟიმი: შედეგი არ შეინახა."
+      : got
+        ? chapterName + (prevBest !== null && pct <= prevBest ? " — საუკეთესო შედეგი: " + prevBest + "%." : "")
+        : chapterName + " — საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
+    el.victoryXp.textContent = "+" + xpGain;
+    el.victoryAccuracy.textContent = pct + "%";
+    el.victoryHeartsStat.hidden = true;
+    el.victorySealStat.hidden = !got;
+    el.victorySeal.textContent = got ? got.label.replace(" ბეჭედი", "") : "";
+    el.victory.hidden = false;
+    if (!isPreview) window.IMS_BEADS.showNew(el.victoryBeads);
     el.victory.querySelector(".result__btn").focus();
   }
 
@@ -1164,8 +1237,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     e.preventDefault();
     const href = e.currentTarget.href;
     confirmAction({
-      title: isReview ? "შევწყვიტოთ ვარჯიში?" : "გახვალ გაკვეთილიდან?",
-      text: isReview
+      title: isTest ? "შევწყვიტოთ გამოცდა?" : isReview ? "შევწყვიტოთ ვარჯიში?" : "გახვალ გაკვეთილიდან?",
+      text: isTest
+        ? "გამოცდა შეწყდება და შედეგი არ შეინახება. სიცოცხლე არ დაგაკლდება."
+        : isReview
         ? "ვარჯიში შეწყდება და ამ ჯერზე XP არ დაემატება."
         : "ამ გაკვეთილის პროგრესი არ შეინახება — შემდეგ ჯერზე თავიდან დაიწყება. დაკარგული სიცოცხლეები არ დაბრუნდება.",
       ok: "დიახ, გავალ",
