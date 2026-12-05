@@ -2230,6 +2230,21 @@
           el("path", { d: "M10 100 H110", class: "s-thin o" }),
         ],
       },
+      {
+        id: "metekhi-church",
+        after: "g10-l16",
+        title: "მეტეხის ეკლესია",
+        fact: "დემეტრე II-მ თბილისში, ისანში, მეტეხის ღვთისმშობლის ეკლესია ააშენა.",
+        shapes: [
+          el("path", { d: "M10 100 L18 72 L34 64 L86 64 L100 74 L110 100 Z", class: "f-sand s-ink" }),
+          el("rect", { x: 40, y: 38, width: 40, height: 26, class: "f-paper s-ink" }),
+          el("rect", { x: 52, y: 24, width: 16, height: 14, class: "f-paper s-ink" }),
+          el("path", { d: "M50 24 Q60 10 70 24 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M36 38 L60 30 L84 38", class: "s-ink o" }),
+          el("path", { d: "M58 56 V64 M62 56 V64 M58 56 Q60 52 62 56", class: "s-thin o" }),
+          el("path", { d: "M4 92 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
