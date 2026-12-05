@@ -1230,7 +1230,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      გასვლა (✕): დაწყებულ გაკვეთილზე — „ნამდვილად გსურს?“
      ========================================================== */
 
-  const started = () => !state.finished && (state.index > 0 || state.attempts > 0);
+  // გამოცდაზე („კარიბჭე“) ვეკითხებით პირველივე კითხვიდან; სხვაგან — პირველი ნაბიჯის შემდეგ
+  const started = () => !state.finished && (isTest || state.index > 0 || state.attempts > 0);
 
   document.querySelector(".lesson-top__close").addEventListener("click", (e) => {
     if (!started()) return;
@@ -1239,7 +1240,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     confirmAction({
       title: isTest ? "შევწყვიტოთ გამოცდა?" : isReview ? "შევწყვიტოთ ვარჯიში?" : "გახვალ გაკვეთილიდან?",
       text: isTest
-        ? "გამოცდა შეწყდება და შედეგი არ შეინახება. სიცოცხლე არ დაგაკლდება."
+        ? "გამოცდა შეწყდება და ამ ცდის შედეგი არ შეინახება. კარიბჭე ისევ დაგელოდება."
         : isReview
         ? "ვარჯიში შეწყდება და ამ ჯერზე XP არ დაემატება."
         : "ამ გაკვეთილის პროგრესი არ შეინახება — შემდეგ ჯერზე თავიდან დაიწყება. დაკარგული სიცოცხლეები არ დაბრუნდება.",
