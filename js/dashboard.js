@@ -467,6 +467,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const sections = chapter.sections || [];
     const sectionByStart = new Map(sections.map((sec, k) => [sec.start, { sec: sec, k: k }]));
     let group = null; // { sec, k, open }
+    const exam = window.IMS_CHAPTER_TEST;
     chapter.lessons.forEach((lesson, i) => {
       if (sectionByStart.has(lesson.id)) {
         const { sec, k } = sectionByStart.get(lesson.id);
@@ -483,10 +484,16 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         path.append(card);
         decorIndex += 1;
       }
+      // ქვეთავის შეჯამება — ლომი ქვეთავის ბოლო გაკვეთილის შემდეგ (js/chapter-test.js)
+      const lessons = group ? group.sec.lessons : [];
+      if (exam && lessons[lessons.length - 1] === lesson && exam.section.has(chapter, group.sec)) {
+        const lion = buildSummaryNode(course, group.sec, exam.section);
+        markSectionItem(lion, group);
+        path.append(lion);
+      }
     });
 
     // თავის გამოცდა — იშთარის კარიბჭე ბილიკის ბოლოს (js/chapter-test.js)
-    const exam = window.IMS_CHAPTER_TEST;
     if (exam && exam.hasTest(chapter)) path.append(buildGateNode(course, chapter, exam));
 
     section.append(path);
@@ -531,6 +538,46 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
 
     const label = createEl("span", "path__label" + (gate === "locked" ? " path__label--locked" : ""), name);
+    label.setAttribute("aria-hidden", "true");
+    const sub = createEl("span", "path__gate-note", note);
+    sub.setAttribute("aria-hidden", "true");
+    item.append(btn, label, sub);
+    return item;
+  }
+
+  /** ქვეთავის შეჯამება: დახურული (ნაცრისფერი) → გახსნილი (ნათელი, ფეთქავს) → გავლილი (ოქროსფრად ანათებს). */
+  function buildSummaryNode(course, sec, summary) {
+    const author = store.isAuthor();
+    const status = summary.status(state.profile, sec, author);
+    const total = sec.lessons.length;
+
+    const item = createEl("li", "path__item path__item--summary");
+    item.dataset.status = { locked: "locked", ready: "current", passed: "completed" }[status];
+    if (status === "ready") item.append(createEl("span", "path__start", "დაიწყე!"));
+
+    const btn = createEl("button", "path__gate-btn path__summary-btn");
+    btn.type = "button";
+    const img = document.createElement("img");
+    img.className = "path__summary-img";
+    img.src = summary.IMAGE;
+    img.alt = "";
+    img.decoding = "async";
+    btn.append(img);
+
+    const note = status === "locked"
+      ? "გაიხსნება " + total + "/" + total + "-ზე"
+      : summary.goal(summary.best(state.profile, sec.id));
+    btn.setAttribute("aria-label", "ქვეთავი " + sec.number + " — შეჯამება — " + note);
+    if (status === "locked" && !author) btn.setAttribute("aria-disabled", "true");
+    btn.addEventListener("click", () => {
+      if (status === "locked" && !author) {
+        showToast("🔒 შეჯამება გაიხსნება, როცა ქვეთავის ყველა გაკვეთილს გაივლი");
+        return;
+      }
+      window.location.href = summary.url(course.id, sec.id);
+    });
+
+    const label = createEl("span", "path__label" + (status === "locked" ? " path__label--locked" : ""), "შეჯამება");
     label.setAttribute("aria-hidden", "true");
     const sub = createEl("span", "path__gate-note", note);
     sub.setAttribute("aria-hidden", "true");

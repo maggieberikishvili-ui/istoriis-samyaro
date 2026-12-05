@@ -2201,3 +2201,50 @@ body::before {
     animation: none;
   }
 }
+
+/* ----------------------------------------------------------
+   ქვეთავის შეჯამება — საპროცესიო გზის ლომი ქვეთავის ბოლოს
+   დახურული — ნაცრისფერი; გახსნილი — ნათელი, ფეთქავს; გავლილი — ოქროსფრად ანათებს
+   ---------------------------------------------------------- */
+.path__item--summary .path__summary-btn {
+  width: var(--summary-width);
+}
+
+.path__summary-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.path__item--summary[data-status="locked"] .path__summary-img {
+  filter: var(--summary-dim);
+}
+
+.path__item--summary[data-status="current"] .path__summary-img {
+  filter: var(--summary-bright);
+}
+
+.path__item--summary[data-status="current"] .path__summary-btn {
+  animation: summary-pulse 1.8s ease-in-out infinite;
+}
+
+.path__item--summary[data-status="completed"] .path__summary-img {
+  animation: summary-glow 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px var(--summary-glow));
+}
+
+@keyframes summary-pulse {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes summary-glow {
+  50% { filter: drop-shadow(0 0 16px var(--summary-glow)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path__item--summary[data-status="current"] .path__summary-btn,
+  .path__item--summary[data-status="completed"] .path__summary-img {
+    animation: none;
+  }
+}

@@ -121,6 +121,9 @@
   /* თავის გამოცდა — იშთარის კარიბჭე (ფიზიკური ნივთი: ორივე რეჟიმში ერთი) */
   --gate-glow: rgba(242, 196, 90, 0.55);
   --gate-dim: saturate(0.35) brightness(0.65);
+  --summary-dim: grayscale(1) brightness(0.6);         /* ქვეთავის შეჯამება: დახურული */
+  --summary-bright: brightness(1.12) saturate(1.1);    /* გახსნილი */
+  --summary-glow: rgba(242, 201, 76, 0.8);             /* გავლილი — ოქროსფერი ნათება */
   --ur-tile-blue: #2c5da8; --ur-tile-blue-lo: #1c3f7a;
   --ur-dest: #0b8f3e;      /* „აქ წავა“ რგოლი */
   --ur-num: #1f4e96;       /* შენი გზის ნომრები და ისრები */
@@ -180,6 +183,7 @@
   --path-step-sm: 26px;                   /* ტელეფონზე */
   --gate-width: 240px;                    /* კარიბჭე ბილიკზე */
   --gate-width-sm: 200px;
+  --summary-width: 84px;                  /* ლომის ფილა ბილიკზე */
   --topbar-height: 56px;
   --tabbar-height: 62px;
   --sheet-shadow: rgba(43, 38, 35, 0.22); /* ქვემოდან ამომავალი ფანჯრის ჩრდილი */

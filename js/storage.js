@@ -207,6 +207,7 @@
       beadsNew: Array.isArray(raw.beadsNew) ? raw.beadsNew.filter((id) => typeof id === "string").slice(-20) : [],
       fixedCount: toCount(raw.fixedCount, 0),
       chapterTests: normalizeChapterTests(raw.chapterTests),
+      sectionTests: normalizeChapterTests(raw.sectionTests), // ქვეთავის შეჯამება — იგივე ფორმატი
     };
   }
 

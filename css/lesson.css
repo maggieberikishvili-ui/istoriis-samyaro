@@ -522,6 +522,16 @@
   filter: var(--gate-dim);
 }
 
+/* ქვეთავის შეჯამება: ლომის ფილა (ჩაბარებული — ოქროსფრად ანათებს, ვერ ჩააბარა — ნაცრისფერი) */
+.result__gate--summary {
+  width: min(160px, 45vw);
+  filter: drop-shadow(0 0 16px var(--summary-glow));
+}
+
+.result__gate--summary.is-dim {
+  filter: var(--summary-dim);
+}
+
 .result__emblem--win {
   background-color: var(--color-primary-light);
   border: var(--border-width) solid var(--color-border);

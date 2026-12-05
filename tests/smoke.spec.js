@@ -103,28 +103,9 @@ test("„← წინა“: გავლილი ბარათი მხო
   expect(errors).toEqual([]);
 });
 
-test("თავის გამოცდა (კარიბჭე): ჩაკეტილია, ავტორს ეხსნება, ბოლომდე გადის", async ({ page }) => {
-  const errors = watchErrors(page);
-  await register(page);
-  const target = await page.evaluate(async () => {
-    const data = window.IMS_DATA;
-    await data.loadAll();
-    for (const c of data.courses) {
-      const ch = c.chapters.find((x) => window.IMS_CHAPTER_TEST.hasTest(x));
-      if (ch) return { course: c.id, chapter: ch.id };
-    }
-    return null;
-  });
-  expect(target).not.toBeNull();
-  const url = "lesson.html?mode=test&course=" + target.course + "&chapter=" + target.chapter;
-  // ახალ მოსწავლეს კარიბჭე დაკეტილი აქვს → დაფაზე ბრუნდება
-  await page.goto(url);
-  await page.waitForURL(/dashboard\.html/);
-  // ავტორის რეჟიმში იხსნება; ყოველ კითხვას პირველი ვარიანტით ვპასუხობთ
-  await page.goto("dashboard.html?author=1");
-  await page.goto(url);
-  await page.waitForSelector("#primaryBtn");
-  const done = await page.evaluate(async () => {
+/** გამოცდის/შეჯამების ბოლომდე გავლა: ყოველ კითხვას პირველი ვარიანტით ვპასუხობთ. */
+async function answerAll(page) {
+  return page.evaluate(async () => {
     const p = document.getElementById("primaryBtn");
     for (let k = 0; k < 60 && document.getElementById("victoryScreen").hidden; k++) {
       const cols = document.querySelectorAll("#stage .match-col");
@@ -142,7 +123,61 @@ test("თავის გამოცდა (კარიბჭე): ჩაკ�
     }
     return !document.getElementById("victoryScreen").hidden;
   });
-  expect(done).toBe(true);
+}
+
+test("თავის გამოცდა (კარიბჭე): ჩაკეტილია, ავტორს ეხსნება, ბოლომდე გადის", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  const target = await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    await data.loadAll();
+    for (const c of data.courses) {
+      const ch = c.chapters.find((x) => window.IMS_CHAPTER_TEST.hasTest(x));
+      if (ch) return { course: c.id, chapter: ch.id };
+    }
+    return null;
+  });
+  expect(target).not.toBeNull();
+  const url = "lesson.html?mode=test&course=" + target.course + "&chapter=" + target.chapter;
+  // ახალ მოსწავლეს კარიბჭე დაკეტილი აქვს → დაფაზე ბრუნდება
+  await page.goto(url);
+  await page.waitForURL(/dashboard\.html/);
+  // ავტორის რეჟიმში იხსნება
+  await page.goto("dashboard.html?author=1");
+  await page.goto(url);
+  await page.waitForSelector("#primaryBtn");
+  expect(await answerAll(page)).toBe(true);
+  await expect(page.locator("#victoryGate")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("ქვეთავის შეჯამება (ლომი): ბილიკზეა, ჩაკეტილია, ავტორს ეხსნება, ბოლომდე გადის", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  const target = await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    await data.loadAll();
+    const t = window.IMS_CHAPTER_TEST;
+    for (const c of data.courses) {
+      for (const ch of c.chapters) {
+        const sec = (ch.sections || []).find((s) => t.section.has(ch, s));
+        if (sec) return { course: c.id, section: sec.id };
+      }
+    }
+    return null;
+  });
+  expect(target).not.toBeNull();
+  const url = "lesson.html?mode=test&course=" + target.course + "&section=" + target.section;
+  await page.goto(url);
+  await page.waitForURL(/dashboard\.html/);
+  // დაფაზე ლომი ჩანს იმ კურსში
+  await page.evaluate((c) => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, c), target.course);
+  await page.goto("dashboard.html?author=1");
+  await expect(page.locator(".path__item--summary").first()).toBeAttached();
+  await page.goto(url);
+  await page.waitForSelector("#primaryBtn");
+  await expect(page.locator(".exercise__label").first()).toContainText("შეჯამება · 1 / 8");
+  expect(await answerAll(page)).toBe(true);
   await expect(page.locator("#victoryGate")).toBeVisible();
   expect(errors).toEqual([]);
 });

@@ -70,6 +70,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const isTest = params.get("mode") === "test";   // თავის გამოცდა („კარიბჭე“)
   const exam = window.IMS_CHAPTER_TEST;           // js/chapter-test.js
   let testChapter = null;
+  let testSection = null;                         // ქვეთავის შეჯამება („ლომი“): &section=…
   // გამეორების რეჟიმი: სიცოცხლე არ აკლდება, არასწორი კითხვა ბოლოს მეორდება
   const isReview = isPractice || isMistakes || isClean;
   // ავტორის რეჟიმი: ჩვეულებრივი გაკვეთილი ნებისმიერ დროს, პროფილში არაფერი ინახება
@@ -140,17 +141,27 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     // თავი — მხოლოდ ამ კურსის თავებიდან; ჩაკეტილ კარიბჭეზე პირდაპირი ბმულით შესვლა არ შეიძლება
     practiceCourse = window.IMS_DATA.getCourse(params.get("course"));
     lessonCourse = practiceCourse;
-    testChapter = practiceCourse ? practiceCourse.chapters.find((c) => c.id === params.get("chapter")) || null : null;
-    if (!testChapter || !exam.hasTest(testChapter) ||
-        exam.status(initialProfile, testChapter, store.isAuthor()) === "locked") {
-      store.redirect(DASHBOARD_URL);
-      return;
+    if (params.has("section")) {
+      const found = exam.section.find(practiceCourse, params.get("section"));
+      testSection = found && exam.section.has(found.chapter, found.section) ? found.section : null;
+      if (!testSection || exam.section.status(initialProfile, testSection, store.isAuthor()) === "locked") {
+        store.redirect(DASHBOARD_URL);
+        return;
+      }
+    } else {
+      testChapter = practiceCourse ? practiceCourse.chapters.find((c) => c.id === params.get("chapter")) || null : null;
+      if (!testChapter || !exam.hasTest(testChapter) ||
+          exam.status(initialProfile, testChapter, store.isAuthor()) === "locked") {
+        store.redirect(DASHBOARD_URL);
+        return;
+      }
     }
-    steps = exam.buildSteps(testChapter, shuffle).map((item) => {
+    const picked = testSection ? exam.buildSteps(testSection, shuffle, exam.section.SIZE) : exam.buildSteps(testChapter, shuffle);
+    steps = picked.map((item) => {
       rememberStep(practiceCourse.id, item.lessonId, item.step, item.index);
       return item.step;
     });
-    document.title = "თავის გამოცდა — Edubba";
+    document.title = (testSection ? "ქვეთავის შეჯამება" : "თავის გამოცდა") + " — Edubba";
   } else {
     const course = window.IMS_DATA.getCourse(params.get("course"));
     lesson = course ? window.IMS_DATA.getLesson(course.id, params.get("lesson")) : null;
@@ -677,7 +688,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function exerciseHeader(label, question, image) {
-    el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? "თავის გამოცდა · " + (state.index + 1) + " / " + steps.length + " · " : "") + label));
+    el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? (testSection ? "შეჯამება · " : "თავის გამოცდა · ") + (state.index + 1) + " / " + steps.length + " · " : "") + label));
     if (question) el.stage.append(createEl("h1", "exercise__question", question));
     const figure = buildFigure(image);
     if (figure) el.stage.append(figure);
@@ -1087,6 +1098,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
    * XP: პირველი ჩაბარება — XP_FIRST, ბეჭდის გაუმჯობესება — XP_UPGRADE, სხვა — XP_REPEAT.
    */
   function finishTest() {
+    if (testSection) {
+      finishSummary();
+      return;
+    }
     const pct = steps.length ? Math.round((state.correct / steps.length) * 100) : 0;
     const got = exam.seal(pct);
     let xpGain = 0;
@@ -1122,6 +1137,47 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryHeartsStat.hidden = true;
     el.victorySealStat.hidden = !got;
     el.victorySeal.textContent = got ? got.label.replace(" ბეჭედი", "") : "";
+    el.victory.hidden = false;
+    if (!isPreview) window.IMS_BEADS.showNew(el.victoryBeads);
+    el.victory.querySelector(".result__btn").focus();
+  }
+
+  /**
+   * ქვეთავის შეჯამების დასრულება: ≥ PASS — გავლილია (ბეჭდები არ აქვს); საუკეთესო % ინახება.
+   * XP: პირველი ჩაბარება — section.XP_FIRST, შემდეგი ჩაბარებები — section.XP_REPEAT.
+   */
+  function finishSummary() {
+    const summary = exam.section;
+    const pct = steps.length ? Math.round((state.correct / steps.length) * 100) : 0;
+    const passed = pct >= exam.PASS;
+    let xpGain = 0;
+    if (!isPreview) {
+      const profile = store.updateProfile((p) => {
+        const prev = summary.best(p, testSection.id);
+        if (passed) xpGain = prev !== null && prev >= exam.PASS ? summary.XP_REPEAT : summary.XP_FIRST;
+        if (prev === null || pct > prev) p.sectionTests[testSection.id] = pct;
+        p.xp += xpGain;
+      });
+      if (!profile) return;
+    }
+
+    hideLesson();
+    el.victoryEmblem.hidden = true;
+    el.victoryGate.src = summary.IMAGE;
+    el.victoryGate.classList.add("result__gate--summary");
+    el.victoryGate.classList.toggle("is-dim", !passed);
+    el.victoryGate.hidden = false;
+    el.victoryTitle.textContent = passed ? "შეჯამება გავლილია!" : "შეჯამება ჯერ არ ჩაითვალა";
+    const name = "ქვეთავი " + testSection.number + " · " + testSection.title;
+    el.victorySubtitle.textContent = isPreview
+      ? name + " — ავტორის რეჟიმი: შედეგი არ შეინახა."
+      : passed
+        ? name
+        : name + " — საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
+    el.victoryXp.textContent = "+" + xpGain;
+    el.victoryAccuracy.textContent = pct + "%";
+    el.victoryHeartsStat.hidden = true;
+    el.victorySealStat.hidden = true;
     el.victory.hidden = false;
     if (!isPreview) window.IMS_BEADS.showNew(el.victoryBeads);
     el.victory.querySelector(".result__btn").focus();
@@ -1238,8 +1294,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     e.preventDefault();
     const href = e.currentTarget.href;
     confirmAction({
-      title: isTest ? "შევწყვიტოთ გამოცდა?" : isReview ? "შევწყვიტოთ ვარჯიში?" : "გახვალ გაკვეთილიდან?",
-      text: isTest
+      title: testSection ? "შევწყვიტოთ შეჯამება?" : isTest ? "შევწყვიტოთ გამოცდა?" : isReview ? "შევწყვიტოთ ვარჯიში?" : "გახვალ გაკვეთილიდან?",
+      text: testSection
+        ? "შეჯამება შეწყდება და ამ ცდის შედეგი არ შეინახება."
+        : isTest
         ? "გამოცდა შეწყდება და ამ ცდის შედეგი არ შეინახება. კარიბჭე ისევ დაგელოდება."
         : isReview
         ? "ვარჯიში შეწყდება და ამ ჯერზე XP არ დაემატება."
