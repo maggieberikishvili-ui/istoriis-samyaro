@@ -78,6 +78,32 @@ test("ჩვეულებრივი გაკვეთილი: ბოლ�
   expect(errors).toEqual([]);
 });
 
+test("„← წინა“: გავლილი ბარათი მხოლოდ სანახავად, დაბრუნება იქვე", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  const first = await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    const course = data.courses.find((c) => c.id === data.currentCourseId());
+    await data.load([course.id]);
+    return { course: course.id, lesson: course.lessons[0].id };
+  });
+  await page.goto("lesson.html?course=" + first.course + "&lesson=" + first.lesson);
+  await page.waitForSelector("#primaryBtn");
+  await expect(page.locator("#backBtn")).toBeHidden(); // პირველ ბარათზე უკან არაფერია
+  await page.click("#primaryBtn");
+  const liveText = await page.locator("#stage").innerText();
+  await page.click("#backBtn");
+  await expect(page.locator(".lesson-review-banner")).toBeVisible();
+  await expect(page.locator("#footer")).toHaveAttribute("data-state", "review");
+  await page.click("#primaryBtn"); // „გაგრძელება“ → იქ, სადაც გავჩერდით
+  await expect(page.locator(".lesson-review-banner")).toHaveCount(0);
+  expect(await page.locator("#stage").innerText()).toBe(liveText);
+  // სიცოცხლე და XP არ შეცვლილა
+  const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
+  expect(profile.xp).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test("ყველა გაკვეთილი ბოლომდე გადის (ავტორის რეჟიმი, სწორი პასუხებით)", async ({ page }) => {
   test.setTimeout(15 * 60 * 1000);
   const errors = watchErrors(page);

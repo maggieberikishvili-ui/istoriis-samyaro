@@ -18,6 +18,9 @@
    - ყოველი პასუხი აღირიცხება (store.recordAnswer): დღიური
      სტატისტიკა (progress.html) და შეცდომების სია
    - Pro (isPro: true): ∞ სიცოცხლე, შეცდომაზე არ აკლდება
+   - „← წინა“ (ჩვეულებრივ გაკვეთილში): უკვე გავლილი ბარათის ნახვა —
+     მხოლოდ სანახავად (კითხვაზე თავიდან პასუხი არ შეიძლება, XP/სიცოცხლე
+     არ იცვლება); „გაგრძელება“ აბრუნებს იქ, სადაც მოსწავლე გაჩერდა
    - საცავი და სინქრონიზაცია — js/storage.js (window.IMS_STORE)
    - ტექსტი DOM-ში მხოლოდ textContent-ით
    ========================================================== */
@@ -215,6 +218,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     attempts: 0,
     onPrimary: null,
     finished: false,
+    // „← წინა“: view — რომელ გავლილ ბარათს ვუყურებთ (null = მიმდინარე ნაბიჯი)
+    view: null,
+    answers: [],        // index → { correct, picked } — გაცემული პასუხები
+    liveResult: null,   // მიმდინარე ნაბიჯის შედეგი (ქვედა პანელის აღსადგენად)
+    lastPick: null,     // არჩეული ვარიანტის ტექსტი (showResult-მდე)
+    matchDirty: false,  // წყვილები დაწყებულია, მაგრამ დაუსრულებელი
   };
 
   /** სიცოცხლეები ამოიწურა? (Pro-სა და სავარჯიშოში — არასდროს) */
@@ -230,6 +239,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     feedbackTitle: document.getElementById("feedbackTitle"),
     feedbackText: document.getElementById("feedbackText"),
     primaryBtn: document.getElementById("primaryBtn"),
+    backBtn: document.getElementById("backBtn"),
     progressBar: document.getElementById("progressBar"),
     progressFill: document.getElementById("progressFill"),
     heartsBox: document.getElementById("heartsBox"),
@@ -289,6 +299,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.primaryBtn.disabled = !options.enabled;
     el.primaryBtn.classList.toggle("btn--danger", options.state === "wrong");
     state.onPrimary = options.onPrimary || null;
+    updateBackBtn();
   }
 
   function enablePrimary(enabled) {
@@ -310,6 +321,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     let text = explanation || "";
     // სტატისტიკა + „ჩემი შეცდომები“ (სწორი პასუხი კითხვას სიიდან შლის)
     if (!isPreview) store.recordAnswer(stepInfo.get(steps[state.index]) || null, isCorrect);
+    state.answers[state.index] = { correct: isCorrect, picked: state.lastPick };
+    state.lastPick = null;
 
     if (isCorrect) {
       state.correct += 1;
@@ -325,16 +338,26 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     const practiceDone = isReview && state.correct >= practiceTarget;
 
-    setFooter({
-      state: isCorrect ? "correct" : "wrong",
+    state.liveResult = {
+      isCorrect: isCorrect,
+      title: isCorrect ? pickPraise() : "არასწორია",
+      text: text.trim(),
       label: practiceDone ? "დასრულება" : "გაგრძელება",
+    };
+    paintResult(state.liveResult);
+  }
+
+  /** შედეგის ბანერი ქვედა პანელში (showResult-იდან და „წინა“-დან დაბრუნებისას). */
+  function paintResult(result) {
+    setFooter({
+      state: result.isCorrect ? "correct" : "wrong",
+      label: result.label,
       enabled: true,
       onPrimary: isOutOfHearts() ? showGameOver : nextStep,
     });
-
-    el.feedbackIcon.textContent = isCorrect ? "✓" : "✕";
-    el.feedbackTitle.textContent = isCorrect ? pickPraise() : "არასწორია";
-    el.feedbackText.textContent = text.trim();
+    el.feedbackIcon.textContent = result.isCorrect ? "✓" : "✕";
+    el.feedbackTitle.textContent = result.title;
+    el.feedbackText.textContent = result.text;
     el.feedback.hidden = false;
     el.primaryBtn.focus();
   }
@@ -360,14 +383,21 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }
   }
 
-  function renderStep() {
+  /** სცენის გასუფთავება + შემოსვლის ანიმაცია */
+  function clearStage() {
     stopAudio();
-    const step = steps[state.index];
     el.stage.replaceChildren();
-    // ახალი ნაბიჯის ანიმაცია
     el.stage.style.animation = "none";
     void el.stage.offsetWidth;
     el.stage.style.animation = "";
+  }
+
+  function renderStep() {
+    const step = steps[state.index];
+    state.view = null;
+    state.liveResult = null;
+    state.matchDirty = false;
+    clearStage();
 
     const renderers = {
       theory: renderTheory,
@@ -480,6 +510,11 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   // --- თეორიული ბარათი ---
   function renderTheory(step) {
+    el.stage.append(buildTheory(step));
+    setFooter({ label: "გასაგებია, გავაგრძელოთ", enabled: true, onPrimary: nextStep });
+  }
+
+  function buildTheory(step) {
     const wrap = createEl("article", "theory");
     wrap.append(createEl("div", "theory__icon", step.icon || "📖"));
     wrap.firstChild.setAttribute("aria-hidden", "true");
@@ -502,9 +537,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       fact.append(icon, createEl("p", "theory__fact-text", step.fact));
       wrap.append(fact);
     }
-
-    el.stage.append(wrap);
-    setFooter({ label: "გასაგებია, გავაგრძელოთ", enabled: true, onPrimary: nextStep });
+    return wrap;
   }
 
   /* ---------- 🔊 მოსმენა (ხელოვნური ხმა) ---------- */
@@ -600,6 +633,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       onPrimary: () => {
         if (selected === null) return;
         const isCorrect = config.options[selected].correct;
+        state.lastPick = config.options[selected].text;
 
         buttons.forEach((b, j) => {
           b.disabled = true;
@@ -654,21 +688,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   // --- წინადადების შევსება ---
   function renderFill(step) {
     exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image);
-
-    const sentence = createEl("p", "fill-sentence");
-    const blank = createEl("span", "fill-blank", " ");
-    blank.setAttribute("aria-label", "გამოტოვებული სიტყვა");
-    // პუნქტუაციის (. , ; : ! ?) წინ და გამხსნელი ბრჭყალის/ფრჩხილის შემდეგ ჰარი არ ჩაჯდეს:
-    // „მონები, რომლებიც…“, „„ღმერთის კარიბჭე“
-    const before = (step.before || "").trim();
-    const after = (step.after || "").trim();
-    const glue = /^[.,;:!?)»“]/.test(after) ? "" : " ";
-    const lead = /[„“«(]$/.test(before) ? "" : " ";
-    sentence.append(
-      document.createTextNode(before ? before + lead : ""),
-      blank,
-      document.createTextNode(after ? glue + after : "")
-    );
+    const { sentence, blank } = buildFillSentence(step);
     el.stage.append(sentence);
 
     const options = shuffle(step.options.map((text, i) => ({ text, correct: i === step.answer })));
@@ -686,6 +706,25 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         blank.classList.add(isCorrect ? "is-correct" : "is-wrong");
       },
     });
+  }
+
+  /** წინადადება გამოტოვებული ადგილით: { sentence, blank } */
+  function buildFillSentence(step) {
+    const sentence = createEl("p", "fill-sentence");
+    const blank = createEl("span", "fill-blank", " ");
+    blank.setAttribute("aria-label", "გამოტოვებული სიტყვა");
+    // პუნქტუაციის (. , ; : ! ?) წინ და გამხსნელი ბრჭყალის/ფრჩხილის შემდეგ ჰარი არ ჩაჯდეს:
+    // „მონები, რომლებიც…“, „„ღმერთის კარიბჭე“
+    const before = (step.before || "").trim();
+    const after = (step.after || "").trim();
+    const glue = /^[.,;:!?)»“]/.test(after) ? "" : " ";
+    const lead = /[„“«(]$/.test(before) ? "" : " ";
+    sentence.append(
+      document.createTextNode(before ? before + lead : ""),
+      blank,
+      document.createTextNode(after ? glue + after : "")
+    );
+    return { sentence, blank };
   }
 
   // --- წყვილების დაკავშირება ---
@@ -725,6 +764,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     function onPick(btn, side) {
       if (locked || btn.disabled) return;
+      if (!state.matchDirty) {
+        state.matchDirty = true; // დაწყებული წყვილებიდან უკან გასვლა არ შეიძლება
+        updateBackBtn();
+      }
 
       if (side === "left") {
         if (pickLeft) select(pickLeft, false);
@@ -782,6 +825,122 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }
 
     setFooter({ label: "შემოწმება", enabled: false });
+  }
+
+  /* ==========================================================
+     „← წინა“: გავლილი ბარათების ნახვა (მხოლოდ სანახავად)
+     ----------------------------------------------------------
+     მხოლოდ ჩვეულებრივ გაკვეთილში (სავარჯიშოებში კითხვები შემთხვევითია).
+     გაცემულ კითხვაზე ჩანს სწორი პასუხი და მოსწავლის არასწორი არჩევანი —
+     თავიდან პასუხი არ შეიძლება, ამიტომ XP / სიცოცხლე / სტატისტიკა არ იცვლება.
+     დაწყებული წყვილებიდან უკან გასვლა არ შეიძლება (თორემ თავიდან დაიწყებოდა).
+     ========================================================== */
+
+  const canGoBack = !isReview;
+
+  function updateBackBtn() {
+    const pos = state.view === null ? state.index : state.view;
+    const midMatch = state.view === null && state.matchDirty && !state.liveResult;
+    el.backBtn.hidden = !canGoBack || state.finished || pos <= 0 || isOutOfHearts() || midMatch;
+  }
+
+  el.backBtn.addEventListener("click", () => {
+    if (el.backBtn.hidden) return;
+    const pos = state.view === null ? state.index : state.view;
+    if (pos > 0) showPast(pos - 1);
+  });
+
+  function showPast(index) {
+    state.view = index;
+    clearStage();
+    window.scrollTo(0, 0);
+    const step = steps[index];
+    el.stage.append(createEl("p", "lesson-review-banner",
+      "გავლილი ბარათი · " + (index + 1) + " / " + steps.length + " — მხოლოდ სანახავად"));
+    if (step.type === "theory") el.stage.append(buildTheory(step));
+    else renderAnswered(step, state.answers[index]);
+
+    const nextIsLive = index + 1 >= state.index;
+    setFooter({
+      state: "review",
+      label: nextIsLive ? "გაგრძელება" : "შემდეგი →",
+      enabled: true,
+      onPrimary: () => (nextIsLive ? returnToLive() : showPast(index + 1)),
+    });
+  }
+
+  /** დაბრუნება იქ, სადაც მოსწავლე გაჩერდა (პასუხგაცემული ნაბიჯი — შედეგითურთ). */
+  function returnToLive() {
+    window.scrollTo(0, 0);
+    if (!state.liveResult) {
+      renderStep();
+      return;
+    }
+    state.view = null;
+    clearStage();
+    renderAnswered(steps[state.index], state.answers[state.index]);
+    paintResult(state.liveResult);
+  }
+
+  /** გაცემული კითხვა: სწორი პასუხი მწვანედ, მოსწავლის არასწორი არჩევანი — წითლად. */
+  function renderAnswered(step, answer) {
+    const picked = answer ? answer.picked : null;
+    const fromList = (list) => list.map((text, i) => ({ text, correct: i === step.answer }));
+
+    if (step.type === "choice") {
+      exerciseHeader("აირჩიე სწორი პასუხი", step.question, step.image);
+      answeredOptions(fromList(step.options), "", picked);
+    } else if (step.type === "truefalse") {
+      exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image);
+      answeredOptions([
+        { text: "✓ სწორია", correct: step.answer === true },
+        { text: "✕ მცდარია", correct: step.answer === false },
+      ], "options--row", picked);
+    } else if (step.type === "fill") {
+      exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image);
+      const { sentence, blank } = buildFillSentence(step);
+      blank.textContent = step.options[step.answer];
+      blank.classList.add("is-filled", "is-correct");
+      el.stage.append(sentence);
+      answeredOptions(fromList(step.options), "options--chips", picked);
+    } else if (step.type === "match") {
+      exerciseHeader("დააკავშირე წყვილები", step.prompt, step.image);
+      const grid = createEl("div", "match-grid");
+      const leftCol = createEl("div", "match-col");
+      const rightCol = createEl("div", "match-col");
+      step.pairs.forEach((pair) => {
+        [[leftCol, pair[0]], [rightCol, pair[1]]].forEach(([col, text]) => {
+          const tile = createEl("button", "option is-matched", text);
+          tile.type = "button";
+          tile.disabled = true;
+          col.append(tile);
+        });
+      });
+      grid.append(leftCol, rightCol);
+      el.stage.append(grid);
+    }
+
+    if (step.explanation) {
+      const note = createEl("aside", "theory__fact lesson-review__note");
+      const icon = createEl("span", "theory__fact-icon", "✓");
+      icon.setAttribute("aria-hidden", "true");
+      note.append(icon, createEl("p", "theory__fact-text", step.explanation));
+      el.stage.append(note);
+    }
+  }
+
+  function answeredOptions(options, layout, picked) {
+    const list = createEl("div", "options " + layout);
+    options.forEach((opt) => {
+      const btn = createEl("button", "option");
+      btn.type = "button";
+      btn.disabled = true;
+      btn.append(createEl("span", "option__text", opt.text));
+      if (opt.correct) btn.classList.add("is-correct");
+      else if (picked !== null && opt.text === picked) btn.classList.add("is-wrong");
+      list.append(btn);
+    });
+    el.stage.append(list);
   }
 
   /* ==========================================================
