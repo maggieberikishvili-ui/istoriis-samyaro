@@ -124,6 +124,18 @@
   --summary-dim: grayscale(1) brightness(0.6);         /* ქვეთავის შეჯამება: დახურული */
   --summary-bright: brightness(1.12) saturate(1.1);    /* გახსნილი */
   --summary-glow: rgba(242, 201, 76, 0.8);             /* გავლილი — ოქროსფერი ნათება */
+  /* რვეული (js/notebook.js) — გრაგნილი: ლაჟვარდი + ოქრო, ფერადი ფურცლები (ქაღალდია: ორივე რეჟიმში ერთი) */
+  --nb-paper: #fff1c9;     --nb-paper-hi: #fffbe9;  --nb-ink: #2b2a4a;       --nb-ink-soft: #6b6680;
+  --nb-lapis: #2f50a8;     --nb-lapis-ink: #1f3a9a; --nb-lapis-hi: #6f93ff;  --nb-lapis-deep: #142a78;
+  --nb-lapis-soft: #8fa8f0; --nb-lapis-ring: rgba(47, 80, 168, 0.2);
+  --nb-gold: #f2c94c;      --nb-gold-deep: #f2b01e; --nb-gold-brown: #a96a1c; --nb-gold-shade: #c8862a;
+  --nb-wood-1: #c8862a;    --nb-wood-2: #f7c65a;    --nb-wood-3: #ffe9a8;    --nb-wood-4: #f0b443;  --nb-wood-5: #a96a1c;
+  --nb-here: #fff7c2;      --nb-white: #ffffff;
+  --nb-c0-bg: #e3ecff;     --nb-c0: #4a6fe0;
+  --nb-c1-bg: #dff6e6;     --nb-c1: #2fa36b;
+  --nb-c2-bg: #ffe3d6;     --nb-c2: #f07a45;
+  --nb-c3-bg: #f0e3ff;     --nb-c3: #9a5ee0;
+  --nb-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
   --ur-tile-blue: #2c5da8; --ur-tile-blue-lo: #1c3f7a;
   --ur-dest: #0b8f3e;      /* „აქ წავა“ რგოლი */
   --ur-num: #1f4e96;       /* შენი გზის ნომრები და ისრები */
@@ -184,6 +196,15 @@
   --gate-width: 240px;                    /* კარიბჭე ბილიკზე */
   --gate-width-sm: 200px;
   --summary-width: 84px;                  /* ლომის ფილა ბილიკზე */
+  --nb-rod: 20px;                         /* რვეულის გრაგნილი: ჯოხის სისქე */
+  --nb-rod-hit: 44px;                     /* ჯოხზე დაჭერის არე (ჯოხზე ფართო) */
+  --nb-knob: 16px;                        /* ჯოხის თავი */
+  --nb-paper-w: clamp(260px, calc(50vw - 360px), 340px); /* გაშლილი გრაგნილის სიგანე (ფართო ეკრანი) */
+  --nb-height: min(560px, 68vh);          /* გრაგნილის სიმაღლე (ფართო ეკრანი) */
+  --nb-height-sm: 62vh;                   /* გაშლილი სიმაღლე (ტელეფონი) */
+  --nb-top-sm: 64px;                      /* ტელეფონზე — ზედა ზოლის ქვემოთ */
+  --nb-border-band: 8px;                  /* ლაჟვარდ-ოქროს ორნამენტის ზოლი */
+  --nb-icon: 36px;                        /* 📜 ღილაკი სიცოცხლეების გვერდით */
   --topbar-height: 56px;
   --tabbar-height: 62px;
   --sheet-shadow: rgba(43, 38, 35, 0.22); /* ქვემოდან ამომავალი ფანჯრის ჩრდილი */

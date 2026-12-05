@@ -1,0 +1,628 @@
+/* ==========================================================
+   რვეული (js/notebook.js) — გრაგნილი გაკვეთილზე + შედეგის ბმული
+   ფართო ეკრანი (≥ 1100px): მარცხენა კიდესთან, ვერტიკალური ჯოხები, მარჯვნივ იშლება.
+   ვიწრო: 📜 სიცოცხლეების გვერდით; ჯოხები ჰორიზონტალურია, ზემოდან ქვემოთ იშლება.
+   ფერები — --nb-* (variables.css), ორივე რეჟიმში ერთი.
+   ========================================================== */
+
+.nbk {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  filter: var(--nb-shadow);
+}
+
+/* ჯოხი: ფართო გამჭვირვალე ღილაკი (ადვილი დასაჭერი), შიგნით — ხის ჯოხი ორი ლაჟვარდის თავით */
+.nbk__rod {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nbk__rod-wood {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.nbk__rod-wood::before,
+.nbk__rod-wood::after {
+  content: "";
+  position: absolute;
+  width: var(--nb-knob);
+  height: var(--nb-knob);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--nb-lapis-hi), var(--nb-lapis) 70%);
+  border: var(--border-width) solid var(--nb-lapis-deep);
+}
+
+.nbk__rod:focus-visible .nbk__rod-wood {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.nbk__label {
+  position: absolute;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--nb-lapis-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.nbk.is-open .nbk__label {
+  opacity: 0;
+}
+
+.nbk__paper {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: width 450ms cubic-bezier(0.3, 0.9, 0.3, 1), height 450ms cubic-bezier(0.3, 0.9, 0.3, 1);
+  background-color: var(--nb-paper);
+}
+
+.nbk__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--space-4) + var(--nb-border-band)) var(--space-4) calc(var(--space-3) + var(--nb-border-band));
+  color: var(--nb-ink);
+}
+
+.nbk__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.nbk__title {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  color: var(--nb-lapis-ink);
+}
+
+.nbk__close {
+  padding: 0 var(--space-1);
+  font: inherit;
+  font-size: var(--fs-lg);
+  line-height: 1;
+  color: var(--nb-lapis-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nbk__list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.nbk__list[hidden] {
+  display: none;
+}
+
+.nbk__item {
+  position: relative;
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3);
+  background-color: var(--nb-bg);
+  border-left: 5px solid var(--nb-edge);
+  border-radius: var(--radius-sm);
+}
+
+.nbk__item--c0 { --nb-bg: var(--nb-c0-bg); --nb-edge: var(--nb-c0); }
+.nbk__item--c1 { --nb-bg: var(--nb-c1-bg); --nb-edge: var(--nb-c1); }
+.nbk__item--c2 { --nb-bg: var(--nb-c2-bg); --nb-edge: var(--nb-c2); }
+.nbk__item--c3 { --nb-bg: var(--nb-c3-bg); --nb-edge: var(--nb-c3); }
+
+.nbk__item.is-here {
+  --nb-bg: var(--nb-here);
+  --nb-edge: var(--nb-gold-deep);
+  box-shadow: 0 0 0 var(--border-width) var(--nb-gold);
+}
+
+.nbk__card {
+  display: block;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--nb-edge);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nbk__text {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nbk__del {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-lg);
+  line-height: 1;
+  color: var(--nb-ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nbk__empty,
+.nbk__wait {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--nb-ink-soft);
+}
+
+.nbk__wait {
+  flex: 1;
+  color: var(--nb-lapis-ink);
+}
+
+.nbk__empty[hidden],
+.nbk__wait[hidden] {
+  display: none;
+}
+
+/* ველი, მის ქვეშ ღილაკი — ერთი სიგანის */
+.nbk__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.nbk__where {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  color: var(--nb-lapis-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nbk__input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--nb-ink);
+  resize: none;
+  background-color: var(--nb-white);
+  border: var(--border-width) solid var(--nb-lapis-soft);
+  border-radius: var(--radius-sm);
+}
+
+.nbk__input:focus {
+  outline: none;
+  border-color: var(--nb-lapis);
+  box-shadow: 0 0 0 3px var(--nb-lapis-ring);
+}
+
+.btn.nbk__add {
+  width: 100%;
+  color: var(--nb-white);
+  background-color: var(--nb-lapis);
+  border-color: var(--nb-lapis-deep);
+  box-shadow: 0 var(--shadow-depth) 0 var(--nb-gold-deep);
+}
+
+/* 📜 ღილაკი სიცოცხლეების გვერდით (მხოლოდ ვიწრო ეკრანზე) */
+.nbk-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--nb-icon);
+  height: var(--nb-icon);
+  padding: 0;
+  font-size: var(--fs-lg);
+  background-color: var(--nb-paper);
+  border: var(--border-width) solid var(--nb-gold-deep);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 var(--nb-gold-shade);
+  cursor: pointer;
+}
+
+.nbk-icon__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 16px;
+  color: var(--nb-white);
+  background-color: var(--nb-lapis);
+  border: var(--border-width) solid var(--nb-paper);
+  border-radius: var(--radius-pill);
+}
+
+.nbk-icon__badge[hidden] {
+  display: none;
+}
+
+.nbk-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  background-color: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+/* ---------- ფართო ეკრანი: გრაგნილი მარცხნივ ---------- */
+@media (min-width: 1100px) {
+  .nbk-icon,
+  .nbk-scrim {
+    display: none;
+  }
+
+  .nbk {
+    left: var(--space-2);
+    top: 50%;
+    height: var(--nb-height);
+    transform: translateY(-50%);
+  }
+
+  .nbk__rod {
+    width: var(--nb-rod-hit);
+    height: 100%;
+  }
+
+  .nbk__rod-wood {
+    width: var(--nb-rod);
+    height: 100%;
+    background: linear-gradient(90deg, var(--nb-wood-1) 0%, var(--nb-wood-2) 30%, var(--nb-wood-3) 48%, var(--nb-wood-4) 70%, var(--nb-wood-5) 100%);
+  }
+
+  .nbk__rod-wood::before,
+  .nbk__rod-wood::after {
+    left: 50%;
+    margin-left: calc(var(--nb-knob) / -2);
+  }
+
+  .nbk__rod-wood::before { top: calc(var(--nb-knob) * -0.75); }
+  .nbk__rod-wood::after { bottom: calc(var(--nb-knob) * -0.75); }
+
+  .nbk__label {
+    writing-mode: vertical-rl;
+  }
+
+  /* ჯოხებს შორის ქაღალდი; დახვეულზე ჯოხები ერთმანეთს ეხება */
+  .nbk__paper {
+    width: 0;
+    margin: var(--space-2) calc((var(--nb-rod-hit) - var(--nb-rod)) / -2 - 4px);
+    background-image:
+      repeating-linear-gradient(90deg, var(--nb-lapis) 0 10px, var(--nb-gold) 10px 14px),
+      repeating-linear-gradient(90deg, var(--nb-lapis) 0 10px, var(--nb-gold) 10px 14px),
+      radial-gradient(circle at 25% 15%, var(--nb-paper-hi), transparent 60%);
+    background-repeat: no-repeat;
+    background-position: top, bottom, 0 0;
+    background-size: 100% var(--nb-border-band), 100% var(--nb-border-band), 100% 100%;
+  }
+
+  .nbk__inner {
+    width: var(--nb-paper-w);
+    padding-inline: calc(var(--space-4) + 8px);
+  }
+
+  .nbk.is-open .nbk__paper {
+    width: var(--nb-paper-w);
+  }
+}
+
+/* ---------- ვიწრო ეკრანი: ზემოდან ქვემოთ ---------- */
+@media (max-width: 1099px) {
+  .nbk {
+    left: var(--space-3);
+    right: var(--space-3);
+    top: var(--nb-top-sm);
+    flex-direction: column;
+    visibility: hidden;
+    transition: visibility 0s linear 450ms;
+  }
+
+  .nbk.is-open {
+    visibility: visible;
+    transition: none;
+  }
+
+  .nbk-scrim.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nbk__rod {
+    width: 100%;
+    height: var(--nb-rod-hit);
+  }
+
+  .nbk__rod-wood {
+    width: calc(100% - var(--nb-knob) * 2);
+    height: calc(var(--nb-rod) - 2px);
+    background: linear-gradient(180deg, var(--nb-wood-1) 0%, var(--nb-wood-2) 30%, var(--nb-wood-3) 48%, var(--nb-wood-4) 70%, var(--nb-wood-5) 100%);
+  }
+
+  .nbk__rod-wood::before,
+  .nbk__rod-wood::after {
+    top: 50%;
+    margin-top: calc(var(--nb-knob) / -2);
+  }
+
+  .nbk__rod-wood::before { left: calc(var(--nb-knob) * -0.75); }
+  .nbk__rod-wood::after { right: calc(var(--nb-knob) * -0.75); }
+
+  .nbk__label {
+    display: none;
+  }
+
+  .nbk__paper {
+    height: 0;
+    margin: calc((var(--nb-rod-hit) - var(--nb-rod)) / -2 - 4px) var(--nb-knob);
+    background-image:
+      repeating-linear-gradient(180deg, var(--nb-lapis) 0 10px, var(--nb-gold) 10px 14px),
+      repeating-linear-gradient(180deg, var(--nb-lapis) 0 10px, var(--nb-gold) 10px 14px);
+    background-repeat: no-repeat;
+    background-position: left, right;
+    background-size: var(--nb-border-band) 100%, var(--nb-border-band) 100%;
+  }
+
+  .nbk__inner {
+    height: var(--nb-height-sm);
+    padding-inline: calc(var(--space-4) + var(--nb-border-band));
+  }
+
+  .nbk.is-open .nbk__paper {
+    height: var(--nb-height-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nbk__paper,
+  .nbk,
+  .nbk-scrim {
+    transition: none;
+  }
+}
+
+/* ---------- შედეგის ეკრანი: ბმული რვეულზე ---------- */
+.result-notes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  text-align: left;
+  color: var(--nb-ink);
+  background: linear-gradient(90deg, var(--nb-paper), var(--nb-paper-hi));
+  border: var(--border-width) solid var(--nb-gold-deep);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--shadow-depth) 0 var(--nb-gold-shade);
+  cursor: pointer;
+}
+
+.result-notes[hidden] {
+  display: none;
+}
+
+.result-notes__icon {
+  font-size: var(--fs-xl);
+}
+
+.result-notes__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-notes__title {
+  font-weight: var(--fw-bold);
+  color: var(--nb-lapis-ink);
+}
+
+.result-notes__text {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--nb-gold-brown);
+}
+
+/* ==========================================================
+   „ჩემი რვეული“ (notebook.html)
+   ========================================================== */
+.nbp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: 720px;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.nbp {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 0 var(--space-4) var(--space-7);
+}
+
+.nbp-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-3) var(--space-5);
+}
+
+.nbp-hero__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  font-size: var(--fs-xl);
+  background-color: var(--nb-paper);
+  border: 3px solid var(--nb-gold-deep);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--shadow-depth) 0 var(--nb-gold-shade);
+}
+
+.nbp-hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+}
+
+.nbp-hero__sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+}
+
+.nbp__search {
+  width: 100%;
+}
+
+.nbp__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.nbp__chips[hidden] {
+  display: none;
+}
+
+.nbp-chip {
+  padding: var(--space-1) var(--space-4);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.nbp-chip.is-on {
+  color: var(--nb-white);
+  background-color: var(--nb-lapis);
+  border-color: var(--nb-lapis);
+}
+
+.nbp-group {
+  margin-top: var(--space-5);
+}
+
+.nbp-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.nbp-group__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+}
+
+.nbp-group__course {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+}
+
+.nbp-group__go {
+  display: inline-block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+}
+
+.nbp-note {
+  margin-bottom: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  color: var(--nb-ink);
+  background-color: var(--nb-bg);
+  border-left: 6px solid var(--nb-edge);
+  border-radius: var(--radius-md);
+}
+
+.nbp-note__card {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--nb-edge);
+}
+
+.nbp-note__text {
+  margin: var(--space-1) 0 var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nbp-note__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.nbp-note__date {
+  margin-right: auto;
+  font-size: var(--fs-xs);
+  color: var(--nb-ink-soft);
+}
+
+.nbp-note__btn {
+  padding: 0;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  color: var(--nb-lapis-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nbp-note__edit {
+  margin: var(--space-2) 0;
+}
+
+.nbp__empty,
+.nbp__note {
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.nbp__note {
+  font-size: var(--fs-xs);
+}

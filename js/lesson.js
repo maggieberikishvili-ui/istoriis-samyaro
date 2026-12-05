@@ -289,6 +289,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     victorySeal: document.getElementById("victorySeal"),
     victoryGem: document.getElementById("victoryGem"),
     victoryBeads: document.getElementById("victoryBeads"),
+    victoryNotes: document.getElementById("victoryNotes"),
     gameOver: document.getElementById("gameOverScreen"),
   };
 
@@ -1046,6 +1047,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       ? "„" + lesson.title + "“ — გავლილია!"
       : "განმეორებითი გავლა — სიმბოლური +" + REPEAT_XP + " XP.";
     renderVictoryGem(gem);
+    showNotesLink();
     el.victory.hidden = false;
     window.IMS_BEADS.showNew(el.victoryBeads);
     el.victory.querySelector(".result__btn").focus();
@@ -1080,6 +1082,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   /** ავტორის რეჟიმი: გაკვეთილი ბოლომდე გაიარე, მაგრამ პროფილში არაფერი ჩაიწერა. */
+  /** შედეგის ეკრანზე — ბმული რვეულზე, თუ ამ გაკვეთილზე ჩანაწერი აქვს (js/notebook.js). */
+  let notebookReady = false;
+  function showNotesLink() {
+    if (notebookReady) window.IMS_NOTEBOOK.resultLink(el.victoryNotes);
+  }
+
   function finishPreview() {
     const accuracy = questionTotal ? Math.round((state.correct / questionTotal) * 100) : 100;
     hideLesson();
@@ -1089,6 +1097,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryXp.textContent = "0";
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
+    showNotesLink();
     el.victory.hidden = false;
     el.victory.querySelector(".result__btn").focus();
   }
@@ -1343,6 +1352,22 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   store.renderAuthorBadge();
   preloadImages();
   renderProgress();
+
+  // რვეული (js/notebook.js) — მხოლოდ ერთი გაკვეთილის რეჟიმებში (არა გამოცდაზე / შერეულ ვარჯიშზე)
+  const notebook = lesson && !isTest && window.IMS_NOTEBOOK
+    ? window.IMS_NOTEBOOK.mount({
+      lesson: { id: lesson.id, course: lessonCourse.id, title: lesson.title },
+      cardLabel: () => {
+        const pos = state.view === null ? state.index : state.view;
+        const step = steps[pos];
+        return step && step.type === "theory" ? step.title || "თეორია" : "კითხვა · ბარათი " + (pos + 1);
+      },
+      stage: el.stage,
+      footer: el.footer,
+      anchor: el.heartsBox,
+    })
+    : null;
+  notebookReady = Boolean(notebook);
 
   if (isOutOfHearts()) {
     showGameOver();

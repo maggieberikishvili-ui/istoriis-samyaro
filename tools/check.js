@@ -226,7 +226,7 @@
   });
 
   const PAGES = ["index", "dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-    "detective", "treasury", "progress"].map((n) => n + ".html");
+    "detective", "treasury", "progress", "notebook"].map((n) => n + ".html");
   // CSP: ყველა გვერდზე ერთი და იგივე წესი (იხ. CLAUDE.md → უსაფრთხოება)
   const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; " +
     "font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; " +

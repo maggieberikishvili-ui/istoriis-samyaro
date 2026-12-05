@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-  "detective", "treasury", "progress"];
+  "detective", "treasury", "progress", "notebook"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {
@@ -179,6 +179,44 @@ test("ქვეთავის შეჯამება (ლომი): ბი�
   await expect(page.locator(".exercise__label").first()).toContainText("შეჯამება · 1 / 8");
   expect(await answerAll(page)).toBe(true);
   await expect(page.locator("#victoryGate")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("რვეული: ჩანაწერი ბარათზე, ორივე ჯოხი, 📜 ტელეფონზე, ჩანს დაფაზე და „ჩემ რვეულში“", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await register(page);
+  const first = await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    await data.loadAll();
+    const c = data.courses.find((x) => x.lessons.length);
+    return { course: c.id, lesson: c.lessons[0].id };
+  });
+  await page.goto("lesson.html?author=1&course=" + first.course + "&lesson=" + first.lesson);
+  await page.waitForSelector("#primaryBtn");
+  // ფართო ეკრანი: გრაგნილი მარცხნივ — ორივე ჯოხი ხსნის/ხურავს
+  await page.click(".nbk__rod--end");
+  await expect(page.locator(".nbk")).toHaveClass(/is-open/);
+  await page.click(".nbk__rod--start");
+  await expect(page.locator(".nbk")).not.toHaveClass(/is-open/);
+  await page.click(".nbk__rod--start");
+  await page.fill(".nbk__input", "ტესტის ჩანაწერი");
+  await page.click(".nbk__add");
+  await expect(page.locator(".nbk__item")).toHaveCount(1);
+  const saved = await page.evaluate((id) => window.IMS_STORE.loadProfile().notes[id].items.length, first.lesson);
+  expect(saved).toBe(1);
+  // ტელეფონი: 📜 ღილაკი სიცოცხლეების გვერდით
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.reload();
+  await page.waitForSelector("#primaryBtn");
+  await expect(page.locator(".nbk-icon__badge")).toHaveText("1");
+  await page.click(".nbk-icon");
+  await expect(page.locator(".nbk")).toHaveClass(/is-open/);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("dashboard.html");
+  await expect(page.locator("#notebookText")).toHaveText("ტესტის ჩანაწერი");
+  await page.goto("notebook.html");
+  await expect(page.locator(".nbp-note__text")).toHaveText("ტესტის ჩანაწერი");
   expect(errors).toEqual([]);
 });
 

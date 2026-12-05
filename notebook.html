@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ჩემი რვეული: გაკვეთილებზე გაკეთებული ჩანაწერები ერთ ადგილას.">
+  <title>ჩემი რვეული — Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) — საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/notebook.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/notebook.js" defer></script>
+  <script src="js/notebook-page.js" defer></script>
+</head>
+<body>
+  <header class="nbp-top">
+    <a class="btn btn--outline" href="dashboard.html">← დაფაზე</a>
+    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+      <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+      <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+    </button>
+  </header>
+
+  <main class="nbp">
+    <section class="nbp-hero">
+      <span class="nbp-hero__icon" aria-hidden="true">📜</span>
+      <div>
+        <h1 class="nbp-hero__title">ჩემი რვეული</h1>
+        <p class="nbp-hero__sub" id="notesSummary"></p>
+      </div>
+    </section>
+
+    <input class="input nbp__search" id="notesSearch" type="search" placeholder="ძებნა რვეულში…" aria-label="ძებნა რვეულში">
+    <div class="nbp__chips" id="notesChips" role="group" aria-label="კლასი"></div>
+    <div id="notesList"></div>
+
+    <p class="nbp__note">რვეული ინახება ამ მოწყობილობაზე. ჩანაწერის დამატება — გაკვეთილზე, 📜 ღილაკით.</p>
+  </main>
+</body>
+</html>

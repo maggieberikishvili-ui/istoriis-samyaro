@@ -208,7 +208,36 @@
       fixedCount: toCount(raw.fixedCount, 0),
       chapterTests: normalizeChapterTests(raw.chapterTests),
       sectionTests: normalizeChapterTests(raw.sectionTests), // ქვეთავის შეჯამება — იგივე ფორმატი
+      notes: normalizeNotes(raw.notes),
     };
+  }
+
+  /* რვეული (js/notebook.js): profile.notes = { "<გაკვეთილის id>": { course, title, items: [{ card, text, at }] } }
+     ტექსტი — მხოლოდ textContent-ით გამოჩნდება; სიგრძე და რაოდენობა შეზღუდულია. */
+  const NOTE_MAX_TEXT = 300;
+  const NOTE_MAX_ITEMS = 50;
+  function normalizeNotes(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((id) => {
+      const n = raw[id];
+      if (!n || typeof n !== "object" || !Array.isArray(n.items)) return;
+      const items = n.items
+        .filter((it) => it && typeof it.text === "string" && it.text.trim())
+        .slice(-NOTE_MAX_ITEMS)
+        .map((it) => ({
+          card: typeof it.card === "string" ? it.card.slice(0, 200) : "",
+          text: it.text.slice(0, NOTE_MAX_TEXT),
+          at: typeof it.at === "number" && it.at > 0 ? it.at : 0,
+        }));
+      if (!items.length) return;
+      out[id] = {
+        course: typeof n.course === "string" ? n.course.slice(0, 40) : "",
+        title: typeof n.title === "string" ? n.title.slice(0, 200) : "",
+        items: items,
+      };
+    });
+    return out;
   }
 
   /* თავის გამოცდა („კარიბჭე“, js/chapter-test.js): profile.chapterTests =

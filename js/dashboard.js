@@ -46,6 +46,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     treasureMeta: document.getElementById("treasureMeta"),
     gamesTab: document.getElementById("gamesTab"),
     mistakesLink: document.getElementById("mistakesLink"),
+    notebookCard: document.getElementById("notebookCard"),
+    notebookText: document.getElementById("notebookText"),
+    notebookMeta: document.getElementById("notebookMeta"),
+    notebookCount: document.getElementById("notebookCount"),
     mistakesText: document.getElementById("mistakesText"),
     mistakesNav: document.getElementById("mistakesNav"),
     mistakesCount: document.getElementById("mistakesCount"),
@@ -216,6 +220,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       renderCourses();
       renderPath();
       renderMistakes();
+      renderNotebook();
       renderContinue();
       renderTreasure();
     }, data.showLoadError);
@@ -267,6 +272,21 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.mistakesNav.href = el.mistakesLink.href;
     el.mistakesCount.textContent = String(count);
     el.meDot.hidden = count === 0;
+  }
+
+  /* ---------- რვეული: ბოლო ჩანაწერი + რაოდენობა მენიუში (js/notebook.js) ---------- */
+
+  function renderNotebook() {
+    const nb = window.IMS_NOTEBOOK;
+    const count = nb ? nb.total(state.profile) : 0;
+    el.notebookCount.hidden = count === 0;
+    el.notebookCount.textContent = String(count);
+    const last = count ? nb.latest(state.profile) : null;
+    el.notebookCard.hidden = !last;
+    if (!last) return;
+    el.notebookText.textContent = last.item.text;
+    el.notebookMeta.textContent = last.title + " · " + count + " ჩანაწერი";
+    el.notebookCard.setAttribute("aria-label", "ჩემი რვეული — ბოლო ჩანაწერი: " + last.item.text);
   }
 
   /* ---------- „გააგრძელე“ — არჩეული კურსის შემდეგი გაკვეთილი ---------- */
@@ -1204,6 +1224,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     renderCourses();
     renderPath();
     renderMistakes();
+    renderNotebook();
     renderContinue();
     renderTreasure();
   });
