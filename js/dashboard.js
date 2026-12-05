@@ -515,11 +515,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     const name = "თავი " + toRoman(chapter.number) + " — შემაჯამებელი გამოცდა";
     const doneCount = chapter.lessons.filter((l) => state.profile.completedLessons.includes(l.id)).length;
-    const seal = pct !== null ? exam.seal(pct) : null;
-    let note = exam.SIZE + " კითხვა · სიცოცხლე არ აკლდება";
-    if (gate === "locked") note = "გაიხსნება " + chapter.lessons.length + "/" + chapter.lessons.length + "-ზე · ახლა " + doneCount;
-    else if (seal) note = seal.label + " · " + pct + "%";
-    else if (pct !== null) note = "ბოლო ცდა: " + pct + "% · სცადე თავიდან";
+    // ქვეწარწერა — შემდეგი მიზანი (js/chapter-test.js → goal)
+    const note = gate === "locked"
+      ? "გაიხსნება " + chapter.lessons.length + "/" + chapter.lessons.length + "-ზე · ახლა " + doneCount
+      : exam.goal(pct);
     btn.setAttribute("aria-label", name + " — " + note);
     if (gate === "locked" && !author) btn.setAttribute("aria-disabled", "true");
 

@@ -24,14 +24,32 @@
   const TYPES = ["choice", "truefalse", "fill", "match"];
 
   const SEALS = [
-    { id: "gold", min: 90, label: "ოქროს ბეჭედი" },
-    { id: "silver", min: 70, label: "ვერცხლის ბეჭედი" },
-    { id: "bronze", min: PASS, label: "ბრინჯაოს ბეჭედი" },
+    { id: "gold", min: 90, label: "ოქროს ბეჭედი", until: "ოქრომდე" },
+    { id: "silver", min: 70, label: "ვერცხლის ბეჭედი", until: "ვერცხლამდე" },
+    { id: "bronze", min: PASS, label: "ბრინჯაოს ბეჭედი", until: "ბრინჯაომდე" },
   ];
 
   /** ბეჭედი პროცენტით ({ id, label }) ან null (ვერ ჩააბარა). */
   function seal(pct) {
     return SEALS.find((s) => pct >= s.min) || null;
+  }
+
+  /** შემდეგი ბეჭედი (უფრო მაღალი) ან null — ოქროზე. */
+  function nextSeal(pct) {
+    return SEALS.slice().reverse().find((s) => pct < s.min) || null;
+  }
+
+  /**
+   * წარწერა კარიბჭის ქვეშ — ყოველთვის შემდეგი მიზანი:
+   * ჯერ არ უცდია → კითხვები, დრო, XP; ვერ ჩააბარა → რამდენია საჭირო;
+   * ბრინჯაო/ვერცხლი → რამდენია შემდეგ ბეჭედამდე; ოქრო → ✦
+   */
+  function goal(pct) {
+    if (pct === null) return SIZE + " კითხვა · ~10 წთ · +" + XP_FIRST + " XP";
+    const got = seal(pct);
+    if (!got) return "ბოლო ცდა: " + pct + "% · ჩასაბარებლად საჭიროა " + PASS + "%";
+    const next = nextSeal(pct);
+    return got.label + " · " + pct + "%" + (next ? " · " + next.until + " " + next.min + "%" : " ✦");
   }
 
   function questionsOf(lesson) {
@@ -87,6 +105,6 @@
 
   window.IMS_CHAPTER_TEST = {
     SIZE, PASS, XP_FIRST, XP_UPGRADE, XP_REPEAT,
-    seal, hasTest, best, status, buildSteps, gateSrc, url,
+    seal, nextSeal, goal, hasTest, best, status, buildSteps, gateSrc, url,
   };
 })();
