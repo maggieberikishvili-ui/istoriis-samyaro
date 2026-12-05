@@ -694,17 +694,6 @@
 /* ----------------------------------------------------------
    გავლილი ბარათის ნახვა („← წინა“)
    ---------------------------------------------------------- */
-.lesson-review-banner {
-  display: inline-block;
-  margin-bottom: var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-heavy);
-  color: var(--color-text-muted);
-  background-color: var(--color-bg-soft);
-  border-radius: var(--radius-pill);
-}
-
 /* განმარტება გაცემულ კითხვაზე — მწვანე ჩარჩო (💡 ბარათისგან განსხვავებით) */
 .lesson-review__note {
   background-color: var(--color-primary-light);

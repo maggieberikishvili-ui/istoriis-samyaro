@@ -855,8 +855,6 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     clearStage();
     window.scrollTo(0, 0);
     const step = steps[index];
-    el.stage.append(createEl("p", "lesson-review-banner",
-      "გავლილი ბარათი · " + (index + 1) + " / " + steps.length + " — მხოლოდ სანახავად"));
     if (step.type === "theory") el.stage.append(buildTheory(step));
     else renderAnswered(step, state.answers[index]);
 

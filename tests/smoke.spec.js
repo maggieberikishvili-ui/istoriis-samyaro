@@ -93,10 +93,9 @@ test("„← წინა“: გავლილი ბარათი მხო
   await page.click("#primaryBtn");
   const liveText = await page.locator("#stage").innerText();
   await page.click("#backBtn");
-  await expect(page.locator(".lesson-review-banner")).toBeVisible();
   await expect(page.locator("#footer")).toHaveAttribute("data-state", "review");
   await page.click("#primaryBtn"); // „გაგრძელება“ → იქ, სადაც გავჩერდით
-  await expect(page.locator(".lesson-review-banner")).toHaveCount(0);
+  await expect(page.locator("#footer")).not.toHaveAttribute("data-state", "review");
   expect(await page.locator("#stage").innerText()).toBe(liveText);
   // სიცოცხლე და XP არ შეცვლილა
   const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
