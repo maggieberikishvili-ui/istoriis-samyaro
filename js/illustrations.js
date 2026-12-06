@@ -2261,6 +2261,23 @@
           el("path", { d: "M34 72 V82 M86 72 V82", class: "s-thin o" }),
         ],
       },
+      {
+        id: "gori-fortress",
+        after: "g10-l20",
+        title: "გორის ციხე",
+        fact: "1599 წელს სიმონ I-მა ოსმალებს გორის ციხე დიდმარხვის დროს, ღამის მოულოდნელი იერიშით წაართვა.",
+        shapes: [
+          el("path", { d: "M4 100 Q30 70 60 62 Q90 70 116 100 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M30 74 V52 H90 V74", class: "f-sand s-ink" }),
+          el("path", { d: "M30 52 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6", class: "f-sand s-ink" }),
+          el("rect", { x: 50, y: 22, width: 20, height: 30, class: "f-ochre s-ink" }),
+          el("path", { d: "M50 22 v-6 h5 v6 h5 v-6 h5 v6 h5 v-6", class: "f-ochre s-ink" }),
+          el("path", { d: "M57 52 V42 Q60 37 63 42 V52", class: "f-ink" }),
+          el("path", { d: "M60 30 V34", class: "s-ink o w4" }),
+          el("circle", { cx: 98, cy: 18, r: 6, class: "f-paper s-thin" }),
+          el("circle", { cx: 101, cy: 16, r: 5, class: "f-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
