@@ -1,7 +1,14 @@
 /* ==========================================================
    ისტორიის სამყარო — მეფეების ხე (kings.html, js/kings.js)
-   ფერები — css/variables.css (--kt-*; ფრესკა ორივე რეჟიმში ერთია)
+   იერი — „მატიანე მინანქრის ფერებით“: ვაზის ღერო, ასომთავრული საწყისი ასო, მედალიონები.
+   ფერები — css/variables.css: გვერდი (--kt-page, --kt-title …) ნათელში ეტრატია, ბნელში ლაჟვარდი;
+   ფრესკის ავატარი (--kt-face, --kt-robe-* …) ორივე რეჟიმში ერთია.
    ========================================================== */
+
+body.kt-page {
+  color: var(--kt-ink);
+  background: var(--kt-page) radial-gradient(ellipse at 50% -10%, var(--kt-page-hi) 0%, var(--kt-page) 55%, var(--kt-page-lo) 100%) fixed;
+}
 
 .kt-top {
   display: flex;
@@ -13,86 +20,92 @@
   padding: var(--space-3) var(--space-4);
 }
 
+.kt-back {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-bold);
+  color: var(--kt-years);
+  text-decoration: none;
+}
+
+.kt-back:hover,
+.kt-back:focus-visible {
+  text-decoration: underline;
+}
+
 .kt {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--kt-info-w);
-  gap: var(--space-5);
+  gap: var(--space-6);
   max-width: 1080px;
   margin-inline: auto;
   padding: 0 var(--space-4) var(--space-7);
 }
 
 .kt-hero {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-block: var(--space-3) var(--space-4);
-}
-
-.kt-hero__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 64px;
-  height: 64px;
-  font-size: var(--fs-xl);
-  background-color: var(--kt-gold);
-  border: 3px solid var(--kt-frame-edge);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 var(--shadow-depth) 0 var(--kt-gold-edge);
+  margin-block: var(--space-2) var(--space-4);
 }
 
 .kt-hero__title {
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-xl);
+  color: var(--kt-title);
 }
 
 .kt-hero__sub {
   margin: var(--space-1) 0 0;
   font-size: var(--fs-sm);
-  color: var(--color-text-muted);
+  font-style: italic;
+  color: var(--kt-sub);
+}
+
+/* ასომთავრული საწყისი ასო (სინგური) */
+.kt-cap {
+  margin-right: 1px;
+  font-family: var(--font-serif);
+  font-size: var(--kt-cap-size);
+  line-height: 0.8;
+  color: var(--kt-cap);
 }
 
 /* ჩანართები: ერთიანი სამეფო / სამი სამეფო */
 .kt__tabs {
   display: flex;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   overflow-x: auto;
 }
 
 .kt__tab {
   flex: none;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-1) var(--space-4);
   font: inherit;
+  font-family: var(--font-serif);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
+  color: var(--kt-title);
+  background: none;
+  border: var(--border-width) solid var(--kt-ring);
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
 .kt__tab.is-on {
-  color: var(--nb-white);
-  background-color: var(--kt-frame);
-  border-color: var(--kt-frame);
+  color: var(--kt-tab-on-ink);
+  background-color: var(--kt-ring);
 }
 
 .kt__tab:disabled {
-  color: var(--color-text-muted);
+  color: var(--kt-sub);
+  border-style: dashed;
   cursor: default;
 }
 
-/* ხე: თაობები რიგებად, ხაზები — SVG ზედ */
+/* ხე: თაობები რიგებად, ღეროები — SVG ზედ */
 .kt__tree {
   position: relative;
-  padding: var(--space-5) var(--space-2);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-2) var(--space-5);
+  overflow-x: clip;
 }
 
 .kt__lines {
@@ -102,43 +115,79 @@
   pointer-events: none;
 }
 
-.kt-line {
+.kt-line__stem {
   fill: none;
-  stroke: var(--kt-line);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  opacity: 0.55;
-  transition: opacity var(--transition), stroke-width var(--transition);
+  stroke: var(--kt-ring);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: stroke var(--transition), stroke-width var(--transition);
 }
 
-.kt-line.is-hot {
-  stroke: var(--kt-line-hot);
-  stroke-width: 5;
-  opacity: 1;
+.kt-line.is-hot .kt-line__stem {
+  stroke: var(--kt-hot);
+  stroke-width: 3.2;
+}
+
+.kt-leaf {
+  fill: var(--kt-leaf);
+  stroke: var(--kt-ring);
+  stroke-width: 0.8;
+}
+
+.kt-century {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 calc(-1 * var(--space-1));
+}
+
+.kt-century::before,
+.kt-century::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-top: 1px solid var(--kt-ring);
+  box-shadow: 0 3px 0 -2px var(--kt-ring);
+}
+
+.kt-century__label {
+  padding: 2px var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  color: var(--kt-title);
+  background-color: var(--kt-page);
+  border-radius: var(--radius-sm);
 }
 
 .kt-row {
   position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
-  gap: clamp(24px, 10vw, 96px);
-}
-
-.kt-row + .kt-row {
+  gap: clamp(20px, 8vw, 80px);
   margin-top: var(--space-5);
 }
 
+.kt-row.is-left {
+  transform: translateX(calc(-1 * var(--kt-zig)));
+}
+
+.kt-row.is-right {
+  transform: translateX(var(--kt-zig));
+}
+
 .kt-node {
-  position: relative;
-  z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: var(--kt-node);
+  gap: var(--space-3);
   padding: 0;
   font: inherit;
   color: inherit;
+  text-align: left;
   background: none;
   border: 0;
   cursor: pointer;
@@ -147,24 +196,59 @@
 
 .kt-node__ava {
   display: block;
+  flex: none;
   width: var(--kt-ava);
+  height: var(--kt-ava);
+  overflow: hidden;
+  background-color: var(--kt-medal);
+  border: 2px solid var(--kt-ring);
+  border-radius: 50%;
+  outline: 1px solid var(--kt-ring);
+  outline-offset: 3px;
   transition: transform var(--transition);
 }
 
+.kt-node__ava .kt-ava,
+.kt-info__ava .kt-ava {
+  width: 100%;
+  height: 100%;
+}
+
+.kt-node__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .kt-node__name {
-  font-size: var(--fs-sm);
+  font-family: var(--font-serif);
   font-weight: var(--fw-bold);
   line-height: 1.2;
-  text-align: center;
+  color: var(--kt-title);
 }
 
 .kt-node__years {
-  padding: 1px var(--space-2);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--kt-years-ink);
-  background-color: var(--kt-years-bg);
-  border-radius: var(--radius-pill);
+  font-style: italic;
+  font-weight: var(--fw-semibold);
+  color: var(--kt-years);
+}
+
+.kt-node__bar {
+  display: block;
+  width: var(--kt-bar);
+  height: 3px;
+}
+
+.kt-node__bar-track {
+  stroke: var(--kt-dots);
+  stroke-width: 4;
+  stroke-dasharray: 3 3;
+}
+
+.kt-node__bar-fill {
+  fill: var(--kt-cap);
 }
 
 .kt-node:hover .kt-node__ava,
@@ -182,21 +266,21 @@
 }
 
 .kt-node.is-pick .kt-node__ava {
-  transform: scale(1.12);
+  transform: scale(1.1);
   filter: var(--kt-pick-glow);
 }
 
 .kt__note {
   margin-top: var(--space-3);
   font-size: var(--fs-xs);
-  color: var(--color-text-muted);
+  font-style: italic;
+  color: var(--kt-sub);
   text-align: center;
 }
 
-/* ავატარი — ფრესკა */
-.kt-ava { display: block; width: 100%; height: auto; }
-.kt-ava__frame { fill: var(--kt-frame); stroke: var(--kt-frame-edge); stroke-width: 5; }
-.kt-ava__bg { fill: var(--kt-bg); }
+/* ავატარი — ფრესკა (მედალიონში ჩაჭრილი) */
+.kt-ava { display: block; width: 100%; height: auto; filter: saturate(1.2) contrast(1.05); }
+.kt-ava__bg { fill: var(--kt-medal); }
 .kt-ava__veil { fill: var(--kt-veil); stroke: var(--kt-veil-edge); stroke-width: 1.2; }
 .kt-ava__hair { fill: var(--kt-hair); }
 .kt-ava__hair.is-grey { fill: var(--kt-grey); }
@@ -231,16 +315,17 @@
 .kt-ava--rust .kt-ava__robe { fill: var(--kt-robe-rust); }
 .kt-ava--pine .kt-ava__robe { fill: var(--kt-robe-pine); }
 
-/* ინფორმაციის პანელი */
+/* ინფორმაციის პანელი — დახაზული ფურცელი ოქროს ორმაგი ჩარჩოთი */
 .kt-info {
   position: sticky;
   top: var(--space-4);
   align-self: start;
+  margin-top: var(--space-4);
   padding: var(--space-5);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 var(--shadow-depth) 0 var(--color-border);
+  color: var(--kt-ink);
+  background: var(--kt-sheet) repeating-linear-gradient(transparent 0 27px, var(--kt-rule) 27px 28px);
+  border: 1px solid var(--kt-ring);
+  box-shadow: 0 0 0 3px var(--kt-page), 0 0 0 4px var(--kt-ring);
 }
 
 .kt-info__close {
@@ -249,7 +334,7 @@
   top: var(--space-2);
   right: var(--space-3);
   font-size: var(--fs-xl);
-  color: var(--color-text-muted);
+  color: var(--kt-sub);
   background: none;
   border: 0;
   cursor: pointer;
@@ -257,7 +342,8 @@
 
 .kt-info__hint {
   margin: 0;
-  color: var(--color-text-muted);
+  font-style: italic;
+  color: var(--kt-sub);
 }
 
 .kt-info__body[hidden],
@@ -269,38 +355,49 @@
 .kt-info__top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+}
+
+.kt-info__top > div {
+  order: -1;
 }
 
 .kt-info__ava {
   flex: none;
-  width: 76px;
+  width: var(--kt-ava-info);
+  height: calc(var(--kt-ava-info) * 1.25);
+  overflow: hidden;
+  background-color: var(--kt-medal);
+  border: 2px solid var(--kt-ring);
+  border-radius: 50% 50% var(--radius-sm) var(--radius-sm);
 }
 
 .kt-info__name {
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-lg);
+  color: var(--kt-title);
 }
 
 .kt-info__years {
-  margin: 2px 0 0;
+  margin: var(--space-1) 0 0;
+  font-style: italic;
   font-weight: var(--fw-bold);
-  color: var(--kt-frame-edge);
+  color: var(--kt-years);
 }
 
 .kt-info__fact {
   margin: var(--space-3) 0;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .kt-info__lock {
   margin: 0 0 var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding-left: var(--space-3);
   font-size: var(--fs-sm);
-  color: var(--kt-years-ink);
-  background-color: var(--kt-years-bg);
-  border-radius: var(--radius-md);
+  font-style: italic;
+  border-left: 3px solid var(--kt-cap);
 }
 
 .kt-info__kin {
@@ -313,34 +410,40 @@
 
 .kt-info__kin dt {
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--color-text-muted);
+  color: var(--kt-sub);
 }
 
 .kt-info__kin dd {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-3);
   margin: 0;
 }
 
 .kt-chip {
-  padding: 2px var(--space-3);
+  padding: 0;
   font: inherit;
-  font-size: var(--fs-sm);
+  font-family: var(--font-serif);
   font-weight: var(--fw-bold);
-  color: var(--nb-lapis-ink);
-  background-color: var(--nb-c0-bg);
-  border: var(--border-width) solid var(--nb-lapis-soft);
-  border-radius: var(--radius-pill);
+  color: var(--kt-ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--kt-cap);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .kt-info__go {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: var(--fw-bold);
+  color: var(--kt-years);
+  text-decoration: none;
+}
+
+.kt-info__go:hover,
+.kt-info__go:focus-visible {
+  text-decoration: underline;
 }
 
 .kt-scrim {
@@ -353,12 +456,12 @@
     grid-template-columns: 1fr;
   }
 
-  .kt-node {
-    width: var(--kt-node-sm);
+  .kt-row.is-left {
+    transform: translateX(calc(-1 * var(--kt-zig-sm)));
   }
 
-  .kt-node__ava {
-    width: var(--kt-ava-sm);
+  .kt-row.is-right {
+    transform: translateX(var(--kt-zig-sm));
   }
 
   .kt-info {
@@ -366,8 +469,8 @@
     inset: auto 0 0 0;
     z-index: 41;
     max-height: 75vh;
+    margin: 0;
     overflow: auto;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     box-shadow: 0 -6px 24px var(--sheet-shadow);
     transform: translateY(105%);
     transition: transform var(--transition);
@@ -379,6 +482,10 @@
 
   .kt-info__close {
     display: block;
+  }
+
+  .kt-info__top {
+    padding-right: var(--space-5);
   }
 
   .kt-info__hint {
@@ -397,10 +504,24 @@
   }
 }
 
+/* ვიწრო: სახელი მედალიონის ქვემოთ */
+@media (max-width: 600px) {
+  .kt-node {
+    flex-direction: column;
+    gap: var(--space-1);
+    width: var(--kt-node-sm);
+    text-align: center;
+  }
+
+  .kt-node__text {
+    align-items: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kt-info,
   .kt-node__ava,
-  .kt-line {
+  .kt-line__stem {
     transition: none;
   }
 }

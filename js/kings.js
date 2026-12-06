@@ -2,7 +2,10 @@
    ისტორიის სამყარო — მეფეების გენეალოგიური ხე (kings.html)
    ----------------------------------------------------------
    - მონაცემები: js/kings-data.js (IMS_KINGS.TREES)
-   - ხე ზემოდან ქვემოთ: თაობა = რიგი, ხაზები მშობლიდან შვილისკენ (SVG)
+   - ხე ზემოდან ქვემოთ: თაობა = რიგი, ვაზის ღერო მშობლიდან შვილისკენ (SVG, შუაში ფოთლები);
+     რიგში მარტო მეფე ზიგზაგად (მარცხნივ/მარჯვნივ), საუკუნის შეცვლისას — საუკუნის ზოლი
+   - იერი — „მატიანე მინანქრის ფერებით“: სახელის საწყისი ასო ასომთავრულით, მედალიონი,
+     მეფობის ხანგრძლივობის ზოლი (SVG); ფერები --kt-* (ნათელი — ეტრატი, ბნელი — ლაჟვარდი)
    - მეფეზე დაჭერა → ინფორმაცია (ფართოზე მარჯვნივ, ვიწროზე ქვემოდან ამოდის):
      ფაქტი, მამა/დედა, მემკვიდრეები, ძმა/და, ბმული გაკვეთილზე
    - გაკვეთილის ბმული: გახსნილი გაკვეთილი → lesson.html, დახურული → ბილიკი
@@ -16,7 +19,7 @@
 
   if (!window.IMS_STORE.requireAuth()) return;
 
-  const { createEl } = window.IMS_UTILS;
+  const { createEl, toRoman } = window.IMS_UTILS;
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
   const TREES = window.IMS_KINGS.TREES;
@@ -41,13 +44,12 @@
   function avatar(k) {
     const L = k.look || {};
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 100 120");
+    svg.setAttribute("viewBox", "12 14 76 98");
     svg.setAttribute("class", "kt-ava kt-ava--" + (L.robe || "red"));
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
 
-    svgEl("path", { class: "kt-ava__frame", d: "M6 116 L6 46 A44 44 0 0 1 94 46 L94 116 Z" }, svg);
-    svgEl("path", { class: "kt-ava__bg", d: "M12 112 L12 47 A38 38 0 0 1 88 47 L88 112 Z" }, svg);
+    svgEl("rect", { class: "kt-ava__bg", x: 0, y: 0, width: 100, height: 120 }, svg);
     const grey = L.beard === "grey";
     // თმა სახის უკან ან დედოფლის თავსაბურავი
     if (k.queen) svgEl("path", { class: "kt-ava__veil", d: "M31 78 Q28 34 50 32 Q72 34 69 78 Z" }, svg);
@@ -116,6 +118,41 @@
   const childrenOf = (id) => tree.rulers.filter((k) => k.parent === id);
   const fullName = (k) => k.name + (k.epithet && k.epithet !== "მეფე" ? " " + k.epithet : "");
 
+  /** მხედრული → ასომთავრული (მხოლოდ საწყისი ასოსთვის; U+10D0–10F5 → U+10A0–10C5) */
+  function asom(ch) {
+    const c = ch.codePointAt(0);
+    return c >= 0x10d0 && c <= 0x10f5 ? String.fromCodePoint(c - 0x30) : ch;
+  }
+
+  /** სახელი ასომთავრული საწყისით: ეკრანის მკითხველი სრულ სახელს კითხულობს */
+  function capName(parent, text) {
+    parent.textContent = "";
+    parent.setAttribute("aria-label", text);
+    parent.append(createEl("span", "kt-cap", asom(text[0])), document.createTextNode(text.slice(1)));
+  }
+
+  function reign(k) {
+    const [from, to] = k.years.split("–").map(Number);
+    return { from, len: to ? to - from : 0 };
+  }
+
+  const century = (year) => Math.floor((year - 1) / 100) + 1;
+
+  /** მეფობის ხანგრძლივობა — წერტილოვანი ზოლი, შევსება სიგრძით (SVG — inline სტილის გარეშე) */
+  function reignBar(k) {
+    const len = reign(k).len;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "kt-node__bar");
+    svg.setAttribute("viewBox", "0 0 100 4");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svgEl("title", {}, svg).textContent = len < 1 ? "მეფობდა 1 წელზე ნაკლებ ხანს" : "მეფობდა " + len + " წელი";
+    svgEl("path", { class: "kt-node__bar-track", d: "M0 2 H100" }, svg);
+    svgEl("rect", { class: "kt-node__bar-fill", x: 0, y: 0, height: 4, width: Math.min(100, Math.max(2, len * 2.2)) }, svg);
+    return svg;
+  }
+
   function renderTabs() {
     const tabs = $("treeTabs");
     tabs.textContent = "";
@@ -141,11 +178,22 @@
   function renderTree() {
     byId = {};
     tree.rulers.forEach((k) => { byId[k.id] = k; });
-    treeBox.querySelectorAll(".kt-row").forEach((r) => r.remove());
+    treeBox.querySelectorAll(".kt-row, .kt-century").forEach((r) => r.remove());
     const rows = Math.max.apply(null, tree.rulers.map((k) => k.row)) + 1;
+    let lastCentury = 0;
     for (let r = 0; r < rows; r += 1) {
-      const row = createEl("div", "kt-row");
-      tree.rulers.filter((k) => k.row === r).forEach((k) => row.append(node(k)));
+      const list = tree.rulers.filter((k) => k.row === r);
+      if (!list.length) continue;
+      const c = century(Math.min.apply(null, list.map((k) => reign(k).from)));
+      if (c !== lastCentury) {
+        const mark = createEl("div", "kt-century");
+        mark.append(createEl("span", "kt-century__label", toRoman(c) + " საუკუნე"));
+        treeBox.append(mark);
+        lastCentury = c;
+      }
+      // მარტო მეფე რიგში — ზიგზაგი (ვაზის ღერო ირხევა)
+      const row = createEl("div", "kt-row" + (list.length === 1 ? (r % 2 ? " is-right" : " is-left") : ""));
+      list.forEach((k) => row.append(node(k)));
       treeBox.append(row);
     }
     requestAnimationFrame(drawLines);
@@ -158,14 +206,21 @@
     b.setAttribute("aria-label", fullName(k) + ", " + k.years);
     const ava = createEl("span", "kt-node__ava");
     ava.append(avatar(k));
-    b.append(ava, createEl("span", "kt-node__name", fullName(k)), createEl("span", "kt-node__years", k.years));
+    const text = createEl("span", "kt-node__text");
+    const name = createEl("span", "kt-node__name");
+    capName(name, fullName(k));
+    text.append(name, createEl("span", "kt-node__years", k.years), reignBar(k));
+    b.append(ava, text);
     b.addEventListener("click", () => select(k.id));
     return b;
   }
 
+  // ფართოზე სახელი მედალიონის გვერდითაა — ღერო მედალიონიდან; ვიწროზე სახელი ქვემოთაა — მთელი ბლოკის ქვემოდან
+  const sideName = window.matchMedia("(min-width: 601px)");
+
   function point(id, edge) {
     const btn = treeBox.querySelector('.kt-node[data-id="' + id + '"]');
-    const el = edge === "top" ? btn.querySelector(".kt-node__ava") : btn;
+    const el = edge === "top" || sideName.matches ? btn.querySelector(".kt-node__ava") : btn;
     const box = treeBox.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     return { x: r.left - box.left + r.width / 2, y: (edge === "top" ? r.top : r.bottom) - box.top };
@@ -180,7 +235,12 @@
       const b = point(k.id, "top");
       const mid = a.y + (b.y - a.y) / 2;
       const hot = selected === k.id || selected === k.parent;
-      svgEl("path", { class: "kt-line" + (hot ? " is-hot" : ""), d: `M${a.x} ${a.y} V${mid} H${b.x} V${b.y}` }, lines);
+      const g = svgEl("g", { class: "kt-line" + (hot ? " is-hot" : "") }, lines);
+      svgEl("path", { class: "kt-line__stem", d: `M${a.x} ${a.y} C${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}` }, g);
+      // ორი ფოთოლი ღეროს შუაში
+      const mx = (a.x + b.x) / 2;
+      svgEl("path", { class: "kt-leaf", d: `M${mx} ${mid} q7 -9 15 -4 q-6 9 -15 4 Z` }, g);
+      svgEl("path", { class: "kt-leaf", d: `M${mx} ${mid} q-7 -9 -15 -4 q6 9 15 4 Z` }, g);
     });
   }
 
@@ -199,7 +259,7 @@
     drawLines();
 
     $("infoAva").replaceChildren(avatar(k));
-    $("infoName").textContent = k.name + (k.epithet ? " " + k.epithet : "");
+    capName($("infoName"), k.name + (k.epithet ? " " + k.epithet : ""));
     $("infoYears").textContent = "მეფობდა " + k.years;
     $("infoFact").textContent = k.fact;
     const dl = $("infoKin");

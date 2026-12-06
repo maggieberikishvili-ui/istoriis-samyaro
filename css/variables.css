@@ -136,17 +136,21 @@
   --nb-c2-bg: #ffe3d6;     --nb-c2: #f07a45;
   --nb-c3-bg: #f0e3ff;     --nb-c3: #9a5ee0;
   --nb-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-  /* მეფეების ხე (js/kings.js) — ფრესკის ავატარი და ოქროს ხაზები (ფრესკაა: ორივე რეჟიმში ერთი) */
-  --kt-frame: #2f5aa8;     --kt-frame-edge: #c99a2e; --kt-bg: #e8c48a;      --kt-face: #d4a27a;    --kt-face-edge: #7f5236;
+  /* მეფეების ხე (js/kings.js) — ფრესკის ავატარი: ფიქსირებული, ორივე რეჟიმში ერთი */
+  --kt-face: #d4a27a;    --kt-face-edge: #7f5236;
   --kt-cheek: rgba(192, 120, 90, 0.35); --kt-line-ink: #5a3420; --kt-eye: #f1e4cc; --kt-pupil: #2a1a10; --kt-lip: #7a3424;
   --kt-hair: #3b2416;      --kt-grey: #9c958a;      --kt-veil: #f5efe0;    --kt-veil-edge: #b9a888;
   --kt-gold: #f2c94c;      --kt-gold-deep: #d9a521; --kt-gold-edge: #8a5a0b; --kt-ruby: #c0392b; --kt-pearl: #f5efe0;
   --kt-steel: #cfd6dc;     --kt-paper: #f5efe0;     --kt-paper-ink: #9b6a45;
+  --kt-medal: #2a7f8f;     --kt-leaf: #3f8a5e;      --kt-pick-glow: drop-shadow(0 0 8px rgba(242, 201, 76, 0.85));
   --kt-robe-purple: #7a2a8c; --kt-robe-red: #a3242f; --kt-robe-green: #2f6b4f; --kt-robe-brown: #8a5a2b;
   --kt-robe-blue: #2a4f8f;  --kt-robe-olive: #5d6b2a; --kt-robe-wine: #6b2340; --kt-robe-teal: #2a6f8f;
   --kt-robe-violet: #4b2f7a; --kt-robe-rust: #8f3b1f; --kt-robe-pine: #1f5f5a;
-  --kt-line: #c99a2e;      --kt-line-hot: #e0a800;  --kt-years-bg: #fbe9b0; --kt-years-ink: #6b4a00;
-  --kt-pick-glow: drop-shadow(0 0 10px rgba(242, 201, 76, 0.9));
+  /* მეფეების ხის გვერდი — „მატიანე მინანქრის ფერებით“: ნათელში სპილოსძვლის ეტრატი, ბნელში ლაჟვარდის ფირფიტა */
+  --kt-page: #f7f0dc;      --kt-page-hi: #fffaea;   --kt-page-lo: #eee2c2;   --kt-ink: #2a2f45;
+  --kt-title: #1d3a7a;     --kt-cap: #b8322a;       --kt-sub: #5f6788;       --kt-years: #8a6414;
+  --kt-ring: #b8892a;      --kt-hot: #1d3a7a;       --kt-dots: rgba(29, 58, 122, 0.3);
+  --kt-sheet: #fffaf0;     --kt-rule: rgba(29, 58, 122, 0.08); --kt-tab-on-ink: #fffaf0;
   --ur-tile-blue: #2c5da8; --ur-tile-blue-lo: #1c3f7a;
   --ur-dest: #0b8f3e;      /* „აქ წავა“ რგოლი */
   --ur-num: #1f4e96;       /* შენი გზის ნომრები და ისრები */
@@ -216,10 +220,13 @@
   --nb-top-sm: 64px;                      /* ტელეფონზე — ზედა ზოლის ქვემოთ */
   --nb-border-band: 8px;                  /* ლაჟვარდ-ოქროს ორნამენტის ზოლი */
   --nb-icon: 36px;                        /* 📜 ღილაკი სიცოცხლეების გვერდით */
-  --kt-ava: 72px;                         /* მეფეების ხე: ავატარის სიგანე */
-  --kt-ava-sm: 60px;                      /* ტელეფონზე */
-  --kt-node: 120px;                       /* მეფის ბლოკის სიგანე ხეზე */
-  --kt-node-sm: 104px;
+  --kt-ava: 64px;                         /* მეფეების ხე: მედალიონი */
+  --kt-ava-info: 76px;                    /* მედალიონი ინფორმაციის პანელში */
+  --kt-node-sm: 130px;                    /* მეფის ბლოკი ტელეფონზე (სახელი ქვემოთ) */
+  --kt-zig: 70px;                         /* ზიგზაგი: მარტო მეფე რიგში — მარცხნივ/მარჯვნივ */
+  --kt-zig-sm: 28px;
+  --kt-bar: 80px;                         /* მეფობის ხანგრძლივობის ზოლი */
+  --kt-cap-size: 1.45em;                      /* ასომთავრული საწყისი ასო */
   --kt-info-w: 320px;                     /* ინფორმაციის პანელი (ფართო ეკრანი) */
   --topbar-height: 56px;
   --tabbar-height: 62px;
@@ -352,6 +359,10 @@
 
     --page-lamp: radial-gradient(120% 60% at 90% -10%, rgba(255, 176, 84, 0.10), rgba(255, 176, 84, 0.03) 45%, transparent 70%);
 
+    --kt-page: #0f1e47;      --kt-page-hi: #23407f;   --kt-page-lo: #0a1533;   --kt-ink: #f3ead2;
+    --kt-title: #f2d27a;     --kt-cap: #e2513f;       --kt-sub: #b9c3e0;       --kt-years: #e9c25a;
+    --kt-ring: #d4a937;      --kt-hot: #ffe08a;       --kt-dots: rgba(242, 210, 122, 0.45);
+    --kt-sheet: #172c63;     --kt-rule: rgba(242, 210, 122, 0.12); --kt-tab-on-ink: #0f1e47; --kt-leaf: #3f9a6a;
     color-scheme: dark;
   }
 }
@@ -432,6 +443,10 @@
   --page-lamp: radial-gradient(120% 60% at 90% -10%, rgba(255, 176, 84, 0.10), rgba(255, 176, 84, 0.03) 45%, transparent 70%);
 
   color-scheme: dark;
+  --kt-page: #0f1e47;      --kt-page-hi: #23407f;   --kt-page-lo: #0a1533;   --kt-ink: #f3ead2;
+  --kt-title: #f2d27a;     --kt-cap: #e2513f;       --kt-sub: #b9c3e0;       --kt-years: #e9c25a;
+  --kt-ring: #d4a937;      --kt-hot: #ffe08a;       --kt-dots: rgba(242, 210, 122, 0.45);
+  --kt-sheet: #172c63;     --kt-rule: rgba(242, 210, 122, 0.12); --kt-tab-on-ink: #0f1e47; --kt-leaf: #3f9a6a;
 }
 
 /* --- ფრიზის ფერი (საგანძური → „ფრიზის ფერის არჩევა“; storage.js სვამს data-frieze-ს) --- */
