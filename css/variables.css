@@ -68,6 +68,16 @@
   --vit-beam-end: rgba(255, 183, 96, 0.12);
   --vit-lamp: #fff1cf;  --vit-lamp-glow: rgba(255, 200, 120, 0.55);  --vit-mote: #ffe2a8;
   --card-shadow: rgba(60, 35, 15, 0.08);  --card-shadow-hover: rgba(60, 35, 15, 0.18);
+  /* დაფის გვერდითი სვეტები — ჩარჩოს ნაცვლად რბილი ჩრდილი (ბნელში თავისით მუქდება --card-shadow-ით) */
+  --side-shadow-edge: rgba(0, 0, 0, 0.06);
+  --side-card-shadow: 0 1px 2px var(--side-shadow-edge), 0 8px 18px -10px var(--card-shadow);
+  --side-card-shadow-hover: 0 1px 2px var(--side-shadow-edge), 0 12px 22px -10px var(--card-shadow);
+  --side-tile-shadow: 0 6px 14px -9px var(--card-shadow);
+  --badge-sheen: #ffffff;            /* კლასის ნომრის პრიალი (ორივე რეჟიმში ერთი) */
+  --side-icon-size: 34px;
+  --side-badge-size: 38px;
+  --today-icon-size: 44px;
+  --today-arrow-size: 28px;
   --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
   --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
   --medal-pad: 14px;  --medal-pad-sm: 10px;

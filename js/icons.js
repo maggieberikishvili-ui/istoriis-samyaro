@@ -9,6 +9,7 @@
      ic-night  — ღამე: მთა და ინანას რვაქიმიანი ვარსკვლავი (თქმულება „ინანა და ებიხი“)
      ic-broken — გატეხილი ლაჟვარდის გული (სიცოცხლეები ამოიწურა)
      ic-user, ic-chart, ic-logout — მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
+     ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown — დაფის მენიუს ხაზოვანი ნიშნები (24×24)
    HTML-ში:  <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg>
    JS-ში:    IMS_ICONS.el("heart")  — იგივე <svg> ელემენტი
    ფერები — css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
@@ -89,7 +90,14 @@
     // მენიუს ხაზოვანი ნიშნები
     '<symbol id="ic-user" viewBox="0 0 32 32"><circle class="ic-line" cx="16" cy="11" r="5.5"/><path class="ic-line" d="M5.5 28c1.5-6 5.5-9 10.5-9s9 3 10.5 9"/></symbol>' +
     '<symbol id="ic-chart" viewBox="0 0 32 32"><path class="ic-line" d="M5 27h22M9 27V17M16 27V8M23 27V13"/></symbol>' +
-    '<symbol id="ic-logout" viewBox="0 0 32 32"><path class="ic-line" d="M18 27H8V9a5 5 0 0 1 10 0v4M5 27h15M14 19h14M24 15l4 4-4 4"/></symbol>';
+    '<symbol id="ic-logout" viewBox="0 0 32 32"><path class="ic-line" d="M18 27H8V9a5 5 0 0 1 10 0v4M5 27h15M14 19h14M24 15l4 4-4 4"/></symbol>' +
+    // დაფის მენიუ: ბილიკი, თამაშები, საგანძური (ქილა), შეცდომები, რვეული (გრაგნილი), მეფეები (გვირგვინი)
+    '<symbol id="ic-path" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 20c0-5 7-4 7-9s7-4 7-8M5 20h.01M19 3h.01M3 20h4M17 3h4"/></symbol>' +
+    '<symbol id="ic-games" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>' +
+    '<symbol id="ic-jar" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9 3h6M10 3v3C6 8 5 12 6.5 16 7.6 19 9.6 21 12 21s4.4-2 5.5-5C19 12 18 8 14 6V3M7 12h10"/></symbol>' +
+    '<symbol id="ic-redo" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>' +
+    '<symbol id="ic-scroll" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M7 4h11a2 2 0 0 1 0 4h-1v10a2 2 0 0 1-2 2H6a2 2 0 0 1 0-4h1zM7 16V4a2 2 0 0 0-2 2v1h2M10 9h5M10 12h5"/></symbol>' +
+    '<symbol id="ic-crown" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 18h16M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></symbol>';
 
   function inject() {
     if (document.getElementById("imsIcons")) return;

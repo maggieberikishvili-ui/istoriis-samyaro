@@ -107,9 +107,9 @@
   text-align: left;
   background-color: transparent;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), box-shadow var(--transition);
 }
 
 .course-card:hover {
@@ -117,22 +117,27 @@
 }
 
 .course-card[aria-selected="true"] {
-  border-color: var(--c);
-  background-color: color-mix(in srgb, var(--c) 10%, var(--color-surface));
+  background-color: color-mix(in srgb, var(--c) 12%, var(--color-surface));
+  box-shadow: var(--side-tile-shadow);
 }
 
 .course-card__badge {
   grid-row: span 3;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--side-badge-size);
+  height: var(--side-badge-size);
   font-size: var(--fs-md);
   font-weight: var(--fw-heavy);
   color: var(--color-text-inverse);
-  background-color: var(--c);
-  border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--badge-sheen) 22%, var(--c)) 0%, var(--c) 60%);
+  border-radius: 50%;
   box-shadow: 0 3px 0 var(--c-dark);
+  transition: transform var(--transition-fast);
+}
+
+.course-card:hover .course-card__badge {
+  transform: translateY(-2px);
 }
 
 .course-card__title {
@@ -144,15 +149,15 @@
 .course-card__meta {
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--color-text-muted);
+  color: color-mix(in srgb, var(--c) 55%, var(--color-text-muted));
   font-variant-numeric: tabular-nums;
 }
 
 .course-card__bar {
-  height: 4px;
+  height: 6px;
   margin-top: var(--space-1);
   border-radius: var(--radius-pill);
-  background-color: var(--color-bg-soft);
+  background-color: color-mix(in srgb, var(--c) 14%, var(--color-bg-soft));
   overflow: hidden;
 }
 
@@ -161,6 +166,7 @@
   height: 100%;
   width: var(--progress, 0%);
   background-color: var(--c);
+  border-radius: var(--radius-pill);
 }
 
 /* მენიუს ბმულები */
@@ -173,8 +179,17 @@
   font-weight: var(--fw-heavy);
   color: var(--color-text);
   text-decoration: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
 }
+
+/* თითო პუნქტს თავისი ფერი (ხატულის წრე) */
+.side-link--path   { --mc: var(--color-primary); }
+.side-link--games  { --mc: var(--color-purple); }
+.side-link--jar    { --mc: var(--color-accent-dark); }
+.side-link--redo   { --mc: var(--color-danger); }
+.side-link--scroll { --mc: var(--color-hearts); }   /* ლაჟვარდი; ბნელში თავისით ღიდება */
+.side-link--crown  { --mc: var(--color-secondary); }
+.side-link--chart  { --mc: var(--color-teal); }
 
 .side-link:hover {
   text-decoration: none;
@@ -182,8 +197,8 @@
 }
 
 .side-link.is-active {
-  color: var(--color-primary);
-  background-color: var(--color-primary-light);
+  color: var(--color-text);
+  background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 12%, var(--color-surface));
 }
 
 .side-link[hidden] {
@@ -191,10 +206,27 @@
 }
 
 .side-link__icon {
-  width: 1.5em;
-  text-align: center;
-  font-size: var(--fs-lg);
-  line-height: 1;
+  --icon-size: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--side-icon-size);
+  height: var(--side-icon-size);
+  color: var(--mc, var(--color-primary));
+  background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 13%, transparent);
+  border-radius: 50%;
+  transition: transform var(--transition-fast), background-color var(--transition);
+}
+
+.side-link:hover .side-link__icon {
+  transform: scale(1.08);
+  background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 22%, transparent);
+}
+
+.side-link.is-active .side-link__icon {
+  color: var(--color-text-inverse);
+  background-color: var(--mc, var(--color-primary));
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--mc, var(--color-primary)) 70%, var(--color-text));
 }
 
 .side-link__count {
@@ -254,17 +286,37 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
   padding: var(--space-2) var(--space-1);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--sc) 9%, var(--color-surface));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--side-tile-shadow);
+  transition: transform var(--transition-fast);
 }
 
+.today-stat:hover {
+  transform: translateY(-2px);
+}
+
+/* ხატულა ფერად წრეში, რიცხვი ქვემოთ */
 .today-stat__value {
-  font-size: var(--fs-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-xl);
   font-weight: var(--fw-heavy);
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.today-stat__value .ims-icon {
+  --icon-size: 30px;
+  padding: 5px;
+  box-sizing: border-box;
+  background-color: color-mix(in srgb, var(--sc) 16%, transparent);
+  border-radius: 50%;
 }
 
 .today-stat__label {
@@ -272,6 +324,10 @@
   font-weight: var(--fw-bold);
   color: var(--color-text-muted);
 }
+
+.today-stat--streak { --sc: var(--color-streak); }
+.today-stat--xp     { --sc: var(--color-accent); }
+.today-stat--hearts { --sc: var(--color-hearts); }
 
 .today-stat--streak .today-stat__value { color: var(--color-streak); }
 .today-stat--xp     .today-stat__value { color: var(--color-accent-dark); }
@@ -310,19 +366,21 @@
   50%      { transform: scale(1.12); }
 }
 
-/* ბარათები: გააგრძელე / შეცდომები */
+/* ბარათები: გააგრძელე / ბოლო ჩანაწერი / შეცდომები / საგანძური.
+   ერთი ფორმა ყველასთვის, ჩარჩოს გარეშე (რბილი ჩრდილი), კუთხეები ბილიკის ბარათებივით;
+   ფერი (--tc) მხოლოდ ხატულის წრეში, წარწერასა და ისარში. */
 .today-card {
+  --tc: var(--color-secondary);
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   color: var(--color-text);
   text-decoration: none;
-  background-color: var(--parchment);
-  border: var(--border-width) solid var(--color-border);
-  border-bottom-width: calc(var(--border-width) + var(--shadow-depth));
-  border-radius: var(--radius-lg);
-  transition: transform var(--transition-fast), background-color var(--transition);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--side-card-shadow);
+  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
 }
 
 .today-card[hidden] {
@@ -331,30 +389,33 @@
 
 .today-card:hover {
   text-decoration: none;
-  background-color: var(--color-bg-soft);
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--tc) 5%, var(--color-surface));
+  box-shadow: var(--side-card-shadow-hover);
 }
 
 .today-card:active {
-  transform: translateY(var(--shadow-depth));
-  border-bottom-width: var(--border-width);
+  transform: none;
 }
 
-.today-card--continue {
-  border-color: var(--color-secondary);
-}
-
-.today-card--mistakes {
-  border-left: 6px solid var(--color-danger);
-}
+.today-card--continue { --tc: var(--color-secondary); background-color: color-mix(in srgb, var(--tc) 8%, var(--color-surface)); }
+.today-card--notes    { --tc: var(--color-hearts); }
+.today-card--mistakes { --tc: var(--color-danger); }
+.today-card--treasure { --tc: var(--gem-gold-mid); }
+.today-card--treasure.is-new { background-color: color-mix(in srgb, var(--tc) 10%, var(--color-surface)); }
 
 .today-card__icon {
+  --icon-size: 22px;
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: var(--today-icon-size);
+  height: var(--today-icon-size);
   font-size: 1.6rem;
   line-height: 1;
+  color: var(--tc);
+  background-color: color-mix(in srgb, var(--tc) 14%, var(--color-surface));
+  border-radius: 50%;
 }
 
 .today-card__body {
@@ -368,7 +429,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-heavy);
   letter-spacing: 0.04em;
-  color: var(--color-secondary-dark);
+  color: color-mix(in srgb, var(--tc) 80%, var(--color-text));
 }
 
 .today-card__title {
@@ -386,37 +447,21 @@
 }
 
 .today-card__arrow {
+  display: grid;
+  place-items: center;
   flex: none;
+  width: var(--today-arrow-size);
+  height: var(--today-arrow-size);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-heavy);
-  color: var(--color-secondary);
+  color: var(--tc);
+  background-color: color-mix(in srgb, var(--tc) 14%, transparent);
+  border-radius: 50%;
+  transition: transform var(--transition-fast);
 }
 
-.today-card--mistakes .today-card__arrow {
-  color: var(--color-danger);
-}
-
-.today-card--treasure {
-  border-left: 6px solid var(--gem-gold-mid);
-}
-
-/* რვეული — ბოლო ჩანაწერი (ქაღალდის ფერები: --nb-*, ორივე რეჟიმში ერთი) */
-.today-card--notes {
-  color: var(--nb-ink);
-  background: linear-gradient(90deg, var(--nb-paper), var(--nb-paper-hi));
-  border-color: var(--nb-gold-deep);
-}
-
-.today-card--notes .today-card__kicker {
-  color: var(--nb-gold-brown);
-}
-
-.today-card--notes .today-card__title,
-.today-card--notes .today-card__arrow {
-  color: var(--nb-lapis-ink);
-}
-
-.today-card--notes .today-card__meta {
-  color: var(--nb-ink-soft);
+.today-card:hover .today-card__arrow {
+  transform: translateX(3px);
 }
 
 .today-card__title--clamp {
@@ -426,13 +471,17 @@
   -webkit-box-orient: vertical;
 }
 
-.today-card--treasure.is-new {
-  border-color: var(--gem-gold-mid);
-}
-
 .today-card__icon--art .tr-art {
   width: 100%;
   height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-link__icon,
+  .course-card__badge,
+  .today-stat,
+  .today-card,
+  .today-card__arrow { transition: none; }
 }
 
 .side-link__count--new {
@@ -449,9 +498,9 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   padding: var(--space-3);
-  background-color: var(--color-secondary-light);
-  border: var(--border-width) solid var(--color-secondary);
-  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--side-card-shadow);
 }
 
 .install-banner__icon {

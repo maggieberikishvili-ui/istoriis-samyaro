@@ -83,29 +83,29 @@
 
       <nav class="side__block" aria-labelledby="menuTitle">
         <h2 class="side__label" id="menuTitle">მენიუ</h2>
-        <a class="side-link is-active" href="dashboard.html" aria-current="page">
-          <span class="side-link__icon" aria-hidden="true">🗺️</span><span class="side-link__text">ბილიკი</span>
+        <a class="side-link side-link--path is-active" href="dashboard.html" aria-current="page">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-path"></use></svg></span><span class="side-link__text">ბილიკი</span>
         </a>
-        <a class="side-link" id="gamesLink" href="games.html">
-          <span class="side-link__icon" aria-hidden="true">🎮</span><span class="side-link__text">თამაშები</span>
+        <a class="side-link side-link--games" id="gamesLink" href="games.html">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-games"></use></svg></span><span class="side-link__text">თამაშები</span>
         </a>
-        <a class="side-link" id="treasureNav" href="treasury.html">
-          <span class="side-link__icon" aria-hidden="true">🏺</span><span class="side-link__text">საგანძური</span>
+        <a class="side-link side-link--jar" id="treasureNav" href="treasury.html">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-jar"></use></svg></span><span class="side-link__text">საგანძური</span>
           <span class="side-link__count side-link__count--new" id="treasureNew" hidden>ახალი</span>
         </a>
-        <a class="side-link" id="mistakesNav" href="lesson.html?mode=mistakes" hidden>
-          <span class="side-link__icon" aria-hidden="true">🔁</span><span class="side-link__text">შეცდომები</span>
+        <a class="side-link side-link--redo" id="mistakesNav" href="lesson.html?mode=mistakes" hidden>
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span><span class="side-link__text">შეცდომები</span>
           <span class="side-link__count" id="mistakesCount"></span>
         </a>
-        <a class="side-link" id="notebookNav" href="notebook.html">
-          <span class="side-link__icon" aria-hidden="true">📜</span><span class="side-link__text">ჩემი რვეული</span>
+        <a class="side-link side-link--scroll" id="notebookNav" href="notebook.html">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg></span><span class="side-link__text">ჩემი რვეული</span>
           <span class="side-link__count side-link__count--notes" id="notebookCount" hidden></span>
         </a>
-        <a class="side-link" href="kings.html">
-          <span class="side-link__icon" aria-hidden="true">👑</span><span class="side-link__text">მეფეების ხე</span>
+        <a class="side-link side-link--crown" href="kings.html">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-crown"></use></svg></span><span class="side-link__text">მეფეების ხე</span>
         </a>
-        <a class="side-link" href="progress.html">
-          <span class="side-link__icon" aria-hidden="true">📊</span><span class="side-link__text">პროგრესი</span>
+        <a class="side-link side-link--chart" href="progress.html">
+          <span class="side-link__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span><span class="side-link__text">პროგრესი</span>
         </a>
       </nav>
 
@@ -171,7 +171,7 @@
       <!-- ჩემი შეცდომები (ჩანს, როცა არჩეულ კურსში შეცდომები გაქვს) -->
       <!-- რვეული: ბოლო ჩანაწერი (js/notebook.js) -->
       <a class="today-card today-card--notes" id="notebookCard" href="notebook.html" hidden>
-        <span class="today-card__icon" aria-hidden="true">📜</span>
+        <span class="today-card__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg></span>
         <span class="today-card__body">
           <span class="today-card__kicker">ბოლო ჩანაწერი</span>
           <span class="today-card__title today-card__title--clamp" id="notebookText"></span>
@@ -181,7 +181,7 @@
       </a>
 
       <a class="today-card today-card--mistakes" id="mistakesLink" href="lesson.html?mode=mistakes" hidden>
-        <span class="today-card__icon" aria-hidden="true">🔁</span>
+        <span class="today-card__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>
         <span class="today-card__body">
           <span class="today-card__title">ჩემი შეცდომები</span>
           <span class="today-card__meta" id="mistakesText"></span>

@@ -44,6 +44,7 @@
 .ic-ray { fill: none; stroke: var(--gem-gold-mid); stroke-width: 1.8; stroke-linecap: round; }
 .ic-star { stroke: var(--gem-gold-lo); stroke-width: 0.6; stroke-linejoin: round; }
 .ic-line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ic-line--24 { stroke-width: 2; }
 
 /* გატეხილი გული: ნახევრები ქვედა წერტილიდან გადაიხრება */
 .ic-crack { fill: none; stroke: var(--gem-lapis-edge); stroke-width: 0.8; stroke-linejoin: round; }
