@@ -78,6 +78,7 @@
   --side-badge-size: 38px;
   --today-icon-size: 44px;
   --today-arrow-size: 28px;
+  --rd-size: 44px;                   /* მრგვალი ღილაკი (.rd) — თითით მოსახერხებელი */
   --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
   --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
   --medal-pad: 14px;  --medal-pad-sm: 10px;

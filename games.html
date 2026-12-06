@@ -55,7 +55,7 @@
     <!-- ============ თამაშების მენიუ ============ -->
     <section class="games-hub" id="hub" aria-labelledby="hubTitle">
       <div class="games-hub__bar">
-        <a class="btn btn--outline" href="dashboard.html">← დაფაზე</a>
+        <a class="rd-link" href="dashboard.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>დაფაზე</a>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
@@ -160,7 +160,7 @@
     <!-- ============ დროსთან რბოლა ============ -->
     <section class="game-screen" id="race" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <div class="lesson-progress race-timer" role="timer" aria-label="დარჩენილი დრო">
           <div class="lesson-progress__fill race-timer__fill" id="raceTimerFill"></div>
         </div>
@@ -178,7 +178,7 @@
     <!-- ============ მეხსიერების ბარათები ============ -->
     <section class="game-screen" id="memory" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <div class="memory-hud">
           <span>სვლა: <strong id="memoryMoves">0</strong></span>
           <span>წყვილი: <strong id="memoryPairs">0</strong></span>
@@ -194,7 +194,7 @@
     <!-- ============ დროის ხაზი ============ -->
     <section class="game-screen" id="timeline" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <div class="lesson-progress" role="progressbar" aria-label="რაუნდები" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="timelineProgress">
           <div class="lesson-progress__fill" id="timelineProgressFill"></div>
         </div>
@@ -234,7 +234,7 @@
     <!-- ============ ვინ ვარ მე? ============ -->
     <section class="game-screen" id="who" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <div class="lesson-progress" role="progressbar" aria-label="რაუნდები" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="whoProgress">
           <div class="lesson-progress__fill" id="whoProgressFill"></div>
         </div>
@@ -270,7 +270,7 @@
     <!-- ============ დღის გამოწვევა ============ -->
     <section class="game-screen" id="daily" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="გამოწვევის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="გამოწვევის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <div class="lesson-progress" role="progressbar" aria-label="კითხვები" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="dailyProgress">
           <div class="lesson-progress__fill" id="dailyProgressFill"></div>
         </div>
@@ -287,7 +287,7 @@
     <!-- ============ დროში მოგზაურის დეტექტივი (js/detective-game.js) ============ -->
     <section class="game-screen" id="detective" data-game-screen="detective" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <p class="dt-top__title">🔍 საქმე</p>
         <span class="race-clock tl-round" id="detectiveRound">1 / 3</span>
       </header>
@@ -316,7 +316,7 @@
     <!-- ============ ურის სამეფო თამაში (js/ur-game.js, css/ur.css) ============ -->
     <section class="game-screen ur-screen" id="ur" data-game-screen="ur" hidden>
       <header class="lesson-top">
-        <button type="button" class="lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა">✕</button>
+        <button type="button" class="rd lesson-top__close games-exit" aria-label="თამაშის შეწყვეტა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
         <h2 class="ur-top__title">ურის სამეფო თამაში</h2>
         <button type="button" class="ur-ibtn" id="urHelpBtn" aria-label="როგორ ვითამაშო" title="როგორ ვითამაშო">?</button>
         <button type="button" class="ur-ibtn" id="urSetBtn" aria-label="პარამეტრები" title="პარამეტრები" aria-expanded="false" aria-controls="urSettings">⚙️</button>

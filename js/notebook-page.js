@@ -92,7 +92,12 @@
         group.append(noteCard(id, n, item, index, k));
         shown += 1;
       });
-      const go = createEl("a", "nbp-group__go", "გაკვეთილზე →");
+      // „გაკვეთილზე“ — საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css)
+      const go = createEl("a", "rd-link rd-link--go nbp-group__go", "გაკვეთილზე");
+      const arrow = createEl("span", "rd");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.append(IMS_ICONS.el("next"));
+      go.append(arrow);
       go.href = lessonHref(n.course, id);
       group.append(go);
       list.append(group);

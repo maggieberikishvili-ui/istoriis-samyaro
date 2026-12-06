@@ -562,10 +562,7 @@
 }
 
 .nbp-group__go {
-  display: inline-block;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  color: var(--color-primary);
 }
 
 .nbp-note {

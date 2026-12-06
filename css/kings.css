@@ -321,11 +321,6 @@ body.kt-page {
   position: absolute;
   top: var(--space-2);
   right: var(--space-3);
-  font-size: var(--fs-xl);
-  color: var(--kt-sub);
-  background: none;
-  border: 0;
-  cursor: pointer;
 }
 
 .kt-info__hint {
@@ -422,16 +417,9 @@ body.kt-page {
   cursor: pointer;
 }
 
+/* „გაკვეთილზე“ — საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css) */
 .kt-info__go {
-  font-family: var(--font-serif);
-  font-weight: var(--fw-bold);
-  color: var(--kt-years);
-  text-decoration: none;
-}
-
-.kt-info__go:hover,
-.kt-info__go:focus-visible {
-  text-decoration: underline;
+  margin-top: var(--space-2);
 }
 
 .kt-scrim {
@@ -469,7 +457,7 @@ body.kt-page {
   }
 
   .kt-info__close {
-    display: block;
+    display: grid;
   }
 
   .kt-info__top {

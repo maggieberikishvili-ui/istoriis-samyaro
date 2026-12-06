@@ -766,6 +766,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
+    min-height: var(--rd-size);  /* მრგვალი ✕ (.rd) მთლიანად ეტევა */
   }
 
   .side__grab {

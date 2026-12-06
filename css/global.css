@@ -185,6 +185,102 @@ a {
 }
 
 /* ----------------------------------------------------------
+   მრგვალი ღილაკი — ერთი ყველა გვერდზე (გასვლა, მთელი ეკრანი, უკან, პარამეტრები, გაკვეთილზე)
+   .rd       — ხატულა ღია წრეში, ჩარჩოს გარეშე: <button class="rd" aria-label="…"><svg class="ims-icon">…</svg></button>
+   .rd-link  — წრე + წარწერა: <a class="rd-link"><span class="rd"><svg …></span>დაფაზე</a>
+   .rd-link--go — წინ (მწვანე, ისარი ბოლოში); .rd-link--muted — ნაცრისფერი
+   ---------------------------------------------------------- */
+.rd {
+  --rc: var(--color-text-muted);
+  --icon-size: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--rd-size);
+  height: var(--rd-size);
+  padding: 0;
+  font: inherit;
+  color: var(--rc);
+  background-color: color-mix(in srgb, var(--rc) 13%, transparent);
+  border: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition-fast);
+}
+
+.rd:hover,
+.rd-link:hover .rd {
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: color-mix(in srgb, var(--rc) 24%, transparent);
+}
+
+.rd:active,
+.rd-link:active .rd {
+  transform: scale(0.94);
+}
+
+.rd .ims-icon {
+  vertical-align: middle;
+  transition: transform var(--transition-fast);
+}
+
+.rd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--rd-size);
+  padding: 0;
+  font: inherit;
+  font-weight: var(--fw-heavy);
+  color: var(--color-text);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rd-link:hover {
+  text-decoration: none;
+}
+
+.rd-link[hidden] {
+  display: none;
+}
+
+.rd--primary,
+.rd-link--go .rd {
+  --rc: var(--color-primary);
+}
+
+.rd-link--go {
+  color: var(--color-primary);
+}
+
+.rd-link--go:hover .rd {
+  color: var(--color-primary);
+}
+
+.rd-link--go:hover .rd .ims-icon {
+  transform: translateX(2px);
+}
+
+.rd-link--muted,
+.rd-link--muted:hover .rd {
+  color: var(--color-text-muted);
+}
+
+.rd-link--muted .rd {
+  --rc: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd,
+  .rd .ims-icon { transition: none; }
+}
+
+/* ----------------------------------------------------------
    ბარათები — სქელი ბორდერი + 3D ქვედა კიდე
    ---------------------------------------------------------- */
 .card {

@@ -10,6 +10,7 @@
      ic-broken — გატეხილი ლაჟვარდის გული (სიცოცხლეები ამოიწურა)
      ic-user, ic-chart, ic-logout — მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
      ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown — დაფის მენიუს ხაზოვანი ნიშნები (24×24)
+     ic-close, ic-full, ic-back, ic-next, ic-tune — მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
    HTML-ში:  <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg>
    JS-ში:    IMS_ICONS.el("heart")  — იგივე <svg> ელემენტი
    ფერები — css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
@@ -97,7 +98,13 @@
     '<symbol id="ic-jar" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9 3h6M10 3v3C6 8 5 12 6.5 16 7.6 19 9.6 21 12 21s4.4-2 5.5-5C19 12 18 8 14 6V3M7 12h10"/></symbol>' +
     '<symbol id="ic-redo" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>' +
     '<symbol id="ic-scroll" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M7 4h11a2 2 0 0 1 0 4h-1v10a2 2 0 0 1-2 2H6a2 2 0 0 1 0-4h1zM7 16V4a2 2 0 0 0-2 2v1h2M10 9h5M10 12h5"/></symbol>' +
-    '<symbol id="ic-crown" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 18h16M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></symbol>';
+    '<symbol id="ic-crown" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 18h16M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></symbol>' +
+    // მრგვალი ღილაკები: გასვლა, მთელი ეკრანი, უკან, წინ, პარამეტრები
+    '<symbol id="ic-close" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6 6l12 12M18 6 6 18"/></symbol>' +
+    '<symbol id="ic-full" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>' +
+    '<symbol id="ic-back" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
+    '<symbol id="ic-next" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
+    '<symbol id="ic-tune" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></symbol>';
 
   function inject() {
     if (document.getElementById("imsIcons")) return;

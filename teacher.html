@@ -54,7 +54,7 @@
     <!-- ============ პარამეტრები ============ -->
     <section class="t-setup" id="setup" aria-labelledby="setupTitle">
       <header class="t-top">
-        <a class="t-top__back btn btn--outline btn--icon" href="index.html" aria-label="მთავარ გვერდზე დაბრუნება">←</a>
+        <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
         <div class="t-top__text">
           <p class="t-top__eyebrow">👩‍🏫 მასწავლებლის რეჟიმი</p>
           <h1 class="t-top__title" id="setupTitle">გუნდური ვიქტორინა</h1>
@@ -112,8 +112,8 @@
         <span class="t-timer" id="timer" hidden>
           <span class="t-timer__value" id="timerValue"></span>
         </span>
-        <button type="button" class="btn btn--outline btn--icon" id="fullscreenBtn" aria-label="მთელ ეკრანზე">⛶</button>
-        <button type="button" class="btn btn--outline btn--icon" id="exitBtn" aria-label="თამაშის დასრულება">✕</button>
+        <button type="button" class="rd" id="fullscreenBtn" aria-label="მთელ ეკრანზე"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-full"></use></svg></button>
+        <button type="button" class="rd" id="exitBtn" aria-label="თამაშის დასრულება"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
       </header>
       <progress class="t-timebar" id="timebar" max="100" value="100" hidden aria-label="დარჩენილი დრო"></progress>
 
@@ -139,7 +139,7 @@
       <ol class="t-podium" id="podium"></ol>
       <div class="t-results__actions">
         <button type="button" class="btn" id="againBtn">↻ კიდევ ერთხელ (ახალი კითხვები)</button>
-        <button type="button" class="btn btn--outline" id="setupBtn">⚙ პარამეტრების შეცვლა</button>
+        <button type="button" class="rd-link" id="setupBtn"><span class="rd rd--primary" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-tune"></use></svg></span>პარამეტრები</button>
       </div>
     </section>
 

@@ -24,8 +24,12 @@
   margin-bottom: var(--space-4);
 }
 
+/* „მთავარი“ — საერთო მრგვალი ღილაკი (.rd-link, css/global.css); სათაურისგან ხაზით გამოყოფილი */
 .t-top__back {
-  text-decoration: none;
+  flex: none;
+  padding-right: var(--space-3);
+  border-right: 2px solid var(--color-border);
+  border-radius: 0;
 }
 
 .t-top__text {

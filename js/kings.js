@@ -273,7 +273,8 @@
     const open = lessonOpen(k);
     const go = $("infoGo");
     go.href = open ? lessonHref(k) : store.URLS.dashboard + "?course=" + encodeURIComponent(k.course);
-    go.textContent = open ? "გაკვეთილზე →" : "ბილიკზე →";
+    $("infoGoText").textContent = open ? "გაკვეთილზე" : "ბილიკზე";
+    go.classList.toggle("rd-link--muted", !open);
     $("infoLock").hidden = open;
     $("infoHint").hidden = true;
     $("infoBody").hidden = false;

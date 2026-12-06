@@ -38,7 +38,7 @@
 </head>
 <body class="kt-page">
   <header class="kt-top">
-    <a class="btn btn--outline" href="dashboard.html">← დაფაზე</a>
+    <a class="rd-link" href="dashboard.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>დაფაზე</a>
     <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
       <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
       <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
@@ -59,7 +59,7 @@
     </main>
 
     <aside class="kt-info" id="info" aria-live="polite">
-      <button type="button" class="kt-info__close" id="infoClose" aria-label="დახურვა">×</button>
+      <button type="button" class="rd kt-info__close" id="infoClose" aria-label="დახურვა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
       <p class="kt-info__hint" id="infoHint">დააჭირე ნებისმიერ მეფეს ხეზე</p>
       <div class="kt-info__body" id="infoBody" hidden>
         <div class="kt-info__top">
@@ -72,7 +72,7 @@
         <p class="kt-info__fact" id="infoFact"></p>
         <p class="kt-info__lock" id="infoLock" hidden>🔒 ეს გაკვეთილი ჯერ დახურულია — ბილიკს მიჰყევი და მასაც მიაღწევ.</p>
         <dl class="kt-info__kin" id="infoKin"></dl>
-        <a class="kt-info__go" id="infoGo" href="dashboard.html">გაკვეთილზე →</a>
+        <a class="rd-link rd-link--go kt-info__go" id="infoGo" href="dashboard.html"><span id="infoGoText">გაკვეთილზე</span><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span></a>
       </div>
     </aside>
   </div>
