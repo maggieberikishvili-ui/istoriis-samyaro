@@ -228,7 +228,7 @@ test("მეფეების ხე: მეფე იხსნება, ნ�
   await expect(page.locator(".kt-node")).toHaveCount(13);
   await expect(page.locator(".kt-line")).toHaveCount(12);
   await page.click('.kt-node[data-id="tamar"]');
-  await expect(page.locator("#infoName")).toHaveAttribute("aria-label", /თამარი/);
+  await expect(page.locator("#infoName")).toHaveAttribute("aria-label", /თამარ მეფე/);
   await expect(page.locator("#infoKin .kt-chip")).toHaveCount(3);
   // ახალ მოსწავლეს მე-8 კლასის გაკვეთილი დახურული აქვს → ბილიკზე
   await expect(page.locator("#infoGo")).toHaveAttribute("href", /dashboard\.html\?course=grade-8/);

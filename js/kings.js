@@ -116,7 +116,7 @@
   /* ---------- ხე ---------- */
 
   const childrenOf = (id) => tree.rulers.filter((k) => k.parent === id);
-  const fullName = (k) => k.name + (k.epithet && k.epithet !== "მეფე" ? " " + k.epithet : "");
+  const fullName = (k) => k.name + (k.epithet ? " " + k.epithet : "");
 
   /** მხედრული → ასომთავრული (მხოლოდ საწყისი ასოსთვის; U+10D0–10F5 → U+10A0–10C5) */
   function asom(ch) {
@@ -259,7 +259,7 @@
     drawLines();
 
     $("infoAva").replaceChildren(avatar(k));
-    capName($("infoName"), k.name + (k.epithet ? " " + k.epithet : ""));
+    capName($("infoName"), fullName(k));
     $("infoYears").textContent = "მეფობდა " + k.years;
     $("infoFact").textContent = k.fact;
     const dl = $("infoKin");

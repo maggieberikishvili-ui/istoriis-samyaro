@@ -47,7 +47,7 @@
         { id: "giorgi3", name: "გიორგი III", years: "1156–1184", row: 6, parent: "demetre1", course: "grade-8", lesson: "g8-l33",
           look: { robe: "wine", beard: "long" },
           fact: "1178 წელს ასული, თამარი, თანამოსაყდრედ — თანამმართველად — დასვა." },
-        { id: "tamar", name: "თამარი", epithet: "მეფე", queen: true, years: "1184–1213", row: 7, parent: "giorgi3", course: "grade-8", lesson: "g8-l34",
+        { id: "tamar", name: "თამარ", epithet: "მეფე", queen: true, years: "1184–1213", row: 7, parent: "giorgi3", course: "grade-8", lesson: "g8-l34",
           look: { robe: "red", item: "scroll" },
           fact: "მამასთან ერთად მეფობდა 1178 წლიდან. მისი მეფობა ქართული კულტურის „ოქროს ხანად“ მოიხსენიება." },
         { id: "lasha", name: "გიორგი IV", epithet: "ლაშა", years: "1213–1223", row: 8, parent: "tamar", course: "grade-8", lesson: "g8-l40",
