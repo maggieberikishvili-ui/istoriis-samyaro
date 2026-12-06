@@ -5,7 +5,8 @@
    თითო მმართველი:
      id      — უნიკალური (არ შეცვალო — მომავალში პროგრესი შეიძლება მიება)
      name, epithet — სახელი და ზედწოდება („აღმაშენებელი“, „ლაშა“…)
-     years   — მეფობის წლები „საქართველოს ისტორიის ნარკვევებით“ (ტ. III, 1979), ვარიანტების გარეშე
+     years   — მეფობის წლები „საქართველოს ისტორიის ნარკვევებით“ (ტ. III, 1979), ვარიანტების გარეშე;
+               ლაშა/რუსუდანი — 1223 (ავტორის გადაწყვეტილებით, გაკვეთილ g8-l40-ის მსგავსად)
      row     — თაობის რიგი ხეზე (0 — ზემოთ)
      parent  — მშობელი-მმართველის id (ხაზი ხეზე)
      queen   — დედოფალი-მეფე (თავსაბურავი, „დედა“ ნათესაობაში)
@@ -49,10 +50,10 @@
         { id: "tamar", name: "თამარი", epithet: "მეფე", queen: true, years: "1184–1213", row: 7, parent: "giorgi3", course: "grade-8", lesson: "g8-l34",
           look: { robe: "red", item: "scroll" },
           fact: "მამასთან ერთად მეფობდა 1178 წლიდან. მისი მეფობა ქართული კულტურის „ოქროს ხანად“ მოიხსენიება." },
-        { id: "lasha", name: "გიორგი IV", epithet: "ლაშა", years: "1213–1222", row: 8, parent: "tamar", course: "grade-8", lesson: "g8-l40",
+        { id: "lasha", name: "გიორგი IV", epithet: "ლაშა", years: "1213–1223", row: 8, parent: "tamar", course: "grade-8", lesson: "g8-l40",
           look: { robe: "teal", beard: "none" },
           fact: "თამარის ვაჟი. მისი მეფობის ბოლოს საქართველოს პირველად მიადგნენ მონღოლები." },
-        { id: "rusudan", name: "რუსუდანი", queen: true, years: "1222–1245", row: 8, parent: "tamar", course: "grade-8", lesson: "g8-l40",
+        { id: "rusudan", name: "რუსუდანი", queen: true, years: "1223–1245", row: 8, parent: "tamar", course: "grade-8", lesson: "g8-l40",
           look: { robe: "violet" },
           fact: "თამარის ასული. ჯალალ ად-დინმა თბილისი გადაწვა და სამეფო კარი ქუთაისში გადავიდა." },
         { id: "ulu", name: "დავით VII", epithet: "ულუ", years: "1247–1270", row: 9, parent: "lasha", course: "grade-8", lesson: "g8-l42",
