@@ -199,7 +199,8 @@ test("რვეული: ჩანაწერი ბარათზე, ორ
   await expect(page.locator(".nbk")).toHaveClass(/is-open/);
   await page.click(".nbk__rod--start");
   await expect(page.locator(".nbk")).not.toHaveClass(/is-open/);
-  await page.click(".nbk__rod--start");
+  // დახვეულზე ჯოხები ერთმანეთზეა — ზედა (მარჯვენა) ჯოხი ხსნის
+  await page.click(".nbk__rod--end");
   await page.fill(".nbk__input", "ტესტის ჩანაწერი");
   await page.click(".nbk__add");
   await expect(page.locator(".nbk__item")).toHaveCount(1);
