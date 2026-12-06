@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-  "detective", "treasury", "progress", "notebook"];
+  "detective", "treasury", "progress", "notebook", "kings"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {
@@ -217,6 +217,27 @@ test("რვეული: ჩანაწერი ბარათზე, ორ
   await expect(page.locator("#notebookText")).toHaveText("ტესტის ჩანაწერი");
   await page.goto("notebook.html");
   await expect(page.locator(".nbp-note__text")).toHaveText("ტესტის ჩანაწერი");
+  expect(errors).toEqual([]);
+});
+
+test("მეფეების ხე: მეფე იხსნება, ნათესავები ჩანს, ბმული გაკვეთილზე ან ბილიკზე", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  await page.goto("kings.html");
+  await expect(page.locator(".kt-node")).toHaveCount(13);
+  await expect(page.locator(".kt-line")).toHaveCount(12);
+  await page.click('.kt-node[data-id="tamar"]');
+  await expect(page.locator("#infoName")).toContainText("თამარი");
+  await expect(page.locator("#infoKin .kt-chip")).toHaveCount(3);
+  // ახალ მოსწავლეს მე-8 კლასის გაკვეთილი დახურული აქვს → ბილიკზე
+  await expect(page.locator("#infoGo")).toHaveAttribute("href", /dashboard\.html\?course=grade-8/);
+  await page.click('#infoKin .kt-chip >> text=გიორგი III');
+  await expect(page.locator("#infoName")).toContainText("გიორგი III");
+  // ავტორს გაკვეთილი ეხსნება
+  await page.goto("kings.html?author=1");
+  await page.click('.kt-node[data-id="bagrat3"]');
+  await expect(page.locator("#infoGo")).toHaveAttribute("href", /lesson\.html\?course=grade-8&lesson=g8-l21/);
+  await page.goto("kings.html?author=0");
   expect(errors).toEqual([]);
 });
 

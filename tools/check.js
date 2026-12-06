@@ -86,7 +86,7 @@
     if (!c.loaded) err(p + ": register() არ გამოძახებულა");
   });
   ["js/audio-manifest.js", "js/timeline-data.js", "js/whoami-data.js", "js/detective-data.js",
-    "js/decide-data.js", "js/illustrations.js"].forEach((p) => loadFile(p));
+    "js/decide-data.js", "js/illustrations.js", "js/kings-data.js"].forEach((p) => loadFile(p));
 
   const lessonIndex = new Map(); // id → { course, lesson, chapter }
   DATA.courses.forEach((c) => c.chapters.forEach((ch) => ch.lessons.forEach((l) => {
@@ -201,6 +201,20 @@
       });
     });
   });
+  // მეფეების ხე: გაკვეთილი, მშობელი, უნიკალური id, ავატარის ფერი
+  const ROBES = ["purple", "red", "green", "brown", "blue", "olive", "wine", "teal", "violet", "rust", "pine"];
+  if (G.IMS_KINGS) G.IMS_KINGS.TREES.forEach((t) => {
+    const ids = new Set();
+    t.rulers.forEach((k) => {
+      const where = "kings " + t.id + " " + k.id;
+      if (ids.has(k.id)) err(where + ": id მეორდება");
+      ids.add(k.id);
+      checkLessonRef(where, k.course, k.lesson);
+      if (k.parent && !t.rulers.some((x) => x.id === k.parent)) err(where + ": უცნობი parent " + k.parent);
+      if (!ROBES.includes((k.look || {}).robe)) err(where + ": look.robe უნდა იყოს " + ROBES.join("/"));
+      if (!k.fact || !k.years) err(where + ": fact/years აკლია");
+    });
+  });
   if (G.IMS_DECIDE) G.IMS_DECIDE.scenarios.forEach((s) => {
     (s.lessons || []).forEach((lid) => checkLessonRef("decide " + s.id, s.course, lid));
   });
@@ -226,7 +240,7 @@
   });
 
   const PAGES = ["index", "dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-    "detective", "treasury", "progress", "notebook"].map((n) => n + ".html");
+    "detective", "treasury", "progress", "notebook", "kings"].map((n) => n + ".html");
   // CSP: ყველა გვერდზე ერთი და იგივე წესი (იხ. CLAUDE.md → უსაფრთხოება)
   const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; " +
     "font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; " +

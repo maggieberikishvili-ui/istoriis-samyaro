@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="საქართველოს მეფეების გენეალოგიური ხე: ვინ ვისი შვილი იყო, მეფობის წლები და გაკვეთილები.">
+  <title>მეფეების ხე — Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) — საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/kings.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/kings-data.js" defer></script>
+  <script src="js/kings.js" defer></script>
+</head>
+<body>
+  <header class="kt-top">
+    <a class="btn btn--outline" href="dashboard.html">← დაფაზე</a>
+    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+      <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+      <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+    </button>
+  </header>
+
+  <div class="kt">
+    <main class="kt__main">
+      <section class="kt-hero">
+        <span class="kt-hero__icon" aria-hidden="true">👑</span>
+        <div>
+          <h1 class="kt-hero__title">მეფეების ხე</h1>
+          <p class="kt-hero__sub">დააჭირე მეფეს — ნახავ, ვინ იყო მისი წინაპარი და მემკვიდრე</p>
+        </div>
+      </section>
+      <div class="kt__tabs" id="treeTabs" role="tablist" aria-label="ხე"></div>
+      <div class="kt__tree" id="tree">
+        <svg class="kt__lines" id="treeLines" aria-hidden="true" focusable="false"></svg>
+      </div>
+      <p class="kt__note">მეფობის წლები — „საქართველოს ისტორიის ნარკვევების“ მიხედვით.</p>
+    </main>
+
+    <aside class="kt-info" id="info" aria-live="polite">
+      <button type="button" class="kt-info__close" id="infoClose" aria-label="დახურვა">×</button>
+      <p class="kt-info__hint" id="infoHint">დააჭირე ნებისმიერ მეფეს ხეზე</p>
+      <div class="kt-info__body" id="infoBody" hidden>
+        <div class="kt-info__top">
+          <span class="kt-info__ava" id="infoAva"></span>
+          <div>
+            <h2 class="kt-info__name" id="infoName"></h2>
+            <p class="kt-info__years" id="infoYears"></p>
+          </div>
+        </div>
+        <p class="kt-info__fact" id="infoFact"></p>
+        <p class="kt-info__lock" id="infoLock" hidden>🔒 ეს გაკვეთილი ჯერ დახურულია — ბილიკს მიჰყევი და მასაც მიაღწევ.</p>
+        <dl class="kt-info__kin" id="infoKin"></dl>
+        <a class="btn kt-info__go" id="infoGo" href="dashboard.html">გაკვეთილზე →</a>
+      </div>
+    </aside>
+  </div>
+  <div class="kt-scrim" id="scrim"></div>
+</body>
+</html>

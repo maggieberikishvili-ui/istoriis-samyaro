@@ -1,0 +1,406 @@
+/* ==========================================================
+   ისტორიის სამყარო — მეფეების ხე (kings.html, js/kings.js)
+   ფერები — css/variables.css (--kt-*; ფრესკა ორივე რეჟიმში ერთია)
+   ========================================================== */
+
+.kt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.kt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--kt-info-w);
+  gap: var(--space-5);
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 0 var(--space-4) var(--space-7);
+}
+
+.kt-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.kt-hero__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  font-size: var(--fs-xl);
+  background-color: var(--kt-gold);
+  border: 3px solid var(--kt-frame-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--shadow-depth) 0 var(--kt-gold-edge);
+}
+
+.kt-hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+}
+
+.kt-hero__sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ჩანართები: ერთიანი სამეფო / სამი სამეფო */
+.kt__tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+}
+
+.kt__tab {
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.kt__tab.is-on {
+  color: var(--nb-white);
+  background-color: var(--kt-frame);
+  border-color: var(--kt-frame);
+}
+
+.kt__tab:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* ხე: თაობები რიგებად, ხაზები — SVG ზედ */
+.kt__tree {
+  position: relative;
+  padding: var(--space-5) var(--space-2);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.kt__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.kt-line {
+  fill: none;
+  stroke: var(--kt-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition: opacity var(--transition), stroke-width var(--transition);
+}
+
+.kt-line.is-hot {
+  stroke: var(--kt-line-hot);
+  stroke-width: 5;
+  opacity: 1;
+}
+
+.kt-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 10vw, 96px);
+}
+
+.kt-row + .kt-row {
+  margin-top: var(--space-5);
+}
+
+.kt-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: var(--kt-node);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.kt-node__ava {
+  display: block;
+  width: var(--kt-ava);
+  transition: transform var(--transition);
+}
+
+.kt-node__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.kt-node__years {
+  padding: 1px var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--kt-years-ink);
+  background-color: var(--kt-years-bg);
+  border-radius: var(--radius-pill);
+}
+
+.kt-node:hover .kt-node__ava,
+.kt-node:focus-visible .kt-node__ava {
+  transform: translateY(-3px);
+}
+
+.kt__tree.has-pick .kt-node {
+  opacity: 0.35;
+}
+
+.kt__tree.has-pick .kt-node.is-pick,
+.kt__tree.has-pick .kt-node.is-kin {
+  opacity: 1;
+}
+
+.kt-node.is-pick .kt-node__ava {
+  transform: scale(1.12);
+  filter: var(--kt-pick-glow);
+}
+
+.kt__note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ავატარი — ფრესკა */
+.kt-ava { display: block; width: 100%; height: auto; }
+.kt-ava__frame { fill: var(--kt-frame); stroke: var(--kt-frame-edge); stroke-width: 5; }
+.kt-ava__bg { fill: var(--kt-bg); }
+.kt-ava__veil { fill: var(--kt-veil); stroke: var(--kt-veil-edge); stroke-width: 1.2; }
+.kt-ava__hair { fill: var(--kt-hair); }
+.kt-ava__hair.is-grey { fill: var(--kt-grey); }
+.kt-ava__face { fill: var(--kt-face); stroke: var(--kt-face-edge); stroke-width: 1.3; }
+.kt-ava__cheek { fill: var(--kt-cheek); }
+.kt-ava__brow { fill: none; stroke: var(--kt-line-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.kt-ava__eye { fill: var(--kt-eye); stroke: var(--kt-line-ink); stroke-width: 0.9; }
+.kt-ava__pupil { fill: var(--kt-pupil); }
+.kt-ava__glint { fill: var(--kt-eye); }
+.kt-ava__mouth { stroke: var(--kt-lip); stroke-width: 1.3; stroke-linecap: round; }
+.kt-ava__moustache { fill: none; stroke: var(--kt-hair); stroke-width: 1.8; stroke-linecap: round; }
+.kt-ava__moustache.is-grey { stroke: var(--kt-grey); }
+.kt-ava__gold { fill: var(--kt-gold-deep); }
+.kt-ava__collar { fill: none; stroke: var(--kt-gold-deep); stroke-width: 3; }
+.kt-ava__pearl { fill: var(--kt-pearl); }
+.kt-ava__blade { stroke: var(--kt-steel); stroke-width: 3.5; stroke-linecap: round; }
+.kt-ava__hilt { stroke: var(--kt-gold-edge); stroke-width: 3; stroke-linecap: round; }
+.kt-ava__gem-gold { fill: var(--kt-gold-deep); }
+.kt-ava__scroll { fill: var(--kt-paper); stroke: var(--kt-paper-ink); stroke-width: 1.4; }
+.kt-ava__scroll-lines { stroke: var(--kt-paper-ink); stroke-width: 1.2; }
+.kt-ava__crown { fill: var(--kt-gold); stroke: var(--kt-gold-edge); stroke-width: 2; stroke-linejoin: round; }
+.kt-ava__ruby { fill: var(--kt-ruby); }
+.kt-ava--purple .kt-ava__robe { fill: var(--kt-robe-purple); }
+.kt-ava--red .kt-ava__robe { fill: var(--kt-robe-red); }
+.kt-ava--green .kt-ava__robe { fill: var(--kt-robe-green); }
+.kt-ava--brown .kt-ava__robe { fill: var(--kt-robe-brown); }
+.kt-ava--blue .kt-ava__robe { fill: var(--kt-robe-blue); }
+.kt-ava--olive .kt-ava__robe { fill: var(--kt-robe-olive); }
+.kt-ava--wine .kt-ava__robe { fill: var(--kt-robe-wine); }
+.kt-ava--teal .kt-ava__robe { fill: var(--kt-robe-teal); }
+.kt-ava--violet .kt-ava__robe { fill: var(--kt-robe-violet); }
+.kt-ava--rust .kt-ava__robe { fill: var(--kt-robe-rust); }
+.kt-ava--pine .kt-ava__robe { fill: var(--kt-robe-pine); }
+
+/* ინფორმაციის პანელი */
+.kt-info {
+  position: sticky;
+  top: var(--space-4);
+  align-self: start;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--shadow-depth) 0 var(--color-border);
+}
+
+.kt-info__close {
+  display: none;
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  font-size: var(--fs-xl);
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.kt-info__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.kt-info__body[hidden],
+.kt-info__hint[hidden],
+.kt-info__lock[hidden] {
+  display: none;
+}
+
+.kt-info__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kt-info__ava {
+  flex: none;
+  width: 76px;
+}
+
+.kt-info__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+}
+
+.kt-info__years {
+  margin: 2px 0 0;
+  font-weight: var(--fw-bold);
+  color: var(--kt-frame-edge);
+}
+
+.kt-info__fact {
+  margin: var(--space-3) 0;
+  line-height: 1.5;
+}
+
+.kt-info__lock {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--kt-years-ink);
+  background-color: var(--kt-years-bg);
+  border-radius: var(--radius-md);
+}
+
+.kt-info__kin {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+
+.kt-info__kin dt {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-muted);
+}
+
+.kt-info__kin dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.kt-chip {
+  padding: 2px var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--nb-lapis-ink);
+  background-color: var(--nb-c0-bg);
+  border: var(--border-width) solid var(--nb-lapis-soft);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.kt-info__go {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.kt-scrim {
+  display: none;
+}
+
+/* ტელეფონი და ტაბლეტი: პანელი ქვემოდან ამოდის */
+@media (max-width: 899px) {
+  .kt {
+    grid-template-columns: 1fr;
+  }
+
+  .kt-node {
+    width: var(--kt-node-sm);
+  }
+
+  .kt-node__ava {
+    width: var(--kt-ava-sm);
+  }
+
+  .kt-info {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 41;
+    max-height: 75vh;
+    overflow: auto;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -6px 24px var(--sheet-shadow);
+    transform: translateY(105%);
+    transition: transform var(--transition);
+  }
+
+  .is-info-open .kt-info {
+    transform: none;
+  }
+
+  .kt-info__close {
+    display: block;
+  }
+
+  .kt-info__hint {
+    display: none;
+  }
+
+  .kt-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: var(--scrim);
+  }
+
+  .is-info-open .kt-scrim {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-info,
+  .kt-node__ava,
+  .kt-line {
+    transition: none;
+  }
+}

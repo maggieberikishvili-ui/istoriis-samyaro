@@ -136,6 +136,17 @@
   --nb-c2-bg: #ffe3d6;     --nb-c2: #f07a45;
   --nb-c3-bg: #f0e3ff;     --nb-c3: #9a5ee0;
   --nb-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  /* მეფეების ხე (js/kings.js) — ფრესკის ავატარი და ოქროს ხაზები (ფრესკაა: ორივე რეჟიმში ერთი) */
+  --kt-frame: #2f5aa8;     --kt-frame-edge: #c99a2e; --kt-bg: #e8c48a;      --kt-face: #d4a27a;    --kt-face-edge: #7f5236;
+  --kt-cheek: rgba(192, 120, 90, 0.35); --kt-line-ink: #5a3420; --kt-eye: #f1e4cc; --kt-pupil: #2a1a10; --kt-lip: #7a3424;
+  --kt-hair: #3b2416;      --kt-grey: #9c958a;      --kt-veil: #f5efe0;    --kt-veil-edge: #b9a888;
+  --kt-gold: #f2c94c;      --kt-gold-deep: #d9a521; --kt-gold-edge: #8a5a0b; --kt-ruby: #c0392b; --kt-pearl: #f5efe0;
+  --kt-steel: #cfd6dc;     --kt-paper: #f5efe0;     --kt-paper-ink: #9b6a45;
+  --kt-robe-purple: #7a2a8c; --kt-robe-red: #a3242f; --kt-robe-green: #2f6b4f; --kt-robe-brown: #8a5a2b;
+  --kt-robe-blue: #2a4f8f;  --kt-robe-olive: #5d6b2a; --kt-robe-wine: #6b2340; --kt-robe-teal: #2a6f8f;
+  --kt-robe-violet: #4b2f7a; --kt-robe-rust: #8f3b1f; --kt-robe-pine: #1f5f5a;
+  --kt-line: #c99a2e;      --kt-line-hot: #e0a800;  --kt-years-bg: #fbe9b0; --kt-years-ink: #6b4a00;
+  --kt-pick-glow: drop-shadow(0 0 10px rgba(242, 201, 76, 0.9));
   --ur-tile-blue: #2c5da8; --ur-tile-blue-lo: #1c3f7a;
   --ur-dest: #0b8f3e;      /* „აქ წავა“ რგოლი */
   --ur-num: #1f4e96;       /* შენი გზის ნომრები და ისრები */
@@ -205,6 +216,11 @@
   --nb-top-sm: 64px;                      /* ტელეფონზე — ზედა ზოლის ქვემოთ */
   --nb-border-band: 8px;                  /* ლაჟვარდ-ოქროს ორნამენტის ზოლი */
   --nb-icon: 36px;                        /* 📜 ღილაკი სიცოცხლეების გვერდით */
+  --kt-ava: 72px;                         /* მეფეების ხე: ავატარის სიგანე */
+  --kt-ava-sm: 60px;                      /* ტელეფონზე */
+  --kt-node: 120px;                       /* მეფის ბლოკის სიგანე ხეზე */
+  --kt-node-sm: 104px;
+  --kt-info-w: 320px;                     /* ინფორმაციის პანელი (ფართო ეკრანი) */
   --topbar-height: 56px;
   --tabbar-height: 62px;
   --sheet-shadow: rgba(43, 38, 35, 0.22); /* ქვემოდან ამომავალი ფანჯრის ჩრდილი */
