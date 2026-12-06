@@ -54,8 +54,14 @@
 
     <!-- ============ თამაშების მენიუ ============ -->
     <section class="games-hub" id="hub" aria-labelledby="hubTitle">
+      <div class="games-hub__bar">
+        <a class="btn btn--outline" href="dashboard.html">← დაფაზე</a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </div>
       <header class="games-hub__top">
-        <a class="lesson-top__close" href="dashboard.html" aria-label="დაფაზე დაბრუნება">←</a>
         <div>
           <h1 class="games-hub__title" id="hubTitle">თამაშები</h1>
           <p class="games-hub__course" id="hubCourse"></p>

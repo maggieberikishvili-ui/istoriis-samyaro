@@ -1423,6 +1423,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- სტარტი ---------- */
 
+  store.bindThemeToggle(document.getElementById("themeToggle"));
   renderHub();
   show("hub");
 }, window.IMS_DATA.showLoadError);

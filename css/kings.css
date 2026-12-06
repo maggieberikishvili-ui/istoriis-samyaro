@@ -20,18 +20,6 @@ body.kt-page {
   padding: var(--space-3) var(--space-4);
 }
 
-.kt-back {
-  font-family: var(--font-serif);
-  font-weight: var(--fw-bold);
-  color: var(--kt-years);
-  text-decoration: none;
-}
-
-.kt-back:hover,
-.kt-back:focus-visible {
-  text-decoration: underline;
-}
-
 .kt {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--kt-info-w);
