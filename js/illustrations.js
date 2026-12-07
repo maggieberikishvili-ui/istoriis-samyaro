@@ -2278,6 +2278,23 @@
           el("circle", { cx: 101, cy: 16, r: 5, class: "f-ink" }),
         ],
       },
+      {
+        id: "alaverdi-cathedral",
+        after: "g10-l22",
+        title: "ალავერდის ტაძარი",
+        fact: "ავგუსტინელმა ბერებმა ქეთევან დედოფლის ნეშტის ნაწილი საქართველოში ჩამოიტანეს და ალავერდის მონასტერში დაკრძალეს.",
+        shapes: [
+          el("path", { d: "M4 100 Q60 84 116 100 Z", class: "f-emerald s-ink" }),
+          el("rect", { x: 26, y: 58, width: 68, height: 34, class: "f-sand s-ink" }),
+          el("path", { d: "M22 58 L60 44 L98 58 Z", class: "f-terra s-ink" }),
+          el("rect", { x: 48, y: 24, width: 24, height: 24, class: "f-sand s-ink" }),
+          el("path", { d: "M44 26 L60 12 L76 26 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M60 4 V12 M56 7 H64", class: "s-ink o" }),
+          el("path", { d: "M57 46 V34 Q60 29 63 34 V46", class: "f-ink" }),
+          el("path", { d: "M54 92 V76 Q60 68 66 76 V92", class: "f-ink" }),
+          el("path", { d: "M36 70 V80 M84 70 V80", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
