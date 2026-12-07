@@ -2295,6 +2295,22 @@
           el("path", { d: "M36 70 V80 M84 70 V80", class: "s-thin o" }),
         ],
       },
+      {
+        id: "modinakhe-fortress",
+        after: "g10-l24",
+        title: "მოდინახეს ციხე",
+        fact: "1766 წელს, როცა ოსმალებმა ქუთაისი დაიკავეს, წერეთლებმა სოლომონ I მოდინახეს ციხეს შეაფარეს.",
+        shapes: [
+          el("path", { d: "M4 100 L30 66 L46 76 L64 48 L84 68 L116 100 Z", class: "f-emerald s-ink" }),
+          el("path", { d: "M46 76 V42 H82 V68", class: "f-sand s-ink" }),
+          el("path", { d: "M46 42 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6 h6 v6 h6 v-6", class: "f-sand s-ink" }),
+          el("rect", { x: 56, y: 18, width: 16, height: 24, class: "f-ochre s-ink" }),
+          el("path", { d: "M56 18 v-5 h4 v5 h4 v-5 h4 v5 h4 v-5", class: "f-ochre s-ink" }),
+          el("path", { d: "M61 42 V34 Q64 30 67 34 V42", class: "f-ink" }),
+          el("path", { d: "M64 24 V28", class: "s-ink o w4" }),
+          el("path", { d: "M12 96 Q38 88 58 94", class: "s-thin o" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
