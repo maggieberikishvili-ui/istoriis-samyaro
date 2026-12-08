@@ -2311,6 +2311,23 @@
           el("path", { d: "M12 96 Q38 88 58 94", class: "s-thin o" }),
         ],
       },
+      {
+        id: "iveria-newspaper",
+        after: "g10-l26",
+        title: "გაზეთი „ივერია“",
+        fact: "1877 წლიდან ილია ჭავჭავაძემ გაზეთ „ივერიას“ გამოცემა დაიწყო — 1906 წლამდე ის ილიასა და მისი თანამოაზრეების მთავარი გაზეთი იყო.",
+        shapes: [
+          el("rect", { x: 18, y: 10, width: 70, height: 84, class: "f-paper s-ink" }),
+          el("rect", { x: 26, y: 18, width: 54, height: 12, class: "f-terra" }),
+          el("path", { d: "M26 36 H80", class: "s-ink o" }),
+          el("path", { d: "M26 44 H50 M26 50 H50 M26 56 H50 M26 62 H50 M26 68 H50 M26 74 H50 M26 80 H44", class: "s-thin o" }),
+          el("rect", { x: 56, y: 42, width: 24, height: 18, class: "f-sand s-thin" }),
+          el("path", { d: "M56 66 H80 M56 72 H80 M56 78 H80 M56 84 H72", class: "s-thin o" }),
+          el("path", { d: "M112 14 Q96 30 84 64 L88 66 Q102 36 112 14 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M84 64 L82 74", class: "s-ink o" }),
+          el("rect", { x: 92, y: 80, width: 16, height: 14, class: "f-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
