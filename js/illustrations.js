@@ -2328,6 +2328,21 @@
           el("rect", { x: 92, y: 80, width: 16, height: 14, class: "f-ink" }),
         ],
       },
+      {
+        id: "okros-satsmisi-samizdat",
+        after: "g10-l28",
+        title: "სამიზდატ-ჟურნალი „ოქროს საწმისი“",
+        fact: "„ოქროს საწმისი“ არალეგალური ჟურნალი იყო — 1970-იან წლებში ზვიად გამსახურდია და მერაბ კოსტავა მას ფარულად ამზადებდნენ და ამრავლებდნენ.",
+        shapes: [
+          el("rect", { x: 30, y: 16, width: 60, height: 78, class: "f-paper s-thin" }),
+          el("rect", { x: 24, y: 10, width: 60, height: 78, class: "f-paper s-ink" }),
+          el("path", { d: "M36 18 H72", class: "s-ink o" }),
+          el("path", { d: "M42 20 Q54 17 66 20 L68 26 L64 28 Q66 33 61 34 Q59 39 54 36 Q49 39 47 34 Q42 33 44 28 L40 26 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M49 25 Q51 23 53 25 M55 28 Q57 26 59 28 M50 31 Q52 29 54 31", class: "s-thin o" }),
+          el("path", { d: "M32 50 H76 M32 56 H76 M32 62 H76 M32 68 H76 M32 74 H70 M32 80 H58", class: "s-thin o" }),
+          el("path", { d: "M88 94 L100 70 L106 73 L94 96 Z", class: "f-ink" }),
+        ],
+      },
     ],
 
     /* ===== მე-11 კლასი — პირველი მსოფლიო ომი ===== */
