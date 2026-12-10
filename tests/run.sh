@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ბრაუზერის ტესტების გაშვება GitHub Actions-ში (.github/workflows/check.yml → bash tests/run.sh).
 # ყველა დეტალი აქ არის, რომ workflow ფაილის შეცვლა აღარ დაგვჭირდეს.
-# შეცდომისას ტექსტი GitHub-ის „Annotations“-ში ჩნდება (::error::) — ის შესვლის გარეშეც ჩანს.
+# შეცდომისას ტექსტი GitHub-ის „Annotations“-ში ჩნდება (::error::) - ის შესვლის გარეშეც ჩანს.
 set -u
 cd "$(dirname "$0")"
 
 LOG="$(mktemp)"
 
-# ბრძანების გაშვება; ჩავარდნისას — ბოლო ხაზები ანოტაციად
+# ბრძანების გაშვება; ჩავარდნისას - ბოლო ხაზები ანოტაციად
 step() {
   local title="$1"; shift
   echo "::group::$title"
@@ -25,7 +25,7 @@ step() {
 
 step "Playwright-ის დაყენება" npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
 # ბრაუზერი: GitHub-ის სერვერზე უკვე დაყენებული Google Chrome (channel: "chrome");
-# თუ არ არის — Playwright-ის Chromium.
+# თუ არ არის - Playwright-ის Chromium.
 if ! command -v google-chrome >/dev/null 2>&1; then
   step "Chromium-ის დაყენება" npx playwright install --with-deps chromium
   export PW_CHANNEL=""

@@ -1,9 +1,9 @@
 /* ==========================================================
-   ისტორიის სამყარო — გაკვეთილის ლოგიკა
+   ისტორიის სამყარო - გაკვეთილის ლოგიკა
    ----------------------------------------------------------
    - სავარჯიშოები: theory, choice, truefalse, fill, match
-   - გამოცდის ტიპები (აბიტურიენტები): source — დოკუმენტი/რუკა; კითხვა ref: true-ით
-     აჩვენებს წინა source-ს გასაშლელად; open — წერითი პასუხი, შემდეგ ნიმუში და
+   - გამოცდის ტიპები (აბიტურიენტები): source - დოკუმენტი/რუკა; კითხვა ref: true-ით
+     აჩვენებს წინა source-ს გასაშლელად; open - წერითი პასუხი, შემდეგ ნიმუში და
      კრიტერიუმები, მოსწავლე თავად აფასებს (სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება)
    - არასწორი პასუხი = −1 სიცოცხლე (მაშინვე ინახება პროფილში)
    - 0 სიცოცხლე → „სიცოცხლეები ამოიწურა“ → dashboard.html
@@ -21,17 +21,17 @@
    - ყოველი პასუხი აღირიცხება (store.recordAnswer): დღიური
      სტატისტიკა (progress.html) და შეცდომების სია
    - Pro (isPro: true): ∞ სიცოცხლე, შეცდომაზე არ აკლდება
-   - თავის გამოცდა — „კარიბჭე“ (lesson.html?mode=test&course=…&chapter=…):
-     SIZE კითხვა მთელი თავიდან, სიცოცხლე არ აკლდება, ბოლოს — % და ბეჭედი
-     (წესები — js/chapter-test.js)
-   - „← წინა“ (ჩვეულებრივ გაკვეთილში): უკვე გავლილი ბარათის ნახვა —
+   - თავის გამოცდა - „კარიბჭე“ (lesson.html?mode=test&course=…&chapter=…):
+     SIZE კითხვა მთელი თავიდან, სიცოცხლე არ აკლდება, ბოლოს - % და ბეჭედი
+     (წესები - js/chapter-test.js)
+   - „← წინა“ (ჩვეულებრივ გაკვეთილში): უკვე გავლილი ბარათის ნახვა -
      მხოლოდ სანახავად (კითხვაზე თავიდან პასუხი არ შეიძლება, XP/სიცოცხლე
      არ იცვლება); „გაგრძელება“ აბრუნებს იქ, სადაც მოსწავლე გაჩერდა
-   - საცავი და სინქრონიზაცია — js/storage.js (window.IMS_STORE)
+   - საცავი და სინქრონიზაცია - js/storage.js (window.IMS_STORE)
    - ტექსტი DOM-ში მხოლოდ textContent-ით
    ========================================================== */
 
-// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ — გვერდი
+// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
 window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   "use strict";
 
@@ -47,9 +47,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const PRACTICE_XP = 5;
   const PRACTICE_REDIRECT_MS = 3500;
   const PRACTICE_TYPES = ["choice", "truefalse", "fill"];
-  const MISTAKES_SIZE = 10;  // „ჩემი შეცდომები“ — ერთ ჯერზე მაქსიმუმ 10 კითხვა
+  const MISTAKES_SIZE = 10;  // „ჩემი შეცდომები“ - ერთ ჯერზე მაქსიმუმ 10 კითხვა
   const MISTAKES_XP = 2;     // თითო გამეორებულ კითხვაზე
-  const CLEAN_SIZE = 5;      // მტვრის გაწმენდა — 5 სწრაფი კითხვა ერთი გაკვეთილიდან
+  const CLEAN_SIZE = 5;      // მტვრის გაწმენდა - 5 სწრაფი კითხვა ერთი გაკვეთილიდან
   const CLEAN_XP = 10;
 
   /* ==========================================================
@@ -93,7 +93,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   if (isClean) {
-    // მხოლოდ გავლილი გაკვეთილი; კითხვა თუ არ აქვს — ჩვეულებრივ გაკვეთილზე გადავა
+    // მხოლოდ გავლილი გაკვეთილი; კითხვა თუ არ აქვს - ჩვეულებრივ გაკვეთილზე გადავა
     practiceCourse = window.IMS_DATA.getCourse(params.get("course"));
     lesson = practiceCourse ? window.IMS_DATA.getLesson(practiceCourse.id, params.get("lesson")) : null;
     lessonCourse = practiceCourse;
@@ -108,7 +108,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       return;
     }
     practiceTarget = steps.length;
-    document.title = "მტვრის გაწმენდა — Edubba";
+    document.title = "მტვრის გაწმენდა - Edubba";
   } else if (isMistakes) {
     practiceCourse =
       window.IMS_DATA.getCourse(params.get("course")) ||
@@ -120,7 +120,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       return;
     }
     practiceTarget = steps.length;
-    document.title = "ჩემი შეცდომები — Edubba";
+    document.title = "ჩემი შეცდომები - Edubba";
   } else if (isPractice) {
     // სავარჯიშო საჭიროა მხოლოდ მაშინ, როცა სიცოცხლე 5-ზე ნაკლებია (და არა Pro)
     if (unlimited || initialProfile.hearts >= store.MAX_HEARTS) {
@@ -139,9 +139,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       return;
     }
     practiceTarget = steps.length; // ჩვეულებრივ ზუსტად 3
-    document.title = "სიცოცხლის აღდგენა — Edubba";
+    document.title = "სიცოცხლის აღდგენა - Edubba";
   } else if (isTest) {
-    // თავი — მხოლოდ ამ კურსის თავებიდან; ჩაკეტილ კარიბჭეზე პირდაპირი ბმულით შესვლა არ შეიძლება
+    // თავი - მხოლოდ ამ კურსის თავებიდან; ჩაკეტილ კარიბჭეზე პირდაპირი ბმულით შესვლა არ შეიძლება
     practiceCourse = window.IMS_DATA.getCourse(params.get("course"));
     lessonCourse = practiceCourse;
     if (params.has("section")) {
@@ -164,7 +164,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       rememberStep(practiceCourse.id, item.lessonId, item.step, item.index);
       return item.step;
     });
-    document.title = (testSection ? "ქვეთავის შეჯამება" : "თავის გამოცდა") + " — Edubba";
+    document.title = (testSection ? "ქვეთავის შეჯამება" : "თავის გამოცდა") + " - Edubba";
   } else {
     const course = window.IMS_DATA.getCourse(params.get("course"));
     lesson = course ? window.IMS_DATA.getLesson(course.id, params.get("lesson")) : null;
@@ -176,7 +176,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }
 
     // დაბლოკილ გაკვეთილზე პირდაპირი ბმულით შესვლის აკრძალვა.
-    // უკვე გავლილი გაკვეთილი ყოველთვის იხსნება — მაშინაც, თუ მის წინ
+    // უკვე გავლილი გაკვეთილი ყოველთვის იხსნება - მაშინაც, თუ მის წინ
     // მოგვიანებით ახალი გაკვეთილი ჩაემატა (მაგ. g7-l3 → g7-l2-მდე).
     const doneSet = new Set(initialProfile.completedLessons);
     const lessonIndex = course.lessons.indexOf(lesson);
@@ -188,7 +188,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     steps = lesson.steps.slice();
     steps.forEach((s, i) => rememberStep(course.id, lesson.id, s, i));
-    document.title = lesson.title + " — Edubba";
+    document.title = lesson.title + " - Edubba";
   }
 
   /** მტვრის გაწმენდა: ერთი გაკვეთილის CLEAN_SIZE შემთხვევითი კითხვა. */
@@ -203,7 +203,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
   }
 
-  /** „ჩემი შეცდომები“: ამ კურსის ბოლო შეცდომები (უახლესი — პირველი), არეული. */
+  /** „ჩემი შეცდომები“: ამ კურსის ბოლო შეცდომები (უახლესი - პირველი), არეული. */
   function buildMistakeSteps(profile, course) {
     const list = [];
     profile.mistakes.slice().reverse().forEach((m) => {
@@ -217,7 +217,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   /**
-   * სავარჯიშოს კითხვები — მხოლოდ ერთი კურსიდან:
+   * სავარჯიშოს კითხვები - მხოლოდ ერთი კურსიდან:
    * მისი გავლილი გაკვეთილები + მიმდინარე (პირველი დაუსრულებელი).
    * დაბლოკილი გაკვეთილები და სხვა კლასები არ შედის.
    */
@@ -255,15 +255,15 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     attempts: 0,
     onPrimary: null,
     finished: false,
-    // „← წინა“: view — რომელ გავლილ ბარათს ვუყურებთ (null = მიმდინარე ნაბიჯი)
+    // „← წინა“: view - რომელ გავლილ ბარათს ვუყურებთ (null = მიმდინარე ნაბიჯი)
     view: null,
-    answers: [],        // index → { correct, picked } — გაცემული პასუხები
+    answers: [],        // index → { correct, picked } - გაცემული პასუხები
     liveResult: null,   // მიმდინარე ნაბიჯის შედეგი (ქვედა პანელის აღსადგენად)
     lastPick: null,     // არჩეული ვარიანტის ტექსტი (showResult-მდე)
     matchDirty: false,  // წყვილები დაწყებულია, მაგრამ დაუსრულებელი
   };
 
-  /** სიცოცხლეები ამოიწურა? (Pro-სა და სავარჯიშოში — არასდროს) */
+  /** სიცოცხლეები ამოიწურა? (Pro-სა და სავარჯიშოში - არასდროს) */
   function isOutOfHearts() {
     return !unlimited && !isReview && !isTest && !isPreview && state.hearts <= 0;
   }
@@ -311,7 +311,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   function renderHearts(animate) {
     el.heartsCount.textContent = unlimited ? "∞" : String(state.hearts);
-    el.heartsBox.title = unlimited ? "Pro — ულიმიტო სიცოცხლე" : "დარჩენილი სიცოცხლეები";
+    el.heartsBox.title = unlimited ? "Pro - ულიმიტო სიცოცხლე" : "დარჩენილი სიცოცხლეები";
     if (animate) {
       el.heartsBox.classList.remove("is-hit");
       void el.heartsBox.offsetWidth; // ანიმაციის თავიდან გაშვება
@@ -320,7 +320,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function loseHeart() {
-    if (unlimited || isReview || isTest || isPreview) return; // Pro, გამეორება, გამოცდა და ავტორი — სიცოცხლე არ აკლდება
+    if (unlimited || isReview || isTest || isPreview) return; // Pro, გამეორება, გამოცდა და ავტორი - სიცოცხლე არ აკლდება
     const profile = store.updateProfile((p) => {
       p.hearts = Math.max(0, p.hearts - 1);
     });
@@ -355,7 +355,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /**
    * პასუხის შედეგის ჩვენება.
-   * heartAlreadyLost — წყვილების სავარჯიშოში სიცოცხლე შეცდომისთანავე აკლდება.
+   * heartAlreadyLost - წყვილების სავარჯიშოში სიცოცხლე შეცდომისთანავე აკლდება.
    */
   function showResult(isCorrect, explanation, heartAlreadyLost) {
     state.attempts += 1;
@@ -373,7 +373,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       if (isReview) {
         // სავარჯიშოში არასწორი კითხვა ბოლოს კიდევ ერთხელ შეგხვდება
         steps.push(steps[state.index]);
-        text += " სიცოცხლე არ დაგაკლდა — ეს კითხვა ბოლოს კიდევ ერთხელ შეგხვდება.";
+        text += " სიცოცხლე არ დაგაკლდა - ეს კითხვა ბოლოს კიდევ ერთხელ შეგხვდება.";
       }
     }
 
@@ -415,7 +415,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function nextStep() {
     state.index += 1;
     renderProgress();
-    // სავარჯიშო მთავრდება ზუსტად 3 სწორ პასუხზე — ზედმეტი კითხვა აღარ გამოდის
+    // სავარჯიშო მთავრდება ზუსტად 3 სწორ პასუხზე - ზედმეტი კითხვა აღარ გამოდის
     const practiceDone = isReview && state.correct >= practiceTarget;
     if (practiceDone || state.index >= steps.length) {
       finishLesson();
@@ -495,7 +495,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const data = normalizeImage(image);
     if (!data) return null;
 
-    // რუკა (assets/images/map-….svg) — უფრო მაღალი; შეხებით სრული ზომით იხსნება
+    // რუკა (assets/images/map-….svg) - უფრო მაღალი; შეხებით სრული ზომით იხსნება
     const isMap = /^assets\/images\/map-/.test(data.src);
     const figure = createEl("figure", isMap ? "lesson-figure lesson-figure--map" : "lesson-figure");
     const img = document.createElement("img");
@@ -540,7 +540,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return figure;
   }
 
-  /** გაკვეთილის ყველა სურათის წინასწარ ჩატვირთვა — სწრაფი ჩვენება და ოფლაინ ქეში. */
+  /** გაკვეთილის ყველა სურათის წინასწარ ჩატვირთვა - სწრაფი ჩვენება და ოფლაინ ქეში. */
   function preloadImages() {
     steps.forEach((step) => {
       const data = normalizeImage(step.image);
@@ -876,7 +876,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- ისტორიული დოკუმენტი / რუკა (source) ---------- */
 
-  /** დოკუმენტის ბარათი: სათაური, ინსტრუქცია, ტექსტი, წყარო; რუკისთვის — სურათი. */
+  /** დოკუმენტის ბარათი: სათაური, ინსტრუქცია, ტექსტი, წყარო; რუკისთვის - სურათი. */
   function buildSource(step, inPeek) {
     const wrap = createEl(inPeek ? "div" : "article", "source");
     const isMap = !(step.paragraphs || []).length;
@@ -899,7 +899,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setFooter({ label: "კითხვებზე გადასვლა", enabled: true, onPrimary: nextStep });
   }
 
-  /** კითხვა ref: true — მის წინ ბოლო source გასაშლელად („📄 დოკუმენტი“ / „🗺 რუკა“). */
+  /** კითხვა ref: true - მის წინ ბოლო source გასაშლელად („📄 დოკუმენტი“ / „🗺 რუკა“). */
   function buildSourcePeek(step) {
     const at = steps.indexOf(step);
     let source = null;
@@ -916,10 +916,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- წერითი პასუხი (open) ---------- */
 
-  const OPEN_MIN = 10;     // „შემოწმება“ — მინიმუმ 10 სიმბოლო
+  const OPEN_MIN = 10;     // „შემოწმება“ - მინიმუმ 10 სიმბოლო
   const OPEN_MAX = 1500;
 
-  /** ნიმუშის ყუთი — ჩანს მხოლოდ თვითშეფასების შემდეგ (რომ შეფასებაზე გავლენა არ მოახდინოს). */
+  /** ნიმუშის ყუთი - ჩანს მხოლოდ თვითშეფასების შემდეგ (რომ შეფასებაზე გავლენა არ მოახდინოს). */
   function buildOpenModel(step) {
     const box = createEl("div", "open-model");
     box.append(createEl("p", "open-model__label", "ნიმუში"));
@@ -927,10 +927,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return box;
   }
 
-  /** კრიტერიუმები ჩამრთველებით; checked — უკვე მონიშნულები (ნახვის რეჟიმი, ჩამრთველები გათიშულია). */
+  /** კრიტერიუმები ჩამრთველებით; checked - უკვე მონიშნულები (ნახვის რეჟიმი, ჩამრთველები გათიშულია). */
   function buildOpenCriteria(step, checked) {
     const box = createEl("div", "open-model");
-    box.append(createEl("p", "open-model__label", "შეაფასე შენი პასუხი — მონიშნე, რაც მასშია (თითო — 1 ქულა)"));
+    box.append(createEl("p", "open-model__label", "შეაფასე შენი პასუხი - მონიშნე, რაც მასშია (თითო - 1 ქულა)"));
     const list = createEl("ul", "open-criteria");
     const boxes = (step.criteria || []).map((text, i) => {
       const li = createEl("li", "open-criteria__item");
@@ -951,7 +951,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return { box, boxes };
   }
 
-  /** შენახული წინა პასუხი (profile.answers) — თუ კითხვა იგივეა. */
+  /** შენახული წინა პასუხი (profile.answers) - თუ კითხვა იგივეა. */
   function savedAnswer(step) {
     if (!lesson || isPreview) return null;
     const a = (store.loadProfile() || {}).answers || {};
@@ -970,10 +970,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
   }
 
-  /** „შენი წინა პასუხი“ — გასაშლელი, კითხვის ქვეშ. */
+  /** „შენი წინა პასუხი“ - გასაშლელი, კითხვის ქვეშ. */
   function buildPreviousAnswer(item) {
     const box = createEl("details", "source-peek open-previous");
-    const date = item.at ? new Date(item.at).toLocaleDateString("ka-GE") : ""; // რიცხვებით — ქართული თვის სახელები ბრაუზერში არ არის
+    const date = item.at ? new Date(item.at).toLocaleDateString("ka-GE") : ""; // რიცხვებით - ქართული თვის სახელები ბრაუზერში არ არის
     box.append(createEl("summary", "source-peek__toggle",
       "📝 შენი წინა პასუხი · " + item.score + " / " + item.total + (date ? " · " + date : "")));
     box.append(createEl("p", "open-answer open-answer--done open-previous__text", item.text));
@@ -998,7 +998,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       enabled: false,
       onPrimary: () => {
         area.readOnly = true;
-        // ჯერ კრიტერიუმები — ნიმუში მხოლოდ შეფასების შემდეგ
+        // ჯერ კრიტერიუმები - ნიმუში მხოლოდ შეფასების შემდეგ
         const criteria = buildOpenCriteria(step, null);
         el.stage.append(criteria.box);
         criteria.box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1033,7 +1033,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      „← წინა“: გავლილი ბარათების ნახვა (მხოლოდ სანახავად)
      ----------------------------------------------------------
      მხოლოდ ჩვეულებრივ გაკვეთილში (სავარჯიშოებში კითხვები შემთხვევითია).
-     გაცემულ კითხვაზე ჩანს სწორი პასუხი და მოსწავლის არასწორი არჩევანი —
+     გაცემულ კითხვაზე ჩანს სწორი პასუხი და მოსწავლის არასწორი არჩევანი -
      თავიდან პასუხი არ შეიძლება, ამიტომ XP / სიცოცხლე / სტატისტიკა არ იცვლება.
      დაწყებული წყვილებიდან უკან გასვლა არ შეიძლება (თორემ თავიდან დაიწყებოდა).
      ========================================================== */
@@ -1070,7 +1070,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
   }
 
-  /** დაბრუნება იქ, სადაც მოსწავლე გაჩერდა (პასუხგაცემული ნაბიჯი — შედეგითურთ). */
+  /** დაბრუნება იქ, სადაც მოსწავლე გაჩერდა (პასუხგაცემული ნაბიჯი - შედეგითურთ). */
   function returnToLive() {
     window.scrollTo(0, 0);
     if (!state.liveResult) {
@@ -1083,7 +1083,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     paintResult(state.liveResult);
   }
 
-  /** გაცემული კითხვა: სწორი პასუხი მწვანედ, მოსწავლის არასწორი არჩევანი — წითლად. */
+  /** გაცემული კითხვა: სწორი პასუხი მწვანედ, მოსწავლის არასწორი არჩევანი - წითლად. */
   function renderAnswered(step, answer) {
     const picked = answer ? answer.picked : null;
     const fromList = (list) => list.map((text, i) => ({ text, correct: i === step.answer }));
@@ -1121,7 +1121,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       el.stage.append(grid);
     } else if (step.type === "open") {
       exerciseHeader("დაწერე პასუხი", step.question, step.image, step);
-      const own = createEl("p", "open-answer open-answer--done", answer && answer.text ? answer.text : "—");
+      const own = createEl("p", "open-answer open-answer--done", answer && answer.text ? answer.text : "-");
       el.stage.append(own, buildOpenCriteria(step, answer ? answer.checked : []).box, buildOpenModel(step));
     }
 
@@ -1215,8 +1215,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryHeartsStat.hidden = heartGain === 0;
     el.victoryHearts.replaceChildren("+" + heartGain + " ", window.IMS_ICONS.el("heart"));
     el.victorySubtitle.textContent = firstTime
-      ? "„" + lesson.title + "“ — გავლილია!"
-      : "განმეორებითი გავლა — სიმბოლური +" + REPEAT_XP + " XP.";
+      ? "„" + lesson.title + "“ - გავლილია!"
+      : "განმეორებითი გავლა - სიმბოლური +" + REPEAT_XP + " XP.";
     renderVictoryGem(gem);
     showNotesLink();
     el.victory.hidden = false;
@@ -1233,17 +1233,17 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     let text;
     if (gem.cleaned) {
       text = "მტვერი გაიწმინდა." + (gem.after === "rough"
-        ? " ქვა ჯერ ნატეხია — გაიარე გაკვეთილი უშეცდომოდ და გაპრიალდება."
+        ? " ქვა ჯერ ნატეხია - გაიარე გაკვეთილი უშეცდომოდ და გაპრიალდება."
         : " ქვა გაპრიალებულია.");
     } else if (gem.after === "rough") {
-      text = (gem.before ? name + " ჯერ ისევ ნატეხია." : "ახალი ქვა — " + name + ", ჯერ ნატეხი.") +
+      text = (gem.before ? name + " ჯერ ისევ ნატეხია." : "ახალი ქვა - " + name + ", ჯერ ნატეხი.") +
         " გაიარე გაკვეთილი უშეცდომოდ და გაპრიალდება.";
     } else if (gem.before === "rough") {
       text = name + " გაპრიალდა! ✦";
     } else if (gem.before === "polished") {
       text = name + " ისევ ბრწყინავს.";
     } else {
-      text = "ახალი ქვა — " + name + ", უშეცდომოდ და უკვე გაპრიალებული! ✦";
+      text = "ახალი ქვა - " + name + ", უშეცდომოდ და უკვე გაპრიალებული! ✦";
     }
     const box = el.victoryGem;
     const art = box.querySelector(".result__gem-art");
@@ -1253,7 +1253,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   /** ავტორის რეჟიმი: გაკვეთილი ბოლომდე გაიარე, მაგრამ პროფილში არაფერი ჩაიწერა. */
-  /** შედეგის ეკრანზე — ბმული რვეულზე, თუ ამ გაკვეთილზე ჩანაწერი აქვს (js/notebook.js). */
+  /** შედეგის ეკრანზე - ბმული რვეულზე, თუ ამ გაკვეთილზე ჩანაწერი აქვს (js/notebook.js). */
   let notebookReady = false;
   function showNotesLink() {
     if (notebookReady) window.IMS_NOTEBOOK.resultLink(el.victoryNotes);
@@ -1264,7 +1264,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     hideLesson();
     el.victoryEmblem.textContent = "✎";
     el.victoryTitle.textContent = "გადახედვა დასრულდა";
-    el.victorySubtitle.textContent = "„" + lesson.title + "“ — ავტორის რეჟიმი: XP, ქვა და სიცოცხლე არ შეიცვალა.";
+    el.victorySubtitle.textContent = "„" + lesson.title + "“ - ავტორის რეჟიმი: XP, ქვა და სიცოცხლე არ შეიცვალა.";
     el.victoryXp.textContent = "0";
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1275,7 +1275,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /**
    * თავის გამოცდის დასრულება: % → ბეჭედი; საუკეთესო შედეგი ინახება (არ ჩამოდის).
-   * XP: პირველი ჩაბარება — XP_FIRST, ბეჭდის გაუმჯობესება — XP_UPGRADE, სხვა — XP_REPEAT.
+   * XP: პირველი ჩაბარება - XP_FIRST, ბეჭდის გაუმჯობესება - XP_UPGRADE, სხვა - XP_REPEAT.
    */
   function finishTest() {
     if (testSection) {
@@ -1308,10 +1308,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryTitle.textContent = got ? "კარიბჭე გავლილია!" : "კარიბჭე ჯერ დაკეტილია";
     const chapterName = "თავი " + toRoman(testChapter.number) + " · " + testChapter.title;
     el.victorySubtitle.textContent = isPreview
-      ? chapterName + " — ავტორის რეჟიმი: შედეგი არ შეინახა."
+      ? chapterName + " - ავტორის რეჟიმი: შედეგი არ შეინახა."
       : got
-        ? chapterName + (prevBest !== null && pct <= prevBest ? " — საუკეთესო შედეგი: " + prevBest + "%." : "")
-        : chapterName + " — საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
+        ? chapterName + (prevBest !== null && pct <= prevBest ? " - საუკეთესო შედეგი: " + prevBest + "%." : "")
+        : chapterName + " - საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
     el.victoryXp.textContent = "+" + xpGain;
     el.victoryAccuracy.textContent = pct + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1323,8 +1323,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   /**
-   * ქვეთავის შეჯამების დასრულება: ≥ PASS — გავლილია (ბეჭდები არ აქვს); საუკეთესო % ინახება.
-   * XP: პირველი ჩაბარება — section.XP_FIRST, შემდეგი ჩაბარებები — section.XP_REPEAT.
+   * ქვეთავის შეჯამების დასრულება: ≥ PASS - გავლილია (ბეჭდები არ აქვს); საუკეთესო % ინახება.
+   * XP: პირველი ჩაბარება - section.XP_FIRST, შემდეგი ჩაბარებები - section.XP_REPEAT.
    */
   function finishSummary() {
     const summary = exam.section;
@@ -1350,10 +1350,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryTitle.textContent = passed ? "შეჯამება გავლილია!" : "შეჯამება ჯერ არ ჩაითვალა";
     const name = "ქვეთავი " + testSection.number + " · " + testSection.title;
     el.victorySubtitle.textContent = isPreview
-      ? name + " — ავტორის რეჟიმი: შედეგი არ შეინახა."
+      ? name + " - ავტორის რეჟიმი: შედეგი არ შეინახა."
       : passed
         ? name
-        : name + " — საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
+        : name + " - საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
     el.victoryXp.textContent = "+" + xpGain;
     el.victoryAccuracy.textContent = pct + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1381,7 +1381,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     hideLesson();
     el.victoryEmblem.textContent = "✨";
     el.victoryTitle.textContent = gems.NAMES[kind] + (quality === "rough" ? " მტვრისგან გაიწმინდა!" : " ისევ ბრწყინავს!");
-    el.victorySubtitle.textContent = "„" + lesson.title + "“ — " + practiceTarget + " კითხვა გაიმეორე.";
+    el.victorySubtitle.textContent = "„" + lesson.title + "“ - " + practiceTarget + " კითხვა გაიმეორე.";
     el.victoryXp.textContent = "+" + CLEAN_XP;
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1412,7 +1412,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryEmblem.replaceChildren(window.IMS_ICONS.el("heart"));
     el.victoryTitle.textContent = "სიცოცხლე აღდგა!";
     el.victorySubtitle.textContent =
-      (practiceTarget === 3 ? "3-ვე" : "ყველა") + " კითხვას სწორად უპასუხე. ახლა გაქვს " + profile.hearts + " სიცოცხლე — ბრუნდები დაფაზე…";
+      (practiceTarget === 3 ? "3-ვე" : "ყველა") + " კითხვას სწორად უპასუხე. ახლა გაქვს " + profile.hearts + " სიცოცხლე - ბრუნდები დაფაზე…";
     el.victoryXp.textContent = "+" + PRACTICE_XP;
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = heartGain === 0;
@@ -1440,7 +1440,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryEmblem.textContent = "🔁";
     el.victoryTitle.textContent = "შეცდომები გამოსწორებულია!";
     el.victorySubtitle.textContent = practiceTarget + " კითხვა გაიმეორე. " +
-      (left ? "სიაში კიდევ " + left + " კითხვა დარჩა." : "სია ცარიელია — ყოჩაღ!");
+      (left ? "სიაში კიდევ " + left + " კითხვა დარჩა." : "სია ცარიელია - ყოჩაღ!");
     el.victoryXp.textContent = "+" + xpGain;
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1463,10 +1463,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      ========================================================== */
 
   /* ==========================================================
-     გასვლა (✕): დაწყებულ გაკვეთილზე — „ნამდვილად გსურს?“
+     გასვლა (✕): დაწყებულ გაკვეთილზე - „ნამდვილად გსურს?“
      ========================================================== */
 
-  // გამოცდაზე („კარიბჭე“) ვეკითხებით პირველივე კითხვიდან; სხვაგან — პირველი ნაბიჯის შემდეგ
+  // გამოცდაზე („კარიბჭე“) ვეკითხებით პირველივე კითხვიდან; სხვაგან - პირველი ნაბიჯის შემდეგ
   const started = () => !state.finished && (isTest || state.index > 0 || state.attempts > 0);
 
   document.querySelector(".lesson-top__close").addEventListener("click", (e) => {
@@ -1481,7 +1481,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         ? "გამოცდა შეწყდება და ამ ცდის შედეგი არ შეინახება. კარიბჭე ისევ დაგელოდება."
         : isReview
         ? "ვარჯიში შეწყდება და ამ ჯერზე XP არ დაემატება."
-        : "ამ გაკვეთილის პროგრესი არ შეინახება — შემდეგ ჯერზე თავიდან დაიწყება. დაკარგული სიცოცხლეები არ დაბრუნდება.",
+        : "ამ გაკვეთილის პროგრესი არ შეინახება - შემდეგ ჯერზე თავიდან დაიწყება. დაკარგული სიცოცხლეები არ დაბრუნდება.",
       ok: "დიახ, გავალ",
       cancel: "არა, გავაგრძელებ",
     }).then((ok) => {
@@ -1491,7 +1491,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
   });
 
-  // ჩანართის დახურვა / ბრაუზერის „უკან“ დაწყებულ გაკვეთილზე — ბრაუზერის საკუთარი შეკითხვა
+  // ჩანართის დახურვა / ბრაუზერის „უკან“ დაწყებულ გაკვეთილზე - ბრაუზერის საკუთარი შეკითხვა
   window.addEventListener("beforeunload", (e) => {
     if (!started()) return;
     e.preventDefault();
@@ -1501,7 +1501,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   document.addEventListener("keydown", (e) => {
     if (state.finished || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = document.activeElement && document.activeElement.tagName;
-    // წერითი პასუხის ველში Enter ახალი ხაზია, ციფრები — ტექსტი
+    // წერითი პასუხის ველში Enter ახალი ხაზია, ციფრები - ტექსტი
     if (tag === "TEXTAREA" || tag === "INPUT") return;
 
     if (e.key === "Enter" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY") {
@@ -1526,7 +1526,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   preloadImages();
   renderProgress();
 
-  // რვეული (js/notebook.js) — მხოლოდ ერთი გაკვეთილის რეჟიმებში (არა გამოცდაზე / შერეულ ვარჯიშზე)
+  // რვეული (js/notebook.js) - მხოლოდ ერთი გაკვეთილის რეჟიმებში (არა გამოცდაზე / შერეულ ვარჯიშზე)
   const notebook = lesson && !isTest && window.IMS_NOTEBOOK
     ? window.IMS_NOTEBOOK.mount({
       lesson: { id: lesson.id, course: lessonCourse.id, title: lesson.title },

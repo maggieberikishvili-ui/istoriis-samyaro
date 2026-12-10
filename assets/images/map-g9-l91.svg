@@ -96,9 +96,9 @@
 <path d="M10 351 H32" stroke="#a8382f" stroke-width="3" marker-end="url(#a-red)"/>
 <text x="40" y="355" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ნავთობსადენი ბაქო–თბილისი–ჯეიჰანი (აშენდა 2003–2005)</text>
 <circle cx="21" cy="373" r="5" fill="#6d4f86" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="40" y="377" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">რუსეთის ბაზები — 1999 წელს დახურვაზე შეთანხმდნენ</text>
+<text x="40" y="377" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">რუსეთის ბაზები - 1999 წელს დახურვაზე შეთანხმდნენ</text>
 <circle cx="21" cy="395" r="5" fill="#b85d3b" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="40" y="399" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">რუსეთის სხვა ბაზები — მოგვიანებით დაიხურა</text>
+<text x="40" y="399" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">რუსეთის სხვა ბაზები - მოგვიანებით დაიხურა</text>
 <rect x="12" y="410" width="20" height="12" fill="#e6ead9" stroke="#a9b39a" stroke-width="1"/>
 <text x="40" y="421" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დღევანდელი საქართველო</text>
 </svg>

@@ -1,15 +1,15 @@
 /* ==========================================================
-   Edubba — „ურის სამეფო თამაში“ (მოსწავლე, games.html)
+   Edubba - „ურის სამეფო თამაში“ (მოსწავლე, games.html)
    ----------------------------------------------------------
    ძველი მესოპოტამიური სამაგიდო თამაში კომპიუტერთან ან მეგობართან.
    პლაგინი: თავს არეგისტრირებს window.IMS_GAME_PLUGINS-ში (იხ. games.js).
    იხსნება, როცა მოსწავლე ამ კლასში პირველ ბლოკს დაასრულებს
-   (ქვეთავს; თუ თავს ქვეთავები არ აქვს — მთელ თავს). ფირფიტების ლაჟვარდი
+   (ქვეთავს; თუ თავს ქვეთავები არ აქვს - მთელ თავს). ფირფიტების ლაჟვარდი
    კლასის პროცენტით ემატება (საგანძური, js/treasure.js).
-   სტილი — css/ur.css, ფერები — css/variables.css (--ur-*).
+   სტილი - css/ur.css, ფერები - css/variables.css (--ur-*).
 
-   გეომეტრია: ზოლი (lane) 0 — კომპიუტერი, 1 — საერთო, 2 — შენ; idx 0–7 ზოლის გასწვრივ.
-   ქვის პოზიცია: 0 — სახლში, 1–14 — დაფაზე, 15 — ფინიშში.
+   გეომეტრია: ზოლი (lane) 0 - კომპიუტერი, 1 - საერთო, 2 - შენ; idx 0–7 ზოლის გასწვრივ.
+   ქვის პოზიცია: 0 - სახლში, 1–14 - დაფაზე, 15 - ფინიშში.
    ========================================================== */
 
 (function () {
@@ -26,10 +26,10 @@
   const ROSETTES = [4, 8, 14];          // ვარდულები შენი გზის ნომრებით
   const XP_WIN = 15;                    // მოგება კომპიუტერთან
   const XP_PLAY = 5;                    // დასრულებული თამაში (წაგებაც ითვლება)
-  // ფირფიტების ორნამენტი (ზოლის გასწვრივ); null — სახლი/ფინიში
+  // ფირფიტების ორნამენტი (ზოლის გასწვრივ); null - სახლი/ფინიში
   const SIDE = ["rosette", "eyes", "circles", "eyes", null, null, "rosette", "diamond"];
   const MID = ["grid", "circles", "eyes", "rosette", "grid", "diamond", "eyes", "grid"];
-  // მორთულობის დონე (0 — მხოლოდ კვეთა, 1 — ნაწილობრივ ლაჟვარდი, 2 — სრულად)
+  // მორთულობის დონე (0 - მხოლოდ კვეთა, 1 - ნაწილობრივ ლაჟვარდი, 2 - სრულად)
   // საგანძურიდან მოდის: კლასის 25% → 1, 100% → 2 (IMS_TREASURE.urDecoLevel).
   let DECO = 0;
 
@@ -98,7 +98,7 @@
     return svg;
   }
 
-  /* კამათელი — ლაჟვარდის ოთხწახნაგა ქვა; on — თეთრი წვერი ზემოთაა */
+  /* კამათელი - ლაჟვარდის ოთხწახნაგა ქვა; on - თეთრი წვერი ზემოთაა */
   function dieArt(on) {
     let h = '<path class="ur-dl" d="M15 2 L2 26 L15 22 Z"/><path class="ur-dr" d="M15 2 L28 26 L15 22 Z"/>' +
       '<path class="ur-shine" d="M13.2 6.5 L6 20"/>' +
@@ -153,7 +153,7 @@
     const S = {
       me: [], ai: [], turn: "me", roll: null, dice: null, busy: false, over: false,
       mode: "ai", route: true, slow: true, moving: null, aiPick: null, aiLast: null,
-      token: 0, // იზრდება ყოველ ახალ თამაშზე/გასვლაზე — ძველი ანიმაციები ჩერდება
+      token: 0, // იზრდება ყოველ ახალ თამაშზე/გასვლაზე - ძველი ანიმაციები ჩერდება
     };
     let horiz = true;
 
@@ -183,8 +183,8 @@
         unlocked(),
         rec && rec.played
           ? "🏆 კომპიუტერთან მოგება: " + rec.wins + " / " + rec.played
-          : "ჯერ არ გითამაშია — სცადე, მოუგებ კომპიუტერს?",
-        "🔒 დაასრულე პირველი " + (hasSections ? "ქვეთავი" : "თავი") + " — და თამაში გაიხსნება"
+          : "ჯერ არ გითამაშია - სცადე, მოუგებ კომპიუტერს?",
+        "🔒 დაასრულე პირველი " + (hasSections ? "ქვეთავი" : "თავი") + " - და თამაში გაიხსნება"
       );
     }
 
@@ -232,7 +232,7 @@
       mine.forEach((pos, i) => {
         if (pos === FINISH || seen.has(pos)) return;
         const to = pos + roll;
-        if (to > FINISH) return;                          // ფინიშში — მხოლოდ ზუსტი რიცხვით
+        if (to > FINISH) return;                          // ფინიშში - მხოლოდ ზუსტი რიცხვით
         if (to < FINISH && mine.includes(to)) return;     // საკუთარ ქვაზე ვერ დადგები
         if (to === 8 && theirs.includes(8)) return;       // შუა ვარდული დაცულია
         seen.add(pos);
@@ -263,13 +263,13 @@
       } else {
         const n = S.roll;
         const moves = legalMoves(p, n);
-        if (n === 0) say("0 გამოვიდა 😕", "ვერცერთ კამათელს არ აქვს თეთრი წვერი ზემოთ — ჯერი გადადის.");
-        else if (!moves.length) say(n + " გამოვიდა, მაგრამ სვლა არ არის", "ყველა გზა ჩაკეტილია — ჯერი გადადის.");
+        if (n === 0) say("0 გამოვიდა 😕", "ვერცერთ კამათელს არ აქვს თეთრი წვერი ზემოთ - ჯერი გადადის.");
+        else if (!moves.length) say(n + " გამოვიდა, მაგრამ სვლა არ არის", "ყველა გზა ჩაკეტილია - ჯერი გადადის.");
         else {
           say("გამოვიდა " + n + " → " + n + " უჯრა",
             moves.length === 1 && moves[0].from === 0
-              ? "დააჭირე მოციმციმე ქვას „სახლში“ — ის დაფაზე შევა."
-              : "დააჭირე მოციმციმე ქვას — ის მწვანე რგოლამდე წავა.");
+              ? "დააჭირე მოციმციმე ქვას „სახლში“ - ის დაფაზე შევა."
+              : "დააჭირე მოციმციმე ქვას - ის მწვანე რგოლამდე წავა.");
         }
       }
     }
@@ -351,7 +351,7 @@
         if (j !== -1) {
           opp[j] = 0;
           if (vsAi()) {
-            events.push(p === "me" ? ["💥 დაარტყი!", "კომპიუტერის ქვა სახლში დაბრუნდა."] : ["😮 შენი ქვა სახლში დაბრუნდა", "არაუშავს — ხელახლა შეიყვან."]);
+            events.push(p === "me" ? ["💥 დაარტყი!", "კომპიუტერის ქვა სახლში დაბრუნდა."] : ["😮 შენი ქვა სახლში დაბრუნდა", "არაუშავს - ხელახლა შეიყვან."]);
           } else {
             events.push(["💥 დარტყმა!", "ქვა სახლში დაბრუნდა."]);
           }
@@ -455,13 +455,13 @@
         emblem: meWon ? "🏆" : vsAi() ? "🎲" : "🏆",
         title: vsAi() ? (meWon ? "შენ მოიგე!" : "ამჯერად კომპიუტერმა მოიგო") : (meWon ? "ლაჟვარდისფერმა მოიგო!" : "ლალისფერმა მოიგო!"),
         subtitle: vsAi()
-          ? (meWon ? "ურის მეფეც მოგილოცავდა! " : "არაუშავს — ამ თამაშში იღბალიც ბევრს წყვეტს. ") + "ბოლომდე მიიყვანე " + mine + " ქვა " + PIECES + "-დან."
+          ? (meWon ? "ურის მეფეც მოგილოცავდა! " : "არაუშავს - ამ თამაშში იღბალიც ბევრს წყვეტს. ") + "ბოლომდე მიიყვანე " + mine + " ქვა " + PIECES + "-დან."
           : "ლაჟვარდისფერი: " + mine + " / " + PIECES + " · ლალისფერი: " + theirs + " / " + PIECES,
         newRecord: false,
         stats: vsAi()
           ? [
               host.statBox("შენი ქვები", mine + " / " + PIECES, "result-stat--accuracy"),
-              host.statBox("მოგება", rec ? rec.wins + " / " + rec.played : "—", "result-stat--accuracy"),
+              host.statBox("მოგება", rec ? rec.wins + " / " + rec.played : "-", "result-stat--accuracy"),
               host.statBox("XP", "+" + xp, "result-stat--xp"),
             ]
           : [
@@ -628,7 +628,7 @@
       el.settings.hidden = true;
       reset();
       window.requestAnimationFrame(fit);
-      // „როგორ ვითამაშო?“ — პირველ თამაშამდე
+      // „როგორ ვითამაშო?“ - პირველ თამაშამდე
       const rec = host.getRecord("ur");
       el.howto.hidden = Boolean(rec && rec.played);
     }
@@ -642,7 +642,7 @@
       el.setBtn.setAttribute("aria-expanded", String(!el.settings.hidden));
       fit();
     });
-    // დაწყებული პარტიის თავიდან დაწყება / რეჟიმის შეცვლა — ჯერ „ნამდვილად გსურს?“
+    // დაწყებული პარტიის თავიდან დაწყება / რეჟიმის შეცვლა - ჯერ „ნამდვილად გსურს?“
     const midGame = () => !S.over && S.me.concat(S.ai).some((x) => x > 0);
     function askRestart(action) {
       if (!midGame()) return action();
@@ -658,7 +658,7 @@
     el.modePvp.addEventListener("click", () => { if (S.mode !== "pvp") askRestart(() => setMode("pvp")); });
     el.slowChip.addEventListener("click", () => { S.slow = !S.slow; setChip(el.slowChip, S.slow); });
     el.routeChip.addEventListener("click", () => { S.route = !S.route; setChip(el.routeChip, S.route); render(); });
-    // თამაშიდან გასვლა (✕) — კომპიუტერის დაწყებული სვლა ჩერდება
+    // თამაშიდან გასვლა (✕) - კომპიუტერის დაწყებული სვლა ჩერდება
     el.screen.querySelector(".games-exit").addEventListener("games-exit-confirmed", () => { S.token += 1; });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !el.howto.hidden) el.howto.hidden = true;

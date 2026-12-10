@@ -2,19 +2,19 @@
    ძვირფასი ქვები ბილიკზე (SVG, ფოტოს გარეშე)
    ----------------------------------------------------------
    ერთი გაკვეთილი = ერთი ქვა. ქვის სახეობა გაკვეთილის რიგით ნომერზეა
-   მიბმული კურსში (kindFor) — ახალი გაკვეთილი ბოლოში ემატება, ამიტომ
+   მიბმული კურსში (kindFor) - ახალი გაკვეთილი ბოლოში ემატება, ამიტომ
    ძველი ქვები არ იცვლება.
 
    გვერდზე ერთხელ ჩაიდება დამალული SVG „სპრაიტი“ (გრადიენტები + <symbol>-ები),
-   ხოლო თითო ქვა მხოლოდ <use>-ია — მსუბუქია ასობით გაკვეთილზეც.
-   ფერები — მხოლოდ css/variables.css-ის --gem-* ცვლადებით (css/gems.css).
+   ხოლო თითო ქვა მხოლოდ <use>-ია - მსუბუქია ასობით გაკვეთილზეც.
+   ფერები - მხოლოდ css/variables.css-ის --gem-* ცვლადებით (css/gems.css).
 
    გამოყენება:
-     IMS_GEMS.icon("lapis")          — გაპრიალებული ქვა
-     IMS_GEMS.icon("lapis", "rough") — ნატეხი (გავლილია შეცდომებით)
-     IMS_GEMS.icon("lapis", "polished", true) — მტვრიანი (დიდი ხანია არ გაგიმეორებია)
-     IMS_GEMS.icon(null, "socket")   — ცარიელი ბუდე
-     IMS_GEMS.wedge()                — ლურსმნული სოლი (ბილიკის კავშირისთვის)
+     IMS_GEMS.icon("lapis")          - გაპრიალებული ქვა
+     IMS_GEMS.icon("lapis", "rough") - ნატეხი (გავლილია შეცდომებით)
+     IMS_GEMS.icon("lapis", "polished", true) - მტვრიანი (დიდი ხანია არ გაგიმეორებია)
+     IMS_GEMS.icon(null, "socket")   - ცარიელი ბუდე
+     IMS_GEMS.wedge()                - ლურსმნული სოლი (ბილიკის კავშირისთვის)
    ========================================================== */
 (function () {
   "use strict";
@@ -31,11 +31,11 @@
   const TABLE = "44,37 37,44 27,44 20,37 20,27 27,20 37,20 44,27";
   const FACETS = "M56 41.9 L44 37 M41.9 56 L37 44 M22.1 56 L27 44 M8 41.9 L20 37 " +
     "M8 22.1 L20 27 M22.1 8 L27 20 M41.9 8 L37 20 M56 22.1 L44 27";
-  // ნატეხი — უსწორმასწორო ქვა, ბზარები ერთი წერტილიდან
+  // ნატეხი - უსწორმასწორო ქვა, ბზარები ერთი წერტილიდან
   const ROUGH = "M15 12 L40 6 L53 15 L57 39 L47 58 L19 57 L8 37 Z";
   const ROUGH_CRACKS = "M15 12 L30 30 L40 6 M30 30 L57 39 M30 30 L19 57 M30 30 L8 37 M30 30 L47 58";
 
-  /** განმეორებადი „შემთხვევითი“ რიცხვები — ქვის ნახატი ყოველთვის ერთნაირია. */
+  /** განმეორებადი „შემთხვევითი“ რიცხვები - ქვის ნახატი ყოველთვის ერთნაირია. */
   function seeded(seed) {
     let s = seed >>> 0;
     return function (min, max) {
@@ -91,7 +91,7 @@
       out.push(node("path", { d: "M0 36 Q32 26 64 40 V46 Q32 34 0 44 Z" }, "gem-tx gem-tx--pearl-2"));
       out.push(node("path", { d: "M0 50 Q32 42 64 54 V58 Q32 48 0 56 Z" }, "gem-tx gem-tx--pearl-3"));
     } else {
-      // ოქრო, ვერცხლი — ლითონის ანარეკლი
+      // ოქრო, ვერცხლი - ლითონის ანარეკლი
       out.push(node("path", { d: "M0 26 L64 14 V22 L0 34 Z" }, "gem-tx gem-tx--metal"));
     }
     return out;
@@ -118,7 +118,7 @@
   function gemSymbol(kind, rough) {
     const sym = node("symbol", { id: "ims-gem-" + kind + (rough ? "-rough" : ""), viewBox: "0 0 64 64" });
     sym.append(outline(rough, { transform: "translate(1.5 2.5)" }, "gem-shadow"));
-    // ნატეხი მქრქალია (css: .gem-matte), გაპრიალებული — ბზინავს
+    // ნატეხი მქრქალია (css: .gem-matte), გაპრიალებული - ბზინავს
     const body = node("g", null, rough ? "gem-matte" : null);
     body.append(outline(rough, { fill: "url(#ims-gem-g-" + kind + ")" }));
     const inner = node("g", { "clip-path": "url(#ims-gem-clip" + (rough ? "-rough" : "") + ")" });
@@ -138,7 +138,7 @@
 
   let spriteReady = false;
 
-  /** დამალული სპრაიტი — ერთხელ, პირველივე გამოძახებისას. */
+  /** დამალული სპრაიტი - ერთხელ, პირველივე გამოძახებისას. */
   function ensureSprite() {
     if (spriteReady) return;
     spriteReady = true;
@@ -153,7 +153,7 @@
     svg.append(defs);
     KINDS.forEach((kind) => svg.append(gemSymbol(kind, false), gemSymbol(kind, true)));
 
-    // ცარიელი ბუდე — წყვეტილი კონტური
+    // ცარიელი ბუდე - წყვეტილი კონტური
     const socket = node("symbol", { id: "ims-gem-socket", viewBox: "0 0 64 64" });
     socket.append(node("polygon", { points: CUT }, "gem-socket"));
     svg.append(socket);
@@ -167,7 +167,7 @@
     dust.append(node("path", { d: "M14 40 Q30 30 50 38" }, "gem-dust-smear"));
     svg.append(dust);
 
-    // ლურსმნული სოლი: სამკუთხა თავი + გრძელი კუდი (ცენტრი — 0,0; მიმართულება → )
+    // ლურსმნული სოლი: სამკუთხა თავი + გრძელი კუდი (ცენტრი - 0,0; მიმართულება → )
     const wedge = node("symbol", { id: "ims-wedge", viewBox: "-7 -4.5 17 9", overflow: "visible" });
     wedge.append(node("path", { d: "M-6 -3.6 L0 0 L-6 3.6 Z M-0.5 -0.7 H8 L9 0 L8 0.7 H-0.5 Z" }));
     svg.append(wedge);
@@ -176,7 +176,7 @@
   }
 
   /**
-   * ქვა ან ცარიელი ბუდე, როგორც <svg>. kind — KINDS-იდან;
+   * ქვა ან ცარიელი ბუდე, როგორც <svg>. kind - KINDS-იდან;
    * state: "polished" (ნაგულისხმევი) | "rough" (ნატეხი) | "socket" (ცარიელი ბუდე).
    */
   function icon(kind, state, dusty) {

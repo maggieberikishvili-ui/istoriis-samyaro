@@ -1,11 +1,11 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროის ხაზის არქიტექტორი“ (მასწავლებლის რეჟიმი)
+   ისტორიის სამყარო - „დროის ხაზის არქიტექტორი“ (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
-   მოვლენები — js/timeline-data.js (IMS_TIMELINE), აგურის კედელი —
+   მოვლენები - js/timeline-data.js (IMS_TIMELINE), აგურის კედელი -
    js/timeline-board.js (IMS_TL_BOARD); ორივე საერთოა მოსწავლის
    თამაშთან (games.js). ეკრანი ერთია, პროექტორზე / ინტერაქტიულ დაფაზე.
-   ანგარიში და XP არ არის — მხოლოდ კლასის საერთო შედეგი.
-   კლავიატურა: Enter — შემოწმება / შემდეგი რაუნდი.
+   ანგარიში და XP არ არის - მხოლოდ კლასის საერთო შედეგი.
+   კლავიატურა: Enter - შემოწმება / შემდეგი რაუნდი.
    ========================================================== */
 
 window.IMS_DATA.loadAll().then(function () {
@@ -100,7 +100,7 @@ window.IMS_DATA.loadAll().then(function () {
     });
   }
 
-  /** ნაგულისხმევად — პირველი თავი, რომელშიც დათარიღებული მოვლენებია. */
+  /** ნაგულისხმევად - პირველი თავი, რომელშიც დათარიღებული მოვლენებია. */
   function selectDefaultLessons() {
     const dated = new Set(timeline.forCourse(settings.courseId).map((e) => e.lesson));
     const first = currentCourse().chapters.find((ch) => ch.lessons.some((l) => dated.has(l.id)));
@@ -174,7 +174,7 @@ window.IMS_DATA.loadAll().then(function () {
     el.counter.textContent = "რაუნდი " + game.round + " / " + game.rounds;
     el.verdict.hidden = true;
     el.yardLabel.hidden = false;
-    el.hint.textContent = "საძირკველში — ყველაზე ძველი. აგური გადაათრიე ან შეეხე მას და მერე „＋ აქ“ ადგილს.";
+    el.hint.textContent = "საძირკველში - ყველაზე ძველი. აგური გადაათრიე ან შეეხე მას და მერე „＋ აქ“ ადგილს.";
     el.mainBtn.textContent = "🧱 შემოწმება";
     el.mainBtn.disabled = true;
     renderScore();
@@ -208,8 +208,8 @@ window.IMS_DATA.loadAll().then(function () {
     el.verdict.hidden = false;
     el.verdict.classList.toggle("is-perfect", perfect);
     el.verdictTitle.textContent = perfect
-      ? "🏆 კედელი მყარია — ყველა აგური თავის ადგილზეა!"
-      : "სწორ ადგილზეა " + right + " / " + game.size + ". სწორი რიგი — ძველიდან ახლისკენ:";
+      ? "🏆 კედელი მყარია - ყველა აგური თავის ადგილზეა!"
+      : "სწორ ადგილზეა " + right + " / " + game.size + ". სწორი რიგი - ძველიდან ახლისკენ:";
     el.verdictList.replaceChildren();
     el.verdictList.hidden = perfect;
     if (!perfect) {
@@ -240,7 +240,7 @@ window.IMS_DATA.loadAll().then(function () {
   function finish() {
     const max = game.round * game.size;
     const pct = max ? Math.round((game.score / max) * 100) : 0;
-    el.endTitle.textContent = pct >= 80 ? "კედელი მყარია!" : pct >= 50 ? "კედელი დგას — ცოტა ბზარით" : "კედელს გამაგრება სჭირდება";
+    el.endTitle.textContent = pct >= 80 ? "კედელი მყარია!" : pct >= 50 ? "კედელი დგას - ცოტა ბზარით" : "კედელს გამაგრება სჭირდება";
     el.endText.textContent = "კლასმა სწორ ადგილზე დადო " + game.score + " აგური " + max + "-დან (" + pct + "%).";
     game = null;
     show("results");
@@ -267,7 +267,7 @@ window.IMS_DATA.loadAll().then(function () {
   el.againBtn.addEventListener("click", startGame);
   el.setupBtn.addEventListener("click", () => show("setup"));
 
-  // კლავიატურა (პროექტორთან): Enter — შემოწმება / შემდეგი რაუნდი
+  // კლავიატურა (პროექტორთან): Enter - შემოწმება / შემდეგი რაუნდი
   document.addEventListener("keydown", (e) => {
     if (el.play.hidden || !game || e.key !== "Enter" || e.target.tagName === "BUTTON") return;
     e.preventDefault();

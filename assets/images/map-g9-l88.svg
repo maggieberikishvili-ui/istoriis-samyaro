@@ -79,9 +79,9 @@
 <rect x="12" y="576" width="20" height="12" fill="#e8c0bb" stroke="#9c8c76" stroke-width="1"/>
 <text x="40" y="587" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ყოფილი სამხრეთ ოსეთის ავტ. ოლქი (მიახლოებით)</text>
 <path d="M10 605 H32" stroke="#6d4f86" stroke-width="3" marker-end="url(#a-purple)"/>
-<text x="40" y="609" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოსი დევნილები — ჩრდილოეთ ოსეთისკენ</text>
+<text x="40" y="609" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოსი დევნილები - ჩრდილოეთ ოსეთისკენ</text>
 <path d="M10 627 H32" stroke="#a8382f" stroke-width="3" marker-end="url(#a-red)"/>
-<text x="40" y="631" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ქართველი დევნილები — გორისა და თბილისისკენ</text>
+<text x="40" y="631" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ქართველი დევნილები - გორისა და თბილისისკენ</text>
 <rect x="12" y="642" width="20" height="12" fill="#e6ead9" stroke="#a9b39a" stroke-width="1"/>
 <text x="40" y="653" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დღევანდელი საქართველო</text>
 </svg>

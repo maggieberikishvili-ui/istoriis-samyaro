@@ -1,9 +1,9 @@
 /* ==========================================================
-   ისტორიის სამყარო — „ჩემი რვეული“ (notebook.html)
+   ისტორიის სამყარო - „ჩემი რვეული“ (notebook.html)
    ----------------------------------------------------------
    ყველა გაკვეთილის ჩანაწერი ერთად (profile.notes, js/notebook.js):
    ძებნა, კლასის ფილტრი, შეცვლა, წაშლა, გაკვეთილზე გადასვლა.
-   ჩანართი „ჩემი პასუხები“ — წერითი პასუხები (profile.answers, open ნაბიჯი
+   ჩანართი „ჩემი პასუხები“ - წერითი პასუხები (profile.answers, open ნაბიჯი
    js/lesson.js-ში); ჩანს მხოლოდ მაშინ, თუ ერთი პასუხი მაინც არის.
    ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
@@ -42,7 +42,7 @@
     return store.URLS.lesson + "?" + new URLSearchParams({ course: courseId, lesson: lessonId }).toString();
   }
 
-  /** „ჩანაწერები“ / „ჩემი პასუხები“ — მეორე ჩანართი მხოლოდ პასუხების არსებობისას. */
+  /** „ჩანაწერები“ / „ჩემი პასუხები“ - მეორე ჩანართი მხოლოდ პასუხების არსებობისას. */
   function renderTabs(profile) {
     const tabs = $("notesTabs");
     const hasAnswers = Object.keys(profile.answers || {}).length > 0;
@@ -78,12 +78,12 @@
       ? total + " ჩანაწერი · " + ids.length + " გაკვეთილში"
       : "ჯერ ცარიელია";
 
-    // კლასის ფილტრი — მხოლოდ ის კლასები, სადაც ჩანაწერია
+    // კლასის ფილტრი - მხოლოდ ის კლასები, სადაც ჩანაწერია
     renderChips(ids.map((id) => notes[id].course));
     renderNotes(profile, notes, ids, total);
   }
 
-  /** კლასის ფილტრი — მხოლოდ ის კლასები, რომლებიც სიაშია. */
+  /** კლასის ფილტრი - მხოლოდ ის კლასები, რომლებიც სიაშია. */
   function renderChips(courseIds) {
     const courses = data.courses.filter((c) => courseIds.includes(c.id));
     if (filter !== "all" && !courses.some((c) => c.id === filter)) filter = "all";
@@ -107,11 +107,11 @@
     const list = $("notesList");
     list.textContent = "";
     if (!total) {
-      list.append(createEl("p", "nbp__empty", "რვეული ჯერ ცარიელია. გაკვეთილზე დააჭირე 📜-ს და ჩაიწერე, რაც დაგამახსოვრდა — ჩანაწერები აქ შეიკრიბება."));
+      list.append(createEl("p", "nbp__empty", "რვეული ჯერ ცარიელია. გაკვეთილზე დააჭირე 📜-ს და ჩაიწერე, რაც დაგამახსოვრდა - ჩანაწერები აქ შეიკრიბება."));
       return;
     }
 
-    // ახალი ჩანაწერის მქონე გაკვეთილები — ზემოთ
+    // ახალი ჩანაწერის მქონე გაკვეთილები - ზემოთ
     const latestAt = (id) => Math.max.apply(null, notes[id].items.map((it) => it.at));
     let shown = 0;
     ids.sort((a, b) => latestAt(b) - latestAt(a)).forEach((id) => {
@@ -129,7 +129,7 @@
         group.append(noteCard(id, n, item, index, k));
         shown += 1;
       });
-      // „გაკვეთილზე“ — საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css)
+      // „გაკვეთილზე“ - საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css)
       const go = createEl("a", "rd-link rd-link--go nbp-group__go", "გაკვეთილზე");
       const arrow = createEl("span", "rd");
       arrow.setAttribute("aria-hidden", "true");
@@ -142,7 +142,7 @@
     if (!shown) list.append(createEl("p", "nbp__empty", "ვერაფერი მოიძებნა."));
   }
 
-  /** „გაკვეთილზე“ — საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css). */
+  /** „გაკვეთილზე“ - საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css). */
   function goLink(courseId, lessonId) {
     const go = createEl("a", "rd-link rd-link--go nbp-group__go", "გაკვეთილზე");
     const arrow = createEl("span", "rd");
@@ -153,7 +153,7 @@
     return go;
   }
 
-  /** ჩემი პასუხები: გაკვეთილების მიხედვით, უახლესი — ზემოთ. */
+  /** ჩემი პასუხები: გაკვეთილების მიხედვით, უახლესი - ზემოთ. */
   function renderAnswers(profile) {
     const answers = profile.answers;
     const ids = Object.keys(answers);
@@ -226,7 +226,7 @@
     del.addEventListener("click", () => {
       confirmAction({
         title: "წავშალოთ ჩანაწერი?",
-        text: "„" + item.text.slice(0, 80) + (item.text.length > 80 ? "…" : "") + "“ — წაშლილს ვეღარ აღადგენ.",
+        text: "„" + item.text.slice(0, 80) + (item.text.length > 80 ? "…" : "") + "“ - წაშლილს ვეღარ აღადგენ.",
         ok: "დიახ, წაშალე",
         cancel: "არა",
       }).then((ok) => {

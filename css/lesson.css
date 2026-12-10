@@ -1,5 +1,5 @@
 /* ==========================================================
-   ისტორიის სამყარო — გაკვეთილის გვერდი
+   ისტორიის სამყარო - გაკვეთილის გვერდი
    ========================================================== */
 
 .lesson-app {
@@ -24,7 +24,7 @@
   padding: var(--space-5) var(--space-4) var(--space-3);
 }
 
-/* გასვლა ✕ — საერთო მრგვალი ღილაკი (.rd, css/global.css); აქ მხოლოდ ადგილი ზოლში */
+/* გასვლა ✕ - საერთო მრგვალი ღილაკი (.rd, css/global.css); აქ მხოლოდ ადგილი ზოლში */
 .lesson-top__close {
   flex-shrink: 0;
 }
@@ -331,7 +331,7 @@
 /* --- წყვილების დაკავშირება --- */
 .match-grid {
   display: grid;
-  /* minmax(0, …) — გრძელი სიტყვა სვეტს არ აფართოებს */
+  /* minmax(0, …) - გრძელი სიტყვა სვეტს არ აფართოებს */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-3) var(--space-4);
 }
@@ -390,7 +390,7 @@
   min-width: 180px;
 }
 
-/* „← წინა“ — გავლილი ბარათის ნახვა; მთავარი ღილაკის მარცხნივ */
+/* „← წინა“ - გავლილი ბარათის ნახვა; მთავარი ღილაკის მარცხნივ */
 .lesson-footer__back {
   flex-shrink: 0;
 }
@@ -407,7 +407,7 @@
     min-width: 0;
   }
 
-  /* ავტორის ნიშანი — ქვედა პანელის ზემოთ, ღილაკს რომ არ ფარავდეს */
+  /* ავტორის ნიშანი - ქვედა პანელის ზემოთ, ღილაკს რომ არ ფარავდეს */
   body {
     --author-badge-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
@@ -508,7 +508,7 @@
   filter: var(--gate-dim);
 }
 
-/* ქვეთავის შეჯამება: ლომის ფილა (ჩაბარებული — ოქროსფრად ანათებს, ვერ ჩააბარა — ნაცრისფერი) */
+/* ქვეთავის შეჯამება: ლომის ფილა (ჩაბარებული - ოქროსფრად ანათებს, ვერ ჩააბარა - ნაცრისფერი) */
 .result__gate--summary {
   width: min(160px, 45vw);
   filter: drop-shadow(0 0 16px var(--summary-glow));
@@ -600,7 +600,7 @@
 .result-stat--accuracy { --rs-color: var(--color-primary); }
 .result-stat--hearts   { --rs-color: var(--color-hearts); }
 .result-stat--seal     { --rs-color: var(--color-purple); }
-.result-stat--seal .result-stat__value { font-size: var(--fs-lg); } /* „ვერცხლის“ — გრძელი სიტყვა */
+.result-stat--seal .result-stat__value { font-size: var(--fs-lg); } /* „ვერცხლის“ - გრძელი სიტყვა */
 
 .result-stat__label {
   padding: var(--space-1) var(--space-2);
@@ -684,7 +684,7 @@
   display: block;
 }
 
-/* ავტორი · ლიცენზია · წყარო — უფრო წვრილად */
+/* ავტორი · ლიცენზია · წყარო - უფრო წვრილად */
 .lesson-figure__credit {
   display: block;
   margin-top: 2px;
@@ -708,7 +708,7 @@
 /* ----------------------------------------------------------
    გავლილი ბარათის ნახვა („← წინა“)
    ---------------------------------------------------------- */
-/* განმარტება გაცემულ კითხვაზე — მწვანე ჩარჩო (💡 ბარათისგან განსხვავებით) */
+/* განმარტება გაცემულ კითხვაზე - მწვანე ჩარჩო (💡 ბარათისგან განსხვავებით) */
 .lesson-review__note {
   background-color: var(--color-primary-light);
   border-color: var(--color-primary);
@@ -755,7 +755,7 @@
   text-align: right;
 }
 
-/* კითხვაზე (ref: true) — გასაშლელი დოკუმენტი */
+/* კითხვაზე (ref: true) - გასაშლელი დოკუმენტი */
 .source-peek {
   margin-bottom: var(--space-5);
   border: var(--border-width) solid var(--color-border);

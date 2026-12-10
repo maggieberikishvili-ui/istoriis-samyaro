@@ -85,9 +85,9 @@
 </g>
 <rect x="0.5" y="0.5" width="559" height="339" fill="none" stroke="#c4b8a4"/>
 <rect x="12" y="348" width="20" height="12" fill="#e8c0bb" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="359" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">აფხაზეთი — 1993 წლის შემდეგ საქართველოს კონტროლის გარეშე</text>
+<text x="40" y="359" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">აფხაზეთი - 1993 წლის შემდეგ საქართველოს კონტროლის გარეშე</text>
 <rect x="12" y="370" width="20" height="12" fill="#bcd6c4" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="381" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">კოდორის ხეობის ზედა ნაწილი — საქართველოს კონტროლქვეშ</text>
+<text x="40" y="381" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">კოდორის ხეობის ზედა ნაწილი - საქართველოს კონტროლქვეშ</text>
 <path d="M15 393 L27 405 M27 393 L15 405" stroke="#a8382f" stroke-width="2.6" stroke-linecap="round"/>
 <text x="40" y="403" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">გაგრის (1992) და სოხუმის (1993) ბრძოლები</text>
 <path d="M10 421 H32" stroke="#a8382f" stroke-width="3" marker-end="url(#a-red)"/>

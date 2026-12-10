@@ -1,5 +1,5 @@
 /* ==========================================================
-   ისტორიის სამყარო — საერთო საცავი (window.IMS_STORE)
+   ისტორიის სამყარო - საერთო საცავი (window.IMS_STORE)
    ----------------------------------------------------------
    ერთადერთი ადგილი, სადაც ხდება:
      • localStorage-თან მუშაობა
@@ -16,8 +16,8 @@
      <script src="js/storage.js" data-auth="required"></script>
 
    data-auth:
-     "required"   — შეუსვლელი მომხმარებელი → index.html
-     "guest-only" — უკვე შესული მომხმარებელი → dashboard.html
+     "required"   - შეუსვლელი მომხმარებელი → index.html
+     "guest-only" - უკვე შესული მომხმარებელი → dashboard.html
    ========================================================== */
 
 (function () {
@@ -32,7 +32,7 @@
     games: "ims_games",             // თამაშების რეკორდები და დღიური XP (თითო მომხმარებელზე)
     sectionFold: "ims_sectionFold", // თავებისა და ქვეთავების დაკეცვა დაფაზე: { chapterId/sectionId: true(გაშლილი)/false }
     guestProfile: "ims_guestProfile", // სტუმრის პროფილი გასვლის შემდეგ (ხელახლა შესვლისას აღდგება)
-    author: "ims_author",           // „ავტორის რეჟიმი“: "1" — ყველა გაკვეთილი ღიაა, პროგრესი არ ინახება
+    author: "ims_author",           // „ავტორის რეჟიმი“: "1" - ყველა გაკვეთილი ღიაა, პროგრესი არ ინახება
   });
 
   const URLS = Object.freeze({
@@ -44,8 +44,8 @@
   });
 
   const MAX_HEARTS = 5;
-  const MAX_MISTAKES = 60;   // „ჩემი შეცდომები“ — ბოლო 60 კითხვა
-  const ACTIVITY_DAYS = 35;  // დღიური სტატისტიკა (მშობლის გვერდისთვის) — ბოლო 5 კვირა
+  const MAX_MISTAKES = 60;   // „ჩემი შეცდომები“ - ბოლო 60 კითხვა
+  const ACTIVITY_DAYS = 35;  // დღიური სტატისტიკა (მშობლის გვერდისთვის) - ბოლო 5 კვირა
 
   /* ==========================================================
      localStorage დამხმარეები
@@ -207,7 +207,7 @@
       beadsNew: Array.isArray(raw.beadsNew) ? raw.beadsNew.filter((id) => typeof id === "string").slice(-20) : [],
       fixedCount: toCount(raw.fixedCount, 0),
       chapterTests: normalizeChapterTests(raw.chapterTests),
-      sectionTests: normalizeChapterTests(raw.sectionTests), // ქვეთავის შეჯამება — იგივე ფორმატი
+      sectionTests: normalizeChapterTests(raw.sectionTests), // ქვეთავის შეჯამება - იგივე ფორმატი
       notes: normalizeNotes(raw.notes),
       answers: normalizeAnswers(raw.answers),
     };
@@ -215,7 +215,7 @@
 
   /* წერითი პასუხები (open ნაბიჯი, js/lesson.js): profile.answers =
      { "<გაკვეთილის id>": { course, title, items: { "<ნაბიჯის ნომერი>": { q, text, score, total, at } } } }
-     თითო კითხვაზე — მხოლოდ ბოლო პასუხი; q — კითხვის ტექსტი (თუ კითხვა შეიცვალა, ძველი პასუხი აღარ ჩანს). */
+     თითო კითხვაზე - მხოლოდ ბოლო პასუხი; q - კითხვის ტექსტი (თუ კითხვა შეიცვალა, ძველი პასუხი აღარ ჩანს). */
   const ANSWER_MAX_TEXT = 1500;
   const ANSWER_MAX_ITEMS = 40;
   function normalizeAnswers(raw) {
@@ -248,7 +248,7 @@
   }
 
   /* რვეული (js/notebook.js): profile.notes = { "<გაკვეთილის id>": { course, title, items: [{ card, text, at }] } }
-     ტექსტი — მხოლოდ textContent-ით გამოჩნდება; სიგრძე და რაოდენობა შეზღუდულია. */
+     ტექსტი - მხოლოდ textContent-ით გამოჩნდება; სიგრძე და რაოდენობა შეზღუდულია. */
   const NOTE_MAX_TEXT = 300;
   const NOTE_MAX_ITEMS = 50;
   function normalizeNotes(raw) {
@@ -276,7 +276,7 @@
   }
 
   /* თავის გამოცდა („კარიბჭე“, js/chapter-test.js): profile.chapterTests =
-     { "<თავის id>": საუკეთესო შედეგი 0–100 } — მხოლოდ უმჯობესდება. */
+     { "<თავის id>": საუკეთესო შედეგი 0–100 } - მხოლოდ უმჯობესდება. */
   function normalizeChapterTests(raw) {
     const out = {};
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
@@ -289,9 +289,9 @@
 
   /* ---------- ძვირფასი ქვები: ხარისხი თითო გაკვეთილზე ----------
      profile.gems = { "<გაკვეთილის id>": "rough" | "polished" }
-     ნატეხი (rough) — გავლილია შეცდომებით; გაპრიალებული (polished) — უშეცდომოდ.
+     ნატეხი (rough) - გავლილია შეცდომებით; გაპრიალებული (polished) - უშეცდომოდ.
      ქვა არასოდეს უარესდება და არ იკარგება. ამ ველამდე გავლილ გაკვეთილებს
-     ჩანაწერი არ აქვს — ისინი გაპრიალებულად ითვლება. */
+     ჩანაწერი არ აქვს - ისინი გაპრიალებულად ითვლება. */
   const GEM_QUALITIES = ["rough", "polished"];
 
   function normalizeGems(raw) {
@@ -304,7 +304,7 @@
   }
 
   /* მტვერი: ქვა მტვრიანდება, თუ გაკვეთილი DUST_DAYS დღე არ გაგიმეორებია.
-     profile.gemSeen = { "<გაკვეთილის id>": "YYYY-MM-DD" } — ბოლო გავლა ან გაწმენდა.
+     profile.gemSeen = { "<გაკვეთილის id>": "YYYY-MM-DD" } - ბოლო გავლა ან გაწმენდა.
      მტვერი მხოლოდ იერია: ხარისხი (ნატეხი/გაპრიალებული) არ იცვლება და ქვა არ იკარგება. */
   const DUST_DAYS = 30;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -339,14 +339,14 @@
     profile.gemSeen[lessonId] = todayKey();
   }
 
-  /* გამეორება (საგანძურის ოქროსთვის): profile.gemReviewed = { "<გაკვეთილის id>": "YYYY-MM-DD" } —
+  /* გამეორება (საგანძურის ოქროსთვის): profile.gemReviewed = { "<გაკვეთილის id>": "YYYY-MM-DD" } -
      პირველად როდის გაიმეორა უკვე გავლილი გაკვეთილი (ხელახლა გავლა ან მტვრის გაწმენდა).
-     ერთხელ ჩაწერილი აღარ იშლება — განძი უკან არ ჩამოდის. */
+     ერთხელ ჩაწერილი აღარ იშლება - განძი უკან არ ჩამოდის. */
   function reviewGem(profile, lessonId) {
     if (!profile.gemReviewed[lessonId]) profile.gemReviewed[lessonId] = todayKey();
   }
 
-  /* საგანძური: profile.treasury = { "<ბლოკის id>": "bronze" | "silver" | "gold" } —
+  /* საგანძური: profile.treasury = { "<ბლოკის id>": "bronze" | "silver" | "gold" } -
      რომელი ლითონი უკვე უნახავს მოსწავლეს (ახალი განძის გამოჩენის ანიმაცია ერთხელ ჩანს). */
   const TREASURE_TIERS = ["bronze", "silver", "gold"];
 
@@ -361,7 +361,7 @@
 
   /**
    * გავლილ გაკვეთილებს, რომლებსაც თარიღი ჯერ არ აქვს (ფუნქციამდე გავლილი),
-   * დღევანდელი თარიღი ეწერება — მტვერი მათზე DUST_DAYS დღეში გამოჩნდება.
+   * დღევანდელი თარიღი ეწერება - მტვერი მათზე DUST_DAYS დღეში გამოჩნდება.
    * აბრუნებს true-ს, თუ რამე შეიცვალა (მხოლოდ მაშინ ღირს შენახვა).
    */
   function stampGems(profile) {
@@ -401,7 +401,7 @@
 
   /**
    * Pro მომხმარებელს აქვს ∞ სიცოცხლე: შეცდომაზე არ აკლდება.
-   * (ამჟამად ყველას isPro: false — Pro ვერსიის მომზადება.)
+   * (ამჟამად ყველას isPro: false - Pro ვერსიის მომზადება.)
    */
   function hasUnlimitedHearts(profile) {
     return Boolean(profile && profile.isPro === true);
@@ -438,7 +438,7 @@
     const xpBefore = profile.xp;
     const lessonsBefore = profile.completedLessons.length;
     mutator(profile);
-    // დღიური სტატისტიკა ერთ ადგილას — XP-ის ნებისმიერი წყაროდან (გაკვეთილი, თამაში, სავარჯიშო)
+    // დღიური სტატისტიკა ერთ ადგილას - XP-ის ნებისმიერი წყაროდან (გაკვეთილი, თამაში, სავარჯიშო)
     const xpGain = profile.xp - xpBefore;
     const lessonGain = profile.completedLessons.length - lessonsBefore;
     if (xpGain > 0 || lessonGain > 0) {
@@ -452,7 +452,7 @@
 
   /**
    * პასუხის აღრიცხვა: დღიური სტატისტიკა + „ჩემი შეცდომები“.
-   *   question: { c, l, i, q } — რომელი კითხვა (IMS_DATA.stepFingerprint)
+   *   question: { c, l, i, q } - რომელი კითხვა (IMS_DATA.stepFingerprint)
    * არასწორი → შეცდომების სიაში (ბოლოში); სწორი → სიიდან ამოიშლება.
    */
   function recordAnswer(question, isCorrect) {
@@ -598,8 +598,8 @@
     writeString(KEYS.theme, theme);
   }
 
-  /* დღე/ღამის გადამრთველები (<button class="theme-switch" role="switch">, ხატულები — js/icons.js).
-     გვერდზე შეიძლება ორი იყოს (მაგ. დაფა: კუთხეში და ტელეფონის მენიუში) — ყველა ერთად ახლდება. */
+  /* დღე/ღამის გადამრთველები (<button class="theme-switch" role="switch">, ხატულები - js/icons.js).
+     გვერდზე შეიძლება ორი იყოს (მაგ. დაფა: კუთხეში და ტელეფონის მენიუში) - ყველა ერთად ახლდება. */
   const themeSwitches = [];
 
   function renderThemeSwitches() {
@@ -640,13 +640,13 @@
      ========================================================== */
 
   function registerServiceWorker() {
-    // SW მუშაობს მხოლოდ უსაფრთხო კონტექსტში (HTTPS ან localhost), file://-ზე — არა
+    // SW მუშაობს მხოლოდ უსაფრთხო კონტექსტში (HTTPS ან localhost), file://-ზე - არა
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
 
     // ახალი ვერსია → გვერდი თავად განახლდეს, მაგრამ მხოლოდ თუ მოსწავლეს ჯერ არაფრისთვის
-    // შეუხებია (გაკვეთილი ან თამაში შუაში არ გაწყდეს). თუ უკვე მუშაობს — არ ვაწყვეტინებთ:
+    // შეუხებია (გაკვეთილი ან თამაში შუაში არ გაწყდეს). თუ უკვე მუშაობს - არ ვაწყვეტინებთ:
     // შემდეგი გვერდი ისედაც ახალი ვერსიიდან გაიხსნება.
-    const hadController = Boolean(navigator.serviceWorker.controller); // პირველ ვიზიტზე — არა
+    const hadController = Boolean(navigator.serviceWorker.controller); // პირველ ვიზიტზე - არა
     let touched = false;
     let reloading = false;
     const markTouched = () => { touched = true; };
@@ -661,12 +661,12 @@
 
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {
-        /* რეგისტრაცია ვერ მოხერხდა — საიტი ჩვეულებრივად მუშაობს ქეშის გარეშე */
+        /* რეგისტრაცია ვერ მოხერხდა - საიტი ჩვეულებრივად მუშაობს ქეშის გარეშე */
       });
     });
   }
 
-  // beforeinstallprompt შეიძლება ადრე მოვიდეს, ვიდრე გვერდის სკრიპტები ჩაიტვირთება —
+  // beforeinstallprompt შეიძლება ადრე მოვიდეს, ვიდრე გვერდის სკრიპტები ჩაიტვირთება -
   // ამიტომ ვიჭერთ აქ (storage.js <head>-ში იტვირთება) და ვინახავთ.
   let deferredInstallPrompt = null;
   const installListeners = [];
@@ -684,10 +684,10 @@
   }
 
   /**
-   * "installed"   — უკვე აპლიკაციად არის გახსნილი
-   * "available"   — ბრაუზერი გვთავაზობს დაყენებას (Chrome / Edge / Android)
-   * "ios"         — iOS Safari: მხოლოდ „გაზიარება → მთავარ ეკრანზე დამატება“
-   * "unavailable" — დაყენება ახლა შეუძლებელია
+   * "installed"   - უკვე აპლიკაციად არის გახსნილი
+   * "available"   - ბრაუზერი გვთავაზობს დაყენებას (Chrome / Edge / Android)
+   * "ios"         - iOS Safari: მხოლოდ „გაზიარება → მთავარ ეკრანზე დამატება“
+   * "unavailable" - დაყენება ახლა შეუძლებელია
    */
   function getInstallState() {
     if (isStandalone()) return "installed";
@@ -729,10 +729,10 @@
   });
 
   /* ==========================================================
-     ავტორის რეჟიმი (დროებითი — სერვერამდე)
+     ავტორის რეჟიმი (დროებითი - სერვერამდე)
      ჩართვა: ნებისმიერი გვერდი ?author=1, გამორთვა: ?author=0 ან ნიშნის ღილაკი.
      ამ რეჟიმში ყველა გაკვეთილი იხსნება და გაკვეთილის გავლა პროფილს არ ცვლის
-     (სიცოცხლე, XP, ქვები, სტატისტიკა, შეცდომები). სერვერის ეტაპზე — ანგარიშის როლი.
+     (სიცოცხლე, XP, ქვები, სტატისტიკა, შეცდომები). სერვერის ეტაპზე - ანგარიშის როლი.
      ========================================================== */
 
   function isAuthor() {
@@ -744,7 +744,7 @@
       if (on) localStorage.setItem(KEYS.author, "1");
       else localStorage.removeItem(KEYS.author);
     } catch (e) {
-      /* localStorage მიუწვდომელია — რეჟიმი არ ჩაირთვება */
+      /* localStorage მიუწვდომელია - რეჟიმი არ ჩაირთვება */
     }
   }
 
@@ -764,7 +764,7 @@
     label.textContent = "✎ ავტორის რეჟიმი";
     const note = document.createElement("span");
     note.className = "author-badge__note";
-    note.textContent = " — პროგრესი არ ინახება";
+    note.textContent = " - პროგრესი არ ინახება";
     label.append(note);
     const off = document.createElement("button");
     off.type = "button";

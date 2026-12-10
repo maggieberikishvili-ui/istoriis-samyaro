@@ -1,7 +1,7 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროის ხაზის არქიტექტორი“: აგურის კედელი
+   ისტორიის სამყარო - „დროის ხაზის არქიტექტორი“: აგურის კედელი
    საერთო სტილი: games.html (მოსწავლე) და architect.html (მასწავლებელი).
-   ლოგიკა — js/timeline-board.js. ფერები — მხოლოდ variables.css-დან.
+   ლოგიკა - js/timeline-board.js. ფერები - მხოლოდ variables.css-დან.
    ========================================================== */
 
 .tl-edge {
@@ -55,12 +55,12 @@
   border: var(--border-width) solid var(--brick-edge);
   border-bottom-width: calc(var(--border-width) + var(--shadow-depth));
   border-radius: var(--radius-sm);
-  touch-action: none;           /* აგურზე თითი = გადათრევა (სქროლი — აგურს გარეთ) */
+  touch-action: none;           /* აგურზე თითი = გადათრევა (სქროლი - აგურს გარეთ) */
   user-select: none;
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-/* აგურები ჭადრაკულად — როგორც ნამდვილ კედელში */
+/* აგურები ჭადრაკულად - როგორც ნამდვილ კედელში */
 .tl-wall:not(.is-picking) > .tl-brick:nth-child(even) {
   margin-left: var(--space-5);
 }
@@ -110,7 +110,7 @@
   outline-offset: 2px;
 }
 
-/* გადათრევისას კედლიდან აყვანილი აგური არ ჩანს — მის ადგილს „მოჩვენება“ აჩვენებს */
+/* გადათრევისას კედლიდან აყვანილი აგური არ ჩანს - მის ადგილს „მოჩვენება“ აჩვენებს */
 .tl-wall > .tl-brick.is-dragging {
   display: none;
 }

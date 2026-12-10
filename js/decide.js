@@ -1,10 +1,10 @@
 /* ==========================================================
-   ისტორიის სამყარო — „ისტორიული არჩევანი“ (მასწავლებლის რეჟიმი)
+   ისტორიის სამყარო - „ისტორიული არჩევანი“ (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
-   სცენარები — js/decide-data.js (IMS_DECIDE). კლასი ბარათზე
-   ირჩევს ← ან → გზას; სკალები 0–100 (სტარტი 50). რომელიმე 0-ზე —
+   სცენარები - js/decide-data.js (IMS_DECIDE). კლასი ბარათზე
+   ირჩევს ← ან → გზას; სკალები 0–100 (სტარტი 50). რომელიმე 0-ზე -
    სამეფო ეცემა; ბოლომდე მისვლისას: „გადარჩა“ ან „ტრიუმფი“
-   (თუ ყველა სკალა ≥ TRIUMPH_MIN). ანგარიში და XP არ არის —
+   (თუ ყველა სკალა ≥ TRIUMPH_MIN). ანგარიში და XP არ არის -
    ეკრანი ერთია, პროექტორზე.
    ========================================================== */
 
@@ -20,8 +20,8 @@
   const MAX_VALUE = 100;
   const TRIUMPH_MIN = 30;
   const LOW_VALUE = 20;      // სკალა „საშიშ ზონაშია“
-  const SWIPE_LEAN = 40;     // px — ბარათი იხრება
-  const SWIPE_PICK = 110;    // px — არჩევანი მიღებულია
+  const SWIPE_LEAN = 40;     // px - ბარათი იხრება
+  const SWIPE_PICK = 110;    // px - არჩევანი მიღებულია
 
   const SCALE_INFO = {
     economy: { icon: "💰", label: "ხაზინა" },
@@ -157,7 +157,7 @@
     data.load([scenario.course]).then(() => {
       const titles = scenario.lessons.map((id) => {
         const lesson = data.getLesson(scenario.course, id);
-        if (!lesson) console.warn("IMS_DECIDE — " + scenario.id + ": გაკვეთილი " + id + " არ არსებობს");
+        if (!lesson) console.warn("IMS_DECIDE - " + scenario.id + ": გაკვეთილი " + id + " არ არსებობს");
         return lesson ? lesson.title : id;
       });
       target.textContent = "გაკვეთილები: " + titles.join(" · ");
@@ -454,7 +454,7 @@
       choose("right");
     } else if ((e.key === "Enter" || e.key === " ") && game.phase !== "choose") {
       // ღილაკზე ფოკუსისას Enter/Space თავად ღილაკს აჭერს
-      // (ისრები აქ არ მუშაობს — ორმაგი დაჭერით „სინამდვილეში“ არ გამოგრჩეს)
+      // (ისრები აქ არ მუშაობს - ორმაგი დაჭერით „სინამდვილეში“ არ გამოგრჩეს)
       if (e.target.tagName === "BUTTON" || e.target.tagName === "A") return;
       e.preventDefault();
       advance();

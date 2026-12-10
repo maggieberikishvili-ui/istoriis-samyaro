@@ -1,15 +1,15 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროში მოგზაურის დეტექტივი“: დოკუმენტი
+   ისტორიის სამყარო - „დროში მოგზაურის დეტექტივი“: დოკუმენტი
    ----------------------------------------------------------
    საერთო ძრავა მოსწავლის თამაშისთვის (detective-game.js, games.html)
    და მასწავლებლის აქტივობისთვის (detective.js, detective.html).
-   საქმეები და ტექსტის ფორმატი — js/detective-data.js.
+   საქმეები და ტექსტის ფორმატი - js/detective-data.js.
 
    const board = IMS_DETECTIVE_BOARD.create({ doc, evidence, caseData, onChange, onLimit });
-     doc      — ელემენტი, სადაც დოკუმენტი იწყობა
-     evidence — <ol>, სადაც შემოწმების შემდეგ განმარტებები ჩნდება
-     onChange(marked, needed) — მონიშვნის ყოველი ცვლილებისას
-     onLimit()                — როცა უკვე needed დეტალია მონიშნული
+     doc      - ელემენტი, სადაც დოკუმენტი იწყობა
+     evidence - <ol>, სადაც შემოწმების შემდეგ განმარტებები ჩნდება
+     onChange(marked, needed) - მონიშვნის ყოველი ცვლილებისას
+     onLimit()                - როცა უკვე needed დეტალია მონიშნული
    board.reveal() → { found, wrong, missed, needed, score }
      score = ნაპოვნი − ტყუილად მონიშნული (0-ზე ნაკლები არა)
    ========================================================== */
@@ -121,7 +121,7 @@
         li.append(
           createEl("span", "dt-clue__status", "⚠ ტყუილი ეჭვი"),
           createEl("span", "dt-clue__fake", "„" + part.text + "“"),
-          createEl("span", "dt-clue__why", "ეს დეტალი სწორია — ასე წერია გაკვეთილში.")
+          createEl("span", "dt-clue__why", "ეს დეტალი სწორია - ასე წერია გაკვეთილში.")
         );
         opts.evidence.append(li);
       });

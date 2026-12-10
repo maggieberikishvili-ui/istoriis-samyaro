@@ -1,11 +1,11 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროში მოგზაურის დეტექტივი“ (მასწავლებლის რეჟიმი)
+   ისტორიის სამყარო - „დროში მოგზაურის დეტექტივი“ (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
-   საქმეები — js/detective-data.js, დოკუმენტი — js/detective-board.js;
+   საქმეები - js/detective-data.js, დოკუმენტი - js/detective-board.js;
    ორივე საერთოა მოსწავლის თამაშთან (js/detective-game.js).
    მასწავლებელი ირჩევს საქმეს, კლასი მსჯელობს, მასწავლებელი ნიშნავს
    საეჭვო დეტალებს და აჭერს „შემოწმებას“. ანგარიში და XP არ არის.
-   კლავიატურა: Enter — შემოწმება / შემდეგი საქმე.
+   კლავიატურა: Enter - შემოწმება / შემდეგი საქმე.
    ========================================================== */
 
 window.IMS_DATA.loadAll().then(function () {
@@ -53,7 +53,7 @@ window.IMS_DATA.loadAll().then(function () {
     return lesson ? lesson.title : id;
   }
 
-  /** არჩეული მასალის საქმეები — გაკვეთილების რიგით. */
+  /** არჩეული მასალის საქმეები - გაკვეთილების რიგით. */
   function casesInScope() {
     const order = currentCourse().lessons.map((l) => l.id);
     return detective.forCourse(settings.courseId)
@@ -80,7 +80,7 @@ window.IMS_DATA.loadAll().then(function () {
     });
   }
 
-  /** ნაგულისხმევად — კლასის ყველა გაკვეთილი, რომელსაც საქმე აქვს. */
+  /** ნაგულისხმევად - კლასის ყველა გაკვეთილი, რომელსაც საქმე აქვს. */
   function selectDefaultLessons() {
     settings.lessonIds = new Set(detective.forCourse(settings.courseId).map((c) => c.lesson));
   }
@@ -140,7 +140,7 @@ window.IMS_DATA.loadAll().then(function () {
         el.task.textContent = "დოკუმენტში " + needed + " ყალბი დეტალია. რომელია საეჭვო? მონიშნულია: " + marked + " / " + needed;
       },
       onLimit: () => {
-        el.task.textContent = "უკვე " + play.board.needed + " დეტალია მონიშნული — ჯერ მოხსენი რომელიმე.";
+        el.task.textContent = "უკვე " + play.board.needed + " დეტალია მონიშნული - ჯერ მოხსენი რომელიმე.";
       },
     });
     show("play");

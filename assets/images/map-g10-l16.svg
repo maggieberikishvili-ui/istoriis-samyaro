@@ -92,11 +92,11 @@
 <rect x="12" y="378" width="20" height="12" fill="#ecd9a6" stroke="#9c8c76" stroke-width="1"/>
 <text x="40" y="389" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დასავლეთ საქართველოს სამეფო</text>
 <rect x="12" y="400" width="20" height="12" fill="#d9c8dc" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="411" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">სამცხე — უშუალოდ ყაენს ემორჩილებოდა</text>
+<text x="40" y="411" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">სამცხე - უშუალოდ ყაენს ემორჩილებოდა</text>
 <path d="M328.0 407 H350.0" stroke="#a8382f" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#a-red)"/>
 <text x="358.0" y="411" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დემეტრეს გზა ურდოში, 1289</text>
 <path d="M10 429 H32" stroke="#b85d3b" stroke-width="3" stroke-dasharray="6 4"/>
-<text x="40" y="433" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">სიბა — სანგრები თეთრიწყალზე</text>
+<text x="40" y="433" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">სიბა - სანგრები თეთრიწყალზე</text>
 <rect x="269.2" y="422" width="20" height="12" fill="#e6ead9" stroke="#a9b39a" stroke-width="1"/>
 <text x="297.2" y="433" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დღევანდელი საქართველო</text>
 </svg>

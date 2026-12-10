@@ -1,4 +1,4 @@
-// საიტის „კვამლის ტესტები“ — ნამდვილ ბრაუზერში ამოწმებს, რომ მთავარი გზები მუშაობს:
+// საიტის „კვამლის ტესტები“ - ნამდვილ ბრაუზერში ამოწმებს, რომ მთავარი გზები მუშაობს:
 // რეგისტრაცია, ყველა გვერდი შეცდომების გარეშე, ყოველი გაკვეთილი ბოლომდე, XP-ის შენახვა,
 // ტელეფონის სიგანე. ეშვება GitHub Actions-ში ყოველ push-ზე (npx playwright test).
 const { test, expect } = require("@playwright/test");
@@ -194,12 +194,12 @@ test("რვეული: ჩანაწერი ბარათზე, ორ
   });
   await page.goto("lesson.html?author=1&course=" + first.course + "&lesson=" + first.lesson);
   await page.waitForSelector("#primaryBtn");
-  // ფართო ეკრანი: გრაგნილი მარცხნივ — ორივე ჯოხი ხსნის/ხურავს
+  // ფართო ეკრანი: გრაგნილი მარცხნივ - ორივე ჯოხი ხსნის/ხურავს
   await page.click(".nbk__rod--end");
   await expect(page.locator(".nbk")).toHaveClass(/is-open/);
   await page.click(".nbk__rod--start");
   await expect(page.locator(".nbk")).not.toHaveClass(/is-open/);
-  // დახვეულზე ჯოხები ერთმანეთზეა — ზედა (მარჯვენა) ჯოხი ხსნის
+  // დახვეულზე ჯოხები ერთმანეთზეა - ზედა (მარჯვენა) ჯოხი ხსნის
   await page.click(".nbk__rod--end");
   await page.fill(".nbk__input", "ტესტის ჩანაწერი");
   await page.click(".nbk__add");
@@ -272,7 +272,7 @@ test("ტელეფონი: გვერდები ეკრანზე �
     await page.goto(name + ".html");
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, name + ".html — გვერდითი სქროლი (px)").toBeLessThanOrEqual(1);
+    expect(overflow, name + ".html - გვერდითი სქროლი (px)").toBeLessThanOrEqual(1);
   }
   expect(errors).toEqual([]);
 });

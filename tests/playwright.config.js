@@ -1,15 +1,15 @@
-// Playwright — ბრაუზერის ავტომატური ტესტები (ეშვება GitHub Actions-ში, იხ. .github/workflows/check.yml).
+// Playwright - ბრაუზერის ავტომატური ტესტები (ეშვება GitHub Actions-ში, იხ. .github/workflows/check.yml).
 // საიტს ემსახურება python3-ის მარტივი სერვერი; localhost-ზე sw.js Network-First რეჟიმშია.
 const { defineConfig, devices } = require("@playwright/test");
 
-// GitHub-ზე — სერვერზე დაყენებული Chrome (tests/run.sh აყენებს PW_CHANNEL-ს)
+// GitHub-ზე - სერვერზე დაყენებული Chrome (tests/run.sh აყენებს PW_CHANNEL-ს)
 const channel = process.env.PW_CHANNEL || undefined;
 
 module.exports = defineConfig({
   testDir: ".",
   timeout: 60 * 1000,
   retries: 1,
-  // "github" — ჩავარდნილი ტესტი GitHub-ის Annotations-ში ჩანს (შესვლის გარეშეც)
+  // "github" - ჩავარდნილი ტესტი GitHub-ის Annotations-ში ჩანს (შესვლის გარეშეც)
   reporter: process.env.CI ? [["list"], ["github"]] : [["list"]],
   use: {
     baseURL: "http://localhost:8765/",

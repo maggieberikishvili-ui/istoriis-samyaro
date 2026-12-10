@@ -1,5 +1,5 @@
 /* ==========================================================
-   პროექტის შემოწმება — სინტაქსი + მონაცემების ლოგიკა + უსაფრთხოება
+   პროექტის შემოწმება - სინტაქსი + მონაცემების ლოგიკა + უსაფრთხოება
    ----------------------------------------------------------
    გაშვება:
      • კომპიუტერზე (Node არ სჭირდება, macOS-ის ჩაშენებული JS ძრავა):
@@ -7,8 +7,8 @@
      • GitHub-ზე (CI, .github/workflows/check.yml): node tools/check.js
    ორივე პროექტის ძირიდან ეშვება.
 
-   შეცდომა (✗) — push/გამოქვეყნება ჩერდება. გაფრთხილება (!) — არ ჩერდება
-   (მაგ. აუდიო ჯერ არ შექმნილა — დრაფტის ეტაპზე ასეა).
+   შეცდომა (✗) - push/გამოქვეყნება ჩერდება. გაფრთხილება (!) - არ ჩერდება
+   (მაგ. აუდიო ჯერ არ შექმნილა - დრაფტის ეტაპზე ასეა).
    ახალი წესი? დაამატე ქვემოთ შესაბამის ნაწილში.
    ========================================================== */
 
@@ -51,7 +51,7 @@
     else load(p);
   }
 
-  // ბრაუზერის მინიმალური „მოჩვენება“ — მონაცემთა ფაილებს მხოლოდ ეს სჭირდებათ
+  // ბრაუზერის მინიმალური „მოჩვენება“ - მონაცემთა ფაილებს მხოლოდ ეს სჭირდებათ
   G.window = G;
   G.document = { currentScript: null };
   G.location = { search: "" };
@@ -68,7 +68,7 @@
     try {
       run(p);
     } catch (e) {
-      err(p + ": ფაილი ვერ ჩაიტვირთა — " + (e && e.message ? e.message : e));
+      err(p + ": ფაილი ვერ ჩაიტვირთა - " + (e && e.message ? e.message : e));
       return false;
     }
     captured.forEach((m) => err((label || p) + ": " + m));
@@ -124,27 +124,27 @@
         if (!s.question || !s.model) err(where + ": open-ს სჭირდება question და model");
         if (!Array.isArray(s.criteria) || !s.criteria.length) err(where + ": open-ს სჭირდება criteria (1+)");
       }
-      if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) err(where + ": ref: true — წინ source ნაბიჯი არ არის");
+      if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) err(where + ": ref: true - წინ source ნაბიჯი არ არის");
       if (QUESTION[s.type] && !(s.explanation && String(s.explanation).trim())) err(where + ": explanation აკლია");
       if (s.type === "fill" && (s.options || []).length < 2) err(where + ": fill-ს 2+ ვარიანტი სჭირდება");
       if (s.type === "match" && (s.pairs || []).length < 2) err(where + ": match-ს 2+ წყვილი სჭირდება");
       if (s.type === "truefalse") {
         tfs.push(s.answer);
         if (s.answer === false && !/^მცდარია/.test(s.explanation || "")) {
-          err(where + ": მცდარის explanation უნდა იწყებოდეს „მცდარია — …“");
+          err(where + ": მცდარის explanation უნდა იწყებოდეს „მცდარია - …“");
         }
       }
       if (s.image && typeof s.image === "object" && s.image.src && !exists(s.image.src)) {
-        err(where + ": სურათი არ არსებობს — " + s.image.src);
+        err(where + ": სურათი არ არსებობს - " + s.image.src);
       }
-      if (s.image && typeof s.image === "string" && !exists(s.image)) err(where + ": სურათი არ არსებობს — " + s.image);
+      if (s.image && typeof s.image === "string" && !exists(s.image)) err(where + ": სურათი არ არსებობს - " + s.image);
       texts(s).forEach((t) => {
-        if (/\*\*/.test(t)) err(where + ": „**“ აპი არ აჩვენებს მუქად — ამოიღე");
-        if (/<\/?[a-z][^>]*>/i.test(t)) err(where + ": ტექსტში HTML ტეგია — აპი მას ტექსტად აჩვენებს");
+        if (/\*\*/.test(t)) err(where + ": „**“ აპი არ აჩვენებს მუქად - ამოიღე");
+        if (/<\/?[a-z][^>]*>/i.test(t)) err(where + ": ტექსტში HTML ტეგია - აპი მას ტექსტად აჩვენებს");
       });
     });
     if (tfs.length >= 2 && (tfs.indexOf(true) === -1 || tfs.indexOf(false) === -1)) {
-      err(l.id + ": " + tfs.length + " სწორია/მცდარიაა — პასუხები შერეული უნდა იყოს");
+      err(l.id + ": " + tfs.length + " სწორია/მცდარიაა - პასუხები შერეული უნდა იყოს");
     }
   });
 
@@ -158,17 +158,17 @@
       const step = info.lesson.steps[Number(k)];
       const file = AUDIO[lid][k];
       if (!step || step.type !== "theory") err("audio-manifest: " + lid + " ნაბიჯი " + k + " თეორია არ არის");
-      if (!exists(file)) err("audio-manifest: ფაილი არ არსებობს — " + file);
+      if (!exists(file)) err("audio-manifest: ფაილი არ არსებობს - " + file);
     });
   });
-  // აუდიოს მოცულობა: GitHub Pages-ის ლიმიტი 1 GB-ია (მთელი საიტი). 700 MB-ზე — დროა აუდიო
+  // აუდიოს მოცულობა: GitHub Pages-ის ლიმიტი 1 GB-ია (მთელი საიტი). 700 MB-ზე - დროა აუდიო
   // ცალკე საცავში გადავიტანოთ (გეგმა: სერვერის ეტაპზე, Supabase/Cloudflare-თან ერთად).
   let audioBytes = 0;
   Object.keys(AUDIO).forEach((lid) => Object.keys(AUDIO[lid]).forEach((k) => {
     audioBytes += sizeCache.get(AUDIO[lid][k]) || 0;
   }));
   const audioMb = Math.round(audioBytes / 1048576);
-  if (audioMb > 700) warn("აუდიო უკვე " + audioMb + " MB-ია (GitHub Pages-ის ლიმიტი 1 GB) — დროა აუდიოს ცალკე საცავში გადატანა");
+  if (audioMb > 700) warn("აუდიო უკვე " + audioMb + " MB-ია (GitHub Pages-ის ლიმიტი 1 GB) - დროა აუდიოს ცალკე საცავში გადატანა");
   // აუდიო აქვს ამ კლასების ყველა თეორიულ ბარათს (CLAUDE.md); აკლია → გაფრთხილება (დრაფტი)
   ["grade-7", "grade-8", "grade-9"].forEach((cid) => {
     const c = DATA.getCourse(cid);
@@ -178,7 +178,7 @@
       (l.steps || []).forEach((s, i) => {
         if (s.type === "theory" && !(AUDIO[l.id] && AUDIO[l.id][i])) missing.push(i + 1);
       });
-      if (missing.length) warn(l.id + ": აუდიო აკლია (ბარათი " + missing.join(", ") + ") — python3 tools/make-audio.py " + cid + " " + l.id);
+      if (missing.length) warn(l.id + ": აუდიო აკლია (ბარათი " + missing.join(", ") + ") - python3 tools/make-audio.py " + cid + " " + l.id);
     });
   });
 
@@ -237,7 +237,7 @@
   (coreBlock.match(/"\.\/([^"]*)"/g) || []).forEach((q) => {
     const f = q.slice(3, -1);
     core.add(f);
-    if (f && !exists(f)) err("sw.js CORE_FILES: ფაილი არ არსებობს — " + f);
+    if (f && !exists(f)) err("sw.js CORE_FILES: ფაილი არ არსებობს - " + f);
   });
 
   const linked = new Set(); // ყველა JS/CSS, რომელსაც გვერდები ტვირთავს
@@ -245,7 +245,7 @@
   // შრიფტები: css/fonts.css-ის ყველა ფაილი არსებობს
   (readText("css/fonts.css").match(/url\("\.\.\/([^"]+)"\)/g) || []).forEach((u) => {
     const f = u.slice(8, -2);
-    if (!exists(f)) err("css/fonts.css: შრიფტის ფაილი არ არსებობს — " + f);
+    if (!exists(f)) err("css/fonts.css: შრიფტის ფაილი არ არსებობს - " + f);
   });
 
   const PAGES = ["index", "dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
@@ -261,29 +261,29 @@
     const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/);
     if (!csp) err(page + ": CSP <meta> აკლია");
     else if (csp[1] !== CSP) err(page + ": CSP სხვა გვერდებს არ ემთხვევა");
-    if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) err(page + ": inline <script> — CSP მას დაბლოკავს; გადაიტანე js/ ფაილში");
-    if (/\sstyle="/i.test(html)) err(page + ": style=\"…\" — მხოლოდ კლასები (CLAUDE.md)");
-    if (/<style[\s>]/i.test(html)) err(page + ": <style> ბლოკი — გადაიტანე css/ ფაილში");
-    if (/\son[a-z]+="/i.test(html)) err(page + ": onclick=\"…\" და მსგავსი — CSP დაბლოკავს; გამოიყენე addEventListener");
+    if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) err(page + ": inline <script> - CSP მას დაბლოკავს; გადაიტანე js/ ფაილში");
+    if (/\sstyle="/i.test(html)) err(page + ": style=\"…\" - მხოლოდ კლასები (CLAUDE.md)");
+    if (/<style[\s>]/i.test(html)) err(page + ": <style> ბლოკი - გადაიტანე css/ ფაილში");
+    if (/\son[a-z]+="/i.test(html)) err(page + ": onclick=\"…\" და მსგავსი - CSP დაბლოკავს; გამოიყენე addEventListener");
     (html.match(/<(?:script|link)[^>]+(?:src|href)="([^"]+)"/g) || []).forEach((tag) => {
       const url = tag.match(/(?:src|href)="([^"]+)"/)[1];
       if (/^https?:/.test(url)) {
-        if (!/rel="canonical"|og:/.test(tag)) err(page + ": გარე ფაილი — " + url + " (CSP დაბლოკავს; ფაილი საიტზე უნდა იყოს)");
+        if (!/rel="canonical"|og:/.test(tag)) err(page + ": გარე ფაილი - " + url + " (CSP დაბლოკავს; ფაილი საიტზე უნდა იყოს)");
         return;
       }
       const f = url.replace(/^\.\//, "").split(/[?#]/)[0];
       if (!/\.(js|css|svg|png|json|woff2)$/.test(f)) return;
       if (exists(f)) linked.add(f);
-      if (!exists(f)) err(page + ": ფაილი არ არსებობს — " + f);
-      // მონაცემთა ფაილები (js/data/, *-data.js) წინასწარ არ იწერება — პირველი გამოყენებისას ქეშდება
+      if (!exists(f)) err(page + ": ფაილი არ არსებობს - " + f);
+      // მონაცემთა ფაილები (js/data/, *-data.js) წინასწარ არ იწერება - პირველი გამოყენებისას ქეშდება
       else if (/\.(js|css)$/.test(f) && !core.has(f) && !isLazy(f)) err(page + ": " + f + " sw.js CORE_FILES-ში არ არის");
-      else if (isLazy(f) && core.has(f)) warn(f + ": მონაცემთა ფაილია — CORE_FILES-ში არ სჭირდება (წინასწარ ტვირთავს)");
+      else if (isLazy(f) && core.has(f)) warn(f + ": მონაცემთა ფაილია - CORE_FILES-ში არ სჭირდება (წინასწარ ტვირთავს)");
     });
   });
 
   /* ---------- 6. უსაფრთხოება JS-ში (XSS) ---------- */
 
-  // innerHTML/insertAdjacentHTML — მხოლოდ ჩვენს, კოდში ჩაწერილ SVG-ზე, მხოლოდ ამ ფაილებში.
+  // innerHTML/insertAdjacentHTML - მხოლოდ ჩვენს, კოდში ჩაწერილ SVG-ზე, მხოლოდ ამ ფაილებში.
   // ახალი ფაილი აქ ემატება მხოლოდ მაშინ, თუ HTML-ში მომხმარებლის/URL-ის ტექსტი არ ხვდება.
   const HTML_OK = { "js/beads.js": 1, "js/treasury.js": 1, "js/treasure.js": 1, "js/icons.js": 1, "js/ur-game.js": 1, "js/exhibits.js": 1 };
   new Set([...core, ...linked]).forEach((f) => {
@@ -291,9 +291,18 @@
     const src = readText(f);
     if (/\beval\s*\(|new Function\s*\(|document\.write\s*\(/.test(src)) err(f + ": eval / new Function / document.write აკრძალულია");
     if (/\.(innerHTML|outerHTML)\s*\+?=(?!=)|insertAdjacentHTML\s*\(/.test(src) && !HTML_OK[f]) {
-      err(f + ": innerHTML — გამოიყენე textContent / IMS_UTILS.createEl (XSS წესი, CLAUDE.md)");
+      err(f + ": innerHTML - გამოიყენე textContent / IMS_UTILS.createEl (XSS წესი, CLAUDE.md)");
     }
-    if (/setAttribute\(\s*["']style["']|\.style\.cssText\s*=/.test(src)) err(f + ": style ატრიბუტი — CSP დაბლოკავს; გამოიყენე კლასი ან el.style.x");
+    if (/setAttribute\(\s*["']style["']|\.style\.cssText\s*=/.test(src)) err(f + ": style ატრიბუტი - CSP დაბლოკავს; გამოიყენე კლასი ან el.style.x");
+  });
+
+  /* ---------- 7. ტირე: ტექსტებში „-“, არა „—“ (ავტორის წესი, CLAUDE.md) ---------- */
+  const dashFiles = new Set([...core, ...linked].filter((f) => /\.(js|html|css)$/.test(f)));
+  DATA.courses.forEach((c) => dashFiles.add("js/data/" + c.id + ".js"));
+  dashFiles.forEach((f) => {
+    if (!exists(f)) return;
+    const n = (readText(f).match(/\u2014/g) || []).length;
+    if (n) err(f + ": " + n + " გრძელი ტირე „\u2014“ - გამოიყენე „-“");
   });
 
   return finish();

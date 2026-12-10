@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="შენი სასწავლო დაფა: კურსები, პროგრესი, XP და უწყვეტი დღეები.">
-  <title>Edubba — სასწავლო დაფა</title>
-  <!-- პირადი გვერდი (შესვლის შემდეგ) — საძიებოში არ ჩანს -->
+  <title>Edubba - სასწავლო დაფა</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) - საძიებოში არ ჩანს -->
   <meta name="robots" content="noindex">
 
   <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
@@ -44,9 +44,9 @@
   <script src="js/dashboard.js" defer></script>
 </head>
 <body>
-  <!-- ტელეფონი (< 760px): ზედა ზოლი — ლოგო, კლასის ღილაკი, სტატისტიკა -->
+  <!-- ტელეფონი (< 760px): ზედა ზოლი - ლოგო, კლასის ღილაკი, სტატისტიკა -->
   <header class="topbar">
-    <a class="topbar__logo" href="dashboard.html" aria-label="Edubba — მთავარი">
+    <a class="topbar__logo" href="dashboard.html" aria-label="Edubba - მთავარი">
       <img src="icons/logo-mark.svg" alt="" width="64" height="64">
     </a>
     <button type="button" class="topbar__course" id="courseBtn" aria-controls="sideMenu" aria-expanded="false">
@@ -63,7 +63,7 @@
   </header>
 
   <div class="layout">
-    <!-- მარცხენა სვეტი: „სად ვარ“ — ლოგო, კურსები, მენიუ, პროფილი.
+    <!-- მარცხენა სვეტი: „სად ვარ“ - ლოგო, კურსები, მენიუ, პროფილი.
          ტელეფონზე ეს სვეტი ქვემოდან ამომავალი ფანჯარაა (კლასის ღილაკი / „მე“). -->
     <aside class="side side--left" id="sideMenu" aria-label="მენიუ">
       <div class="side__sheet-head">
@@ -111,19 +111,19 @@
 
     </aside>
 
-    <!-- შუა: „რას ვსწავლობ“ — მხოლოდ თავები, ქვეთავები და ბილიკი -->
+    <!-- შუა: „რას ვსწავლობ“ - მხოლოდ თავები, ქვეთავები და ბილიკი -->
     <main class="dashboard" id="main">
-      <!-- თავები: ყოველ თავს — პერგამენტის ბანერი + გაკვეთილების ბილიკი (რუკის მარშრუტით) -->
+      <!-- თავები: ყოველ თავს - პერგამენტის ბანერი + გაკვეთილების ბილიკი (რუკის მარშრუტით) -->
       <section class="path-section" id="pathSection" role="tabpanel">
         <div class="chapter-list" id="chapterList"></div>
         <p class="path-note">ახალი თავები მალე დაემატება 📜</p>
       </section>
     </main>
 
-    <!-- მარჯვენა სვეტი: „დღეს“ — სტატისტიკა, გაგრძელება, შეცდომები.
+    <!-- მარჯვენა სვეტი: „დღეს“ - სტატისტიკა, გაგრძელება, შეცდომები.
          ტაბლეტსა და ტელეფონზე ეს ბარათები ბილიკის თავში ჩანს. -->
     <aside class="side side--right" aria-label="დღეს">
-      <!-- კუთხე: დღე/ღამის გადამრთველი + პროფილის ნიშანი (მენიუ — #profileMenu) -->
+      <!-- კუთხე: დღე/ღამის გადამრთველი + პროფილის ნიშანი (მენიუ - #profileMenu) -->
       <div class="today__head">
         <h1 class="visually-hidden">სასწავლო დაფა</h1>
         <div class="today__corner">
@@ -252,7 +252,7 @@
     <a class="profile-menu__item" role="menuitem" href="progress.html">
       <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg>ჩემი პროგრესი
     </a>
-    <!-- ტელეფონზე გადამრთველი ზოლში არ ეტევა — აქ არის -->
+    <!-- ტელეფონზე გადამრთველი ზოლში არ ეტევა - აქ არის -->
     <div class="profile-menu__theme">
       <span id="themeMenuLabel">ღამის რეჟიმი</span>
       <button type="button" class="theme-switch" id="themeToggleMenu" role="switch" aria-checked="false" aria-labelledby="themeMenuLabel">

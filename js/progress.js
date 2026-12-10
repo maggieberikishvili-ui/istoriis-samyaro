@@ -1,8 +1,8 @@
 /* ==========================================================
-   ისტორიის სამყარო — პროგრესი მშობლისთვის (progress.html)
+   ისტორიის სამყარო - პროგრესი მშობლისთვის (progress.html)
    ----------------------------------------------------------
    ბოლო 7 დღის შეჯამება profile.activity-დან (იწერს storage.js:
-   updateProfile — XP და გაკვეთილები, recordAnswer — პასუხები),
+   updateProfile - XP და გაკვეთილები, recordAnswer - პასუხები),
    კურსების პროგრესი და გასამეორებელი თემები profile.mistakes-დან.
    ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
@@ -17,7 +17,7 @@
   const WEEK = 7;
   const WEAK_TOP = 3;
   const WEEKDAYS = ["კვ", "ორ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"];
-  const BAR_STEPS = 10; // სვეტის სიმაღლე — 11 კლასი (h0…h10), inline სტილის გარეშე
+  const BAR_STEPS = 10; // სვეტის სიმაღლე - 11 კლასი (h0…h10), inline სტილის გარეშე
 
   if (!store.requireAuth()) return;
   const daily = store.checkDaily();
@@ -79,7 +79,7 @@
       statItem(totals.active + " / " + WEEK, "აქტიური დღე", "days"),
       statItem(String(totals.lessons), "ახალი გაკვეთილი", "lessons"),
       statItem("+" + totals.xp, "XP", "xp"),
-      statItem(accuracy === null ? "—" : accuracy + "%", "სწორი პასუხი", "accuracy")
+      statItem(accuracy === null ? "-" : accuracy + "%", "სწორი პასუხი", "accuracy")
     );
 
     const chart = $("weekChart");
@@ -126,7 +126,7 @@
       const bar = createEl("progress", "progress-course__bar");
       bar.max = r.course.lessonCount;
       bar.value = r.completed;
-      bar.setAttribute("aria-label", r.course.title + " — გავლილია " + r.completed + " / " + r.course.lessonCount);
+      bar.setAttribute("aria-label", r.course.title + " - გავლილია " + r.completed + " / " + r.course.lessonCount);
       li.append(head, bar);
       return li;
     }));
@@ -156,7 +156,7 @@
 
     const list = $("weakList");
     if (weakTopics.length === 0) {
-      list.replaceChildren(createEl("li", "progress-empty", "✓ გასამეორებელი შეცდომები არ არის — ყოჩაღ!"));
+      list.replaceChildren(createEl("li", "progress-empty", "✓ გასამეორებელი შეცდომები არ არის - ყოჩაღ!"));
       return;
     }
     list.replaceChildren(...weakTopics.map((t) => {
@@ -171,11 +171,11 @@
     }));
   }
 
-  /* ---------- გაზიარება (ტელეფონზე — Messenger, Viber…; კომპიუტერზე — კოპირება) ---------- */
+  /* ---------- გაზიარება (ტელეფონზე - Messenger, Viber…; კომპიუტერზე - კოპირება) ---------- */
 
   function shareText() {
     const lines = [
-      "📊 " + profile.name + " — Edubba",
+      "📊 " + profile.name + " - Edubba",
       shortDate(days[0].date) + " – " + shortDate(days[WEEK - 1].date) + ":",
       "• აქტიური დღე: " + totals.active + " / " + WEEK,
       "• ახალი გაკვეთილი: " + totals.lessons,
@@ -200,10 +200,10 @@
           return;
         }
         await navigator.clipboard.writeText(text);
-        status.textContent = "✓ ტექსტი დაკოპირდა — ჩასვი მესიჯში.";
+        status.textContent = "✓ ტექსტი დაკოპირდა - ჩასვი მესიჯში.";
       } catch (e) {
         if (e && e.name === "AbortError") return; // მომხმარებელმა გააუქმა
-        // ბრაუზერმა კოპირება არ დაუშვა — ტექსტს ვაჩენთ მონიშნულს, ხელით დასაკოპირებლად
+        // ბრაუზერმა კოპირება არ დაუშვა - ტექსტს ვაჩენთ მონიშნულს, ხელით დასაკოპირებლად
         const box = $("shareText");
         box.value = text;
         box.hidden = false;

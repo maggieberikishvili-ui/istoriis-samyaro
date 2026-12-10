@@ -1,13 +1,13 @@
 /* ==========================================================
-   ისტორიის სამყარო — მასწავლებლის რეჟიმი: გუნდური ვიქტორინა
+   ისტორიის სამყარო - მასწავლებლის რეჟიმი: გუნდური ვიქტორინა
    ----------------------------------------------------------
    ეკრანები: პარამეტრები → თამაში (პროექტორი) → შედეგები.
-   თამაშის ლოგიკა — js/quiz-engine.js (IMS_QUIZ); აქ მხოლოდ
+   თამაშის ლოგიკა - js/quiz-engine.js (IMS_QUIZ); აქ მხოლოდ
    ეკრანის აწყობა, ტაიმერი და კლავიატურა.
    სერვერი არ სჭირდება: ქულებს მასწავლებელი უწერს გუნდებს.
    ========================================================== */
 
-// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ — გვერდი
+// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
@@ -99,7 +99,7 @@ window.IMS_DATA.loadAll().then(function () {
     });
   }
 
-  /** ნაგულისხმევად — პირველი თავის ყველა გაკვეთილი. */
+  /** ნაგულისხმევად - პირველი თავის ყველა გაკვეთილი. */
   function selectDefaultLessons() {
     const first = currentCourse().chapters.find((ch) => ch.lessons.length);
     settings.lessonIds = new Set(first ? first.lessons.map((l) => l.id) : []);
@@ -130,7 +130,7 @@ window.IMS_DATA.loadAll().then(function () {
       input.type = "text";
       input.maxLength = 20;
       input.value = settings.teamNames[i];
-      input.setAttribute("aria-label", "გუნდი " + (i + 1) + " — სახელი");
+      input.setAttribute("aria-label", "გუნდი " + (i + 1) + " - სახელი");
       input.addEventListener("input", () => {
         settings.teamNames[i] = input.value;
       });
@@ -349,7 +349,7 @@ window.IMS_DATA.loadAll().then(function () {
 
   el.fullscreenBtn.addEventListener("click", toggleFullscreen);
 
-  // კლავიატურა (პროექტორთან მუშაობისას): Space/Enter/→ — შემდეგი ნაბიჯი, 1–4 — გუნდის ქულა
+  // კლავიატურა (პროექტორთან მუშაობისას): Space/Enter/→ - შემდეგი ნაბიჯი, 1–4 - გუნდის ქულა
   document.addEventListener("keydown", (e) => {
     if (el.play.hidden || !game) return;
     const tag = e.target.tagName;

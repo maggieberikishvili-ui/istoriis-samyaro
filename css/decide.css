@@ -1,7 +1,7 @@
 /* ==========================================================
-   ისტორიის სამყარო — „ისტორიული არჩევანი“ (მასწავლებლის რეჟიმი)
-   საერთო განლაგება (t-top, t-chips, t-play, t-results) — teacher.css.
-   ფერები, ზომები — მხოლოდ variables.css-ის ცვლადებით.
+   ისტორიის სამყარო - „ისტორიული არჩევანი“ (მასწავლებლის რეჟიმი)
+   საერთო განლაგება (t-top, t-chips, t-play, t-results) - teacher.css.
+   ფერები, ზომები - მხოლოდ variables.css-ის ცვლადებით.
    ========================================================== */
 
 /* სკალების ფერები */
@@ -164,7 +164,7 @@
   border: var(--border-width) solid var(--color-border-strong);
   border-bottom-width: calc(var(--border-width) + var(--shadow-depth));
   border-radius: var(--radius-lg);
-  touch-action: pan-y;          /* ვერტიკალური სქროლი რჩება, ჰორიზონტალური — გადასმაა */
+  touch-action: pan-y;          /* ვერტიკალური სქროლი რჩება, ჰორიზონტალური - გადასმაა */
   user-select: none;
   cursor: grab;
   transition: transform var(--transition), opacity var(--transition);

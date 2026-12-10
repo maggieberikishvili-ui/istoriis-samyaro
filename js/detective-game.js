@@ -1,17 +1,17 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროში მოგზაურის დეტექტივი“ (მოსწავლე)
+   ისტორიის სამყარო - „დროში მოგზაურის დეტექტივი“ (მოსწავლე)
    ----------------------------------------------------------
    games.html-ის თამაში ცალკე ფაილში: თავს არეგისტრირებს
    window.IMS_GAME_PLUGINS-ში, games.js კი აძლევს მასალას, რეკორდს,
-   XP-ს და შედეგის ეკრანს (host). დოკუმენტი — js/detective-board.js,
-   საქმეები — js/detective-data.js (საერთოა მასწავლებლის გვერდთან).
+   XP-ს და შედეგის ეკრანს (host). დოკუმენტი - js/detective-board.js,
+   საქმეები - js/detective-data.js (საერთოა მასწავლებლის გვერდთან).
    ქულა: თითო საქმეში ნაპოვნი ყალბი − ტყუილად მონიშნული.
    ========================================================== */
 
 (function () {
   "use strict";
 
-  const ROUNDS = 3;        // საქმე ერთ თამაშში (თუ ნაკლებია ღია — რამდენიც არის)
+  const ROUNDS = 3;        // საქმე ერთ თამაშში (თუ ნაკლებია ღია - რამდენიც არის)
   const MIN_CASES = 2;
 
   window.IMS_GAME_PLUGINS = window.IMS_GAME_PLUGINS || [];
@@ -51,8 +51,8 @@
       host.setCardState(
         el.card, el.start, el.record,
         casesInScope().length >= MIN_CASES,
-        rec ? "🏅 რეკორდი: " + rec.score + " / " + rec.max + " · " + "★".repeat(rec.stars) : "რეკორდი ჯერ არ გაქვს — დაამყარე პირველი!",
-        "🔒 ჯერ გაიარე მეტი გაკვეთილი — საქმეები ჯერ არ ჰყოფნის"
+        rec ? "🏅 რეკორდი: " + rec.score + " / " + rec.max + " · " + "★".repeat(rec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
+        "🔒 ჯერ გაიარე მეტი გაკვეთილი - საქმეები ჯერ არ ჰყოფნის"
       );
     }
 
@@ -112,7 +112,7 @@
       el.feedbackIcon.textContent = perfect ? "✓" : r.found ? "≈" : "✗";
       el.feedbackTitle.textContent = perfect ? "ყველა ყალბი დეტალი იპოვე!" : "ნაპოვნია " + r.found + " / " + r.needed;
       el.feedbackText.textContent = r.wrong
-        ? "ტყუილი ეჭვი: " + r.wrong + " (−" + r.wrong + " ქულა). ქვემოთ — განმარტებები."
+        ? "ტყუილი ეჭვი: " + r.wrong + " (−" + r.wrong + " ქულა). ქვემოთ - განმარტებები."
         : "ქვემოთ ნახე, რა იყო ყალბი და რატომ.";
       el.btn.textContent = game.round < game.rounds.length ? "შემდეგი საქმე" : "შედეგების ნახვა";
       el.btn.disabled = false;
@@ -132,8 +132,8 @@
 
       host.showResult({
         emblem: "★".repeat(s) + "☆".repeat(3 - s),
-        title: s === 3 ? "ნამდვილი დეტექტივი!" : s === 2 ? "კარგი გამოძიებაა!" : "ყალბები ჯერ გამორბიან — სცადე კიდევ!",
-        subtitle: "იპოვე " + game.found + " ყალბი დეტალი " + game.max + "-დან" + (game.wrong ? ", ტყუილი ეჭვი — " + game.wrong + "." : "."),
+        title: s === 3 ? "ნამდვილი დეტექტივი!" : s === 2 ? "კარგი გამოძიებაა!" : "ყალბები ჯერ გამორბიან - სცადე კიდევ!",
+        subtitle: "იპოვე " + game.found + " ყალბი დეტალი " + game.max + "-დან" + (game.wrong ? ", ტყუილი ეჭვი - " + game.wrong + "." : "."),
         newRecord: newRecord,
         stats: [
           host.statBox("ქულა", game.score + " / " + game.max, "result-stat--accuracy"),

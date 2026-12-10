@@ -1,11 +1,11 @@
 /* ==========================================================
-   ისტორიის სამყარო — „ვინ ვარ მე?“ (მასწავლებლის რეჟიმი)
+   ისტორიის სამყარო - „ვინ ვარ მე?“ (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
-   გმირები — js/whoami-data.js (IMS_WHOAMI), იგივე, რაც მოსწავლის
+   გმირები - js/whoami-data.js (IMS_WHOAMI), იგივე, რაც მოსწავლის
    თამაშში (games.js). ეკრანი ერთია, პროექტორზე: მინიშნებები რთულიდან
    მარტივისკენ იხსნება, კლასი ხმამაღლა ცდილობს გამოცნობას.
    ანგარიში და XP არ არის.
-   კლავიატურა: → / ჰარი — შემდეგი მინიშნება, Enter — პასუხი / შემდეგი.
+   კლავიატურა: → / ჰარი - შემდეგი მინიშნება, Enter - პასუხი / შემდეგი.
    ========================================================== */
 
 window.IMS_DATA.loadAll().then(function () {
@@ -93,7 +93,7 @@ window.IMS_DATA.loadAll().then(function () {
     });
   }
 
-  /** ნაგულისხმევად — პირველი თავი, რომელშიც გმირები არიან. */
+  /** ნაგულისხმევად - პირველი თავი, რომელშიც გმირები არიან. */
   function selectDefaultLessons() {
     const withHeroes = new Set(whoami.forCourse(settings.courseId).map((h) => h.lesson));
     const first = currentCourse().chapters.find((ch) => ch.lessons.some((l) => withHeroes.has(l.id)));
@@ -171,9 +171,9 @@ window.IMS_DATA.loadAll().then(function () {
     el.kind.textContent = whoami.kinds[hero.kind] || "";
 
     el.clues.replaceChildren();
-    // ანიმაცია — მხოლოდ ახლად გახსნილ მინიშნებას (დანარჩენი არ „ციმციმებს“)
+    // ანიმაცია - მხოლოდ ახლად გახსნილ მინიშნებას (დანარჩენი არ „ციმციმებს“)
     hero.clues.forEach((clue, i) => {
-      const open = game.revealed || i < game.shown; // პასუხის შემდეგ — ყველა მინიშნება
+      const open = game.revealed || i < game.shown; // პასუხის შემდეგ - ყველა მინიშნება
       const li = createEl("li", "w-clue" + (open ? "" : " is-locked") + (i === game.fresh ? " is-new" : ""));
       li.append(createEl("span", "w-clue__num", String(i + 1)));
       li.append(createEl("span", "w-clue__text", open ? clue : "🔒 მინიშნება " + (i + 1)));
@@ -268,7 +268,7 @@ window.IMS_DATA.loadAll().then(function () {
   el.againBtn.addEventListener("click", startGame);
   el.setupBtn.addEventListener("click", () => show("setup"));
 
-  // კლავიატურა (პროექტორთან): → / ჰარი — მინიშნება, Enter — პასუხი ან შემდეგი გმირი
+  // კლავიატურა (პროექტორთან): → / ჰარი - მინიშნება, Enter - პასუხი ან შემდეგი გმირი
   document.addEventListener("keydown", (e) => {
     if (el.play.hidden || !game) return;
     if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;

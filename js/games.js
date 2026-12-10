@@ -1,29 +1,29 @@
 /* ==========================================================
-   ისტორიის სამყარო — თამაშები (ერთი მოთამაშისთვის, სერვერის გარეშე)
+   ისტორიის სამყარო - თამაშები (ერთი მოთამაშისთვის, სერვერის გარეშე)
    ----------------------------------------------------------
-   1. „დროსთან რბოლა“ — 60 წამი; choice / truefalse / fill კითხვები;
+   1. „დროსთან რბოლა“ - 60 წამი; choice / truefalse / fill კითხვები;
       ზედიზედ სწორი პასუხები ამრავლებს ქულას (×2 / ×3).
-   2. „მეხსიერების ბარათები“ — 6 წყვილი (ცნება ↔ განმარტება)
+   2. „მეხსიერების ბარათები“ - 6 წყვილი (ცნება ↔ განმარტება)
       გაკვეთილების match-სავარჯიშოებიდან; ვარსკვლავები სვლების მიხედვით.
-   3. „დროის ხაზის არქიტექტორი“ — 3 რაუნდი × 5 აგური (js/timeline-data.js,
-      კედელი — js/timeline-board.js);
+   3. „დროის ხაზის არქიტექტორი“ - 3 რაუნდი × 5 აგური (js/timeline-data.js,
+      კედელი - js/timeline-board.js);
       ერთ რაუნდში მოვლენების თარიღები ერთმანეთს არასოდეს ფარავს.
-   4. „ვინ ვარ მე?“ — 5 გმირი (js/whoami-data.js), თითოს 4 მინიშნება;
+   4. „ვინ ვარ მე?“ - 5 გმირი (js/whoami-data.js), თითოს 4 მინიშნება;
       ქულა: 4 → 1, ყოველი დამატებითი მინიშნება ან შეცდომა −1.
-   5. „დღის გამოწვევა“ — 10 კითხვა, დღის მიხედვით ერთნაირი ყველასთვის.
-   - კლასი (კურსი) — ?course=… ან დაფაზე არჩეული; მენიუში იცვლება.
+   5. „დღის გამოწვევა“ - 10 კითხვა, დღის მიხედვით ერთნაირი ყველასთვის.
+   - კლასი (კურსი) - ?course=… ან დაფაზე არჩეული; მენიუში იცვლება.
      ყველა თამაში და მისი მასალა/რეკორდები კურსზეა მიბმული, ამიტომ ახალი
      კლასისთვის საკმარისია გაკვეთილები js/data.js-ში (+ მოვლენები და
      გმირები timeline-data.js / whoami-data.js-ში იმავე კურსის გასაღებით).
    - მასალა: მხოლოდ არჩეული კურსის გავლილი გაკვეთილები + მიმდინარე
      (ზუსტად ისე, როგორც „❤️ აღდგენის“ სავარჯიშოში).
-   - რეკორდები და დღიური XP — localStorage (IMS_STORE, გასაღები ims_games),
+   - რეკორდები და დღიური XP - localStorage (IMS_STORE, გასაღები ims_games),
      თითოეული მომხმარებლისთვის ცალ-ცალკე.
    - XP: დღეში მაქსიმუმ GAMES_XP_DAILY_CAP თამაშებიდან.
    - ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
 
-// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ — გვერდი
+// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
 window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   "use strict";
 
@@ -346,7 +346,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     show("hub");
   }
 
-  /* თამაშიდან გასვლა (✕) — ჯერ „ნამდვილად გსურს?“; დადასტურებისას ღილაკზე იგზავნება
+  /* თამაშიდან გასვლა (✕) - ჯერ „ნამდვილად გსურს?“; დადასტურებისას ღილაკზე იგზავნება
      "games-exit-confirmed" (მაგ. ურის თამაში აჩერებს კომპიუტერის სვლას) */
   document.querySelectorAll(".games-exit").forEach((btn) => btn.addEventListener("click", () => {
     confirmAction({
@@ -380,7 +380,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function renderScope() {
     const unlocked = unlockedLessons();
     const chapters = course.chapters.filter((ch) => unlocked.some((l) => l.chapterId === ch.id));
-    // ქვეთავები — თავის შემდეგ, მხოლოდ ღია გაკვეთილებით
+    // ქვეთავები - თავის შემდეგ, მხოლოდ ღია გაკვეთილებით
     const options = [{ id: "all", label: "ყველა გავლილი", title: "ყველა გავლილი თავის მასალა" }];
     chapters.forEach((ch) => {
       options.push({ id: ch.id, label: "თავი " + toRoman(ch.number), title: ch.title });
@@ -427,7 +427,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setCardState(
       el.raceCard, el.raceStart, el.raceRecord,
       questions.length >= RACE_MIN_QUESTIONS,
-      race ? "🏅 რეკორდი: " + race.score + " ქულა" : "რეკორდი ჯერ არ გაქვს — დაამყარე პირველი!",
+      race ? "🏅 რეკორდი: " + race.score + " ქულა" : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
       "🔒 ჯერ გაიარე მეტი გაკვეთილი ამ კურსში"
     );
 
@@ -435,8 +435,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setCardState(
       el.memoryCard, el.memoryStart, el.memoryRecord,
       pairs.length >= MEMORY_PAIRS,
-      mem ? "🏅 რეკორდი: " + mem.moves + " სვლა · " + "★".repeat(mem.stars) : "რეკორდი ჯერ არ გაქვს — დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი — საკმარისი წყვილი არ არის"
+      mem ? "🏅 რეკორდი: " + mem.moves + " სვლა · " + "★".repeat(mem.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
+      "🔒 ჯერ გაიარე მეტი გაკვეთილი - საკმარისი წყვილი არ არის"
     );
 
     const lessonIds = new Set(lessons.map((l) => l.id));
@@ -445,8 +445,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setCardState(
       el.timelineCard, el.timelineStart, el.timelineRecord,
       maxDisjoint(tlEvents) >= TIMELINE_SIZE,
-      tlRec ? "🏅 რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + " · " + "★".repeat(tlRec.stars) : "რეკორდი ჯერ არ გაქვს — დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი — თარიღიანი მოვლენები არ ჰყოფნის"
+      tlRec ? "🏅 რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + " · " + "★".repeat(tlRec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
+      "🔒 ჯერ გაიარე მეტი გაკვეთილი - თარიღიანი მოვლენები არ ჰყოფნის"
     );
 
     const heroes = whoHeroes().filter((h) => lessonIds.has(h.lesson));
@@ -454,8 +454,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setCardState(
       el.whoCard, el.whoStart, el.whoRecord,
       heroes.length >= WHO_ROUNDS,
-      whoRec ? "🏅 რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + " · " + "★".repeat(whoRec.stars) : "რეკორდი ჯერ არ გაქვს — დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი — გმირები ჯერ არ ჰყოფნის"
+      whoRec ? "🏅 რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + " · " + "★".repeat(whoRec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
+      "🔒 ჯერ გაიარე მეტი გაკვეთილი - გმირები ჯერ არ ჰყოფნის"
     );
 
     plugins.forEach((p) => p.renderCard());
@@ -586,7 +586,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /**
    * კითხვის აგება (რბოლა და დღის გამოწვევა): choice / truefalse / fill.
-   * shuffleFn — ვარიანტების არევა (რბოლაში შემთხვევითი, დღის გამოწვევაში — დღის მიხედვით).
+   * shuffleFn - ვარიანტების არევა (რბოლაში შემთხვევითი, დღის გამოწვევაში - დღის მიხედვით).
    * აბრუნებს სწორი პასუხის ღილაკს.
    */
   function buildQuestion(stage, step, shuffleFn, onPick) {
@@ -695,7 +695,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     showResult({
       emblem: race.score > 0 ? "⏱️" : "⌛",
-      title: race.score > 0 ? "დრო ამოიწურა!" : "დრო ამოიწურა — სცადე კიდევ!",
+      title: race.score > 0 ? "დრო ამოიწურა!" : "დრო ამოიწურა - სცადე კიდევ!",
       subtitle: "სწორი პასუხი: " + race.correct + " / " + race.answered + " · საუკეთესო სერია: " + race.bestStreak,
       newRecord: newRecord,
       stats: [
@@ -836,7 +836,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     showResult({
       emblem: "★".repeat(stars) + "☆".repeat(3 - stars),
       title: stars === 3 ? "ბრწყინვალე მეხსიერება!" : stars === 2 ? "კარგი შედეგია!" : "ყველა წყვილი იპოვე!",
-      subtitle: "იდეალური შედეგი — " + MEMORY_PAIRS + " სვლა. 3 ვარსკვლავისთვის საკმარისია " + (MEMORY_PAIRS + 3) + " სვლა.",
+      subtitle: "იდეალური შედეგი - " + MEMORY_PAIRS + " სვლა. 3 ვარსკვლავისთვის საკმარისია " + (MEMORY_PAIRS + 3) + " სვლა.",
       newRecord: newRecord,
       stats: [
         statBox("სვლა", String(mem.moves), "result-stat--accuracy"),
@@ -855,13 +855,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     used: new Set(),
     round: 0,
     events: [],      // ამ რაუნდის 5 მოვლენა (შემთხვევითი რიგით)
-    board: null,     // აგურის კედელი (IMS_TL_BOARD) — მოთამაშის დალაგება აქ ინახება
+    board: null,     // აგურის კედელი (IMS_TL_BOARD) - მოთამაშის დალაგება აქ ინახება
     checked: false,
     score: 0,
     mistakes: [],
   };
 
-  // რაუნდის შერჩევა და დალაგება — js/timeline-board.js (საერთოა მასწავლებლის „არქიტექტორთან“)
+  // რაუნდის შერჩევა და დალაგება - js/timeline-board.js (საერთოა მასწავლებლის „არქიტექტორთან“)
   const { maxDisjoint, pickRound, sortedEvents } = window.IMS_TL_BOARD;
 
   function startTimeline() {
@@ -892,7 +892,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.timelineBtn.textContent = "შემოწმება";
     el.timelineInstruction.hidden = false;
     el.timelineBtn.disabled = true;
-    // აგურის კედელი — js/timeline-board.js (საერთოა მასწავლებლის „არქიტექტორთან“)
+    // აგურის კედელი - js/timeline-board.js (საერთოა მასწავლებლის „არქიტექტორთან“)
     tl.board = window.IMS_TL_BOARD.create({
       wall: el.timelineWall,
       pool: el.timelinePool,
@@ -920,7 +920,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         el.timelineAnswerList.append(li);
       });
       el.timelineAnswer.hidden = false;
-      tl.mistakes.push({ question: "რაუნდი " + tl.round, answer: correct.map((e) => e.date + " — " + e.text).join(" → ") });
+      tl.mistakes.push({ question: "რაუნდი " + tl.round, answer: correct.map((e) => e.date + " - " + e.text).join(" → ") });
     }
 
     el.timelineFooter.dataset.state = perfect ? "correct" : "wrong";
@@ -1024,7 +1024,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.whoNext.disabled = true;
     el.whoNext.textContent = "აირჩიე პასუხი";
 
-    // ვარიანტები — ერთხელ რაუნდზე
+    // ვარიანტები - ერთხელ რაუნდზე
     el.whoOptions.replaceChildren();
     const options = shuffle([who.hero].concat(window.IMS_WHOAMI.distractors(who.hero, who.pool, whoHeroes())));
     who.buttons = options.map((h, i) => {
@@ -1074,7 +1074,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.whoFeedback.hidden = false;
     el.whoFeedbackIcon.textContent = gained > 0 ? "✓" : "✗";
     el.whoFeedbackTitle.textContent = gained > 0 ? "სწორია! +" + gained + " ქულა" : "ვერ გამოიცანი";
-    el.whoFeedbackText.textContent = (gained > 0 ? "" : "სწორი პასუხი: ") + who.hero.answer + (gained > 0 ? " — ქვემოთ ყველა მინიშნება ჩანს." : "");
+    el.whoFeedbackText.textContent = (gained > 0 ? "" : "სწორი პასუხი: ") + who.hero.answer + (gained > 0 ? " - ქვემოთ ყველა მინიშნება ჩანს." : "");
     el.whoNext.disabled = false;
     el.whoNext.textContent = who.round < WHO_ROUNDS ? "შემდეგი" : "შედეგების ნახვა";
     el.whoProgress.setAttribute("aria-valuenow", String(who.round));
@@ -1097,7 +1097,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     btn.classList.add("is-wrong", "is-shake");
     if (who.shown < WHO_CLUES) {
       who.shown += 1;
-      el.whoHint.textContent = "არასწორია — გაიხსნა ახალი მინიშნება.";
+      el.whoHint.textContent = "არასწორია - გაიხსნა ახალი მინიშნება.";
       renderWho();
     } else {
       endWhoRound(0);
@@ -1135,9 +1135,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      5. დღის გამოწვევა
      ----------------------------------------------------------
      კითხვების რიგი და ვარიანტების რიგი გამოითვლება თარიღიდან და
-     კურსიდან (seeded PRNG) — სერვერის გარეშე, ყველასთვის ერთნაირად.
+     კურსიდან (seeded PRNG) - სერვერის გარეშე, ყველასთვის ერთნაირად.
      იმავე ეტაპზე მყოფი კლასელები ერთსა და იმავე 10 კითხვას იღებენ.
-     ქულა ითვლება დღეში ერთხელ; შემდეგ — მხოლოდ ვარჯიში.
+     ქულა ითვლება დღეში ერთხელ; შემდეგ - მხოლოდ ვარჯიში.
      ========================================================== */
 
   const MONTHS = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი",
@@ -1178,7 +1178,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return d.getDate() + " " + MONTHS[d.getMonth()] + ", " + d.getFullYear();
   }
 
-  /** დღის 10 კითხვა: მთელი კურსის კითხვები დღის მიხედვით არეულია, შემდეგ — მხოლოდ ღია გაკვეთილებიდან. */
+  /** დღის 10 კითხვა: მთელი კურსის კითხვები დღის მიხედვით არეულია, შემდეგ - მხოლოდ ღია გაკვეთილებიდან. */
   function dailyQuestions() {
     const all = [];
     course.lessons.forEach((l) => {
@@ -1217,10 +1217,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.dailyStart.disabled = !enough;
     el.dailyStatus.hidden = !rec && enough;
     if (!enough) {
-      el.dailyStatus.textContent = "🔒 ჯერ გაიარე მეტი გაკვეთილი — საჭიროა მინიმუმ " + DAILY_SIZE + " კითხვა.";
+      el.dailyStatus.textContent = "🔒 ჯერ გაიარე მეტი გაკვეთილი - საჭიროა მინიმუმ " + DAILY_SIZE + " კითხვა.";
       el.dailyStart.textContent = "დაწყება";
     } else if (rec) {
-      el.dailyStatus.textContent = "✅ დღეს შესრულებულია: " + rec.correct + " / " + DAILY_SIZE + " · " + formatTime(rec.seconds) + ". ახალი გამოწვევა — ხვალ!";
+      el.dailyStatus.textContent = "✅ დღეს შესრულებულია: " + rec.correct + " / " + DAILY_SIZE + " · " + formatTime(rec.seconds) + ". ახალი გამოწვევა - ხვალ!";
       el.dailyStart.textContent = "ხელახლა (ვარჯიში)";
     } else {
       el.dailyStart.textContent = "დაწყება";
@@ -1311,13 +1311,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       }
       streak = mine.dailyStreak.count;
       saveUserGames(mine);
-      // დღის გამოწვევის XP დღიურ ლიმიტში არ ითვლება — დღეში ერთხელ ხდება
+      // დღის გამოწვევის XP დღიურ ლიმიტში არ ითვლება - დღეში ერთხელ ხდება
       xp = daily.correct * DAILY_XP_PER;
       if (xp > 0) store.updateProfile((p) => { p.xp += xp; });
     }
 
     const perfect = daily.correct === DAILY_SIZE;
-    state.shareText = "📅 Edubba — დღის გამოწვევა\n" + todayLabel() + " · " + course.title + "\n" +
+    state.shareText = "📅 Edubba - დღის გამოწვევა\n" + todayLabel() + " · " + course.title + "\n" +
       "✅ " + daily.correct + " / " + DAILY_SIZE + " · ⏱ " + formatTime(seconds) +
       (streak >= 2 ? " · 🔥 " + streak + " დღე ზედიზედ" : "");
 
@@ -1325,8 +1325,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       emblem: perfect ? "🏆" : daily.correct >= 7 ? "🎯" : "📅",
       title: daily.practice ? "ვარჯიში დასრულდა" : perfect ? "იდეალური შედეგი!" : "დღის გამოწვევა შესრულდა!",
       subtitle: daily.practice
-        ? "დღევანდელი ქულა უკვე შენახულია — ეს ვარჯიში იყო. ახალი გამოწვევა ხვალ გელოდება!"
-        : "შეადარე შედეგი კლასელებს — დღეს მათაც იგივე კითხვები აქვთ.",
+        ? "დღევანდელი ქულა უკვე შენახულია - ეს ვარჯიში იყო. ახალი გამოწვევა ხვალ გელოდება!"
+        : "შეადარე შედეგი კლასელებს - დღეს მათაც იგივე კითხვები აქვთ.",
       newRecord: false,
       share: !daily.practice,
       stats: [
@@ -1349,7 +1349,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         note = "გაზიარებულია!";
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
-        note = "შედეგი დაკოპირდა — ჩასვი Messenger-ში ან WhatsApp-ში.";
+        note = "შედეგი დაკოპირდა - ჩასვი Messenger-ში ან WhatsApp-ში.";
       } else {
         note = text;
       }

@@ -79,11 +79,11 @@
 </g>
 <rect x="0.5" y="0.5" width="599" height="311" fill="none" stroke="#c4b8a4"/>
 <rect x="12" y="320" width="20" height="12" fill="#e8c0bb" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="331" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოკუპირებული ტერიტორიები (ცხინვალის რეგიონი — მიახლოებით)</text>
+<text x="40" y="331" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოკუპირებული ტერიტორიები (ცხინვალის რეგიონი - მიახლოებით)</text>
 <path d="M10 349 H32" stroke="#a8382f" stroke-width="3" marker-end="url(#a-red)"/>
 <text x="40" y="353" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">რუსეთის ჯარის მოძრაობა (2008 წლის აგვისტო)</text>
 <circle cx="21" cy="371" r="5" fill="#b85d3b" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="40" y="375" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ზემო აფხაზეთი (კოდორის ხეობა) — 2008 წლამდე საქართველოს კონტროლი</text>
+<text x="40" y="375" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ზემო აფხაზეთი (კოდორის ხეობა) - 2008 წლამდე საქართველოს კონტროლი</text>
 <rect x="12" y="386" width="20" height="12" fill="#e6ead9" stroke="#a9b39a" stroke-width="1"/>
 <text x="40" y="397" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დღევანდელი საქართველო</text>
 </svg>

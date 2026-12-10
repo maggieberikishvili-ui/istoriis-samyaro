@@ -77,7 +77,7 @@
 <rect x="12" y="483" width="20" height="12" fill="#c6d3e2" stroke="#9c8c76" stroke-width="1"/>
 <text x="40" y="494" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">დიდი ბრიტანეთი</text>
 <rect x="12" y="505" width="20" height="12" fill="#cfdcc0" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="516" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ირანი — 1941 წლიდან ბრიტანეთისა და სსრკ-ის ჯარებით</text>
+<text x="40" y="516" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ირანი - 1941 წლიდან ბრიტანეთისა და სსრკ-ის ჯარებით</text>
 <path d="M10 534 H32" stroke="#2e6f5e" stroke-width="3" marker-end="url(#a-green)"/>
 <text x="40" y="538" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ლენდ-ლიზის ძირითადი გზები</text>
 </svg>

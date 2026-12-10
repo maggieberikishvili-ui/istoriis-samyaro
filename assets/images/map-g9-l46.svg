@@ -72,7 +72,7 @@
 <rect x="193.2" y="447" width="20" height="12" fill="#d9c8dc" stroke="#9c8c76" stroke-width="1"/>
 <text x="221.2" y="458" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ანტანტა: საფრანგეთი და დიდი ბრიტანეთი</text>
 <rect x="12" y="469" width="20" height="12" fill="#ecd9a6" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="480" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ნეიტრალური ბელგია (1914 წლიდან — თითქმის მთლიანად ოკუპირებული)</text>
+<text x="40" y="480" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ნეიტრალური ბელგია (1914 წლიდან - თითქმის მთლიანად ოკუპირებული)</text>
 <path d="M10 498 H32" stroke="#a8382f" stroke-width="3" marker-end="url(#a-red)"/>
 <text x="40" y="502" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">გერმანიის შეტევა 1914 წელს (შლიფენის გეგმა)</text>
 <path d="M10 520 H32" stroke="#2b2623" stroke-width="3"/>

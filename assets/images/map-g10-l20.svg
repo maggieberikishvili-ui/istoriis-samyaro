@@ -112,7 +112,7 @@
 <path d="M15 384 L27 396 M27 384 L15 396" stroke="#a8382f" stroke-width="2.6" stroke-linecap="round"/>
 <text x="40" y="394" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ბრძოლა</text>
 <path d="M10 412 H32" stroke="#6d4f86" stroke-width="3" marker-end="url(#a-purple)"/>
-<text x="40" y="416" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოსმალთა გზები თბილისისკენ — ბორჯომისა და დმანისის ხეობებით</text>
+<text x="40" y="416" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">ოსმალთა გზები თბილისისკენ - ბორჯომისა და დმანისის ხეობებით</text>
 <path d="M10 434 H32" stroke="#2e6f5e" stroke-width="3" marker-end="url(#a-green)"/>
 <text x="40" y="438" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">სიმონ I-ის ლაშქრობები იმერეთში, 1588–1590</text>
 <rect x="12" y="449" width="20" height="12" fill="#e6ead9" stroke="#a9b39a" stroke-width="1"/>

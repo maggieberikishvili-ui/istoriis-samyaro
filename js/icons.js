@@ -1,19 +1,19 @@
 /* ==========================================================
-   Edubba — საკუთარი ხატულები: სიცოცხლე, XP, სერია
+   Edubba - საკუთარი ხატულები: სიცოცხლე, XP, სერია
    ----------------------------------------------------------
-   ემოჯის (❤️ ⚡ 🔥) ნაცვლად — ერთი SVG „სპრაიტი“, რომელიც გვერდზე ერთხელ ჩაიწერება:
-     ic-heart  — ლაჟვარდის გული (ოქროსფერი ნაპერწკლები, ღია ძარღვი)
-     ic-xp     — ქერის თავთავი: ნისაბას, წერისა და მარცვლეულის ქალღმერთის უძველესი ნიშანი
-     ic-streak — ჩირაღდანი წითელი ცეცხლით
-     ic-day    — დღე: მზე ორ მთას შორის (ლურსმნული ნიშნის UD-ს — „მზე, დღე, სინათლე“ — მსგავსად)
-     ic-night  — ღამე: მთა და ინანას რვაქიმიანი ვარსკვლავი (თქმულება „ინანა და ებიხი“)
-     ic-broken — გატეხილი ლაჟვარდის გული (სიცოცხლეები ამოიწურა)
-     ic-user, ic-chart, ic-logout — მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
-     ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown — დაფის მენიუს ხაზოვანი ნიშნები (24×24)
-     ic-close, ic-full, ic-back, ic-next, ic-tune — მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
+   ემოჯის (❤️ ⚡ 🔥) ნაცვლად - ერთი SVG „სპრაიტი“, რომელიც გვერდზე ერთხელ ჩაიწერება:
+     ic-heart  - ლაჟვარდის გული (ოქროსფერი ნაპერწკლები, ღია ძარღვი)
+     ic-xp     - ქერის თავთავი: ნისაბას, წერისა და მარცვლეულის ქალღმერთის უძველესი ნიშანი
+     ic-streak - ჩირაღდანი წითელი ცეცხლით
+     ic-day    - დღე: მზე ორ მთას შორის (ლურსმნული ნიშნის UD-ს - „მზე, დღე, სინათლე“ - მსგავსად)
+     ic-night  - ღამე: მთა და ინანას რვაქიმიანი ვარსკვლავი (თქმულება „ინანა და ებიხი“)
+     ic-broken - გატეხილი ლაჟვარდის გული (სიცოცხლეები ამოიწურა)
+     ic-user, ic-chart, ic-logout - მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
+     ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown - დაფის მენიუს ხაზოვანი ნიშნები (24×24)
+     ic-close, ic-full, ic-back, ic-next, ic-tune - მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
    HTML-ში:  <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg>
-   JS-ში:    IMS_ICONS.el("heart")  — იგივე <svg> ელემენტი
-   ფერები — css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
+   JS-ში:    IMS_ICONS.el("heart")  - იგივე <svg> ელემენტი
+   ფერები - css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
    ========================================================== */
 (function () {
   "use strict";
@@ -37,7 +37,7 @@
     '<clipPath id="icC-left"><path d="' + CRACK_LEFT + '"/></clipPath>' +
     '<clipPath id="icC-right"><path d="' + CRACK_RIGHT + '"/></clipPath>' +
     "</defs>" +
-    // სიცოცხლე — ლაჟვარდის გული
+    // სიცოცხლე - ლაჟვარდის გული
     '<symbol id="ic-heart" viewBox="0 0 32 32">' +
     '<path fill="url(#icG-lapis)" class="ic-edge ic-edge--lapis" d="' + HEART + '"/>' +
     '<path class="ic-vein" d="M7 14c3 .5 5 2.5 7 2.2s3.5-2 6-1.6M12 21c2-1 4-.6 6-1.4"/>' +
@@ -46,7 +46,7 @@
     '<ellipse class="ic-shine" cx="10" cy="9.5" rx="3.2" ry="2" transform="rotate(-25 10 9.5)"/>' +
     '<circle class="ic-shine" cx="22.5" cy="9" r="1"/>' +
     "</symbol>" +
-    // XP — ქერის თავთავი
+    // XP - ქერის თავთავი
     '<symbol id="ic-xp" viewBox="0 0 32 32">' +
     '<path class="ic-stem" d="M16 30V7"/>' +
     '<g fill="url(#icG-gold)" class="ic-edge ic-edge--gold">' +
@@ -57,25 +57,25 @@
     "</g>" +
     '<path class="ic-awn" d="M12 9.5 8.5 3M20 9.5 23.5 3M11.6 14.8 7 9M20.4 14.8 25 9M16 4.4V1"/>' +
     "</symbol>" +
-    // სერია — ჩირაღდანი (ჰორიზონტალურად გაფართოებული, რომ პატარა ზომაზეც იკითხებოდეს)
+    // სერია - ჩირაღდანი (ჰორიზონტალურად გაფართოებული, რომ პატარა ზომაზეც იკითხებოდეს)
     '<symbol id="ic-streak" viewBox="0 0 32 32"><g transform="matrix(1.45 0 0 1 -7.2 0)">' +
     '<path class="ic-wood" d="M13.6 17h4.8l-1.3 13h-2.2Z"/>' +
     '<rect x="12.5" y="15.5" width="7" height="3" rx="1.2" fill="url(#icG-gold)" class="ic-edge ic-edge--gold"/>' +
     '<path fill="url(#icG-fire)" d="M16 2c1 3.5 5.5 5.5 5.5 9.5A5.5 5.5 0 0 1 10.5 11.5c0-2 1-3.2 2.2-4.3.1 1.6.8 2.6 1.8 3C14 7.3 14.6 4.6 16 2Z"/>' +
     '<path class="ic-shine" d="M16 9.5c.8 1.5 2.3 2.4 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1.4 1.4-2.4 2.3-4Z"/>' +
     "</g></symbol>" +
-    // დღე — მზე ორ მთას შორის
+    // დღე - მზე ორ მთას შორის
     '<symbol id="ic-day" viewBox="0 0 32 32">' +
     '<path class="ic-ray" d="M16 6.5v3M9.8 9l1.8 2M22.2 9l-1.8 2"/>' +
     '<circle cx="16" cy="20" r="7.5" fill="url(#icG-sun)" class="ic-edge ic-edge--gold"/>' +
     '<path fill="url(#icG-clay)" class="ic-edge ic-edge--clay" d="M1 28.5C3.5 22 5.5 15 7.5 15S11.5 21.5 16 24.5C20.5 21.5 22.5 15 24.5 15S28.5 22 31 28.5Z"/>' +
     "</symbol>" +
-    // ღამე — მთა (ებიხი) და ინანას ვარსკვლავი
+    // ღამე - მთა (ებიხი) და ინანას ვარსკვლავი
     '<symbol id="ic-night" viewBox="0 0 32 32">' +
     '<path fill="url(#icG-sun)" class="ic-star" d="' + STAR8 + '"/>' +
     '<path fill="url(#icG-dusk)" class="ic-edge ic-edge--dusk" d="M1 28.5C6.5 22.5 10.5 15 16 15S25.5 22.5 31 28.5Z"/>' +
     "</symbol>" +
-    // გატეხილი გული — ორი ნახევარი ბზარის ხაზით
+    // გატეხილი გული - ორი ნახევარი ბზარის ხაზით
     '<symbol id="ic-broken" viewBox="0 0 32 32">' +
     '<g class="ic-half ic-half--l" clip-path="url(#icC-left)">' +
     '<path fill="url(#icG-lapis)" class="ic-edge ic-edge--lapis" d="' + HEART + '"/>' +

@@ -29,7 +29,7 @@
 <text x="324.0" y="319.4" font-size="12" font-weight="700" fill="#8a5a3c" text-anchor="middle" letter-spacing="0.5" class="t">ირანი</text>
 <path d="M102.0 44.1 C101.7 46.2 100.9 51.9 100.0 57.0 C99.1 62.1 96.7 69.8 96.8 74.9 C96.9 80.1 99.2 83.2 100.8 87.9 C102.4 92.6 105.3 100.4 106.2 102.9" fill="none" stroke="#2e6f5e" stroke-width="3" stroke-linecap="round"/>
 <rect x="200.5" y="85.3" width="9" height="9" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="213.0" y="93.8" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">მოსკოვი — პუტჩი (1991)</text>
+<text x="213.0" y="93.8" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">მოსკოვი - პუტჩი (1991)</text>
 <circle cx="102.0" cy="44.1" r="3.6" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
 <text x="109.0" y="40.1" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">ტალინი</text>
 <circle cx="106.2" cy="102.9" r="3.6" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
@@ -49,5 +49,5 @@
 <rect x="12" y="336" width="20" height="12" fill="#d9c8dc" stroke="#9c8c76" stroke-width="1"/>
 <text x="40" y="347" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">საბჭოთა კავშირი (1991 წლამდე)</text>
 <path d="M10 365 H32" stroke="#2e6f5e" stroke-width="3" stroke-dasharray="6 4"/>
-<text x="40" y="369" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">„ბალტიის გზა“ — ცოცხალი ჯაჭვი, 1989</text>
+<text x="40" y="369" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">„ბალტიის გზა“ - ცოცხალი ჯაჭვი, 1989</text>
 </svg>

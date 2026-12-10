@@ -50,17 +50,17 @@
 <path d="M395.5 354.7 C384.4 359.7 352.1 374.7 329.0 384.7 C305.9 394.7 269.2 409.7 257.2 414.7" fill="none" stroke="#a8382f" stroke-width="3" stroke-linecap="round" marker-end="url(#a-red)"/>
 <path d="M406.0 469.2 C393.2 467.9 354.1 468.4 329.0 461.1 C303.9 453.8 267.8 431.5 255.5 425.6" fill="none" stroke="#a8382f" stroke-width="3" stroke-linecap="round" marker-end="url(#a-red)"/>
 <circle cx="172.5" cy="152.2" r="3.6" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="180.5" y="144.2" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">პოზნანი — 28 ივნისი</text>
+<text x="180.5" y="144.2" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">პოზნანი - 28 ივნისი</text>
 <rect x="310.9" y="157.6" width="9" height="9" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="323.4" y="166.1" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">ვარშავა — ოქტომბერი</text>
+<text x="323.4" y="166.1" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">ვარშავა - ოქტომბერი</text>
 <rect x="241.9" y="415.6" width="9" height="9" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
 <text x="238.4" y="414.1" font-size="13" font-weight="600" fill="#2b2623" text-anchor="end" class="t">ბუდაპეშტი</text>
 </g>
 <rect x="0.5" y="0.5" width="559" height="556" fill="none" stroke="#c4b8a4"/>
 <rect x="12" y="565" width="20" height="12" fill="#ecd9a6" stroke="#9c8c76" stroke-width="1"/>
-<text x="40" y="576" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">პოლონეთი — კომპრომისი</text>
+<text x="40" y="576" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">პოლონეთი - კომპრომისი</text>
 <rect x="223.6" y="565" width="20" height="12" fill="#e8c0bb" stroke="#9c8c76" stroke-width="1"/>
-<text x="251.6" y="576" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">უნგრეთი — რევოლუცია ჩაახშეს</text>
+<text x="251.6" y="576" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">უნგრეთი - რევოლუცია ჩაახშეს</text>
 <rect x="12" y="587" width="20" height="12" fill="#d9c8dc" stroke="#9c8c76" stroke-width="1"/>
 <text x="40" y="598" font-size="12" fill="#6e655b" font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif">საბჭოთა კავშირი</text>
 <path d="M176.0 594 H198.0" stroke="#a8382f" stroke-width="3" stroke-dasharray="6 4"/>

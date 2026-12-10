@@ -1,11 +1,11 @@
 /* ==========================================================
-   ისტორიის სამყარო — სასწავლო დაფის ლოგიკა
+   ისტორიის სამყარო - სასწავლო დაფის ლოგიკა
    ----------------------------------------------------------
-   საცავი, სინქრონიზაცია, თემა და ავტორიზაცია — js/storage.js
+   საცავი, სინქრონიზაცია, თემა და ავტორიზაცია - js/storage.js
    DOM-ში ტექსტი გამოდის მხოლოდ textContent-ით.
    ========================================================== */
 
-// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ — გვერდი
+// ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
 window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   "use strict";
 
@@ -93,18 +93,18 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.profileName.textContent = p.name;
     el.profileMeta.textContent = p.isGuest ? "სტუმარი" : p.email || "";
 
-    // Pro → ∞ სიცოცხლე; სხვებს — „+ ❤️ აღდგენა“, როცა სიცოცხლე < 5
+    // Pro → ∞ სიცოცხლე; სხვებს - „+ ❤️ აღდგენა“, როცა სიცოცხლე < 5
     const unlimited = store.hasUnlimitedHearts(p);
     // ერთი და იგივე რიცხვი ორ ადგილასაა: მარჯვენა სვეტი და ტელეფონის ზედა ზოლი
     const values = { streak: String(p.streak), xp: String(p.xp), hearts: unlimited ? "∞" : String(p.hearts) };
     document.querySelectorAll("[data-stat]").forEach((node) => {
       node.textContent = values[node.dataset.stat];
     });
-    el.heartsStat.title = unlimited ? "Pro — ულიმიტო სიცოცხლე" : "სიცოცხლეები";
+    el.heartsStat.title = unlimited ? "Pro - ულიმიტო სიცოცხლე" : "სიცოცხლეები";
     el.refillItem.hidden = unlimited || p.hearts >= store.MAX_HEARTS;
   }
 
-  /** 0 ❤️ (და არა Pro) — ახალ გაკვეთილს ვერ დაიწყებს. */
+  /** 0 ❤️ (და არა Pro) - ახალ გაკვეთილს ვერ დაიწყებს. */
   function isOutOfHearts() {
     return !store.hasUnlimitedHearts(state.profile) && state.profile.hearts <= 0;
   }
@@ -131,7 +131,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }
 
     if (result.heartsRefilled) {
-      showToast("☀️ ახალი დღე — სიცოცხლეები 5-მდე შეივსო!");
+      showToast("☀️ ახალი დღე - სიცოცხლეები 5-მდე შეივსო!");
     }
   }
 
@@ -140,7 +140,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function courseProgress(course) {
     const done = new Set(state.profile.completedLessons);
     if (!course.loaded) {
-      // კურსის ფაილი ჯერ არ ჩატვირთულა — ვითვლით id-ის პრეფიქსით (g8-l…)
+      // კურსის ფაილი ჯერ არ ჩატვირთულა - ვითვლით id-ის პრეფიქსით (g8-l…)
       const completed = Array.from(done).filter((id) => id.indexOf(course.lessonPrefix) === 0).length;
       return { completed: Math.min(completed, course.lessonCount), total: course.lessonCount };
     }
@@ -205,14 +205,14 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (!data.getCourse(courseId)) courseId = data.courses[0].id;
     state.courseId = courseId;
     store.writeString(store.KEYS.selectedCourse, courseId);
-    // „+ ❤️ აღდგენა“ — სავარჯიშო მხოლოდ არჩეული კურსის კითხვებით
+    // „+ ❤️ აღდგენა“ - სავარჯიშო მხოლოდ არჩეული კურსის კითხვებით
     el.refillBtn.href = store.URLS.lesson + "?" +
       new URLSearchParams({ mode: "practice", course: courseId }).toString();
-    // თამაშები — არჩეული კურსის მასალით
+    // თამაშები - არჩეული კურსის მასალით
     el.gamesLink.href = store.URLS.games + "?" + new URLSearchParams({ course: courseId }).toString();
     el.gamesTab.href = el.gamesLink.href;
     el.courseBtnText.textContent = data.getCourse(courseId).title;
-    // „გამოცდის გზამკვლევი“ — მხოლოდ აბიტურიენტების კურსში
+    // „გამოცდის გზამკვლევი“ - მხოლოდ აბიტურიენტების კურსში
     el.examGuideCard.hidden = courseId !== "national-exams";
     renderCourses();
     // არჩეული კლასის მასალა იტვირთება მხოლოდ საჭიროებისას (js/data/<id>.js)
@@ -270,7 +270,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.mistakesLink.href = store.URLS.lesson + "?" +
       new URLSearchParams({ mode: "mistakes", course: courseId }).toString();
     el.mistakesText.textContent = count + " კითხვა · სიცოცხლე არ აკლდება";
-    // იგივე — მარცხენა მენიუში (რაოდენობით) და ტელეფონის „მე“ ჩანართზე (წერტილით)
+    // იგივე - მარცხენა მენიუში (რაოდენობით) და ტელეფონის „მე“ ჩანართზე (წერტილით)
     el.mistakesNav.hidden = count === 0;
     el.mistakesNav.href = el.mistakesLink.href;
     el.mistakesCount.textContent = String(count);
@@ -289,10 +289,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (!last) return;
     el.notebookText.textContent = last.item.text;
     el.notebookMeta.textContent = last.title + " · " + count + " ჩანაწერი";
-    el.notebookCard.setAttribute("aria-label", "ჩემი რვეული — ბოლო ჩანაწერი: " + last.item.text);
+    el.notebookCard.setAttribute("aria-label", "ჩემი რვეული - ბოლო ჩანაწერი: " + last.item.text);
   }
 
-  /* ---------- „გააგრძელე“ — არჩეული კურსის შემდეგი გაკვეთილი ---------- */
+  /* ---------- „გააგრძელე“ - არჩეული კურსის შემდეგი გაკვეთილი ---------- */
 
   function renderContinue() {
     const course = data.getCourse(state.courseId);
@@ -320,7 +320,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.continueCard.setAttribute("aria-label", "გააგრძელე: " + lesson.title);
   }
 
-  // 0 ❤️ — ახალ გაკვეთილს ვერ დაიწყებს (იგივე წესი, რაც ბილიკზე)
+  // 0 ❤️ - ახალ გაკვეთილს ვერ დაიწყებს (იგივე წესი, რაც ბილიკზე)
   el.continueCard.addEventListener("click", (e) => {
     if (!isOutOfHearts()) return;
     e.preventDefault();
@@ -332,7 +332,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   const sideMenu = document.getElementById("sideMenu");
 
-  /** where: "top" — კლასების სია (კლასის ღილაკი), "bottom" — მენიუ და პროფილი („მე“). */
+  /** where: "top" - კლასების სია (კლასის ღილაკი), "bottom" - მენიუ და პროფილი („მე“). */
   function setMenu(open, where) {
     document.body.classList.toggle("menu-open", open);
     el.menuScrim.hidden = !open;
@@ -364,7 +364,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 
-  /** ბილიკის რენდერი: კურსის ყოველ თავს — ბანერი + მედალიონების ბილიკი. */
+  /** ბილიკის რენდერი: კურსის ყოველ თავს - ბანერი + მედალიონების ბილიკი. */
   function renderPath() {
     const course = data.getCourse(state.courseId);
     const done = new Set(state.profile.completedLessons);
@@ -395,7 +395,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     let chapterState = "active";
     if (total === 0) chapterState = "locked"; // გაკვეთილები ჯერ არ დამატებულა
     else if (completed === total) chapterState = "completed";
-    // ავტორის რეჟიმში ყველა გაკვეთილი ღიაა — თავიც არ ილუქება (ცარიელი თავი კი „მალე“ რჩება)
+    // ავტორის რეჟიმში ყველა გაკვეთილი ღიაა - თავიც არ ილუქება (ცარიელი თავი კი „მალე“ რჩება)
     else if (!store.isAuthor() && currentIndex !== -1 && firstIndex > currentIndex) chapterState = "locked";
 
     const section = createEl("section", "chapter chapter--" + chapterState);
@@ -417,7 +417,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const title = createEl("h2", "chapter-banner__title", chapter.title);
     title.id = titleId;
     body.append(title);
-    let status = "ახალი თავი — დაიწყე";
+    let status = "ახალი თავი - დაიწყე";
     if (chapterState === "completed") status = "✓ დასრულებულია";
     else if (chapterState === "locked") status = total ? "🔒 დალუქულია" : "⏳ მალე გამოიფინება";
     else if (completed) status = "მიმდინარე · " + Math.round((completed / total) * 100) + "%";
@@ -429,7 +429,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const progressBox = createEl("div", "chapter-banner__progress");
     const bar = createEl("div", "chapter-progress");
     bar.setAttribute("role", "progressbar");
-    bar.setAttribute("aria-label", chapter.title + " — პროგრესი");
+    bar.setAttribute("aria-label", chapter.title + " - პროგრესი");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(total));
     bar.setAttribute("aria-valuenow", String(completed));
@@ -447,7 +447,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     toggle.type = "button";
     toggle.setAttribute("aria-controls", pathId);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", "თავი " + toRoman(chapter.number) + ": " + chapter.title + " — გაკვეთილების ჩვენება");
+    toggle.setAttribute("aria-label", "თავი " + toRoman(chapter.number) + ": " + chapter.title + " - გაკვეთილების ჩვენება");
     toggle.append(foldChevron());
 
     banner.append(body, progressBox, toggle);
@@ -457,7 +457,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const path = createEl("ol", "path");
     path.id = pathId;
     path.hidden = !open;
-    path.setAttribute("aria-label", "თავი " + chapter.number + " — გაკვეთილები");
+    path.setAttribute("aria-label", "თავი " + chapter.number + " - გაკვეთილები");
 
     function setOpen(next) {
       open = next;
@@ -507,7 +507,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         path.append(card);
         decorIndex += 1;
       }
-      // ქვეთავის შეჯამება — ლომი ქვეთავის ბოლო გაკვეთილის შემდეგ (js/chapter-test.js)
+      // ქვეთავის შეჯამება - ლომი ქვეთავის ბოლო გაკვეთილის შემდეგ (js/chapter-test.js)
       const lessons = group ? group.sec.lessons : [];
       if (exam && lessons[lessons.length - 1] === lesson && exam.section.has(chapter, group.sec)) {
         const lion = buildSummaryNode(course, group.sec, exam.section);
@@ -516,7 +516,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       }
     });
 
-    // თავის გამოცდა — იშთარის კარიბჭე ბილიკის ბოლოს (js/chapter-test.js)
+    // თავის გამოცდა - იშთარის კარიბჭე ბილიკის ბოლოს (js/chapter-test.js)
     if (exam && exam.hasTest(chapter)) path.append(buildGateNode(course, chapter, exam));
 
     section.append(path);
@@ -543,13 +543,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     img.decoding = "async";
     btn.append(img);
 
-    const name = "თავი " + toRoman(chapter.number) + " — შემაჯამებელი გამოცდა";
+    const name = "თავი " + toRoman(chapter.number) + " - შემაჯამებელი გამოცდა";
     const doneCount = chapter.lessons.filter((l) => state.profile.completedLessons.includes(l.id)).length;
-    // ქვეწარწერა — შემდეგი მიზანი (js/chapter-test.js → goal)
+    // ქვეწარწერა - შემდეგი მიზანი (js/chapter-test.js → goal)
     const note = gate === "locked"
       ? "გაიხსნება " + chapter.lessons.length + "/" + chapter.lessons.length + "-ზე · ახლა " + doneCount
       : exam.goal(pct);
-    btn.setAttribute("aria-label", name + " — " + note);
+    btn.setAttribute("aria-label", name + " - " + note);
     if (gate === "locked" && !author) btn.setAttribute("aria-disabled", "true");
 
     btn.addEventListener("click", () => {
@@ -590,7 +590,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const note = status === "locked"
       ? "გაიხსნება " + total + "/" + total + "-ზე"
       : summary.goal(summary.best(state.profile, sec.id));
-    btn.setAttribute("aria-label", "ქვეთავი " + sec.number + " — შეჯამება — " + note);
+    btn.setAttribute("aria-label", "ქვეთავი " + sec.number + " - შეჯამება - " + note);
     if (status === "locked" && !author) btn.setAttribute("aria-disabled", "true");
     btn.addEventListener("click", () => {
       if (status === "locked" && !author) {
@@ -608,7 +608,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return item;
   }
 
-  // თავის პროგრესის ნიშნები (SVG): შესრულებული — მაღალი, დარჩენილი — დაბალი
+  // თავის პროგრესის ნიშნები (SVG): შესრულებული - მაღალი, დარჩენილი - დაბალი
   function progressTicks(total, completed) {
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "chapter-ticks");
@@ -672,7 +672,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const saved = readFolds()[section.id];
     const open = typeof saved === "boolean" ? saved : state !== "completed";
 
-    // ფერი — თავისი (--acc, .chapter-იდან), როგორც თავის ბარათზე
+    // ფერი - თავისი (--acc, .chapter-იდან), როგორც თავის ბარათზე
     const item = createEl("li", "path__section path__section--" + state);
     item.dataset.open = String(open);
     pinInfo.set(item, { number: section.number, title: section.title, k: k, completed: completed, total: total });
@@ -704,7 +704,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     side.append(foldChevron());
 
     head.append(badge, text, side);
-    head.setAttribute("aria-label", "ქვეთავი " + section.number + ": " + section.title + " — " +
+    head.setAttribute("aria-label", "ქვეთავი " + section.number + ": " + section.title + " - " +
       completed + " / " + total + " გაკვეთილი" + (state === "completed" ? ", დასრულებული" : ""));
     head.addEventListener("click", () => {
       const next = item.dataset.open !== "true";
@@ -721,7 +721,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const meta = createEl("div", "path__section-meta");
     const bar = createEl("div", "chapter-progress path__section-progress");
     bar.setAttribute("role", "progressbar");
-    bar.setAttribute("aria-label", "ქვეთავი " + section.number + " — პროგრესი");
+    bar.setAttribute("aria-label", "ქვეთავი " + section.number + " - პროგრესი");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(total));
     bar.setAttribute("aria-valuenow", String(completed));
@@ -754,12 +754,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const node = createEl("button", "medallion medallion--gem medallion--" + status);
     node.type = "button";
 
-    // ერთი გაკვეთილი = ერთი ქვა (js/gems.js): გავლილზე — ქვა, დანარჩენზე — ცარიელი ბუდე
+    // ერთი გაკვეთილი = ერთი ქვა (js/gems.js): გავლილზე - ქვა, დანარჩენზე - ცარიელი ბუდე
     const gems = window.IMS_GEMS;
     const kind = gems.kindFor(course.lessons.indexOf(lesson));
     const symbol = createEl("span", "medallion__symbol");
     symbol.setAttribute("aria-hidden", "true");
-    // (typeof — თუ ბრაუზერს ჯერ ძველი storage.js აქვს, ბილიკი მაინც გამოჩნდეს)
+    // (typeof - თუ ბრაუზერს ჯერ ძველი storage.js აქვს, ბილიკი მაინც გამოჩნდეს)
     const quality = status !== "completed" ? "socket"
       : typeof store.gemState === "function" ? store.gemState(state.profile, lesson.id) : "polished";
     const dusty = status === "completed" && typeof store.gemDusty === "function" &&
@@ -773,8 +773,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     node.append(symbol);
 
     const statusText = { completed: "დასრულებული", current: "მიმდინარე", locked: "დაბლოკილი" }[status] +
-      (dusty ? ", ქვა მტვრიანია" : quality === "rough" ? ", ქვა ნატეხია — გაიარე უშეცდომოდ და გაპრიალდება" : "");
-    node.setAttribute("aria-label", (indexInChapter + 1) + ". " + lesson.title + " — " + statusText);
+      (dusty ? ", ქვა მტვრიანია" : quality === "rough" ? ", ქვა ნატეხია - გაიარე უშეცდომოდ და გაპრიალდება" : "");
+    node.setAttribute("aria-label", (indexInChapter + 1) + ". " + lesson.title + " - " + statusText);
     if (status === "locked" && !store.isAuthor()) node.setAttribute("aria-disabled", "true");
     if (status === "current") node.setAttribute("aria-current", "step");
 
@@ -803,12 +803,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     label.setAttribute("aria-hidden", "true");
 
     item.append(wrap, label);
-    // მტვრიანი ქვა: ღილაკი — 5 სწრაფი კითხვა ამ გაკვეთილიდან (lesson.html?mode=clean)
+    // მტვრიანი ქვა: ღილაკი - 5 სწრაფი კითხვა ამ გაკვეთილიდან (lesson.html?mode=clean)
     if (dusty) {
       const clean = createEl("a", "path__polish path__polish--dust", "🧹 გაწმინდე · 5 კითხვა");
       clean.href = store.URLS.lesson + "?" +
         new URLSearchParams({ mode: "clean", course: course.id, lesson: lesson.id }).toString();
-      clean.setAttribute("aria-label", lesson.title + " — მტვრის გაწმენდა, 5 კითხვა");
+      clean.setAttribute("aria-label", lesson.title + " - მტვრის გაწმენდა, 5 კითხვა");
       item.append(clean);
     } else if (quality === "rough") {
     // ნატეხი ქვა: მინიშნება, რომ განმეორებით უშეცდომოდ გავლა ქვას გააპრიალებს
@@ -823,7 +823,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /**
    * სად და რომელი ბარათი ჩავსვათ: Map(გაკვეთილის ინდექსი → ბარათის ინდექსი).
-   * ადგილები — ყოველი DECOR_EVERY გაკვეთილის შემდეგ (ერთგაკვეთილიან თავში — ერთი).
+   * ადგილები - ყოველი DECOR_EVERY გაკვეთილის შემდეგ (ერთგაკვეთილიან თავში - ერთი).
    * ბარათები თანაბრად ნაწილდება და არასოდეს მეორდება: თუ ადგილი ბარათებზე
    * მეტია, ზედმეტი ადგილები გამოიტოვება (ფირფიტები უფრო იშვიათად ჩნდება).
    */
@@ -841,7 +841,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /**
    * თუ ბარათებს აქვთ `after` (გაკვეთილის id), ბარათი ზუსტად იმ გაკვეთილის
-   * შემდეგ ჯდება — თემატური დამთხვევისთვის. უცნობი id-ის ბარათი გამოიტოვება.
+   * შემდეგ ჯდება - თემატური დამთხვევისთვის. უცნობი id-ის ბარათი გამოიტოვება.
    * თუ არცერთ ბარათს არ აქვს `after`, გამოიყენება planDecor (თანაბარი განაწილება).
    */
   function anchoredDecor(lessons, cards) {
@@ -856,7 +856,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   let decorSeq = 0;
 
-  /** afterIndex — რომელი გაკვეთილის შემდეგ ჯდება; ბარათი ბილიკის საპირისპირო მხარეს იდგება. */
+  /** afterIndex - რომელი გაკვეთილის შემდეგ ჯდება; ბარათი ბილიკის საპირისპირო მხარეს იდგება. */
   function buildDecor(illustration, k, afterIndex) {
     // ბილიკის მიმართულება ამ ორ გაკვეთილს შორის (წინა + შემდეგი)
     const n = PATH_OFFSETS.length;
@@ -869,7 +869,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const tipId = "decor-tip-" + (++decorSeq);
     const btn = createEl("button", "path__decor-btn");
     btn.type = "button";
-    btn.setAttribute("aria-label", illustration.title + " — საინტერესო ფაქტი");
+    btn.setAttribute("aria-label", illustration.title + " - საინტერესო ფაქტი");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-describedby", tipId);
     btn.append(window.IMS_ILLUSTRATIONS.createSvg(illustration));
@@ -906,14 +906,14 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     item.querySelector(".path__decor-btn").setAttribute("aria-expanded", String(open));
   }
 
-  // შეხება სხვაგან ან Escape — tooltip იხურება
+  // შეხება სხვაგან ან Escape - tooltip იხურება
   document.addEventListener("click", () => closeDecors(null));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeDecors(null);
   });
 
   /** ბრტყელი ბოქლომის ხატულა (SVG) დაბლოკილი ნიშნისთვის. */
-  /** დაკეცვის ისარი — ერთნაირი თავისა და ქვეთავის ზოლზე (css: .fold-chevron). */
+  /** დაკეცვის ისარი - ერთნაირი თავისა და ქვეთავის ზოლზე (css: .fold-chevron). */
   function foldChevron() {
     const wrap = createEl("span", "fold-chevron");
     wrap.setAttribute("aria-hidden", "true");
@@ -955,7 +955,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- რუკის მარშრუტი (SVG) ---------- */
 
-  /** ქვების ცენტრებს აერთებს დაკლაკნილი გზით — ლურსმნული სოლების რიგით. */
+  /** ქვების ცენტრებს აერთებს დაკლაკნილი გზით - ლურსმნული სოლების რიგით. */
   function drawRoute(path) {
     const svg = path.querySelector(".path__route");
     if (!svg) return;
@@ -988,7 +988,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       };
     });
 
-    // ლურსმნული სოლები მრუდის გასწვრივ: გავლილი გზა — მუქი, წინ — ღია
+    // ლურსმნული სოლები მრუდის გასწვრივ: გავლილი გზა - მუქი, წინ - ღია
     const STEP = 19;   // მანძილი სოლებს შორის
     const probe = document.createElementNS(SVG_NS, "path");
     svg.append(probe);
@@ -996,7 +996,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       const a = points[i];
       const b = points[i + 1];
       const dy = b.y - a.y;
-      // მონაცვლე მოხვევა — ძველი რუკის კლაკნილი გზა
+      // მონაცვლე მოხვევა - ძველი რუკის კლაკნილი გზა
       const bend = (i % 2 === 0 ? -1 : 1) * Math.min(48, box.width / 8);
       probe.setAttribute("d",
         "M " + a.x + " " + a.y +
@@ -1046,7 +1046,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   el.chapterList.before(pin);
   let pinned = null; // რომელი ქვეთავის ზოლი ჩანს ახლა
 
-  // ზოლზე დაჭერა — ქვეთავის დასაწყისთან დაბრუნება
+  // ზოლზე დაჭერა - ქვეთავის დასაწყისთან დაბრუნება
   pinBar.addEventListener("click", () => {
     if (pinned) pinned.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1059,7 +1059,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       if (found || head.closest("[hidden]")) return;
       const info = pinInfo.get(head);
       if (!info || head.getBoundingClientRect().bottom > line) return;
-      // ქვეთავის ბოლო ხილული ელემენტი (გაკვეთილი ან ილუსტრაცია) — შემდეგ ქვეთავამდე
+      // ქვეთავის ბოლო ხილული ელემენტი (გაკვეთილი ან ილუსტრაცია) - შემდეგ ქვეთავამდე
       let last = null;
       for (let node = head.nextElementSibling; node && !node.classList.contains("path__section"); node = node.nextElementSibling) {
         if (node.dataset.section && !node.hidden) last = node;
@@ -1072,7 +1072,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       if (found) {
         const info = pinInfo.get(found);
         pinBar.className = "section-pin__bar sec-" + (info.k % SECTION_COLORS);
-        // ზოლის ფერი — თავისი, როგორც ქვეთავის ბარათზე
+        // ზოლის ფერი - თავისი, როგორც ქვეთავის ბარათზე
         const chapterEl = found.closest(".chapter");
         if (chapterEl && chapterEl.dataset.acc) pinBar.dataset.acc = chapterEl.dataset.acc;
         else delete pinBar.dataset.acc;
@@ -1123,7 +1123,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       text.textContent =
         installState === "ios"
           ? "Safari-ში დააჭირე „გაზიარებას“ (⬆️) და აირჩიე „მთავარ ეკრანზე დამატება“."
-          : "გახსენი ერთი შეხებით, მთელ ეკრანზე — ინტერნეტის გარეშეც.";
+          : "გახსენი ერთი შეხებით, მთელ ეკრანზე - ინტერნეტის გარეშეც.";
     });
 
     installBtn.addEventListener("click", () => store.promptInstall());
@@ -1135,7 +1135,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- პროფილის მენიუ ---------- */
 
-  // ერთი მენიუ, ორი ნიშანი (კუთხეში და ტელეფონის ზოლში) — მენიუ იმ ნიშნის ქვეშ იხსნება, რომელსაც დააჭირე
+  // ერთი მენიუ, ორი ნიშანი (კუთხეში და ტელეფონის ზოლში) - მენიუ იმ ნიშნის ქვეშ იხსნება, რომელსაც დააჭირე
   const profileBtns = Array.from(document.querySelectorAll("[data-profile-btn]"));
   let menuOwner = null;
 
@@ -1206,8 +1206,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     confirmAction({
       title: "გახვალ ანგარიშიდან?",
       text: guest
-        ? "სტუმრის პროგრესი ამ ბრაუზერში დარჩება — დაბრუნდები „სტუმრად შესვლით“."
-        : "პროგრესი შენახულია — დაბრუნებისას ისევ შეხვალ შენი ელფოსტით.",
+        ? "სტუმრის პროგრესი ამ ბრაუზერში დარჩება - დაბრუნდები „სტუმრად შესვლით“."
+        : "პროგრესი შენახულია - დაბრუნებისას ისევ შეხვალ შენი ელფოსტით.",
       ok: "დიახ, გავალ",
       cancel: "არა",
     }).then((ok) => { if (ok) store.logout(); });

@@ -1,20 +1,20 @@
 /* ==========================================================
-   Edubba (ისტორიის სამყარო) — Service Worker
+   Edubba (ისტორიის სამყარო) - Service Worker
    ----------------------------------------------------------
-   • ყველა ბმული ფარდობითია (./) — მუშაობს GitHub Pages-ის
+   • ყველა ბმული ფარდობითია (./) - მუშაობს GitHub Pages-ის
      ქვესაქაღალდეშიც (მაგ. /istoriis-samyaro/).
-   • CORE_FILES — საიტის „ჩონჩხი“ (გვერდები, სტილები, ლოგიკა, შრიფტები):
+   • CORE_FILES - საიტის „ჩონჩხი“ (გვერდები, სტილები, ლოგიკა, შრიფტები):
      დაყენებისას ერთბაშად ჩაიწერება, მერე ქეშიდან მყისიერად იხსნება
-     (Cache-First) — ნელ ინტერნეტზეც და ოფლაინშიც.
-   • დანარჩენი (კლასების გაკვეთილები js/data/, თამაშების *-data.js) —
+     (Cache-First) - ნელ ინტერნეტზეც და ოფლაინშიც.
+   • დანარჩენი (კლასების გაკვეთილები js/data/, თამაშების *-data.js) -
      ჩაიწერება პირველი გამოყენებისას და მერე ასევე ქეშიდან მოდის.
      ასე ტელეფონი არ იწერს იმ კლასებს, რომლებსაც მოსწავლე არ სწავლობს.
    • ახალი ვერსია: VERSION-ის შეცვლა → ბრაუზერი ახალ sw.js-ს აყენებს,
      ჩონჩხს თავიდან იწერს და ძველ ქეშს შლის (ახალი ფაილები ჩანს შემდეგ
      გახსნაზე). GitHub-ზე გამოქვეყნებისას VERSION-ს ავტომატურად ემატება
-     ფაილების ჰეში (.github/workflows/check.yml) — ასე ნებისმიერი
+     ფაილების ჰეში (.github/workflows/check.yml) - ასე ნებისმიერი
      ცვლილება მომხმარებელთან აუცილებლად მივა.
-   • localhost-ზე (შემოწმებისას) — Network-First: ცვლილება მაშინვე ჩანს.
+   • localhost-ზე (შემოწმებისას) - Network-First: ცვლილება მაშინვე ჩანს.
    • სურათები (assets/images/): Stale-While-Revalidate ცალკე ქეშში,
      მაქსიმუმ MAX_IMAGES ფაილი. აუდიო ოფლაინისთვის არ ინახება.
    ========================================================== */
@@ -103,7 +103,7 @@ const CORE_FILES = [
   "./js/beads.js",
   "./js/icons.js",
   "./js/lesson-picker.js",
-  // შრიფტები (ქართული + ლათინური; დანარჩენი ნაწილები — საჭიროებისას)
+  // შრიფტები (ქართული + ლათინური; დანარჩენი ნაწილები - საჭიროებისას)
   "./assets/fonts/noto-sans-georgian.woff2",
   "./assets/fonts/noto-sans-latin.woff2",
   "./assets/fonts/noto-serif-georgian.woff2",
@@ -125,7 +125,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      // cache: "reload" — HTTP ქეშის გვერდის ავლით, ყოველთვის ახალი ფაილები
+      // cache: "reload" - HTTP ქეშის გვერდის ავლით, ყოველთვის ახალი ფაილები
       .then((cache) => cache.addAll(CORE_FILES.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
@@ -160,8 +160,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // გარე წყაროები ჩვენ არ გვაქვს
 
-  // აუდიო (assets/audio/) — ბრაუზერი პირდაპირ ტვირთავს (ნაწილ-ნაწილ, Range მოთხოვნებით);
-  // ოფლაინისთვის წინასწარ არ ინახება — ფაილები დიდია
+  // აუდიო (assets/audio/) - ბრაუზერი პირდაპირ ტვირთავს (ნაწილ-ნაწილ, Range მოთხოვნებით);
+  // ოფლაინისთვის წინასწარ არ ინახება - ფაილები დიდია
   if (url.pathname.includes("/assets/audio/")) return;
 
   if (url.pathname.includes("/assets/images/")) {
@@ -203,7 +203,7 @@ async function offlineFallback(request, cache) {
   return Response.error();
 }
 
-/** Cache-First: ქეშიდან მყისიერად; თუ არ არის — ქსელიდან და ქეშში. */
+/** Cache-First: ქეშიდან მყისიერად; თუ არ არის - ქსელიდან და ქეშში. */
 async function cacheFirst(request) {
   const cache = await caches.open(STATIC_CACHE);
   const key = cacheKey(request);
@@ -240,7 +240,7 @@ async function networkFirst(request) {
   }
 }
 
-/** Stale-While-Revalidate: ქეშიდან მაშინვე, ფონურად — განახლება. */
+/** Stale-While-Revalidate: ქეშიდან მაშინვე, ფონურად - განახლება. */
 async function staleWhileRevalidate(request, cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
@@ -258,7 +258,7 @@ async function staleWhileRevalidate(request, cacheName, maxEntries) {
   return cached || network;
 }
 
-/** ქეშში მაქსიმუმ maxEntries ჩანაწერი — ყველაზე ძველი იშლება. */
+/** ქეშში მაქსიმუმ maxEntries ჩანაწერი - ყველაზე ძველი იშლება. */
 async function trimCache(cache, maxEntries) {
   const keys = await cache.keys();
   for (let i = 0; i < keys.length - maxEntries; i++) {

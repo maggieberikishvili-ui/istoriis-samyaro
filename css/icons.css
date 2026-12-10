@@ -1,6 +1,6 @@
 /* ==========================================================
-   Edubba — საკუთარი ხატულები (js/icons.js): სიცოცხლე, XP, სერია
-   ზომა ტექსტს მიჰყვება (em); ფერები — css/variables.css.
+   Edubba - საკუთარი ხატულები (js/icons.js): სიცოცხლე, XP, სერია
+   ზომა ტექსტს მიჰყვება (em); ფერები - css/variables.css.
    ========================================================== */
 
 .ims-icons-sprite {
@@ -62,7 +62,7 @@
 
 /* ----------------------------------------------------------
    დღე/ღამის გადამრთველი: ორივე ნახატი ღარში, ღილი აქტიურის ქვეშ
-   <button class="theme-switch" role="switch" aria-checked> — storage.js → bindThemeToggle
+   <button class="theme-switch" role="switch" aria-checked> - storage.js → bindThemeToggle
    ---------------------------------------------------------- */
 .theme-switch {
   position: relative;
@@ -108,7 +108,7 @@
   transform: scale(0.82);
 }
 
-/* ანიმაცია მხოლოდ მიბმის შემდეგ — გვერდის ჩატვირთვისას ღილი არ „გადაცურდება“ */
+/* ანიმაცია მხოლოდ მიბმის შემდეგ - გვერდის ჩატვირთვისას ღილი არ „გადაცურდება“ */
 .theme-switch.is-ready::before,
 .theme-switch.is-ready .ims-icon {
   transition: transform var(--transition), opacity var(--transition);

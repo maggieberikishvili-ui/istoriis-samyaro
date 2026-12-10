@@ -1,10 +1,10 @@
 /* ==========================================================
-   Edubba — „ჩემი საგანძური“ (treasury.html)
+   Edubba - „ჩემი საგანძური“ (treasury.html)
    ----------------------------------------------------------
-   ზემოთ — კლასის პროგრესი და გახსნები, ქვემოთ — „თარო“: თითო ბლოკს
-   (ქვეთავს ან თავს) თითო განძი. ლოგიკა და ნახატები — js/treasure.js.
+   ზემოთ - კლასის პროგრესი და გახსნები, ქვემოთ - „თარო“: თითო ბლოკს
+   (ქვეთავს ან თავს) თითო განძი. ლოგიკა და ნახატები - js/treasure.js.
    ახალი ლითონი (ბრინჯაო/ვერცხლი/ოქრო) ერთხელ „გამოჩნდება“ ანიმაციით;
-   ნანახი ლითონები ინახება profile.treasury-ში. ტექსტი — მხოლოდ textContent-ით.
+   ნანახი ლითონები ინახება profile.treasury-ში. ტექსტი - მხოლოდ textContent-ით.
    ========================================================== */
 (function () {
   "use strict";
@@ -167,7 +167,7 @@
   }
 
   function nextText(st, unit) {
-    if (st.tier === "locked") return "დაიწყე ეს " + unit + " — გაიგებ, რა განძი იმალება.";
+    if (st.tier === "locked") return "დაიწყე ეს " + unit + " - გაიგებ, რა განძი იმალება.";
     if (st.tier === "progress") return (st.total - st.done) + " გაკვეთილი დარჩა ბრინჯაომდე.";
     if (st.tier === "bronze") return "ვერცხლამდე: გააპრიალე " + st.rough + " ნატეხი ქვა (გაიარე უშეცდომოდ).";
     if (st.tier === "silver") return "ოქრომდე: გაიმეორე კიდევ " + (st.total - st.reviewed) + " გაკვეთილი.";
@@ -207,15 +207,15 @@
   /* ---------- ახალი განძის გამოჩენა ---------- */
 
   const REVEAL_TEXT = {
-    bronze: "ქვებმა ბრინჯაოს განძი შექმნა. გააპრიალე ნატეხი ქვები — და ის ვერცხლად იქცევა.",
-    silver: "ყველა ქვა გაპრიალებულია — განძი ვერცხლად იქცა! გაიმეორე გაკვეთილები და ოქროდ იქცევა.",
-    gold: "ყველა გაკვეთილი გაიმეორე — განძი ოქროდ იქცა! ის უკან აღარ ჩამოდის.",
+    bronze: "ქვებმა ბრინჯაოს განძი შექმნა. გააპრიალე ნატეხი ქვები - და ის ვერცხლად იქცევა.",
+    silver: "ყველა ქვა გაპრიალებულია - განძი ვერცხლად იქცა! გაიმეორე გაკვეთილები და ოქროდ იქცევა.",
+    gold: "ყველა გაკვეთილი გაიმეორე - განძი ოქროდ იქცა! ის უკან აღარ ჩამოდის.",
   };
   const KICKER = { bronze: "ბლოკი დასრულდა!", silver: "განძი გაბრწყინდა!", gold: "ოქროს განძი!" };
 
   let lastFocus = null;
 
-  /** ერთ ვიზიტზე ერთი გამოჩენა — ბოლო ახალი; დახურვისას ყველა ახალი ნანახად ითვლება. */
+  /** ერთ ვიზიტზე ერთი გამოჩენა - ბოლო ახალი; დახურვისას ყველა ახალი ნანახად ითვლება. */
   function maybeReveal(course) {
     const fresh = T.unseen(course, profile);
     if (!fresh.length) return;
@@ -268,8 +268,8 @@
   const NS = "http://www.w3.org/2000/svg";
   let beadSel = null;
 
-  /* ძაფი — კვადრატული მრუდი; ფართოზე ფართო რკალი, ვიწროზე ღრმა „U“ (მძივები რომ არ დაპატარავდეს).
-     მძივები ძაფზე თანაბარ მანძილზეა (სიგრძით, არა t-ით) — ასე „U“-ს ძირში აღარ იჭედება. */
+  /* ძაფი - კვადრატული მრუდი; ფართოზე ფართო რკალი, ვიწროზე ღრმა „U“ (მძივები რომ არ დაპატარავდეს).
+     მძივები ძაფზე თანაბარ მანძილზეა (სიგრძით, არა t-ით) - ასე „U“-ს ძირში აღარ იჭედება. */
   function neckGeom() {
     const narrow = $("neck").getBoundingClientRect().width < 600;
     return narrow
@@ -310,9 +310,9 @@
     const name = createEl("b", "", st.bead.name);
     const rest = st.got
       ? "მიღებულია ✓"
-      : st.need && st.have >= st.need ? st.bead.cond + " ✓ — მძივი შემდეგი გაკვეთილის ან თამაშის ბოლოს დაემატება"
+      : st.need && st.have >= st.need ? st.bead.cond + " ✓ - მძივი შემდეგი გაკვეთილის ან თამაშის ბოლოს დაემატება"
       : st.need ? st.bead.cond + " · ახლა " + st.have + " / " + st.need : st.bead.cond;
-    tip.append(name, " — " + rest);
+    tip.append(name, " - " + rest);
   }
 
   function renderNeck() {
@@ -343,7 +343,7 @@
       slot.setAttribute("tabindex", "0");
       slot.setAttribute("role", "button");
       slot.setAttribute("aria-pressed", String(beadSel === id));
-      slot.setAttribute("aria-label", st.bead.name + (st.got ? " — მიღებულია" : " — ჯერ არა: " + st.bead.cond));
+      slot.setAttribute("aria-label", st.bead.name + (st.got ? " - მიღებულია" : " - ჯერ არა: " + st.bead.cond));
       slot.setAttribute("transform", "translate(" + pt[0] + " " + pt[1] + ") rotate(" + c.angle(ts[i]) + ") scale(" + (B.BIG[id] || 1.7) + ") translate(-20 -20)");
       slot.innerHTML = '<circle class="bead-ring" cx="20" cy="20" r="17"/>' + B.inner(st.bead, !st.got);
       slot.addEventListener("click", () => pickBead(id));
@@ -397,7 +397,7 @@
     if (slot) slot.focus();
   }
 
-  // სერიის მძივს აქ არ ვაძლევთ (მხოლოდ შესვლა არ ითვლება) — ის შედეგის ეკრანზე ემატება
+  // სერიის მძივს აქ არ ვაძლევთ (მხოლოდ შესვლა არ ითვლება) - ის შედეგის ეკრანზე ემატება
   renderNeck();
   renderBeadGroups();
   let neckResize = null;

@@ -1,17 +1,17 @@
 /* ==========================================================
-   ისტორიის სამყარო — კურსებისა და გაკვეთილების სტრუქტურა
+   ისტორიის სამყარო - კურსებისა და გაკვეთილების სტრუქტურა
    ----------------------------------------------------------
    იერარქია:  კურსი → თავები (chapters) → გაკვეთილები (lessons)
 
      course  { id, badge, title, color, lessonPrefix, lessonCount }
-             — აქ, COURSES სიაში (მხოლოდ სათაური და ფერი);
-               თავები და გაკვეთილები — ცალკე ფაილში js/data/<id>.js:
+             - აქ, COURSES სიაში (მხოლოდ სათაური და ფერი);
+               თავები და გაკვეთილები - ცალკე ფაილში js/data/<id>.js:
                window.IMS_DATA.register({ id, chapters: [...] })
                (გვერდი ტვირთავს მხოლოდ საჭირო კლასის ფაილს;
                ახალი გაკვეთილისას გაზარდე lessonCount)
      chapter { id, title, description, sections?: [...], lessons: [...] }
      section { id, title, description, start: "პირველი გაკვეთილის id" }
-       ქვეთავი (არასავალდებულო) — თავის გაკვეთილების ნაწილი, start-იდან
+       ქვეთავი (არასავალდებულო) - თავის გაკვეთილების ნაწილი, start-იდან
        შემდეგი ქვეთავის start-მდე. გაკვეთილები თავში რჩება (პროგრესი არ
        იცვლება); ფაილის ბოლოს ივსება section.lessons, section.number
        („1.2“) და lesson.sectionId.
@@ -21,35 +21,35 @@
      თავი      g7-c1, g7-c2, …   (აბიტურიენტები: ne-c1, …)
      გაკვეთილი g7-l1, g7-l2, …   (აბიტურიენტები: ne-l1, …)
    გაკვეთილის id ინახება profile.completedLessons-ში და
-   გადაეცემა lesson.html?course=...&lesson=... მისამართს —
+   გადაეცემა lesson.html?course=...&lesson=... მისამართს -
    არსებული id-ების შეცვლა მომხმარებლის პროგრესს წაშლის!
 
    გაკვეთილები იხსნება თანმიმდევრობით მთელი კურსის მასშტაბით
    (თავი 1-ის ბოლო გაკვეთილის შემდეგ იხსნება თავი 2-ის პირველი).
    ფაილის ბოლოს course.lessons ავტომატურად ივსება ბრტყელი სიით.
 
-   გაკვეთილის ნაბიჯები (steps) — ტიპები:
+   გაკვეთილის ნაბიჯები (steps) - ტიპები:
      theory    { title, icon, paragraphs: [...], fact? }
      choice    { question, options: [4], answer: index, explanation }
      truefalse { statement, answer: true|false, explanation }
      fill      { before, after, options: [...], answer: index, explanation }
      match     { prompt, pairs: [[მარცხენა, მარჯვენა], ...], explanation }
    გამოცდის ტიპები (აბიტურიენტები):
-     source    { title, intro?, paragraphs?: [...], citation?, image? } — ისტორიული დოკუმენტი
+     source    { title, intro?, paragraphs?: [...], citation?, image? } - ისტორიული დოკუმენტი
                (paragraphs) ან რუკა (მხოლოდ image); ბარათად ჩანს, კითხვები მოსდევს
-     ნებისმიერ კითხვას — ref: true: კითხვაზე ჩანს „📄 დოკუმენტის ნახვა“ / „🗺 რუკის ნახვა“
+     ნებისმიერ კითხვას - ref: true: კითხვაზე ჩანს „📄 დოკუმენტის ნახვა“ / „🗺 რუკის ნახვა“
                (წინა source). ასეთი კითხვა კარიბჭეში, ლომში, თამაშებში, ვიქტორინაში და
-               „ჩემ შეცდომებში“ არ შედის — დოკუმენტის გარეშე აზრი არ აქვს.
-     open      { question, model, criteria: [...], explanation?, ref? } — წერითი პასუხი (37–38
+               „ჩემ შეცდომებში“ არ შედის - დოკუმენტის გარეშე აზრი არ აქვს.
+     open      { question, model, criteria: [...], explanation?, ref? } - წერითი პასუხი (37–38
                დავალების ტიპი): მოსწავლე წერს → ხედავს ნიმუშს (model) და კრიტერიუმებს,
-               თავად მონიშნავს (თითო — 1 ქულა). სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება.
+               თავად მონიშნავს (თითო - 1 ქულა). სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება.
 
    ნებისმიერ ნაბიჯს (თეორიასა და კითხვას) შეიძლება ჰქონდეს სურათი:
      image: { src: "assets/images/ფაილი.jpg", caption: "სურ. 1. …", alt?: "…",
               credit?: "ფოტო: ავტორი (მოჭრილია)", licenseName?: "CC BY-SA 4.0",
               licenseUrl?: "https://…", sourceUrl?: "https://…" }
-   (src — მხოლოდ assets/images/ საქაღალდიდან: jpg, png, webp, gif, svg, avif)
-   რუკა: assets/images/map-<გაკვეთილი>.svg — იქმნება tools/make-map.py-ით; ბარათზე უფრო მაღალია
+   (src - მხოლოდ assets/images/ საქაღალდიდან: jpg, png, webp, gif, svg, avif)
+   რუკა: assets/images/map-<გაკვეთილი>.svg - იქმნება tools/make-map.py-ით; ბარათზე უფრო მაღალია
    და შეხებით სრული ზომით იხსნება.
    ========================================================== */
 
@@ -66,7 +66,7 @@
     { id: "national-exams", badge: "🎓", title: "აბიტურიენტები", color: "gold", lessonPrefix: "ne-l", lessonCount: 1 },
   ];
 
-  // კურსის ფაილები (js/data/<id>.js) — ამ სკრიპტის მისამართის მიხედვით
+  // კურსის ფაილები (js/data/<id>.js) - ამ სკრიპტის მისამართის მიხედვით
   const SELF = document.currentScript && document.currentScript.src;
   const BASE_URL = SELF ? SELF.replace(/data\.js(\?.*)?$/, "data/") : "js/data/";
 
@@ -95,13 +95,13 @@
 
   /* ----------------------------------------------------------
      კურსის ფაილის რეგისტრაცია (იძახებს js/data/<id>.js):
-     ბრტყელი სია course.lessons (თავების რიგით) — გაკვეთილების
-     გახსნის ლოგიკისა და სავარჯიშოსთვის; lesson.chapterId — უკუბმა.
+     ბრტყელი სია course.lessons (თავების რიგით) - გაკვეთილების
+     გახსნის ლოგიკისა და სავარჯიშოსთვის; lesson.chapterId - უკუბმა.
      ---------------------------------------------------------- */
   function register(content) {
     const course = getCourse(content && content.id);
     if (!course) {
-      console.warn("IMS_DATA: უცნობი კურსი — " + (content && content.id));
+      console.warn("IMS_DATA: უცნობი კურსი - " + (content && content.id));
       return;
     }
     course.chapters = content.chapters;
@@ -129,7 +129,7 @@
 
   /* ----------------------------------------------------------
      მონაცემების შემოწმება (კონტენტის დამატებისას შეცდომების
-     დასაჭერად) — პრობლემას კონსოლში აჩვენებს
+     დასაჭერად) - პრობლემას კონსოლში აჩვენებს
      ---------------------------------------------------------- */
   function validate(c) {
     const problems = [];
@@ -165,7 +165,7 @@
             problems.push(where + ": open-ს სჭირდება question, model და criteria");
           }
           if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) {
-            problems.push(where + ": ref: true — წინ source ნაბიჯი არ არის");
+            problems.push(where + ": ref: true - წინ source ნაბიჯი არ არის");
           }
           if (s.image !== undefined) {
             const src = typeof s.image === "string" ? s.image : s.image && s.image.src;
@@ -191,7 +191,7 @@
       if (seen.has(id)) problems.push("id მეორდება: " + id);
       seen.add(id);
     });
-    if (problems.length) console.warn("IMS_DATA — მონაცემების შეცდომები:\n• " + problems.join("\n• "));
+    if (problems.length) console.warn("IMS_DATA - მონაცემების შეცდომები:\n• " + problems.join("\n• "));
   }
 
   /* ----------------------------------------------------------
@@ -231,14 +231,14 @@
   }
 
   /* ----------------------------------------------------------
-     კითხვის „ანაბეჭდი“ — „ჩემი შეცდომებისთვის“ (profile.mistakes).
+     კითხვის „ანაბეჭდი“ - „ჩემი შეცდომებისთვის“ (profile.mistakes).
      კითხვას id არ აქვს, ამიტომ ვინახავთ გაკვეთილს, ნაბიჯის ნომერს
      და ტექსტის დასაწყისს: თუ გაკვეთილში ნაბიჯები გადაადგილდა,
-     კითხვა ტექსტით მოიძებნება; თუ კითხვა წაიშალა — უბრალოდ გამოტოვდება.
+     კითხვა ტექსტით მოიძებნება; თუ კითხვა წაიშალა - უბრალოდ გამოტოვდება.
      ---------------------------------------------------------- */
   const QUESTION_TYPES = ["choice", "truefalse", "fill", "match"];
 
-  // ref: true — კითხვა დოკუმენტზე/რუკაზეა მიბმული: შეცდომებში და გამეორებაში არ შედის
+  // ref: true - კითხვა დოკუმენტზე/რუკაზეა მიბმული: შეცდომებში და გამეორებაში არ შედის
   function isQuestion(step) {
     return Boolean(step) && QUESTION_TYPES.includes(step.type) && !step.ref;
   }
@@ -268,7 +268,7 @@
     return COURSES[0].id;
   }
 
-  /** ჩატვირთვის შეცდომა — მოკლე შეტყობინება გვერდზე. */
+  /** ჩატვირთვის შეცდომა - მოკლე შეტყობინება გვერდზე. */
   function showLoadError(err) {
     console.error(err);
     if (document.querySelector(".load-error")) return;

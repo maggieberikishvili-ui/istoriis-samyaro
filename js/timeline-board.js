@@ -1,13 +1,13 @@
 /* ==========================================================
-   ისტორიის სამყარო — „დროის ხაზის არქიტექტორი“: აგურის კედელი
+   ისტორიის სამყარო - „დროის ხაზის არქიტექტორი“: აგურის კედელი
    ----------------------------------------------------------
    საერთო დაფა მოსწავლის თამაშისთვის (games.js) და მასწავლებლის
    აქტივობისთვის (architect.js). მოვლენა = აგური; კედელი შენდება
-   ქვემოდან ზემოთ: საძირკველში — ყველაზე ძველი მოვლენა.
+   ქვემოდან ზემოთ: საძირკველში - ყველაზე ძველი მოვლენა.
 
    ორი გზა:
-     • გადათრევა (თითი / მაუსი) — აგური ჩაჯდება იქ, სადაც გაუშვებ;
-     • შეხება — შეეხე აგურს, მერე „＋ აქ“ ადგილს (კლავიატურითაც).
+     • გადათრევა (თითი / მაუსი) - აგური ჩაჯდება იქ, სადაც გაუშვებ;
+     • შეხება - შეეხე აგურს, მერე „＋ აქ“ ადგილს (კლავიატურითაც).
 
    გამოყენება:
      const board = IMS_TL_BOARD.create({ wall, pool, events, onChange });
@@ -20,9 +20,9 @@
 
   const { createEl } = window.IMS_UTILS;
 
-  const DRAG_START = 8;     // px — ამდენი გადაადგილების შემდეგ იწყება გადათრევა
-  const DROP_MARGIN = 48;   // px — კედლის გარშემო, სადაც გაშვება ჯერ კიდევ ითვლება
-  const EDGE_SCROLL = 56;   // px — ეკრანის კიდესთან გვერდი თავისით სქროლავს
+  const DRAG_START = 8;     // px - ამდენი გადაადგილების შემდეგ იწყება გადათრევა
+  const DROP_MARGIN = 48;   // px - კედლის გარშემო, სადაც გაშვება ჯერ კიდევ ითვლება
+  const EDGE_SCROLL = 56;   // px - ეკრანის კიდესთან გვერდი თავისით სქროლავს
   const SCROLL_STEP = 14;
 
   function create(opts) {
@@ -33,7 +33,7 @@
 
     let placed = [];
     let selected = null;   // შეხებით არჩეული აგური
-    let checked = null;    // შემოწმების შემდეგ — სწორი თანმიმდევრობა
+    let checked = null;    // შემოწმების შემდეგ - სწორი თანმიმდევრობა
     let drag = null;       // { ev, x, y, active, target }
     let suppressClick = false;
 
@@ -90,7 +90,7 @@
       }
 
       if (!placed.length && !selected) {
-        wall.append(createEl("li", "tl-wall__empty", "საძირკველი ცარიელია — გადმოიტანე აქ პირველი აგური"));
+        wall.append(createEl("li", "tl-wall__empty", "საძირკველი ცარიელია - გადმოიტანე აქ პირველი აგური"));
       }
     }
 
@@ -101,7 +101,7 @@
       const main = createEl("button", "tl-brick__main");
       main.type = "button";
       main.setAttribute("aria-pressed", String(ev === selected));
-      main.setAttribute("aria-label", ev.text + " — " + (placed.indexOf(ev) + 1) + " ძველიდან. შეეხე, რომ გადაიტანო");
+      main.setAttribute("aria-label", ev.text + " - " + (placed.indexOf(ev) + 1) + " ძველიდან. შეეხე, რომ გადაიტანო");
       main.append(createEl("span", "tl-brick__text", ev.text));
       main.addEventListener("click", () => {
         if (consumeClick()) return;
@@ -278,7 +278,7 @@
 
     return {
       placed: () => placed.slice(),
-      /** შემოწმება: correct — მოვლენები სწორი თანმიმდევრობით (ძველიდან ახლისკენ). */
+      /** შემოწმება: correct - მოვლენები სწორი თანმიმდევრობით (ძველიდან ახლისკენ). */
       reveal: function (correct) {
         stopDrag();
         selected = null;
@@ -308,7 +308,7 @@
     return count;
   }
 
-  /** size მოვლენა, რომელთა თარიღები ერთმანეთს არ ფარავს; ჯერ — used-ში ჯერ არმყოფი. */
+  /** size მოვლენა, რომელთა თარიღები ერთმანეთს არ ფარავს; ჯერ - used-ში ჯერ არმყოფი. */
   function pickRound(pool, used, size) {
     const shuffle = window.IMS_UTILS.shuffle;
     for (let attempt = 0; attempt < 60; attempt++) {

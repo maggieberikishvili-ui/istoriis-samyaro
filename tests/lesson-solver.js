@@ -1,6 +1,6 @@
 // გაკვეთილის ავტომატური „მოსწავლე“: გვერდზე ეშვება (page.evaluate) და ყოველ ნაბიჯს
 // სწორი პასუხით გადის, მონაცემებიდან (IMS_DATA). აბრუნებს { steps } ან { error }.
-// ფუნქცია თვითკმარია — Playwright მას ტექსტად გადასცემს ბრაუზერს.
+// ფუნქცია თვითკმარია - Playwright მას ტექსტად გადასცემს ბრაუზერს.
 function solveLesson(item) {
   const lesson = window.IMS_DATA.getLesson(item.course, item.lesson);
   if (!lesson) return { error: "გაკვეთილი ვერ მოიძებნა" };
@@ -69,12 +69,12 @@ function solveLesson(item) {
       return fail(i, step, "უცნობი ტიპი");
     }
 
-    // match-ში შედეგი თავისით ჩნდება; დანარჩენში — „შემოწმება“
+    // match-ში შედეგი თავისით ჩნდება; დანარჩენში - „შემოწმება“
     if (type !== "match" && !clickPrimary()) return fail(i, step, "„შემოწმება“ გათიშულია");
     const title = $("#feedbackTitle");
     if ($("#feedback").hidden) return fail(i, step, "შედეგი არ გამოჩნდა");
     if (title && title.textContent.trim() === "არასწორია") {
-      return fail(i, step, "სწორი პასუხი არასწორად ჩაითვალა — " + $("#feedbackText").textContent.slice(0, 120));
+      return fail(i, step, "სწორი პასუხი არასწორად ჩაითვალა - " + $("#feedbackText").textContent.slice(0, 120));
     }
     if (!clickPrimary()) return fail(i, step, "„გაგრძელება“ გათიშულია");
   }

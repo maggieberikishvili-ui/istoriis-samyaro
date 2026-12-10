@@ -1,7 +1,7 @@
 /* ==========================================================
-   ისტორიის სამყარო — მეფეების ხე (kings.html, js/kings.js)
-   იერი — „მატიანე მინანქრის ფერებით“: ვაზის ღერო, ასომთავრული საწყისი ასო, მედალიონები.
-   ფერები — css/variables.css: გვერდი (--kt-page, --kt-title …) ნათელში ეტრატია, ბნელში ლაჟვარდი;
+   ისტორიის სამყარო - მეფეების ხე (kings.html, js/kings.js)
+   იერი - „მატიანე მინანქრის ფერებით“: ვაზის ღერო, ასომთავრული საწყისი ასო, მედალიონები.
+   ფერები - css/variables.css: გვერდი (--kt-page, --kt-title …) ნათელში ეტრატია, ბნელში ლაჟვარდი;
    ფრესკის ავატარი (--kt-face, --kt-robe-* …) ორივე რეჟიმში ერთია.
    ========================================================== */
 
@@ -89,7 +89,7 @@ body.kt-page {
   cursor: default;
 }
 
-/* ხე: თაობები რიგებად, ღეროები — SVG ზედ */
+/* ხე: თაობები რიგებად, ღეროები - SVG ზედ */
 .kt__tree {
   position: relative;
   padding: var(--space-2) var(--space-2) var(--space-5);
@@ -266,7 +266,7 @@ body.kt-page {
   text-align: center;
 }
 
-/* ავატარი — ფრესკა (მედალიონში ჩაჭრილი) */
+/* ავატარი - ფრესკა (მედალიონში ჩაჭრილი) */
 .kt-ava { display: block; width: 100%; height: auto; filter: saturate(1.2) contrast(1.05); }
 .kt-ava__bg { fill: var(--kt-medal); }
 .kt-ava__veil { fill: var(--kt-veil); stroke: var(--kt-veil-edge); stroke-width: 1.2; }
@@ -303,7 +303,7 @@ body.kt-page {
 .kt-ava--rust .kt-ava__robe { fill: var(--kt-robe-rust); }
 .kt-ava--pine .kt-ava__robe { fill: var(--kt-robe-pine); }
 
-/* ინფორმაციის პანელი — დახაზული ფურცელი ოქროს ორმაგი ჩარჩოთი */
+/* ინფორმაციის პანელი - დახაზული ფურცელი ოქროს ორმაგი ჩარჩოთი */
 .kt-info {
   position: sticky;
   top: var(--space-4);
@@ -417,7 +417,7 @@ body.kt-page {
   cursor: pointer;
 }
 
-/* „გაკვეთილზე“ — საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css) */
+/* „გაკვეთილზე“ - საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css) */
 .kt-info__go {
   margin-top: var(--space-2);
 }

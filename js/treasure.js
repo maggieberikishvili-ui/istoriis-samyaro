@@ -1,31 +1,31 @@
 /* ==========================================================
-   Edubba — საგანძური: ბლოკები, ლითონი და განძების ნახატები
+   Edubba - საგანძური: ბლოკები, ლითონი და განძების ნახატები
    ----------------------------------------------------------
    ერთი გაკვეთილი = ერთი ქვა (js/gems.js); ერთი ბლოკი = ერთი განძი.
-   ბლოკი — ქვეთავი, თუ თავს ქვეთავები აქვს; თუ არა — მთელი თავი.
+   ბლოკი - ქვეთავი, თუ თავს ქვეთავები აქვს; თუ არა - მთელი თავი.
    ყველაფერი ერთი კლასის შიგნით მუშაობს (მე-7 კლასელი მე-8-ს არ გადის).
 
    ლითონი ხარისხზეა დამოკიდებული და არასოდეს ჩამოდის:
-     ბრინჯაო — ბლოკის ყველა გაკვეთილი დასრულებულია;
-     ვერცხლი — ყველა ქვა გაპრიალებულია (profile.gems);
-     ოქრო    — თითო გაკვეთილი ერთხელ მაინც გამეორებულია (profile.gemReviewed).
+     ბრინჯაო - ბლოკის ყველა გაკვეთილი დასრულებულია;
+     ვერცხლი - ყველა ქვა გაპრიალებულია (profile.gems);
+     ოქრო    - თითო გაკვეთილი ერთხელ მაინც გამეორებულია (profile.gemReviewed).
 
    გამოყენება (საგანძურის გვერდი, დაფის ბარათი, ურის თამაში):
-     IMS_TREASURE.blocks(course)               — ბლოკების სია
-     IMS_TREASURE.blockState(block, profile)    — { tier, done, total, rough, reviewed }
-     IMS_TREASURE.progress(course, profile)     — { done, total, pct }
+     IMS_TREASURE.blocks(course)               - ბლოკების სია
+     IMS_TREASURE.blockState(block, profile)    - { tier, done, total, rough, reviewed }
+     IMS_TREASURE.progress(course, profile)     - { done, total, pct }
      IMS_TREASURE.firstBlockDone(course, profile)
-     IMS_TREASURE.urDecoLevel(course, profile)  — ურის დაფის მორთულობა 0–2
-     IMS_TREASURE.friezeUnlocked(profile)       — ფრიზის ფერის არჩევა გახსნილია?
-     IMS_TREASURE.art(itemId, tier, locked)     — <svg> ნახატი
-   ფერები — css/treasure.css (--tr-* ცვლადები css/variables.css-ში).
+     IMS_TREASURE.urDecoLevel(course, profile)  - ურის დაფის მორთულობა 0–2
+     IMS_TREASURE.friezeUnlocked(profile)       - ფრიზის ფერის არჩევა გახსნილია?
+     IMS_TREASURE.art(itemId, tier, locked)     - <svg> ნახატი
+   ფერები - css/treasure.css (--tr-* ცვლადები css/variables.css-ში).
    ========================================================== */
 (function () {
   "use strict";
 
   const NS = "http://www.w3.org/2000/svg";
 
-  /** განძების კატალოგი — ერთი სია ყველა კლასისთვის; ბლოკი N იღებს N-ე ნივთს. */
+  /** განძების კატალოგი - ერთი სია ყველა კლასისთვის; ბლოკი N იღებს N-ე ნივთს. */
   const CATALOG = [
     { id: "lyre", name: "ხარისთავიანი ლირა" },
     { id: "standard", name: "ურის შტანდარტი" },
@@ -40,9 +40,9 @@
   const TIER_NAMES = { bronze: "ბრინჯაო", silver: "ვერცხლი", gold: "ოქრო", progress: "მიმდინარე", locked: "დაფარული" };
   const METALS = ["bronze", "silver", "gold"];
 
-  // გახსნები კლასის პროცენტით (ურის თამაში — პირველი დასრულებული ბლოკით)
+  // გახსნები კლასის პროცენტით (ურის თამაში - პირველი დასრულებული ბლოკით)
   const UNLOCK_INLAY = 25;   // ურის დაფაზე პირველი ლაჟვარდის ჩასმები
-  const UNLOCK_FRIEZE = 50;  // ფრიზის ფერის არჩევა (ფრიზი ერთია — საკმარისია ერთი კლასის 50%)
+  const UNLOCK_FRIEZE = 50;  // ფრიზის ფერის არჩევა (ფრიზი ერთია - საკმარისია ერთი კლასის 50%)
   const UNLOCK_FULL = 100;   // დაფა სრულად მოჭედილი
 
   /* ---------- ბლოკები ---------- */
@@ -104,7 +104,7 @@
     return blocks(course).some((b) => isMetal(blockState(b, profile).tier));
   }
 
-  /** ურის დაფის ფირფიტები: 0 — მხოლოდ კვეთა, 1 — ნაწილობრივ ლაჟვარდი (25%), 2 — სრულად (100%). */
+  /** ურის დაფის ფირფიტები: 0 - მხოლოდ კვეთა, 1 - ნაწილობრივ ლაჟვარდი (25%), 2 - სრულად (100%). */
   function urDecoLevel(course, profile) {
     const pct = progress(course, profile).pct;
     return pct >= UNLOCK_FULL ? 2 : pct >= UNLOCK_INLAY ? 1 : 0;
@@ -129,8 +129,8 @@
   }
 
   /* ---------- ნახატები (viewBox 0 0 100 100) ----------
-     m — ლითონი (გრადიენტი ლითონის მიხედვით), md — ლითონის ჩრდილი, k/ko — კვეთა და კონტური,
-     lp — ლაჟვარდი, cr — სარდიონი, sh — ნიჟარა, fl — ოქროსფერი ნაპერწკალი. */
+     m - ლითონი (გრადიენტი ლითონის მიხედვით), md - ლითონის ჩრდილი, k/ko - კვეთა და კონტური,
+     lp - ლაჟვარდი, cr - სარდიონი, sh - ნიჟარა, fl - ოქროსფერი ნაპერწკალი. */
   const ART = {
     lyre() {
       let h = '<rect class="tr-m" x="32" y="52" width="54" height="34" rx="2"/><rect class="tr-md" x="32" y="80" width="54" height="6"/>' +
@@ -238,7 +238,7 @@
     },
   };
 
-  /** ლითონის გრადიენტები — გვერდზე ერთხელ (ნახატი მათ id-ით მიმართავს, inline სტილის გარეშე). */
+  /** ლითონის გრადიენტები - გვერდზე ერთხელ (ნახატი მათ id-ით მიმართავს, inline სტილის გარეშე). */
   function ensureSprite() {
     if (document.getElementById("trSprite")) return;
     const svg = document.createElementNS(NS, "svg");
@@ -254,8 +254,8 @@
   }
 
   /**
-   * განძის ნახატი. tier — "bronze" | "silver" | "gold" (ლითონი);
-   * locked — სილუეტი (ჯერ დაუმთავრებელი ბლოკი), question — სილუეტზე „?“ (ჯერ დაუწყებელი).
+   * განძის ნახატი. tier - "bronze" | "silver" | "gold" (ლითონი);
+   * locked - სილუეტი (ჯერ დაუმთავრებელი ბლოკი), question - სილუეტზე „?“ (ჯერ დაუწყებელი).
    */
   function art(itemId, tier, opts) {
     ensureSprite();
