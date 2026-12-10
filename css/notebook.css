@@ -623,3 +623,17 @@
 .nbp__note {
   font-size: var(--fs-xs);
 }
+
+/* „ჩანაწერები“ / „ჩემი პასუხები“ ჩანართები და პასუხის ბარათი */
+.nbp__tabs {
+  margin: 0 0 var(--space-3);
+}
+
+.nbp-answer .nbp-note__text {
+  white-space: pre-line;
+}
+
+.nbp-answer__score {
+  font-weight: var(--fw-bold);
+  color: var(--nb-lapis-ink);
+}

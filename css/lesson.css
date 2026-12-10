@@ -850,3 +850,13 @@
   margin-top: 0.15rem;
   accent-color: var(--color-primary);
 }
+
+/* წინა წერითი პასუხი (open) */
+.open-previous {
+  margin-bottom: var(--space-3);
+}
+
+.open-previous__text {
+  margin: var(--space-3) var(--space-4) var(--space-4);
+  width: auto;
+}

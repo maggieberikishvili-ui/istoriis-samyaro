@@ -919,11 +919,17 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const OPEN_MIN = 10;     // „შემოწმება“ — მინიმუმ 10 სიმბოლო
   const OPEN_MAX = 1500;
 
-  /** ნიმუში + კრიტერიუმები ჩამრთველებით; checked — უკვე მონიშნულები (ნახვის რეჟიმი). */
-  function buildOpenModel(step, checked) {
+  /** ნიმუშის ყუთი — ჩანს მხოლოდ თვითშეფასების შემდეგ (რომ შეფასებაზე გავლენა არ მოახდინოს). */
+  function buildOpenModel(step) {
     const box = createEl("div", "open-model");
     box.append(createEl("p", "open-model__label", "ნიმუში"));
     box.append(createEl("p", "open-model__text", step.model || ""));
+    return box;
+  }
+
+  /** კრიტერიუმები ჩამრთველებით; checked — უკვე მონიშნულები (ნახვის რეჟიმი, ჩამრთველები გათიშულია). */
+  function buildOpenCriteria(step, checked) {
+    const box = createEl("div", "open-model");
     box.append(createEl("p", "open-model__label", "შეაფასე შენი პასუხი — მონიშნე, რაც მასშია (თითო — 1 ქულა)"));
     const list = createEl("ul", "open-criteria");
     const boxes = (step.criteria || []).map((text, i) => {
@@ -945,8 +951,39 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return { box, boxes };
   }
 
+  /** შენახული წინა პასუხი (profile.answers) — თუ კითხვა იგივეა. */
+  function savedAnswer(step) {
+    if (!lesson || isPreview) return null;
+    const a = (store.loadProfile() || {}).answers || {};
+    const item = a[lesson.id] && a[lesson.id].items[String(lesson.steps.indexOf(step))];
+    return item && item.q === String(step.question).slice(0, 200) ? item : null;
+  }
+
+  function saveAnswer(step, text, score, total) {
+    if (!lesson || isPreview || !lessonCourse) return;
+    const index = lesson.steps.indexOf(step);
+    if (index < 0) return;
+    store.updateProfile((p) => {
+      const a = p.answers[lesson.id] || (p.answers[lesson.id] = { course: lessonCourse.id, title: lesson.title, items: {} });
+      a.title = lesson.title;
+      a.items[String(index)] = { q: String(step.question).slice(0, 200), text: text, score: score, total: total, at: Date.now() };
+    });
+  }
+
+  /** „შენი წინა პასუხი“ — გასაშლელი, კითხვის ქვეშ. */
+  function buildPreviousAnswer(item) {
+    const box = createEl("details", "source-peek open-previous");
+    const date = item.at ? new Date(item.at).toLocaleDateString("ka-GE") : ""; // რიცხვებით — ქართული თვის სახელები ბრაუზერში არ არის
+    box.append(createEl("summary", "source-peek__toggle",
+      "📝 შენი წინა პასუხი · " + item.score + " / " + item.total + (date ? " · " + date : "")));
+    box.append(createEl("p", "open-answer open-answer--done open-previous__text", item.text));
+    return box;
+  }
+
   function renderOpen(step) {
     exerciseHeader("დაწერე პასუხი", step.question, step.image, step);
+    const previous = savedAnswer(step);
+    if (previous) el.stage.append(buildPreviousAnswer(previous));
     const area = document.createElement("textarea");
     area.className = "open-answer";
     area.maxLength = OPEN_MAX;
@@ -961,15 +998,16 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       enabled: false,
       onPrimary: () => {
         area.readOnly = true;
-        const model = buildOpenModel(step, null);
-        el.stage.append(model.box);
-        model.box.scrollIntoView({ behavior: "smooth", block: "start" });
-        setFooter({ label: "შეფასება", enabled: true, onPrimary: () => scoreOpen(step, area.value.trim(), model.boxes) });
+        // ჯერ კრიტერიუმები — ნიმუში მხოლოდ შეფასების შემდეგ
+        const criteria = buildOpenCriteria(step, null);
+        el.stage.append(criteria.box);
+        criteria.box.scrollIntoView({ behavior: "smooth", block: "start" });
+        setFooter({ label: "შეფასება", enabled: true, onPrimary: () => scoreOpen(step, area.value.trim(), criteria.boxes) });
       },
     });
   }
 
-  /** თვითშეფასება: სიცოცხლე არ აკლდება, სიზუსტესა და ქვაზე გავლენა არ აქვს. */
+  /** თვითშეფასება: სიცოცხლე არ აკლდება, სიზუსტესა და ქვაზე გავლენა არ აქვს; პასუხი ინახება. */
   function scoreOpen(step, text, boxes) {
     const checked = [];
     boxes.forEach((b, i) => {
@@ -977,11 +1015,15 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       if (b.checked) checked.push(i);
     });
     const total = boxes.length;
+    saveAnswer(step, text, checked.length, total);
+    const model = buildOpenModel(step);
+    el.stage.append(model);
+    model.scrollIntoView({ behavior: "smooth", block: "start" });
     state.answers[state.index] = { text: text, checked: checked };
     state.liveResult = {
       isCorrect: checked.length * 2 >= total,
       title: "შენი ქულა: " + checked.length + " / " + total,
-      text: (step.explanation || "").trim(),
+      text: ("შეადარე შენი პასუხი ნიმუშს. " + (step.explanation || "")).trim(),
       label: "გაგრძელება",
     };
     paintResult(state.liveResult);
@@ -1080,7 +1122,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     } else if (step.type === "open") {
       exerciseHeader("დაწერე პასუხი", step.question, step.image, step);
       const own = createEl("p", "open-answer open-answer--done", answer && answer.text ? answer.text : "—");
-      el.stage.append(own, buildOpenModel(step, answer ? answer.checked : []).box);
+      el.stage.append(own, buildOpenCriteria(step, answer ? answer.checked : []).box, buildOpenModel(step));
     }
 
     if (step.explanation) {

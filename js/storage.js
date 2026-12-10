@@ -209,7 +209,42 @@
       chapterTests: normalizeChapterTests(raw.chapterTests),
       sectionTests: normalizeChapterTests(raw.sectionTests), // ქვეთავის შეჯამება — იგივე ფორმატი
       notes: normalizeNotes(raw.notes),
+      answers: normalizeAnswers(raw.answers),
     };
+  }
+
+  /* წერითი პასუხები (open ნაბიჯი, js/lesson.js): profile.answers =
+     { "<გაკვეთილის id>": { course, title, items: { "<ნაბიჯის ნომერი>": { q, text, score, total, at } } } }
+     თითო კითხვაზე — მხოლოდ ბოლო პასუხი; q — კითხვის ტექსტი (თუ კითხვა შეიცვალა, ძველი პასუხი აღარ ჩანს). */
+  const ANSWER_MAX_TEXT = 1500;
+  const ANSWER_MAX_ITEMS = 40;
+  function normalizeAnswers(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((id) => {
+      const a = raw[id];
+      if (!a || typeof a !== "object" || !a.items || typeof a.items !== "object") return;
+      const items = {};
+      Object.keys(a.items).filter((k) => /^\d{1,3}$/.test(k)).slice(0, ANSWER_MAX_ITEMS).forEach((k) => {
+        const it = a.items[k];
+        if (!it || typeof it.text !== "string" || !it.text.trim()) return;
+        const total = toCount(it.total, 0);
+        items[k] = {
+          q: typeof it.q === "string" ? it.q.slice(0, 200) : "",
+          text: it.text.slice(0, ANSWER_MAX_TEXT),
+          score: Math.min(toCount(it.score, 0), total),
+          total: total,
+          at: typeof it.at === "number" && it.at > 0 ? it.at : 0,
+        };
+      });
+      if (!Object.keys(items).length) return;
+      out[id] = {
+        course: typeof a.course === "string" ? a.course.slice(0, 40) : "",
+        title: typeof a.title === "string" ? a.title.slice(0, 200) : "",
+        items: items,
+      };
+    });
+    return out;
   }
 
   /* რვეული (js/notebook.js): profile.notes = { "<გაკვეთილის id>": { course, title, items: [{ card, text, at }] } }
