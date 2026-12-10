@@ -2,6 +2,9 @@
    ისტორიის სამყარო — გაკვეთილის ლოგიკა
    ----------------------------------------------------------
    - სავარჯიშოები: theory, choice, truefalse, fill, match
+   - გამოცდის ტიპები (აბიტურიენტები): source — დოკუმენტი/რუკა; კითხვა ref: true-ით
+     აჩვენებს წინა source-ს გასაშლელად; open — წერითი პასუხი, შემდეგ ნიმუში და
+     კრიტერიუმები, მოსწავლე თავად აფასებს (სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება)
    - არასწორი პასუხი = −1 სიცოცხლე (მაშინვე ინახება პროფილში)
    - 0 სიცოცხლე → „სიცოცხლეები ამოიწურა“ → dashboard.html
    - დასრულება: პირველად → სრული XP, განმეორებით → +5 XP;
@@ -192,7 +195,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function buildCleanSteps(course, l) {
     const pool = [];
     (l.steps || []).forEach((s, k) => {
-      if (PRACTICE_TYPES.includes(s.type)) pool.push({ step: s, index: k });
+      if (PRACTICE_TYPES.includes(s.type) && !s.ref) pool.push({ step: s, index: k });
     });
     return shuffle(pool).slice(0, CLEAN_SIZE).map((item) => {
       rememberStep(course.id, l.id, item.step, item.index);
@@ -227,7 +230,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       const unlocked = done.has(l.id) || i === currentIndex;
       if (!unlocked) return;
       (l.steps || []).forEach((s, k) => {
-        if (PRACTICE_TYPES.includes(s.type)) pool.push({ step: s, lessonId: l.id, index: k });
+        if (PRACTICE_TYPES.includes(s.type) && !s.ref) pool.push({ step: s, lessonId: l.id, index: k });
       });
     });
 
@@ -241,7 +244,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      მდგომარეობა და DOM
      ========================================================== */
 
-  const questionTotal = steps.filter((s) => s.type !== "theory").length;
+  // სიზუსტეში ითვლება მხოლოდ ავტომატურად შესამოწმებელი კითხვები
+  const UNSCORED = ["theory", "source", "open"];
+  const questionTotal = steps.filter((s) => !UNSCORED.includes(s.type)).length;
 
   const state = {
     index: 0,
@@ -441,6 +446,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       truefalse: renderTrueFalse,
       fill: renderFill,
       match: renderMatch,
+      source: renderSource,
+      open: renderOpen,
     };
     (renderers[step.type] || renderTheory)(step);
   }
@@ -688,16 +695,20 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     });
   }
 
-  function exerciseHeader(label, question, image) {
+  function exerciseHeader(label, question, image, step) {
     el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? (testSection ? "შეჯამება · " : "თავის გამოცდა · ") + (state.index + 1) + " / " + steps.length + " · " : "") + label));
     if (question) el.stage.append(createEl("h1", "exercise__question", question));
     const figure = buildFigure(image);
     if (figure) el.stage.append(figure);
+    if (step && step.ref) {
+      const peek = buildSourcePeek(step);
+      if (peek) el.stage.append(peek);
+    }
   }
 
   // --- ტესტი 4 ვარიანტით ---
   function renderChoice(step) {
-    exerciseHeader("აირჩიე სწორი პასუხი", step.question, step.image);
+    exerciseHeader("აირჩიე სწორი პასუხი", step.question, step.image, step);
     const options = shuffle(step.options.map((text, i) => ({ text, correct: i === step.answer })));
     renderOptionExercise({
       options: options,
@@ -709,7 +720,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   // --- სწორია / მცდარია ---
   function renderTrueFalse(step) {
-    exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image);
+    exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image, step);
     renderOptionExercise({
       layout: "options--row",
       options: [
@@ -723,7 +734,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   // --- წინადადების შევსება ---
   function renderFill(step) {
-    exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image);
+    exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image, step);
     const { sentence, blank } = buildFillSentence(step);
     el.stage.append(sentence);
 
@@ -765,7 +776,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   // --- წყვილების დაკავშირება ---
   function renderMatch(step) {
-    exerciseHeader("დააკავშირე წყვილები", step.prompt, step.image);
+    exerciseHeader("დააკავშირე წყვილები", step.prompt, step.image, step);
 
     const grid = createEl("div", "match-grid");
     const leftCol = createEl("div", "match-col");
@@ -863,6 +874,119 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setFooter({ label: "შემოწმება", enabled: false });
   }
 
+  /* ---------- ისტორიული დოკუმენტი / რუკა (source) ---------- */
+
+  /** დოკუმენტის ბარათი: სათაური, ინსტრუქცია, ტექსტი, წყარო; რუკისთვის — სურათი. */
+  function buildSource(step, inPeek) {
+    const wrap = createEl(inPeek ? "div" : "article", "source");
+    const isMap = !(step.paragraphs || []).length;
+    wrap.append(createEl("p", "exercise__label", isMap ? "რუკა" : "ისტორიული დოკუმენტი"));
+    wrap.append(createEl(inPeek ? "h2" : "h1", "theory__title", step.title || ""));
+    if (step.intro) wrap.append(createEl("p", "source__intro", step.intro));
+    const figure = buildFigure(step.image);
+    if (figure) wrap.append(figure);
+    if ((step.paragraphs || []).length) {
+      const doc = createEl("div", "source__doc");
+      step.paragraphs.forEach((text) => doc.append(createEl("p", "source__text", text)));
+      if (step.citation) doc.append(createEl("p", "source__citation", step.citation));
+      wrap.append(doc);
+    }
+    return wrap;
+  }
+
+  function renderSource(step) {
+    el.stage.append(buildSource(step));
+    setFooter({ label: "კითხვებზე გადასვლა", enabled: true, onPrimary: nextStep });
+  }
+
+  /** კითხვა ref: true — მის წინ ბოლო source გასაშლელად („📄 დოკუმენტი“ / „🗺 რუკა“). */
+  function buildSourcePeek(step) {
+    const at = steps.indexOf(step);
+    let source = null;
+    for (let i = at - 1; i >= 0; i--) {
+      if (steps[i].type === "source") { source = steps[i]; break; }
+    }
+    if (!source) return null;
+    const isMap = !(source.paragraphs || []).length;
+    const box = createEl("details", "source-peek");
+    box.append(createEl("summary", "source-peek__toggle", isMap ? "🗺 რუკის ნახვა" : "📄 დოკუმენტის ნახვა"));
+    box.append(buildSource(source, true));
+    return box;
+  }
+
+  /* ---------- წერითი პასუხი (open) ---------- */
+
+  const OPEN_MIN = 10;     // „შემოწმება“ — მინიმუმ 10 სიმბოლო
+  const OPEN_MAX = 1500;
+
+  /** ნიმუში + კრიტერიუმები ჩამრთველებით; checked — უკვე მონიშნულები (ნახვის რეჟიმი). */
+  function buildOpenModel(step, checked) {
+    const box = createEl("div", "open-model");
+    box.append(createEl("p", "open-model__label", "ნიმუში"));
+    box.append(createEl("p", "open-model__text", step.model || ""));
+    box.append(createEl("p", "open-model__label", "შეაფასე შენი პასუხი — მონიშნე, რაც მასშია (თითო — 1 ქულა)"));
+    const list = createEl("ul", "open-criteria");
+    const boxes = (step.criteria || []).map((text, i) => {
+      const li = createEl("li", "open-criteria__item");
+      const label = createEl("label", "open-criteria__label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "open-criteria__check";
+      if (checked) {
+        input.checked = checked.includes(i);
+        input.disabled = true;
+      }
+      label.append(input, createEl("span", "", text));
+      li.append(label);
+      list.append(li);
+      return input;
+    });
+    box.append(list);
+    return { box, boxes };
+  }
+
+  function renderOpen(step) {
+    exerciseHeader("დაწერე პასუხი", step.question, step.image, step);
+    const area = document.createElement("textarea");
+    area.className = "open-answer";
+    area.maxLength = OPEN_MAX;
+    area.rows = 6;
+    area.placeholder = "შენი პასუხი…";
+    area.setAttribute("aria-label", "შენი პასუხი");
+    el.stage.append(area);
+    area.addEventListener("input", () => enablePrimary(area.value.trim().length >= OPEN_MIN));
+
+    setFooter({
+      label: "შემოწმება",
+      enabled: false,
+      onPrimary: () => {
+        area.readOnly = true;
+        const model = buildOpenModel(step, null);
+        el.stage.append(model.box);
+        model.box.scrollIntoView({ behavior: "smooth", block: "start" });
+        setFooter({ label: "შეფასება", enabled: true, onPrimary: () => scoreOpen(step, area.value.trim(), model.boxes) });
+      },
+    });
+  }
+
+  /** თვითშეფასება: სიცოცხლე არ აკლდება, სიზუსტესა და ქვაზე გავლენა არ აქვს. */
+  function scoreOpen(step, text, boxes) {
+    const checked = [];
+    boxes.forEach((b, i) => {
+      b.disabled = true;
+      if (b.checked) checked.push(i);
+    });
+    const total = boxes.length;
+    state.answers[state.index] = { text: text, checked: checked };
+    state.liveResult = {
+      isCorrect: checked.length * 2 >= total,
+      title: "შენი ქულა: " + checked.length + " / " + total,
+      text: (step.explanation || "").trim(),
+      label: "გაგრძელება",
+    };
+    paintResult(state.liveResult);
+  }
+
   /* ==========================================================
      „← წინა“: გავლილი ბარათების ნახვა (მხოლოდ სანახავად)
      ----------------------------------------------------------
@@ -892,6 +1016,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     window.scrollTo(0, 0);
     const step = steps[index];
     if (step.type === "theory") el.stage.append(buildTheory(step));
+    else if (step.type === "source") el.stage.append(buildSource(step));
     else renderAnswered(step, state.answers[index]);
 
     const nextIsLive = index + 1 >= state.index;
@@ -922,23 +1047,23 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const fromList = (list) => list.map((text, i) => ({ text, correct: i === step.answer }));
 
     if (step.type === "choice") {
-      exerciseHeader("აირჩიე სწორი პასუხი", step.question, step.image);
+      exerciseHeader("აირჩიე სწორი პასუხი", step.question, step.image, step);
       answeredOptions(fromList(step.options), "", picked);
     } else if (step.type === "truefalse") {
-      exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image);
+      exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image, step);
       answeredOptions([
         { text: "✓ სწორია", correct: step.answer === true },
         { text: "✕ მცდარია", correct: step.answer === false },
       ], "options--row", picked);
     } else if (step.type === "fill") {
-      exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image);
+      exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image, step);
       const { sentence, blank } = buildFillSentence(step);
       blank.textContent = step.options[step.answer];
       blank.classList.add("is-filled", "is-correct");
       el.stage.append(sentence);
       answeredOptions(fromList(step.options), "options--chips", picked);
     } else if (step.type === "match") {
-      exerciseHeader("დააკავშირე წყვილები", step.prompt, step.image);
+      exerciseHeader("დააკავშირე წყვილები", step.prompt, step.image, step);
       const grid = createEl("div", "match-grid");
       const leftCol = createEl("div", "match-col");
       const rightCol = createEl("div", "match-col");
@@ -952,6 +1077,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       });
       grid.append(leftCol, rightCol);
       el.stage.append(grid);
+    } else if (step.type === "open") {
+      exerciseHeader("დაწერე პასუხი", step.question, step.image, step);
+      const own = createEl("p", "open-answer open-answer--done", answer && answer.text ? answer.text : "—");
+      el.stage.append(own, buildOpenModel(step, answer ? answer.checked : []).box);
     }
 
     if (step.explanation) {
@@ -1330,8 +1459,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   document.addEventListener("keydown", (e) => {
     if (state.finished || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = document.activeElement && document.activeElement.tagName;
+    // წერითი პასუხის ველში Enter ახალი ხაზია, ციფრები — ტექსტი
+    if (tag === "TEXTAREA" || tag === "INPUT") return;
 
-    if (e.key === "Enter" && tag !== "BUTTON" && tag !== "A") {
+    if (e.key === "Enter" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY") {
       e.preventDefault();
       el.primaryBtn.click();
       return;
@@ -1360,7 +1491,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       cardLabel: () => {
         const pos = state.view === null ? state.index : state.view;
         const step = steps[pos];
-        return step && step.type === "theory" ? step.title || "თეორია" : "კითხვა · ბარათი " + (pos + 1);
+        return step && (step.type === "theory" || step.type === "source") ? step.title || "თეორია" : "კითხვა · ბარათი " + (pos + 1);
       },
       stage: el.stage,
       footer: el.footer,

@@ -718,3 +718,135 @@
   font-weight: var(--fw-heavy);
   color: var(--color-primary);
 }
+
+/* --- გამოცდის ტიპები: დოკუმენტი / რუკა (source) --- */
+.source {
+  text-align: left;
+}
+
+.source__intro {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.source__doc {
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-serif);
+  background-color: var(--color-bg-soft);
+  border-left: calc(var(--border-width) * 2) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.source__text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.source__text + .source__text {
+  margin-top: var(--space-3);
+}
+
+.source__citation {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* კითხვაზე (ref: true) — გასაშლელი დოკუმენტი */
+.source-peek {
+  margin-bottom: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.source-peek__toggle {
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.source-peek[open] .source-peek__toggle {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.source-peek .source {
+  padding: var(--space-4);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* --- წერითი პასუხი (open) --- */
+.open-answer {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+
+.open-answer:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.open-answer[readonly],
+.open-answer--done {
+  background-color: var(--color-bg-soft);
+  white-space: pre-line;
+}
+
+.open-model {
+  margin-top: var(--space-5);
+}
+
+.open-model__label {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-heavy);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.open-model__text {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  line-height: 1.65;
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-md);
+}
+
+.open-criteria {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.open-criteria__label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.open-criteria__check {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-primary);
+}

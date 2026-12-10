@@ -34,6 +34,15 @@
      truefalse { statement, answer: true|false, explanation }
      fill      { before, after, options: [...], answer: index, explanation }
      match     { prompt, pairs: [[მარცხენა, მარჯვენა], ...], explanation }
+   გამოცდის ტიპები (აბიტურიენტები):
+     source    { title, intro?, paragraphs?: [...], citation?, image? } — ისტორიული დოკუმენტი
+               (paragraphs) ან რუკა (მხოლოდ image); ბარათად ჩანს, კითხვები მოსდევს
+     ნებისმიერ კითხვას — ref: true: კითხვაზე ჩანს „📄 დოკუმენტის ნახვა“ / „🗺 რუკის ნახვა“
+               (წინა source). ასეთი კითხვა კარიბჭეში, ლომში, თამაშებში, ვიქტორინაში და
+               „ჩემ შეცდომებში“ არ შედის — დოკუმენტის გარეშე აზრი არ აქვს.
+     open      { question, model, criteria: [...], explanation?, ref? } — წერითი პასუხი (37–38
+               დავალების ტიპი): მოსწავლე წერს → ხედავს ნიმუშს (model) და კრიტერიუმებს,
+               თავად მონიშნავს (თითო — 1 ქულა). სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება.
 
    ნებისმიერ ნაბიჯს (თეორიასა და კითხვას) შეიძლება ჰქონდეს სურათი:
      image: { src: "assets/images/ფაილი.jpg", caption: "სურ. 1. …", alt?: "…",
@@ -149,6 +158,15 @@
           }
           if (s.type === "choice" && (s.options || []).length !== 4) problems.push(where + ": ტესტს 4 ვარიანტი სჭირდება");
           if (s.type === "truefalse" && typeof s.answer !== "boolean") problems.push(where + ": answer უნდა იყოს true/false");
+          if (s.type === "source" && !(s.title && ((s.paragraphs || []).length || s.image))) {
+            problems.push(where + ": source-ს სჭირდება title და paragraphs ან image");
+          }
+          if (s.type === "open" && !(s.question && s.model && Array.isArray(s.criteria) && s.criteria.length)) {
+            problems.push(where + ": open-ს სჭირდება question, model და criteria");
+          }
+          if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) {
+            problems.push(where + ": ref: true — წინ source ნაბიჯი არ არის");
+          }
           if (s.image !== undefined) {
             const src = typeof s.image === "string" ? s.image : s.image && s.image.src;
             if (typeof src !== "string" || !/^assets\/images\/[^\s?#]+\.(jpe?g|png|webp|gif|svg|avif)$/i.test(src)) {
@@ -220,8 +238,9 @@
      ---------------------------------------------------------- */
   const QUESTION_TYPES = ["choice", "truefalse", "fill", "match"];
 
+  // ref: true — კითხვა დოკუმენტზე/რუკაზეა მიბმული: შეცდომებში და გამეორებაში არ შედის
   function isQuestion(step) {
-    return Boolean(step) && QUESTION_TYPES.includes(step.type);
+    return Boolean(step) && QUESTION_TYPES.includes(step.type) && !step.ref;
   }
 
   function stepFingerprint(step) {

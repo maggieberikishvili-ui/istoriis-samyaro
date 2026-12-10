@@ -66,7 +66,7 @@
 
   function questionsOf(lesson) {
     return (lesson.steps || []).map((step, index) => ({ step, index }))
-      .filter((item) => TYPES.includes(item.step.type));
+      .filter((item) => TYPES.includes(item.step.type) && !item.step.ref); // ref — დოკუმენტის/რუკის გარეშე აზრი არ აქვს
   }
 
   /** აქვს თუ არა თავს კარიბჭე. */

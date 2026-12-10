@@ -96,10 +96,10 @@
   /* ---------- 2. გაკვეთილები: დამატებითი წესები (CLAUDE.md) ---------- */
 
   const QUESTION = { choice: 1, truefalse: 1, fill: 1, match: 1 };
-  const ALL_TYPES = { theory: 1, choice: 1, truefalse: 1, fill: 1, match: 1 };
+  const ALL_TYPES = { theory: 1, choice: 1, truefalse: 1, fill: 1, match: 1, source: 1, open: 1 };
   function texts(step) {
     const t = [step.title, step.question, step.statement, step.before, step.after, step.prompt,
-      step.explanation, step.fact].concat(step.paragraphs || [], step.options || []);
+      step.explanation, step.fact, step.intro, step.citation, step.model].concat(step.paragraphs || [], step.options || [], step.criteria || []);
     (step.pairs || []).forEach((p) => t.push(p[0], p[1]));
     return t.filter((x) => typeof x === "string");
   }
@@ -116,6 +116,15 @@
           err(where + ": paragraphs ცარიელია");
         }
       }
+      if (s.type === "source") {
+        if (!s.title) err(where + ": source-ის სათაური აკლია");
+        if (!(s.paragraphs || []).length && !s.image) err(where + ": source-ს სჭირდება paragraphs ან image (რუკა)");
+      }
+      if (s.type === "open") {
+        if (!s.question || !s.model) err(where + ": open-ს სჭირდება question და model");
+        if (!Array.isArray(s.criteria) || !s.criteria.length) err(where + ": open-ს სჭირდება criteria (1+)");
+      }
+      if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) err(where + ": ref: true — წინ source ნაბიჯი არ არის");
       if (QUESTION[s.type] && !(s.explanation && String(s.explanation).trim())) err(where + ": explanation აკლია");
       if (s.type === "fill" && (s.options || []).length < 2) err(where + ": fill-ს 2+ ვარიანტი სჭირდება");
       if (s.type === "match" && (s.pairs || []).length < 2) err(where + ": match-ს 2+ წყვილი სჭირდება");

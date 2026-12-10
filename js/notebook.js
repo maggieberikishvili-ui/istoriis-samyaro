@@ -169,7 +169,7 @@
     /** კითხვის ბარათი, რომელზეც ჯერ არ უპასუხია → ჩანაწერები დამალულია. */
     function hiddenForQuestion() {
       if (ctx.stage.hidden) return false;
-      const theory = ctx.stage.querySelector(".theory");
+      const theory = ctx.stage.querySelector(":scope > .theory, :scope > .source"); // თეორია ან დოკუმენტი (არა გასაშლელი)
       const state = ctx.footer.dataset.state;
       return !theory && !["correct", "wrong", "review"].includes(state);
     }

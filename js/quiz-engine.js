@@ -31,6 +31,7 @@
 
   /** გაკვეთილის ერთი ნაბიჯი → ვიქტორინის კითხვა (ან null, თუ ტიპი არ გამოდგება). */
   function normalizeStep(step, lesson, k) {
+    if (step.ref) return null; // დოკუმენტზე/რუკაზე მიბმული კითხვა ცალკე არ გამოდგება
     const base = { id: lesson.id + "#" + k, source: lesson.title, explanation: step.explanation || "" };
 
     if (step.type === "choice" && Array.isArray(step.options)) {
@@ -68,7 +69,7 @@
   /** რამდენი კითხვაა გაკვეთილებში (სწრაფი დათვლა პარამეტრების ეკრანისთვის). */
   function countQuestions(lessons) {
     return lessons.reduce((sum, lesson) =>
-      sum + (lesson.steps || []).filter((s) => s.type === "choice" || s.type === "fill" || s.type === "truefalse").length, 0);
+      sum + (lesson.steps || []).filter((s) => !s.ref && (s.type === "choice" || s.type === "fill" || s.type === "truefalse")).length, 0);
   }
 
   /**

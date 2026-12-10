@@ -205,7 +205,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const pool = [];
     lessons.forEach((l) => {
       (l.steps || []).forEach((s) => {
-        if (RACE_TYPES.includes(s.type)) pool.push(s);
+        if (RACE_TYPES.includes(s.type) && !s.ref) pool.push(s);
       });
     });
     return pool;
@@ -1183,7 +1183,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const all = [];
     course.lessons.forEach((l) => {
       (l.steps || []).forEach((s) => {
-        if (RACE_TYPES.includes(s.type)) all.push({ step: s, lesson: l.id, n: all.length });
+        if (RACE_TYPES.includes(s.type) && !s.ref) all.push({ step: s, lesson: l.id, n: all.length });
       });
     });
     const open = new Set(unlockedLessons().map((l) => l.id));

@@ -28,8 +28,25 @@ function solveLesson(item) {
     const step = lesson.steps[i];
     const type = step.type || "theory";
 
-    if (type === "theory") {
-      if (!$("#stage .theory")) return fail(i, step, "თეორიის ბარათი არ გამოჩნდა");
+    if (type === "theory" || type === "source") {
+      if (!$(type === "theory" ? "#stage .theory" : "#stage > .source")) return fail(i, step, "ბარათი არ გამოჩნდა");
+      if (!clickPrimary()) return fail(i, step, "„გაგრძელება“ გათიშულია");
+      continue;
+    }
+
+    if (step.ref && !$("#stage .source-peek")) return fail(i, step, "„დოკუმენტის ნახვა“ არ გამოჩნდა");
+
+    if (type === "open") {
+      const area = $("#stage .open-answer");
+      if (!area) return fail(i, step, "პასუხის ველი არ გამოჩნდა");
+      area.value = "ავტომატური ტესტის პასუხი: " + step.model.slice(0, 60);
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+      if (!clickPrimary()) return fail(i, step, "„შემოწმება“ გათიშულია");
+      const checks = document.querySelectorAll("#stage .open-criteria__check");
+      if (checks.length !== step.criteria.length) return fail(i, step, "კრიტერიუმები ვერ ვიპოვე");
+      checks.forEach((c) => c.click());
+      if (!clickPrimary()) return fail(i, step, "„შეფასება“ გათიშულია");
+      if ($("#feedback").hidden) return fail(i, step, "ქულა არ გამოჩნდა");
       if (!clickPrimary()) return fail(i, step, "„გაგრძელება“ გათიშულია");
       continue;
     }
