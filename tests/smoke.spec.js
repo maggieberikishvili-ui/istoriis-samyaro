@@ -78,10 +78,16 @@ test("აბიტურიენტის კაბინეტი: ბილ�
   await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
   await expect(page.locator("#heartsBox")).toBeHidden();
   await expect(page.locator(".lesson-top__close")).toHaveAttribute("href", "exam.html");
+  // სხვა გვერდების „დაბრუნება“ - კაბინეტში, სწორი წარწერით
+  await page.goto("notebook.html");
+  await expect(page.locator("a[data-home]")).toHaveAttribute("href", "exam.html");
+  await expect(page.locator("a[data-home]")).toContainText("კაბინეტში");
   // სხვა კურსის არჩევა → ისევ ბილიკიანი დაფა
   await page.goto("exam.html");
   await page.selectOption("#exCourse", "grade-7");
   await page.waitForURL(/dashboard\.html/);
+  await page.goto("notebook.html");
+  await expect(page.locator("a[data-home]")).toHaveAttribute("href", "dashboard.html");
   expect(errors).toEqual([]);
 });
 

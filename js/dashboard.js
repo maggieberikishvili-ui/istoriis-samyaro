@@ -202,7 +202,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   function selectCourse(courseId) {
     if (!data.getCourse(courseId)) courseId = data.courses[0].id;
-    store.writeString(store.KEYS.selectedCourse, courseId);
+    data.selectCourse(courseId);
     // აბიტურიენტების კურსს ბილიკი არ აქვს - მისი დაფაა „მოსამზადებელი კაბინეტი“ (exam.html)
     if (data.homeUrl(courseId) !== store.URLS.dashboard) {
       store.redirect(data.homeUrl(courseId));

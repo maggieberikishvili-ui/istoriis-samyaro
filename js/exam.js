@@ -30,7 +30,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return;
   }
   const course = data.getCourse(courseId);
-  store.writeString(store.KEYS.selectedCourse, courseId);
+  data.selectCourse(courseId);
 
   const $ = (id) => document.getElementById(id);
 
@@ -58,7 +58,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       select.append(option);
     });
     select.addEventListener("change", () => {
-      store.writeString(store.KEYS.selectedCourse, select.value);
+      data.selectCourse(select.value);
       window.location.href = data.homeUrl(select.value);
     });
   }

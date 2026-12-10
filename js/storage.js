@@ -32,12 +32,14 @@
     games: "ims_games",             // თამაშების რეკორდები და დღიური XP (თითო მომხმარებელზე)
     sectionFold: "ims_sectionFold", // თავებისა და ქვეთავების დაკეცვა დაფაზე: { chapterId/sectionId: true(გაშლილი)/false }
     guestProfile: "ims_guestProfile", // სტუმრის პროფილი გასვლის შემდეგ (ხელახლა შესვლისას აღდგება)
+    home: "ims_home",               // „სახლი“: dashboard.html ან exam.html (კურსის არჩევისას წერს IMS_DATA.selectCourse)
     author: "ims_author",           // „ავტორის რეჟიმი“: "1" - ყველა გაკვეთილი ღიაა, პროგრესი არ ინახება
   });
 
   const URLS = Object.freeze({
     login: "index.html",
     dashboard: "dashboard.html",
+    exam: "exam.html",              // აბიტურიენტის „მოსამზადებელი კაბინეტი“
     lesson: "lesson.html",
     games: "games.html",
     treasury: "treasury.html",
@@ -772,11 +774,39 @@
     off.textContent = "გამორთვა";
     off.addEventListener("click", () => {
       setAuthor(false);
-      window.location.replace(URLS.dashboard);
+      window.location.replace(homeUrl());
     });
     badge.append(label, off);
     document.body.append(badge);
   }
+
+  /* ==========================================================
+     „სახლი“: სადაც ბრუნდება ყველა „დაფაზე“ ღილაკი
+     ----------------------------------------------------------
+     სკოლის კურსს - დაფა (ბილიკი), აბიტურიენტების კურსს - კაბინეტი.
+     ბმული HTML-ში: <a href="dashboard.html" data-home>…<span data-home-label>დაფაზე</span></a>
+     - გვერდის ჩატვირთვისას აქ იცვლება მისამართიც და წარწერაც.
+     ========================================================== */
+
+  function homeUrl() {
+    return readString(KEYS.home) === URLS.exam ? URLS.exam : URLS.dashboard;
+  }
+
+  function homeLabel() {
+    return homeUrl() === URLS.exam ? "კაბინეტში" : "დაფაზე";
+  }
+
+  /** url - სხვა „სახლი“ (მაგ. გაკვეთილი თავისი კურსის მიხედვით); არ არის - არჩეული კურსისა. */
+  function bindHomeLinks(url) {
+    const href = url || homeUrl();
+    const label = href === URLS.exam ? "კაბინეტში" : "დაფაზე";
+    document.querySelectorAll("a[data-home]").forEach((a) => { a.href = href; });
+    document.querySelectorAll("[data-home-label]").forEach((node) => {
+      node.textContent = label + (node.dataset.homeLabel === "back" ? " დაბრუნება" : ""); // data-home-label="back" → „… დაბრუნება“
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => bindHomeLinks());
 
   /* ==========================================================
      გვერდის ჩატვირთვისას: თემა + ავტორიზაციის დაცვა + SW
@@ -792,7 +822,7 @@
   if (authMode === "required" && !isLoggedIn()) {
     redirect(URLS.login);
   } else if (authMode === "guest-only" && isLoggedIn()) {
-    redirect(URLS.dashboard);
+    redirect(homeUrl());
   }
 
   /* ==========================================================
@@ -802,6 +832,9 @@
   window.IMS_STORE = Object.freeze({
     KEYS: KEYS,
     URLS: URLS,
+    homeUrl: homeUrl,
+    homeLabel: homeLabel,
+    bindHomeLinks: bindHomeLinks,
     MAX_HEARTS: MAX_HEARTS,
     ACTIVITY_DAYS: ACTIVITY_DAYS,
 

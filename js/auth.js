@@ -148,7 +148,7 @@
     sessionStarted = true;
     // სახელი გამოდის მხოლოდ textContent-ით
     showMessage("მოგესალმებით, " + profile.name + "!", "success");
-    setTimeout(() => store.redirect(store.URLS.dashboard), REDIRECT_DELAY_MS);
+    setTimeout(() => store.redirect(store.homeUrl()), REDIRECT_DELAY_MS);
   }
 
   /* ---------- ვალიდაცია ---------- */

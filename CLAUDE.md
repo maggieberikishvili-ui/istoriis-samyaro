@@ -108,6 +108,9 @@
   `--muted` - დახურული). მაგ.: `<a class="rd-link" href="dashboard.html"><span class="rd" aria-hidden="true"><svg class="ims-icon"
   aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>დაფაზე</a>`. ✕ ⛶ ← → სიმბოლოებს ღილაკებში ნუ დაწერ.
   მოსწავლის გვერდის ზედა ზოლი: მარცხნივ „დაფაზე“, მარჯვნივ დღე/ღამის გადამრთველი (გაკვეთილში - მხოლოდ ✕, „ნამდვილად გსურს?“-ით).
+- **„სახლი“ - ერთი წესი:** დაბრუნების ყველა ბმული `<a href="dashboard.html" data-home>…<span data-home-label>დაფაზე</span></a>` -
+  `storage.js` (`bindHomeLinks`) ცვლის მისამართს და წარწერას: სკოლის კურსს - „დაფაზე“, აბიტურიენტს - „კაბინეტში“ (`exam.html`).
+  გადამისამართებაში - `store.homeUrl()`, არა `URLS.dashboard`. კურსის არჩევა - მხოლოდ `IMS_DATA.selectCourse(id)` (წერს `home`-საც).
 - „ნამდვილად გსურს?“ (გასვლა გაკვეთილიდან/თამაშიდან, ანგარიშიდან გასვლა, შეუქცევადი ნაბიჯი) - მხოლოდ
   `IMS_UTILS.confirmAction({ title, text, ok, cancel })` (აბრუნებს Promise<boolean>), არა `window.confirm`.
 - ახალი ფაილი? დაამატე HTML-ში და `sw.js`-ის `CORE_FILES` სიაში - გარდა მონაცემთა ფაილებისა

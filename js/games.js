@@ -75,7 +75,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     data.courses[0];
 
   if (GAMES_PRO_ONLY && !session.profile.isPro) {
-    store.redirect(store.URLS.dashboard);
+    store.redirect(store.homeUrl());
     return;
   }
 
@@ -1374,7 +1374,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       btn.setAttribute("aria-checked", String(c.id === course.id));
       btn.addEventListener("click", () => {
         if (c.id === course.id) return;
-        store.writeString(store.KEYS.selectedCourse, c.id);
+        data.selectCourse(c.id);
         window.location.href = store.URLS.games + "?" + new URLSearchParams({ course: c.id }).toString();
       });
       el.courseChips.append(btn);

@@ -64,7 +64,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const initialProfile = daily.profile;
   const unlimited = store.hasUnlimitedHearts(initialProfile);
 
-  let DASHBOARD_URL = store.URLS.dashboard; // გამოცდის რეჟიმის კურსში - exam.html (იხ. ქვემოთ)
+  let DASHBOARD_URL = store.homeUrl(); // კურსის გარკვევის შემდეგ - მისი „სახლი“ (იხ. ქვემოთ)
 
   const params = new URLSearchParams(window.location.search);
   const isPractice = params.get("mode") === "practice";
@@ -196,13 +196,11 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   // გამოცდის რეჟიმი („მოსამზადებელი კაბინეტი“): სიცოცხლე, ქვა და XP-ის ჯილდოები არ ჩანს,
   // დაბრუნება - exam.html-ზე. იერი - css/lesson.css, :root[data-mode="exam"].
   const isExamMode = isExamCourse(lessonCourse || practiceCourse);
-  if (isExamMode) {
-    document.documentElement.dataset.mode = "exam";
+  if (isExamMode) document.documentElement.dataset.mode = "exam";
+  // „სახლი“ - ამ გაკვეთილის კურსისა (შეიძლება არჩეულისგან განსხვავდებოდეს)
+  if (lessonCourse || practiceCourse) {
     DASHBOARD_URL = window.IMS_DATA.homeUrl((lessonCourse || practiceCourse).id);
-    document.querySelectorAll('a[href="dashboard.html"]').forEach((a) => {
-      a.href = DASHBOARD_URL;
-      if (a.classList.contains("result__btn")) a.textContent = "კაბინეტში დაბრუნება";
-    });
+    store.bindHomeLinks(DASHBOARD_URL);
   }
 
   /** მტვრის გაწმენდა: ერთი გაკვეთილის CLEAN_SIZE შემთხვევითი კითხვა. */

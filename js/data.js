@@ -275,6 +275,14 @@
     return course && course.mode === "exam" ? "exam.html" : "dashboard.html";
   }
 
+  /** კურსის არჩევა (ყველა გვერდზე ერთი გზით): ინახება არჩეული კურსი და მისი „სახლი“ (IMS_STORE.homeUrl). */
+  function selectCourse(courseId) {
+    const store = window.IMS_STORE;
+    if (!store || !getCourse(courseId)) return;
+    store.writeString(store.KEYS.selectedCourse, courseId);
+    store.writeString(store.KEYS.home, homeUrl(courseId));
+  }
+
   /** ჩატვირთვის შეცდომა - მოკლე შეტყობინება გვერდზე. */
   function showLoadError(err) {
     console.error(err);
@@ -297,6 +305,7 @@
     loadAll: loadAll,
     currentCourseId: currentCourseId,
     homeUrl: homeUrl,
+    selectCourse: selectCourse,
     showLoadError: showLoadError,
     isQuestion: isQuestion,
     stepFingerprint: stepFingerprint,

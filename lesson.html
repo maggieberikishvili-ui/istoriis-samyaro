@@ -47,7 +47,7 @@
   <div class="lesson-app">
     <!-- ზედა პანელი -->
     <header class="lesson-top">
-      <a class="rd lesson-top__close" href="dashboard.html" aria-label="გაკვეთილის დახურვა და დაფაზე დაბრუნება"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></a>
+      <a class="rd lesson-top__close" href="dashboard.html" data-home aria-label="გაკვეთილის დახურვა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></a>
 
       <div class="lesson-progress" role="progressbar" id="progressBar"
            aria-label="გაკვეთილის პროგრესი" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -113,7 +113,7 @@
       <!-- ახალი იშვიათი მძივი (js/beads.js) -->
       <button type="button" class="result-notes" id="victoryNotes" hidden></button>
       <div class="bead-toasts" id="victoryBeads" hidden></div>
-      <a class="btn btn--block result__btn" href="dashboard.html">დაფაზე დაბრუნება</a>
+      <a class="btn btn--block result__btn" href="dashboard.html" data-home><span data-home-label="back">დაფაზე დაბრუნება</span></a>
     </section>
 
     <!-- სიცოცხლეები ამოიწურა -->
@@ -121,7 +121,7 @@
       <div class="result__emblem result__emblem--lose" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-broken"></use></svg></div>
       <h2 class="result__title" id="gameOverTitle">სიცოცხლეები ამოიწურა - სცადე თავიდან!</h2>
       <p class="result__subtitle">დაფაზე გაიარე „სიცოცხლის აღდგენის“ სავარჯიშო ან დაბრუნდი ხვალ - ახალ დღეს სიცოცხლეები 5-მდე შეივსება. რამდენიმე წამში ავტომატურად გადახვალ დაფაზე.</p>
-      <a class="btn btn--danger btn--block result__btn" href="dashboard.html">დაფაზე დაბრუნება</a>
+      <a class="btn btn--danger btn--block result__btn" href="dashboard.html" data-home><span data-home-label="back">დაფაზე დაბრუნება</span></a>
     </section>
   </div>
 </body>
