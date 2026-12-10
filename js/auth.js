@@ -167,7 +167,7 @@
     const password = passwordInput.value;
 
     if (mode === "register" && (name.length < NAME_MIN || name.length > NAME_MAX)) {
-      markInvalid(nameInput, "სახელი უნდა შეიცავდეს " + NAME_MIN + "–" + NAME_MAX + " სიმბოლოს.");
+      markInvalid(nameInput, "სახელი უნდა შეიცავდეს " + NAME_MIN + "-" + NAME_MAX + " სიმბოლოს.");
       return null;
     }
     if (!EMAIL_PATTERN.test(email)) {
