@@ -11,6 +11,8 @@
      ic-user, ic-chart, ic-logout - მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
      ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown - დაფის მენიუს ხაზოვანი ნიშნები (24×24)
      ic-close, ic-full, ic-back, ic-next, ic-tune - მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
+     ic-student, ic-exam, ic-teacher, ic-mail, ic-lock, ic-eye, ic-eye-off, ic-guest, ic-install,
+     ic-course, ic-source, ic-map, ic-dingir - შესვლის გვერდისა და ზოგადი ხაზოვანი ნიშნები (24×24, თხელი ხაზი)
    HTML-ში:  <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg>
    JS-ში:    IMS_ICONS.el("heart")  - იგივე <svg> ელემენტი
    ფერები - css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
@@ -99,6 +101,20 @@
     '<symbol id="ic-redo" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>' +
     '<symbol id="ic-scroll" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M7 4h11a2 2 0 0 1 0 4h-1v10a2 2 0 0 1-2 2H6a2 2 0 0 1 0-4h1zM7 16V4a2 2 0 0 0-2 2v1h2M10 9h5M10 12h5"/></symbol>' +
     '<symbol id="ic-crown" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 18h16M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></symbol>' +
+    // შესვლა/რეგისტრაცია და ზოგადი ნიშნები (ხაზოვანი, 24×24, ძველი აღმოსავლეთის ნივთები; დრაფტი brand/ui-drafts/auth-look.html)
+    '<symbol id="ic-student" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><rect x="3.5" y="3" width="11" height="15.5" rx="2.6"/><path d="M6.5 7.5h1.8l-.9 1.2M10 7.5h2M6.5 11h5M6.5 14h3.5"/><path d="M13.5 21 21 9.6"/><path class="ic-fill" d="M20.4 8.4l1.9-1.1-.2 2.2z"/></g></symbol>' +
+    '<symbol id="ic-exam" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><ellipse cx="7" cy="5.5" rx="3.3" ry="1.6"/><path d="M3.7 5.5v9c0 .9 1.5 1.6 3.3 1.6s3.3-.7 3.3-1.6v-9"/><path d="M5.3 8.5v4.5M8.7 8.5v4.5"/><rect x="12.5" y="10" width="8.5" height="9.5" rx="1.2"/><path d="M14.7 12.5v4.5M17 12.5l1.6 2.2-1.6 2.3"/><path d="M10.5 18.5h2"/></g></symbol>' +
+    '<symbol id="ic-teacher" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M3 21h18M5 21V10.5a7 7 0 0 1 14 0V21"/><rect x="8.5" y="10.5" width="7" height="6" rx="1"/><path d="M10.3 12.7h3.4M10.3 14.6h2.2"/><path d="M12 3.5V2"/></g></symbol>' +
+    '<symbol id="ic-mail" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><rect x="3" y="5.5" width="18" height="13.5" rx="3"/><path d="M3.8 7.5 12 13l8.2-5.5"/><circle cx="12" cy="15.6" r="1.5"/></g></symbol>' +
+    '<symbol id="ic-lock" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 13.2v4.6M9.7 15.5h4.6M10.4 13.9l3.2 3.2M13.6 13.9l-3.2 3.2"/></g></symbol>' +
+    '<symbol id="ic-eye" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M2.5 13.5s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5-9.5-5.5-9.5-5.5Z"/><circle cx="12" cy="13.5" r="2.8"/><path d="M5 5.6c4.4-2.2 9.6-2.2 14 0"/></g></symbol>' +
+    '<symbol id="ic-eye-off" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M2.5 13.5s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5-9.5-5.5-9.5-5.5Z"/><path d="M5 5.6c4.4-2.2 9.6-2.2 14 0"/><path d="M4 21 20 5"/></g></symbol>' +
+    '<symbol id="ic-guest" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M3 21h18M5.5 21V9a6.5 6.5 0 0 1 13 0v12"/><path d="M9 21v-7.5l5-1.8V21"/><circle class="ic-fill" cx="12.6" cy="16.4" r=".9"/></g></symbol>' +
+    '<symbol id="ic-install" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M12 6.5v7.5M9 11.2l3 3 3-3"/><path d="M9.5 18h5"/></g></symbol>' +
+    '<symbol id="ic-course" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M12 3.5 20 8l-8 4.5L4 8z"/><path d="M4 12l8 4.5 8-4.5M4 16l8 4.5 8-4.5"/></g></symbol>' +
+    '<symbol id="ic-source" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M7 4h10.5a2.5 2.5 0 0 1 0 5H17v9.5a2.5 2.5 0 0 1-2.5 2.5H6"/><path d="M7 4a2.5 2.5 0 0 0-2.5 2.5V9H7M6 21a2.5 2.5 0 0 1 0-5h8.5"/><path d="M9.5 9.5h5M9.5 12.5h5"/></g></symbol>' +
+    '<symbol id="ic-map" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol>' +
+    '<symbol id="ic-dingir" viewBox="0 0 24 24"><g class="ic-line ic-line--thin"><g transform="translate(12.2 12.2)"><g transform="rotate(0)"><path d="M0 -5V10"/><path class="ic-fill" d="M-2.6 -10.4Q0 -9.9 2.6 -10.4Q.9 -8.3.5 -4.6H-.5Q-.9 -8.3-2.6 -10.4Z"/></g><g transform="rotate(-45)"><path d="M0 -5V10"/><path class="ic-fill" d="M-2.6 -10.4Q0 -9.9 2.6 -10.4Q.9 -8.3.5 -4.6H-.5Q-.9 -8.3-2.6 -10.4Z"/></g><g transform="rotate(-90)"><path d="M0 -5V10"/><path class="ic-fill" d="M-2.6 -10.4Q0 -9.9 2.6 -10.4Q.9 -8.3.5 -4.6H-.5Q-.9 -8.3-2.6 -10.4Z"/></g><g transform="rotate(-135)"><path d="M0 -5V10"/><path class="ic-fill" d="M-2.6 -10.4Q0 -9.9 2.6 -10.4Q.9 -8.3.5 -4.6H-.5Q-.9 -8.3-2.6 -10.4Z"/></g></g></g></symbol>' +
     // მრგვალი ღილაკები: გასვლა, მთელი ეკრანი, უკან, წინ, პარამეტრები
     '<symbol id="ic-close" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6 6l12 12M18 6 6 18"/></symbol>' +
     '<symbol id="ic-full" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>' +

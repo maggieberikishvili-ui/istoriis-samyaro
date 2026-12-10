@@ -24,7 +24,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#2e6f5e">
+  <meta name="theme-color" content="#1e3170">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -40,113 +40,106 @@
   <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="css/auth.css">
 
+  <script src="js/utils.js" defer></script>
   <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/auth.js" defer></script>
 </head>
-<body>
-  <div class="auth-page">
-    <header class="auth-header">
-      <button type="button" class="btn btn--outline" id="installBtn" hidden>📲 დაყენება</button>
-      <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
-        <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
-        <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
-      </button>
-    </header>
-
-    <main class="auth-main">
-      <!-- მისალმება -->
-      <section class="hero" aria-labelledby="appTitle">
-        <div class="hero__emblem" aria-hidden="true">
-          <img class="hero__emblem-img" src="icons/logo-mark.svg" alt="" width="64" height="64">
+<body class="au">
+  <div class="au-page">
+    <!-- შესავალი: ლაჟვარდის პანელი ფრიზით (დრაფტი brand/ui-drafts/auth-look.html, ვარიანტი A) -->
+    <aside class="au-intro">
+      <div class="au-intro__frieze" aria-hidden="true"></div>
+      <div class="au-mark">
+        <img class="au-mark__img" src="icons/logo-mark.svg" alt="" width="54" height="54">
+        <div>
+          <h1 class="au-mark__name" id="appTitle">Edubba</h1>
+          <span class="au-mark__sub">House of Tablets · ფირფიტების სახლი</span>
         </div>
-        <h1 class="logo" id="appTitle">Edubba</h1>
-        <p class="logo-tagline">House of Tablets</p>
-        <p class="hero__text">
-          ისტორია მარტივად და საინტერესოდ - ყოველდღიური გამოწვევები, ქულები და ეტაპობრივი წინსვლა. ძველი სამყაროდან თანამედროვეობამდე.</p>
-        <ul class="hero__stats" aria-label="რას მიიღებ">
-          <li class="stat-chip stat-chip--xp"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-xp"></use></svg> XP ქულები</li>
-          <li class="stat-chip stat-chip--streak"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-streak"></use></svg> უწყვეტი დღეები</li>
-          <li class="stat-chip stat-chip--hearts"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg> 5 სიცოცხლე</li>
-        </ul>
-      </section>
+      </div>
+      <p class="au-lead">ისტორია წყაროებით, რუკებით და <em>საკუთარი არგუმენტით</em>.</p>
+      <ul class="au-feats">
+        <li><span class="au-feats__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-course"></use></svg></span><span><b>სკოლის კურსი, VII–XII კლასი</b>ეროვნული სასწავლო გეგმის მიხედვით, თემა თემაზე.</span></li>
+        <li><span class="au-feats__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-source"></use></svg></span><span><b>დოკუმენტები და რუკები</b>წყაროს წაკითხვა, შეფასება და დასკვნა.</span></li>
+        <li><span class="au-feats__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-exam"></use></svg></span><span><b>მზადება ეროვნული გამოცდისთვის</b>გამოცდის დავალებების ტიპებით.</span></li>
+      </ul>
+      <p class="au-colophon">Edubba - შუმერულად „ფირფიტების სახლი“, ძველი მესოპოტამიის სკოლა. ნიშანი - ლურსმნული DINGIR („ცა, ღვთაება“).</p>
+    </aside>
 
-      <!-- ვინ ხარ? -->
-      <section class="card auth-card role-card" id="roleCard" aria-labelledby="roleTitle">
-        <h2 class="auth-form__title" id="roleTitle">ვინ ხარ?</h2>
-        <div class="role-card__options">
-          <button type="button" class="role-option" id="roleStudent">
-            <span class="role-option__icon" aria-hidden="true">🎒</span>
-            <span class="role-option__title">მოსწავლე</span>
-            <span class="role-option__text">გაკვეთილები, თამაშები და შენი პროგრესი</span>
-          </button>
-          <a class="role-option" href="teacher.html">
-            <span class="role-option__icon" aria-hidden="true">👩‍🏫</span>
-            <span class="role-option__title">მასწავლებელი</span>
-            <span class="role-option__text">გუნდური ვიქტორინა კლასისთვის, პროექტორზე</span>
-          </a>
-        </div>
-      </section>
+    <main class="au-main">
+      <div class="au-top">
+        <button type="button" class="au-install" id="installBtn" hidden><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-install"></use></svg>აპის დაყენება</button>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </div>
 
-      <!-- ავტორიზაცია -->
-      <section class="card auth-card" id="authCard" aria-label="ავტორიზაცია" hidden>
-        <button type="button" class="btn btn--ghost role-back" id="roleBack">← ვინ ხარ? (შეცვლა)</button>
+      <section class="au-card" id="authCard" aria-label="ავტორიზაცია">
         <!-- Messenger/Instagram-ის შიდა ბრაუზერი მონაცემებს ხშირად შლის -->
-        <p class="alert alert--info auth-inapp" id="inAppWarning" hidden>
+        <p class="alert alert--info au-inapp" id="inAppWarning" hidden>
           ⚠️ ლინკი გახსნილია აპის შიგნით (მაგ. Messenger). ანგარიში და პროგრესი რომ არ დაიკარგოს,
           გახსენი გვერდი Chrome-ში ან Safari-ში (მენიუ ⋯ → „ბრაუზერში გახსნა“).
         </p>
-        <div class="tabs" role="tablist" aria-label="ავტორიზაციის რეჟიმი">
-          <button type="button" class="tab" role="tab" id="tabLogin"
-                  aria-selected="true" aria-controls="authForm" data-mode="login">შესვლა</button>
-          <button type="button" class="tab" role="tab" id="tabRegister"
+        <div class="au-tabs" role="tablist" aria-label="ავტორიზაციის რეჟიმი">
+          <button type="button" class="au-tab tab" role="tab" id="tabRegister"
                   aria-selected="false" aria-controls="authForm" data-mode="register">რეგისტრაცია</button>
+          <button type="button" class="au-tab tab" role="tab" id="tabLogin"
+                  aria-selected="true" aria-controls="authForm" data-mode="login">შესვლა</button>
         </div>
 
-        <form class="auth-form" id="authForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
-          <h2 class="auth-form__title" id="formTitle">კეთილი იყოს შენი დაბრუნება!</h2>
+        <form class="au-form" id="authForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+          <h2 class="au-title" id="formTitle">კეთილი იყოს შენი დაბრუნება</h2>
+          <p class="au-sub" id="formSub">შედი ელფოსტით და პაროლით.</p>
 
           <div class="alert alert--error" id="formMessage" role="alert" hidden></div>
-          <button type="button" class="btn btn--outline btn--block auth-switch" id="switchToRegister" hidden>
-            შექმენი ანგარიში ამ ელ-ფოსტით
+          <button type="button" class="au-btn au-btn--ghost au-switch" id="switchToRegister" hidden>
+            შექმენი ანგარიში ამ ელფოსტით
           </button>
 
-          <div class="field" id="nameField" hidden>
-            <label class="field__label" for="name">სახელი</label>
-            <input class="input" type="text" id="name" name="name"
-                   autocomplete="name" maxlength="30" placeholder="მაგ.: ნინო">
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="email">ელ-ფოსტა</label>
-            <input class="input" type="email" id="email" name="email"
-                   autocomplete="email" maxlength="100" placeholder="you@example.com" required>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="password">პაროლი</label>
-            <div class="password-wrap">
-              <input class="input" type="password" id="password" name="password"
-                     autocomplete="current-password" minlength="6" maxlength="64"
-                     placeholder="მინიმუმ 6 სიმბოლო" required>
-              <button type="button" class="password-toggle" id="passwordToggle"
-                      aria-label="პაროლის ჩვენება" aria-pressed="false">👁️</button>
+          <!-- რეგისტრაცია: ვინ ხარ? (სკოლის მოსწავლე → კლასი; აბიტურიენტი → კაბინეტი; მასწავლებელი → teacher.html) -->
+          <div class="au-roles-step" id="roleStep" hidden>
+            <p class="au-step"><span aria-hidden="true">1</span>ვინ ხარ?</p>
+            <div class="au-roles" role="radiogroup" aria-label="ვინ ხარ?">
+              <button type="button" class="au-role" id="roleStudent" role="radio" aria-checked="true" data-role="school"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-student"></use></svg><b>მოსწავლე</b><small>სკოლის კურსი</small></button>
+              <button type="button" class="au-role" id="roleAbit" role="radio" aria-checked="false" data-role="abit"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-exam"></use></svg><b>აბიტურიენტი</b><small>ეროვნული გამოცდა</small></button>
+              <a class="au-role" href="teacher.html" id="roleTeacher"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-teacher"></use></svg><b>მასწავლებელი</b><small>კლასის აქტივობები</small></a>
             </div>
-            <span class="field__hint" id="passwordHint" hidden>მინიმუმ 6 სიმბოლო</span>
+            <div class="au-grades" id="gradeBox" role="radiogroup" aria-labelledby="gradeLabel">
+              <span class="au-grades__label" id="gradeLabel">რომელ კლასში ხარ?</span>
+            </div>
+            <p class="au-step"><span aria-hidden="true">2</span>ანგარიში</p>
           </div>
 
-          <button type="submit" class="btn btn--block" id="submitBtn">შესვლა</button>
+          <div class="au-field" id="nameField" hidden>
+            <label class="au-label" for="name">სახელი</label>
+            <div class="au-input">
+              <input class="au-input__field" type="text" id="name" name="name" autocomplete="name" maxlength="30" placeholder="მაგ.: ნინო">
+            </div>
+          </div>
+
+          <div class="au-field">
+            <label class="au-label" for="email">ელფოსტა</label>
+            <div class="au-input"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg>
+              <input class="au-input__field" type="email" id="email" name="email" autocomplete="email" maxlength="100" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="au-field">
+            <label class="au-label" for="password">პაროლი</label>
+            <div class="au-input"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-lock"></use></svg>
+              <input class="au-input__field" type="password" id="password" name="password" autocomplete="current-password" minlength="6" maxlength="64" placeholder="მინიმუმ 6 სიმბოლო" required>
+              <button type="button" class="au-eye" id="passwordToggle" aria-label="პაროლის ჩვენება" aria-pressed="false"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-eye" id="passwordToggleIcon"></use></svg></button>
+            </div>
+            <span class="au-hint" id="passwordHint" hidden>მინიმუმ 6 სიმბოლო</span>
+          </div>
+
+          <button type="submit" class="au-btn" id="submitBtn">შესვლა</button>
         </form>
 
-        <div class="divider">ან</div>
-
-        <button type="button" class="btn btn--outline btn--block" id="guestBtn">
-          გაგრძელება სტუმრის სტატუსით
-        </button>
-
-        <p class="auth-footer">
-          შენი პროგრესი ავტომატურად შეინახება - ჯერჯერობით მხოლოდ ამ მოწყობილობასა და ბრაუზერში.
-          სხვა ტელეფონიდან ან ბრაუზერიდან შესასვლელად იქაც ახალი რეგისტრაცია დაგჭირდება.
-        </p>
+        <div class="au-or">ან</div>
+        <button type="button" class="au-btn au-btn--ghost" id="guestBtn"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-guest"></use></svg>სტუმრად შესვლა</button>
+        <p class="au-fine">ანგარიში და პროგრესი ამ ეტაპზე მხოლოდ ამ მოწყობილობასა და ბრაუზერში ინახება - სხვა მოწყობილობიდან შესასვლელად იქაც ახალი რეგისტრაცია დაგჭირდება.</p>
       </section>
     </main>
   </div>

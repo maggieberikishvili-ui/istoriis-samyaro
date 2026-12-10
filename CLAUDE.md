@@ -108,6 +108,11 @@
   `--muted` - დახურული). მაგ.: `<a class="rd-link" href="dashboard.html"><span class="rd" aria-hidden="true"><svg class="ims-icon"
   aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>დაფაზე</a>`. ✕ ⛶ ← → სიმბოლოებს ღილაკებში ნუ დაწერ.
   მოსწავლის გვერდის ზედა ზოლი: მარცხნივ „დაფაზე“, მარჯვნივ დღე/ღამის გადამრთველი (გაკვეთილში - მხოლოდ ✕, „ნამდვილად გსურს?“-ით).
+- **შესვლა / რეგისტრაცია** (`index.html`, `js/auth.js`, `css/auth.css`; ფერები `--ex-*`; დრაფტი `brand/ui-drafts/auth-look.html`, A):
+  მარცხნივ ლაჟვარდის პანელი ფრიზით, მარჯვნივ ფორმა. რეგისტრაცია ორ ნაბიჯად: „ვინ ხარ?“ (მოსწავლე + კლასი / აბიტურიენტი /
+  მასწავლებელი → `teacher.html`) და ანგარიში; არჩევანი → `IMS_DATA.selectCourse` → პირდაპირ დაფაზე ან კაბინეტში.
+  ემოჯის ნაცვლად ხაზოვანი ხატულები (`ic-student`, `ic-exam`, `ic-teacher`, `ic-mail`, `ic-lock`, `ic-eye(-off)`, `ic-guest`,
+  `ic-install`, `ic-course`, `ic-source`, `ic-map`, `ic-dingir` - `icons.js`, კლასი `ic-line--thin`, სავსე ნაწილი `ic-fill`).
 - **„სახლი“ - ერთი წესი:** დაბრუნების ყველა ბმული `<a href="dashboard.html" data-home>…<span data-home-label>დაფაზე</span></a>` -
   `storage.js` (`bindHomeLinks`) ცვლის მისამართს და წარწერას: სკოლის კურსს - „დაფაზე“, აბიტურიენტს - „კაბინეტში“ (`exam.html`).
   გადამისამართებაში - `store.homeUrl()`, არა `URLS.dashboard`. კურსის არჩევა - მხოლოდ `IMS_DATA.selectCourse(id)` (წერს `home`-საც).

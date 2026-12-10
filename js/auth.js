@@ -15,6 +15,8 @@
 
   const store = window.IMS_STORE;
   if (store.isLoggedIn()) return; // გადამისამართება უკვე მიმდინარეობს
+  const data = window.IMS_DATA;                    // კურსების სია (კლასის არჩევისთვის)
+  const { createEl, toRoman } = window.IMS_UTILS;  // js/utils.js
 
   const REDIRECT_DELAY_MS = 900;
   const NAME_MIN = 2;
@@ -49,6 +51,10 @@
 
   const form = document.getElementById("authForm");
   const formTitle = document.getElementById("formTitle");
+  const formSub = document.getElementById("formSub");
+  const roleStep = document.getElementById("roleStep");
+  const gradeBox = document.getElementById("gradeBox");
+  const roleButtons = document.querySelectorAll('.au-role[role="radio"]');
   const message = document.getElementById("formMessage");
   const nameField = document.getElementById("nameField");
   const nameInput = document.getElementById("name");
@@ -101,12 +107,14 @@
     });
 
     nameField.hidden = !isRegister;
+    roleStep.hidden = !isRegister;
     passwordHint.hidden = !isRegister;
     nameInput.required = isRegister;
     passwordInput.autocomplete = isRegister ? "new-password" : "current-password";
 
-    formTitle.textContent = isRegister ? "შექმენი ანგარიში" : "კეთილი იყოს შენი დაბრუნება!";
-    submitBtn.textContent = isRegister ? "რეგისტრაცია" : "შესვლა";
+    formTitle.textContent = isRegister ? "ანგარიშის შექმნა" : "კეთილი იყოს შენი დაბრუნება";
+    formSub.textContent = isRegister ? "ორი ნაბიჯი - და აპი შენს კურსზე გაიხსნება." : "შედი ელფოსტით და პაროლით.";
+    submitBtn.textContent = isRegister ? "ანგარიშის შექმნა" : "შესვლა";
 
     clearMessage();
   }
@@ -129,7 +137,7 @@
     passwordInput.type = show ? "text" : "password";
     passwordToggle.setAttribute("aria-pressed", String(show));
     passwordToggle.setAttribute("aria-label", show ? "პაროლის დამალვა" : "პაროლის ჩვენება");
-    passwordToggle.textContent = show ? "🙈" : "👁️";
+    document.getElementById("passwordToggleIcon").setAttribute("href", show ? "#ic-eye-off" : "#ic-eye");
   });
 
   /* ---------- სესიის დაწყება და გადამისამართება ---------- */
@@ -197,6 +205,7 @@
       showMessage("ანგარიშის შენახვა ვერ მოხერხდა.", "error");
       return;
     }
+    applyChoice();
     beginSession(profile);
   }
 
@@ -266,24 +275,51 @@
     if (busy) return;
     clearMessage();
     setBusy(true);
+    if (mode === "register") applyChoice(); // რეგისტრაციის ფორმიდან - არჩეული კურსით
     // ადრინდელი სტუმრის პროფილი აღდგება (პროგრესი და სიცოცხლეები არ ნულდება)
     beginSession(store.loadGuestProfile() || store.createProfile("სტუმარი", null, true));
     if (!sessionStarted) setBusy(false);
   });
 
-  /* ---------- ვინ ხარ? (მოსწავლე → ავტორიზაცია; მასწავლებელი → teacher.html ბმულით) ---------- */
+  /* ---------- ვინ ხარ? სკოლის მოსწავლე (+ კლასი) ან აბიტურიენტი; მასწავლებელი - teacher.html ბმულით ---------- */
 
-  const roleCard = document.getElementById("roleCard");
-  const authCard = document.getElementById("authCard");
+  const schoolCourses = data.courses.filter((c) => c.mode !== "exam");
+  const examCourse = data.courses.find((c) => c.mode === "exam");
+  const saved = data.getCourse(store.readString(store.KEYS.selectedCourse));
+  let role = saved && saved.mode === "exam" ? "abit" : "school";
+  let grade = saved && saved.mode !== "exam" ? saved.id : schoolCourses[0].id;
 
-  function showAuth(visible) {
-    roleCard.hidden = visible;
-    authCard.hidden = !visible;
-    if (visible) (mode === "register" ? nameInput : emailInput).focus();
+  function renderChoice() {
+    roleButtons.forEach((b) => {
+      const on = b.dataset.role === role;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    gradeBox.hidden = role !== "school";
+    gradeBox.querySelectorAll(".au-grade").forEach((b) => {
+      const on = b.dataset.course === grade;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
   }
 
-  document.getElementById("roleStudent").addEventListener("click", () => showAuth(true));
-  document.getElementById("roleBack").addEventListener("click", () => showAuth(false));
+  /** რეგისტრაციის შემდეგ აპი არჩეულ კურსზე („სახლზე“) გაიხსნება - დაფა ან კაბინეტი. */
+  function applyChoice() {
+    data.selectCourse(role === "abit" && examCourse ? examCourse.id : grade);
+  }
+
+  schoolCourses.forEach((c) => {
+    const b = createEl("button", "au-grade", toRoman(Number(c.badge)) || c.badge);
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", c.title);
+    b.dataset.course = c.id;
+    b.addEventListener("click", () => { grade = c.id; renderChoice(); });
+    gradeBox.append(b);
+  });
+
+  roleButtons.forEach((b) => b.addEventListener("click", () => { role = b.dataset.role; renderChoice(); }));
+  renderChoice();
 
   /* ---------- ინიციალიზაცია ---------- */
 

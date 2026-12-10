@@ -27,8 +27,8 @@ let userCount = 0;
 async function register(page) {
   userCount += 1;
   await page.goto("index.html");
-  await page.click("#roleStudent");
   await page.click("#tabRegister");
+  await page.click("#roleStudent");
   await page.fill("#name", "ტესტი");
   await page.fill("#email", "test" + Date.now() + "-" + userCount + "@example.com");
   await page.fill("#password", "test-password-123");
@@ -56,6 +56,21 @@ test("ყველა გვერდი იხსნება შეცდო�
     await page.waitForLoadState("networkidle");
     expect(errors, name + ".html").toEqual([]);
   }
+});
+
+test("რეგისტრაცია აბიტურიენტად → პირდაპირ კაბინეტში", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("index.html");
+  await page.click("#tabRegister");
+  await page.click("#roleAbit");
+  await expect(page.locator("#gradeBox")).toBeHidden();
+  await page.fill("#name", "აბიტურიენტი");
+  await page.fill("#email", "abit" + Date.now() + "@example.com");
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(/exam\.html/);
+  await expect(page.locator(".ex-ch").first()).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test("აბიტურიენტის კაბინეტი: ბილიკის გარეშე, ყველა გაკვეთილი ღიაა, სიცოცხლე არ ჩანს", async ({ page }) => {
