@@ -289,6 +289,16 @@
   --transition-fast: 100ms ease;
   --transition: 200ms ease;
 
+  /* --- აბიტურიენტის „მოსამზადებელი კაბინეტი“ (exam.html, გაკვეთილი data-mode="exam") --- */
+  --ex-bg: #f3f4f7;        --ex-surface: #ffffff;   --ex-surface-2: #f6f7fa; --ex-border: #e2e5ec;
+  --ex-text: #1a2030;      --ex-muted: #5d6578;     --ex-faint: #7d869a;
+  --ex-accent: #2b4a9e;    --ex-accent-ink: #233d84; --ex-accent-soft: #e7ecf8; --ex-on-accent: #ffffff;
+  --ex-banner: #1e3170;    --ex-banner-ink: #f2f4fb; --ex-frieze: #c9d4f5;   --ex-frieze-opacity: 0.22;
+  --ex-ok: #2c7a57;        --ex-ok-soft: #e3f2ea;   --ex-bad: #b0443b;       --ex-bad-soft: #f8e6e4;
+  --ex-mid: #a8741a;       --ex-mid-soft: #f7eedd;
+  --ex-shadow: 0 1px 2px rgba(20, 30, 60, 0.05), 0 6px 16px -10px rgba(20, 30, 60, 0.25);
+  --ex-radius: 14px;       --ex-nav-w: 250px;       --ex-frieze-h: 60px;
+
   --page-lamp: none;                 /* ბნელ რეჟიმში - თბილი ლამპის შუქი კუთხიდან */
 
   color-scheme: light;
@@ -374,6 +384,12 @@
     --kt-title: #f2d27a;     --kt-cap: #e2513f;       --kt-sub: #b9c3e0;       --kt-years: #e9c25a;
     --kt-ring: #d4a937;      --kt-hot: #ffe08a;       --kt-dots: rgba(242, 210, 122, 0.45);
     --kt-sheet: #172c63;     --kt-rule: rgba(242, 210, 122, 0.12); --kt-tab-on-ink: #0f1e47; --kt-leaf: #3f9a6a;
+    --ex-bg: #0f1320;        --ex-surface: #171c2b;   --ex-surface-2: #1b2133; --ex-border: #272f45;
+    --ex-text: #e6e9f2;      --ex-muted: #9aa3b8;     --ex-faint: #7c859c;
+    --ex-accent: #8fa8f0;    --ex-accent-ink: #b3c4f6; --ex-accent-soft: #1e2847; --ex-on-accent: #0f1320;
+    --ex-banner: #16224d;    --ex-banner-ink: #e6ebfb; --ex-frieze: #9fb4f2;   --ex-frieze-opacity: 0.2;
+    --ex-ok: #5cc08f;        --ex-ok-soft: #173327;   --ex-bad: #e07c72;       --ex-bad-soft: #3a1f1c;
+    --ex-mid: #d9a84a;       --ex-mid-soft: #33291a;  --ex-shadow: none;
     color-scheme: dark;
   }
 }
@@ -453,6 +469,12 @@
 
   --page-lamp: radial-gradient(120% 60% at 90% -10%, rgba(255, 176, 84, 0.10), rgba(255, 176, 84, 0.03) 45%, transparent 70%);
 
+  --ex-bg: #0f1320;        --ex-surface: #171c2b;   --ex-surface-2: #1b2133; --ex-border: #272f45;
+  --ex-text: #e6e9f2;      --ex-muted: #9aa3b8;     --ex-faint: #7c859c;
+  --ex-accent: #8fa8f0;    --ex-accent-ink: #b3c4f6; --ex-accent-soft: #1e2847; --ex-on-accent: #0f1320;
+  --ex-banner: #16224d;    --ex-banner-ink: #e6ebfb; --ex-frieze: #9fb4f2;   --ex-frieze-opacity: 0.2;
+  --ex-ok: #5cc08f;        --ex-ok-soft: #173327;   --ex-bad: #e07c72;       --ex-bad-soft: #3a1f1c;
+  --ex-mid: #d9a84a;       --ex-mid-soft: #33291a;  --ex-shadow: none;
   color-scheme: dark;
   --kt-page: #0f1e47;      --kt-page-hi: #23407f;   --kt-page-lo: #0a1533;   --kt-ink: #f3ead2;
   --kt-title: #f2d27a;     --kt-cap: #e2513f;       --kt-sub: #b9c3e0;       --kt-years: #e9c25a;

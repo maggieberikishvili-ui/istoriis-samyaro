@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="მზადება ისტორიის ეროვნული გამოცდისთვის: პროგრამის თემები, ტესტები, შეცდომები.">
+  <title>მოსამზადებელი კაბინეტი - Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3170">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/exam.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/exam.js" defer></script>
+</head>
+<body class="ex">
+  <div class="ex-app">
+    <!-- მარცხენა მენიუ (ტელეფონზე - ზემოთ) -->
+    <nav class="ex-nav" aria-label="მენიუ">
+      <div class="ex-brand"><img src="icons/icon.svg" alt="" class="ex-brand__mark">Edubba</div>
+      <label class="ex-course">
+        <span class="ex-course__label">კურსი</span>
+        <select class="ex-course__select" id="exCourse"></select>
+      </label>
+      <div class="ex-links">
+        <a class="ex-link ex-link--on ex-link--path" href="#exTopics" aria-current="page"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-path"></use></svg></span>პროგრამის თემები</a>
+        <a class="ex-link ex-link--redo" href="lesson.html" id="exMistakesNav"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>შეცდომები<small class="ex-link__count" id="exMistakesNavCount"></small></a>
+        <a class="ex-link ex-link--scroll" href="notebook.html"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg></span>რვეული და პასუხები</a>
+        <a class="ex-link ex-link--guide" href="exam-guide.html"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-tune"></use></svg></span>გამოცდის გზამკვლევი</a>
+        <a class="ex-link ex-link--chart" href="progress.html"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>ჩემი პროგრესი</a>
+        <button type="button" class="ex-link ex-link--logout" id="exLogout"><span class="ex-link__ic" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-logout"></use></svg></span>გასვლა</button>
+      </div>
+    </nav>
+
+    <main class="ex-main">
+      <div class="ex-topbar">
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+        <span class="ex-avatar" id="exAvatar" aria-hidden="true"></span>
+      </div>
+
+      <!-- ბანერი ფრიზით -->
+      <header class="ex-banner">
+        <div class="ex-banner__frieze" aria-hidden="true"></div>
+        <div>
+          <h1 class="ex-banner__title">მზადება ეროვნული გამოცდისთვის</h1>
+          <p class="ex-banner__sub" id="exSub"></p>
+        </div>
+        <p class="ex-countdown">გამოცდამდე<b id="exCountdown"></b>სავარაუდოდ ივლისში</p>
+      </header>
+
+      <!-- ციფრები -->
+      <section class="ex-kpis" aria-label="ჩემი მაჩვენებლები">
+        <div class="ex-kpi ex-kpi--done">
+          <span class="ex-kpi__label">გავლილი თემები</span>
+          <span class="ex-kpi__value" id="kpiDone"></span>
+          <span class="ex-bar" aria-hidden="true"><i class="ex-bar__fill" id="kpiDoneBar"></i></span>
+        </div>
+        <div class="ex-kpi ex-kpi--tests">
+          <span class="ex-kpi__label">თავის ტესტები</span>
+          <span class="ex-kpi__value" id="kpiTests"></span>
+          <span class="ex-kpi__sub" id="kpiTestsSub"></span>
+        </div>
+        <div class="ex-kpi ex-kpi--open">
+          <span class="ex-kpi__label">წერითი პასუხები</span>
+          <span class="ex-kpi__value" id="kpiOpen"></span>
+          <span class="ex-kpi__sub" id="kpiOpenSub"></span>
+        </div>
+        <div class="ex-kpi ex-kpi--week">
+          <span class="ex-kpi__label">ბოლო 7 დღე</span>
+          <span class="ex-kpi__value" id="kpiWeek"></span>
+          <span class="ex-kpi__sub" id="kpiWeekSub"></span>
+        </div>
+      </section>
+
+      <div class="ex-grid">
+        <!-- პროგრამის თემები: ყველა თავი და გაკვეთილი ღიაა -->
+        <section class="ex-panel" id="exTopics" aria-labelledby="exTopicsTitle">
+          <div class="ex-panel__head">
+            <h2 class="ex-panel__title" id="exTopicsTitle">პროგრამის თემები</h2>
+            <span class="ex-panel__note">ყველა თავი ღიაა</span>
+          </div>
+          <div class="ex-chapters" id="exChapters" aria-busy="true"></div>
+        </section>
+
+        <aside class="ex-side">
+          <a class="ex-panel ex-continue" id="exContinue" href="lesson.html" hidden>
+            <span class="ex-continue__kicker">გააგრძელე</span>
+            <span class="ex-continue__title" id="exContinueTitle"></span>
+            <span class="ex-continue__meta" id="exContinueMeta"></span>
+            <span class="ex-btn">გაგრძელება</span>
+          </a>
+          <section class="ex-panel" aria-labelledby="exWeakTitle">
+            <div class="ex-panel__head">
+              <h2 class="ex-panel__title" id="exWeakTitle">სუსტი თემები</h2>
+              <span class="ex-panel__note">შეცდომები</span>
+            </div>
+            <ul class="ex-weak" id="exWeak"></ul>
+            <p class="ex-empty" id="exWeakEmpty" hidden>შეცდომები ჯერ არ გაქვს. აქ გამოჩნდება თემები, სადაც ყველაზე ხშირად ცდები.</p>
+            <div class="ex-panel__foot" id="exMistakesFoot" hidden>
+              <a class="ex-btn ex-btn--ghost" id="exMistakes" href="lesson.html"></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

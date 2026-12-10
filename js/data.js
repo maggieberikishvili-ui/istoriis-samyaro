@@ -63,7 +63,8 @@
     { id: "grade-10", badge: "10", title: "მე-10 კლასი", color: "orange", lessonPrefix: "g10-l", lessonCount: 29 },
     { id: "grade-11", badge: "11", title: "მე-11 კლასი", color: "red", lessonPrefix: "g11-l", lessonCount: 1 },
     { id: "grade-12", badge: "12", title: "მე-12 კლასი", color: "teal", lessonPrefix: "g12-l", lessonCount: 1 },
-    { id: "national-exams", badge: "🎓", title: "აბიტურიენტები", color: "gold", lessonPrefix: "ne-l", lessonCount: 1 },
+    // mode: "exam" - „მოსამზადებელი კაბინეტი“ (exam.html): ბილიკის გარეშე, ყველა გაკვეთილი ღიაა, სიცოცხლე არ აკლდება
+    { id: "national-exams", badge: "🎓", title: "აბიტურიენტები", color: "gold", lessonPrefix: "ne-l", lessonCount: 1, mode: "exam" },
   ];
 
   // კურსის ფაილები (js/data/<id>.js) - ამ სკრიპტის მისამართის მიხედვით
@@ -268,6 +269,12 @@
     return COURSES[0].id;
   }
 
+  /** კურსის მთავარი გვერდი: გამოცდის რეჟიმის კურსს - exam.html („კაბინეტი“), სხვას - dashboard.html. */
+  function homeUrl(courseId) {
+    const course = getCourse(courseId);
+    return course && course.mode === "exam" ? "exam.html" : "dashboard.html";
+  }
+
   /** ჩატვირთვის შეცდომა - მოკლე შეტყობინება გვერდზე. */
   function showLoadError(err) {
     console.error(err);
@@ -289,6 +296,7 @@
     load: load,
     loadAll: loadAll,
     currentCourseId: currentCourseId,
+    homeUrl: homeUrl,
     showLoadError: showLoadError,
     isQuestion: isQuestion,
     stepFingerprint: stepFingerprint,

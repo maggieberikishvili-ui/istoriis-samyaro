@@ -402,7 +402,6 @@
 .today-card--notes    { --tc: var(--color-hearts); }
 .today-card--mistakes { --tc: var(--color-danger); }
 .today-card--treasure { --tc: var(--gem-gold-mid); }
-.today-card--exam     { --tc: var(--color-accent); }
 .today-card--treasure.is-new { background-color: color-mix(in srgb, var(--tc) 10%, var(--color-surface)); }
 
 .today-card__icon {

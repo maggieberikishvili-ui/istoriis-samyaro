@@ -1,0 +1,538 @@
+/* ==========================================================
+   ისტორიის სამყარო - „მოსამზადებელი კაბინეტი“ (exam.html)
+   ----------------------------------------------------------
+   აბიტურიენტის დაფა: სადა, „კლინიკური“ იერი, ლაჟვარდის ბანერი ფრიზით.
+   ფერები - მხოლოდ --ex-* (variables.css, ნათელი და ბნელი).
+   დრაფტი - brand/ui-drafts/abit-look2.html (ვარიანტი C).
+   ========================================================== */
+
+body.ex {
+  margin: 0;
+  color: var(--ex-text);
+  background: var(--ex-bg);
+}
+
+.ex-app {
+  display: grid;
+  grid-template-columns: var(--ex-nav-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------- მენიუ ---------- */
+
+.ex-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-3);
+  background: var(--ex-surface);
+  border-right: 1px solid var(--ex-border);
+}
+
+.ex-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 var(--space-2) var(--space-5);
+  font-family: var(--font-brand);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.ex-brand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.ex-course {
+  display: block;
+  margin: 0 var(--space-2) var(--space-4);
+}
+
+.ex-course__label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--ex-muted);
+}
+
+.ex-course__select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ex-text);
+  background: var(--ex-surface-2);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-md);
+}
+
+.ex-links {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ex-link {
+  --mc: var(--ex-accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ex-text);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.ex-link:hover { background: var(--ex-surface-2); }
+.ex-link--on { font-weight: 600; background: var(--ex-accent-soft); }
+.ex-link--on:hover { background: var(--ex-accent-soft); }
+
+.ex-link__ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--mc);
+  background: color-mix(in srgb, var(--mc) 13%, var(--ex-surface));
+  border-radius: 50%;
+}
+
+.ex-link__count {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--ex-faint);
+}
+
+.ex-link--redo   { --mc: var(--ex-bad); }
+.ex-link--scroll { --mc: var(--color-secondary); }
+.ex-link--guide  { --mc: var(--color-teal); }
+.ex-link--chart  { --mc: var(--color-primary); }
+.ex-link--logout { --mc: var(--ex-muted); margin-top: var(--space-4); color: var(--ex-muted); }
+
+/* ---------- მთავარი ნაწილი (ცენტრში, არა მარცხნივ) ---------- */
+
+.ex-main {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-6) var(--space-7);
+}
+
+.ex-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ex-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* ---------- ბანერი ფრიზით ---------- */
+
+.ex-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: calc(var(--ex-frieze-h) + var(--space-4)) var(--space-5) var(--space-5);
+  color: var(--ex-banner-ink);
+  background: var(--ex-banner);
+  border-radius: var(--ex-radius);
+}
+
+.ex-banner__frieze {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--ex-frieze-h);
+  background: var(--ex-frieze);
+  opacity: var(--ex-frieze-opacity);
+  -webkit-mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+  mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+  pointer-events: none;
+}
+
+.ex-banner__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}
+
+.ex-banner__sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  opacity: 0.8;
+}
+
+.ex-countdown {
+  margin: 0;
+  flex: none;
+  font-size: var(--fs-xs);
+  text-align: right;
+  opacity: 0.9;
+}
+
+.ex-countdown b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+}
+
+/* ---------- ციფრები ---------- */
+
+.ex-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.ex-kpi {
+  --kc: var(--ex-accent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-top: 3px solid var(--kc);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-shadow);
+}
+
+.ex-kpi--done  { --kc: var(--color-primary); }
+.ex-kpi--open  { --kc: var(--color-secondary); }
+.ex-kpi--week  { --kc: var(--color-accent-dark); }
+
+.ex-kpi__label { font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-kpi__sub   { font-size: var(--fs-xs); color: var(--ex-faint); }
+
+.ex-kpi__value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-bar {
+  display: block;
+  height: 6px;
+  margin-top: var(--space-1);
+  overflow: hidden;
+  background: var(--ex-border);
+  border-radius: var(--radius-pill);
+}
+
+.ex-bar__fill {
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  background: var(--ex-accent);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- პანელები ---------- */
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.ex-side {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.ex-panel {
+  display: block;
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-shadow);
+}
+
+.ex-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+.ex-panel__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+}
+
+.ex-panel__note { font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-panel__foot { padding: 0 var(--space-5) var(--space-4); }
+
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ex-on-accent);
+  text-decoration: none;
+  background: var(--ex-accent);
+  border: 1px solid var(--ex-accent);
+  border-radius: var(--radius-pill);
+}
+
+.ex-btn--ghost {
+  color: var(--ex-accent-ink);
+  background: none;
+  border-color: var(--ex-border);
+}
+
+.ex-btn:hover { filter: brightness(1.08); }
+.ex-btn--ghost:hover { background: var(--ex-accent-soft); filter: none; }
+
+/* ---------- თავები ---------- */
+
+.ex-ch + .ex-ch { border-top: 1px solid var(--ex-border); }
+
+.ex-ch__head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 150px 64px 20px;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ex-ch__head:hover { background: var(--ex-surface-2); }
+.ex-ch__head:disabled { cursor: default; opacity: 0.6; }
+.ex-ch__head:disabled:hover { background: none; }
+
+.ex-ch__num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ex-faint);
+}
+
+.ex-ch__title { display: block; font-weight: 600; }
+.ex-ch__desc  { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-ch__prog small { font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-ch__prog .ex-bar { margin: 0 0 var(--space-1); }
+
+.ex-ch__chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ex-faint);
+  border-bottom: 2px solid var(--ex-faint);
+  transform: rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.ex-ch.is-open .ex-ch__chev { transform: rotate(-135deg); }
+
+.ex-pill {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ex-faint);
+  background: var(--ex-surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.ex-pill--ok  { color: var(--ex-ok);  background: var(--ex-ok-soft); }
+.ex-pill--mid { color: var(--ex-mid); background: var(--ex-mid-soft); }
+
+.ex-ch__body { background: var(--ex-surface-2); }
+
+.ex-lessons {
+  margin: 0;
+  padding: var(--space-2) var(--space-5) var(--space-3) calc(44px + var(--space-5) + var(--space-3));
+  list-style: none;
+}
+
+.ex-section {
+  padding: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ex-muted);
+}
+
+.ex-lesson {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-size: var(--fs-sm);
+  border-bottom: 1px dashed var(--ex-border);
+}
+
+.ex-lesson:last-child { border-bottom: 0; }
+
+.ex-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ex-faint);
+  border-radius: 50%;
+}
+
+.ex-lesson.is-done .ex-dot {
+  background: var(--ex-ok);
+  border-color: var(--ex-ok);
+  box-shadow: inset 0 0 0 2px var(--ex-surface-2);
+}
+
+.ex-lesson__title { flex: 1; }
+
+.ex-tag {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--ex-muted);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-sm);
+}
+
+.ex-lesson__go {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ex-accent-ink);
+  text-decoration: none;
+}
+
+.ex-lesson__go:hover { text-decoration: underline; }
+
+.ex-ch__test {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-4) calc(44px + var(--space-5) + var(--space-3));
+  font-size: var(--fs-sm);
+  color: var(--ex-muted);
+  border-top: 1px solid var(--ex-border);
+}
+
+/* ---------- მარჯვენა სვეტი ---------- */
+
+.ex-continue {
+  padding: var(--space-4) var(--space-5);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ex-continue__kicker { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-continue__title  { display: block; margin-top: var(--space-1); font-family: var(--font-serif); font-weight: 700; }
+.ex-continue__meta   { display: block; margin-bottom: var(--space-3); font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-continue:hover .ex-btn { filter: brightness(1.08); }
+
+.ex-weak {
+  margin: 0;
+  padding: var(--space-1) var(--space-5) var(--space-3);
+  list-style: none;
+}
+
+.ex-weak__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+.ex-weak__item:last-child { border-bottom: 0; }
+.ex-weak__item a { color: inherit; text-decoration: none; }
+.ex-weak__item a:hover { text-decoration: underline; }
+.ex-weak__item b { flex: none; color: var(--ex-bad); }
+
+.ex-empty {
+  margin: 0;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--ex-muted);
+}
+
+/* ---------- ტაბლეტი და ტელეფონი ---------- */
+
+@media (max-width: 1099px) {
+  .ex-grid { grid-template-columns: minmax(0, 1fr); }
+  .ex-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 859px) {
+  .ex-app { grid-template-columns: minmax(0, 1fr); }
+
+  .ex-nav {
+    position: static;
+    height: auto;
+    padding: var(--space-3) var(--space-4) var(--space-2);
+    border-right: 0;
+    border-bottom: 1px solid var(--ex-border);
+  }
+
+  .ex-brand { margin-bottom: var(--space-3); }
+
+  .ex-links {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+  }
+
+  .ex-link { flex: none; width: auto; white-space: nowrap; }
+  .ex-link--logout { margin-top: 0; }
+
+  .ex-main { padding: var(--space-3) var(--space-4) var(--space-6); }
+
+  .ex-banner { flex-direction: column; align-items: flex-start; }
+  .ex-countdown { text-align: left; }
+
+  .ex-ch__head {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    padding-inline: var(--space-4);
+  }
+
+  .ex-ch__prog { grid-column: 2; }
+  .ex-ch__score { display: none; }
+  .ex-ch__chev { grid-row: 1; grid-column: 3; }
+
+  .ex-lessons,
+  .ex-ch__test { padding-left: var(--space-4); padding-right: var(--space-4); }
+}

@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-  "detective", "treasury", "progress", "notebook", "kings", "exam-guide"];
+  "detective", "treasury", "progress", "notebook", "kings", "exam-guide", "exam"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {
@@ -56,6 +56,33 @@ test("ყველა გვერდი იხსნება შეცდო�
     await page.waitForLoadState("networkidle");
     expect(errors, name + ".html").toEqual([]);
   }
+});
+
+test("აბიტურიენტის კაბინეტი: ბილიკის გარეშე, ყველა გაკვეთილი ღიაა, სიცოცხლე არ ჩანს", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  const exam = await page.evaluate(() => window.IMS_DATA.courses.find((c) => c.mode === "exam"));
+  // დაფაზე გამოცდის კურსის არჩევა → exam.html
+  await page.evaluate((id) => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, id), exam.id);
+  await page.goto("dashboard.html");
+  await page.waitForURL(/exam\.html/);
+  await expect(page.locator(".ex-ch").first()).toBeVisible();
+  // ბოლო გაკვეთილიც იხსნება (ჩვეულებრივ კურსში დაბლოკილი იქნებოდა)
+  const last = await page.evaluate(async (id) => {
+    await window.IMS_DATA.load([id]);
+    const c = window.IMS_DATA.getCourse(id);
+    return c.lessons[c.lessons.length - 1].id;
+  }, exam.id);
+  await page.goto("lesson.html?course=" + exam.id + "&lesson=" + last);
+  await page.waitForSelector("#primaryBtn");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "exam");
+  await expect(page.locator("#heartsBox")).toBeHidden();
+  await expect(page.locator(".lesson-top__close")).toHaveAttribute("href", "exam.html");
+  // სხვა კურსის არჩევა → ისევ ბილიკიანი დაფა
+  await page.goto("exam.html");
+  await page.selectOption("#exCourse", "grade-7");
+  await page.waitForURL(/dashboard\.html/);
+  expect(errors).toEqual([]);
 });
 
 test("ჩვეულებრივი გაკვეთილი: ბოლომდე გავლა, XP და პროგრესი ინახება", async ({ page }) => {

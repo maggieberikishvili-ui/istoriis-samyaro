@@ -860,3 +860,39 @@
   margin: var(--space-3) var(--space-4) var(--space-4);
   width: auto;
 }
+
+/* ----------------------------------------------------------
+   გამოცდის რეჟიმი (აბიტურიენტები, <html data-mode="exam">, js/lesson.js):
+   „მოსამზადებელი კაბინეტის“ ფერები (--ex-*), სიცოცხლის, XP-ის, ქვისა და
+   თასის გარეშე. სწორი/მცდარის ფერები ჩვეულებრივია.
+   ---------------------------------------------------------- */
+:root[data-mode="exam"] {
+  --color-bg: var(--ex-bg);
+  --color-bg-soft: var(--ex-surface-2);
+  --color-surface: var(--ex-surface);
+  --color-border: var(--ex-border);
+  --color-text: var(--ex-text);
+  --color-text-muted: var(--ex-muted);
+  --page-lamp: none;
+}
+
+:root[data-mode="exam"] body { background: var(--ex-bg); }
+:root[data-mode="exam"] .lesson-progress { height: 8px; }
+:root[data-mode="exam"] .lesson-progress__fill { background-color: var(--ex-accent); }
+
+:root[data-mode="exam"] .lesson-hearts,
+:root[data-mode="exam"] .result__emblem,
+:root[data-mode="exam"] .result__gate,
+:root[data-mode="exam"] .result-stat--xp,
+:root[data-mode="exam"] .result__gem {
+  display: none;
+}
+
+:root[data-mode="exam"] .result__title { font-family: var(--font-serif); }
+
+/* შედეგის ეკრანი - ლაჟვარდით (სწორი/მცდარის მწვანე-წითელი კითხვებში რჩება) */
+:root[data-mode="exam"] .result {
+  --color-primary: var(--ex-accent);
+  --color-primary-dark: var(--ex-accent-ink);
+  --color-primary-light: var(--ex-accent-soft);
+}
