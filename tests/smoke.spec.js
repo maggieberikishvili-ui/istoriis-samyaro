@@ -70,6 +70,13 @@ test("რეგისტრაცია აბიტურიენტად →
   await page.click("#submitBtn");
   await page.waitForURL(/exam\.html/);
   await expect(page.locator(".ex-ch").first()).toBeVisible();
+  // პროფილის ნიშანი ხსნის მენიუს, ლოგო - კაბინეტის ბმული
+  await page.click("#exAvatarBtn");
+  await expect(page.locator("#exMenu")).toBeVisible();
+  await expect(page.locator("#exMenuName")).toHaveText("აბიტურიენტი");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#exMenu")).toBeHidden();
+  await expect(page.locator(".ex-brand")).toHaveAttribute("href", "exam.html");
   expect(errors).toEqual([]);
 });
 

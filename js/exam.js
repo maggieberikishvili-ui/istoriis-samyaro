@@ -71,6 +71,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const completed = course.lessons.filter((l) => done.has(l.id)).length;
     const name = Array.from((profile.name || "").trim())[0] || "?";
     $("exAvatar").textContent = name;
+    $("exMenuAvatar").textContent = name;
+    $("exMenuName").textContent = profile.name || "სტუმარი";
+    $("exMenuMeta").textContent = profile.isGuest ? "სტუმარი · აბიტურიენტი" : (profile.email || "აბიტურიენტი");
 
     $("exSub").textContent = "ისტორია · " + course.chapters.length + " თავი · " + total + " თემა";
     const now = new Date();
@@ -269,9 +272,40 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     renderWeak();
   }
 
+  /* ---------- პროფილის მენიუ (ნიშანი ზედა კუთხეში) ---------- */
+
+  const menu = $("exMenu");
+  const menuBtn = $("exAvatarBtn");
+  const menuItems = () => Array.from(menu.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])'));
+
+  function setMenu(open, returnFocus) {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) menuItems()[0].focus({ preventScroll: true });
+    else if (returnFocus) menuBtn.focus();
+  }
+
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  menu.addEventListener("keydown", (e) => {
+    const items = menuItems();
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false, true); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    }
+  });
+  menu.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) setMenu(false);
+  });
+
   /* ---------- გასვლა ---------- */
 
-  $("exLogout").addEventListener("click", () => {
+  function askLogout() {
+    setMenu(false);
     confirmAction({
       title: "გახვალ ანგარიშიდან?",
       text: profile.isGuest
@@ -280,7 +314,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       ok: "დიახ, გავალ",
       cancel: "არა",
     }).then((ok) => { if (ok) store.logout(); });
-  });
+  }
+
+  $("exLogout").addEventListener("click", askLogout);
+  $("exMenuLogout").addEventListener("click", askLogout);
 
   // სხვა ჩანართში ცვლილება (გაკვეთილის დასრულება / გასვლა)
   window.addEventListener("storage", (e) => {

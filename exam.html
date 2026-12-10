@@ -40,7 +40,7 @@
   <div class="ex-app">
     <!-- მარცხენა მენიუ (ტელეფონზე - ზემოთ) -->
     <nav class="ex-nav" aria-label="მენიუ">
-      <div class="ex-brand"><img src="icons/icon.svg" alt="" class="ex-brand__mark">Edubba</div>
+      <a class="ex-brand" href="exam.html" data-home aria-label="Edubba - კაბინეტის თავი"><img src="icons/icon.svg" alt="" class="ex-brand__mark">Edubba</a>
       <label class="ex-course">
         <span class="ex-course__label">კურსი</span>
         <span class="ex-course__box"><select class="ex-course__select" id="exCourse"></select></span>
@@ -61,7 +61,20 @@
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
         </button>
-        <span class="ex-avatar" id="exAvatar" aria-hidden="true"></span>
+        <button type="button" class="ex-avatar" id="exAvatarBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="exMenu" aria-label="პროფილის მენიუ"><span id="exAvatar" aria-hidden="true"></span></button>
+
+      <!-- პროფილის მენიუ (იხსნება ნიშნიდან) -->
+      <div class="ex-menu" id="exMenu" role="menu" aria-label="პროფილი" hidden>
+        <div class="ex-menu__head">
+          <span class="ex-avatar ex-avatar--lg" id="exMenuAvatar" aria-hidden="true"></span>
+          <span class="ex-menu__who"><b id="exMenuName"></b><small id="exMenuMeta"></small></span>
+        </div>
+        <button type="button" class="ex-menu__item" role="menuitem" aria-disabled="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-user"></use></svg> ჩემი პროფილი<span class="ex-menu__soon">მალე</span></button>
+        <a class="ex-menu__item" role="menuitem" href="progress.html"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg> ჩემი პროგრესი</a>
+        <a class="ex-menu__item" role="menuitem" href="notebook.html"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg> რვეული და პასუხები</a>
+        <hr class="ex-menu__sep">
+        <button type="button" class="ex-menu__item ex-menu__item--danger" role="menuitem" id="exMenuLogout"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-logout"></use></svg> გასვლა</button>
+      </div>
       </div>
 
       <!-- ბანერი ფრიზით -->

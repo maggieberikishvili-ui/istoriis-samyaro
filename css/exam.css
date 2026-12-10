@@ -32,6 +32,8 @@ body.ex {
 }
 
 .ex-brand {
+  color: inherit;
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -164,16 +166,95 @@ body.ex {
   margin-bottom: var(--space-3);
 }
 
+.ex-topbar { position: relative; }
+
 .ex-avatar {
   display: grid;
   place-items: center;
+  flex: none;
   width: 38px;
   height: 38px;
+  padding: 0;
+  font: inherit;
   font-weight: 700;
   color: var(--color-text-inverse);
   background: var(--color-accent);
+  border: 0;
   border-radius: 50%;
 }
+
+button.ex-avatar { cursor: pointer; }
+button.ex-avatar:hover,
+button.ex-avatar[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ex-accent-soft); }
+.ex-avatar--lg { width: 44px; height: 44px; font-size: var(--fs-lg); }
+
+/* პროფილის მენიუ - ნიშნის ქვეშ, მარჯვნივ */
+.ex-menu {
+  position: absolute;
+  top: calc(100% - var(--space-1));
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(var(--menu-width), calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-2);
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px var(--menu-shadow);
+}
+
+.ex-menu[hidden] { display: none; }
+
+.ex-menu__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+.ex-menu__who { display: flex; flex-direction: column; min-width: 0; }
+.ex-menu__who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-menu__who small { overflow: hidden; font-size: var(--fs-xs); color: var(--ex-muted); text-overflow: ellipsis; white-space: nowrap; }
+
+.ex-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ex-text);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.ex-menu__item .ims-icon { width: 20px; height: 20px; color: var(--ex-muted); }
+.ex-menu__item:hover,
+.ex-menu__item:focus-visible { background: var(--ex-surface-2); outline: 0; }
+.ex-menu__item[aria-disabled="true"] { color: var(--ex-faint); cursor: default; }
+.ex-menu__item[aria-disabled="true"]:hover { background: none; }
+.ex-menu__item--danger,
+.ex-menu__item--danger .ims-icon { color: var(--ex-bad); }
+
+.ex-menu__soon {
+  margin-left: auto;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--ex-muted);
+  background: var(--ex-surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.ex-menu__sep { width: 100%; margin: var(--space-1) 0; border: 0; border-top: 1px solid var(--ex-border); }
 
 /* ---------- ბანერი ფრიზით ---------- */
 
