@@ -59,9 +59,32 @@ body.ex {
   color: var(--ex-muted);
 }
 
+/* ბრაუზერის ისრის ნაცვლად - საკუთარი (როგორც თავების სიაში) */
+.ex-course__box {
+  position: relative;
+  display: block;
+}
+
+.ex-course__box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 2px solid var(--ex-muted);
+  border-bottom: 2px solid var(--ex-muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 .ex-course__select {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
+  cursor: pointer;
   font: inherit;
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -70,6 +93,9 @@ body.ex {
   border: 1px solid var(--ex-border);
   border-radius: var(--radius-md);
 }
+
+.ex-course__select:hover { border-color: color-mix(in srgb, var(--ex-accent) 45%, var(--ex-border)); }
+.ex-course__select:focus-visible { outline: 0; border-color: var(--ex-accent); box-shadow: 0 0 0 3px var(--ex-accent-soft); }
 
 .ex-links {
   display: grid;
