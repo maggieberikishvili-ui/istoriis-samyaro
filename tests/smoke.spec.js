@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
-  "detective", "treasury", "progress", "notebook", "kings"];
+  "detective", "treasury", "progress", "notebook", "kings", "exam-guide"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ისტორიის ეროვნული გამოცდა: აგებულება, შეფასება, დროის განაწილება.">
+  <title>გამოცდის გზამკვლევი — Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) — საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/exam-guide.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/exam-guide.js" defer></script>
+</head>
+<body>
+  <header class="eg-top">
+    <a class="rd-link" href="dashboard.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>დაფაზე</a>
+    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+      <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+      <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+    </button>
+  </header>
+
+  <main class="eg">
+    <section class="eg-hero">
+      <span class="eg-hero__icon" aria-hidden="true">🎓</span>
+      <div>
+        <h1 class="eg-hero__title">გამოცდის გზამკვლევი</h1>
+        <p class="eg-hero__sub">ისტორიის ერთიანი ეროვნული გამოცდა: აგებულება, შეფასება, დროის განაწილება</p>
+      </div>
+    </section>
+
+    <p class="eg-note">აღწერილია 2026 წლის ივლისის გამოცდის მიხედვით (სამი ვარიანტი და მათი შეფასების სქემები). 2027 წლის პროგრამა თემებს ჩამოთვლის; თუ ფორმატი შეიცვლება, გვერდს განვაახლებთ.</p>
+
+    <section class="eg-card" aria-labelledby="egTotal">
+      <h2 class="eg-card__title" id="egTotal">60 ქულა · 2 საათი და 40 წუთი · 38 დავალება</h2>
+      <div class="eg-bar" aria-hidden="true">
+        <span class="eg-bar__seg eg-bar__seg--test">35</span>
+        <span class="eg-bar__seg eg-bar__seg--map">6</span>
+        <span class="eg-bar__seg eg-bar__seg--arg">5</span>
+        <span class="eg-bar__seg eg-bar__seg--doc">14</span>
+      </div>
+      <ul class="eg-legend">
+        <li class="eg-legend__item eg-legend__item--test"><b>1–35</b> დახურული კითხვები — 35 ქულა</li>
+        <li class="eg-legend__item eg-legend__item--map"><b>36</b> ისტორიული რუკა — 6 ქულა</li>
+        <li class="eg-legend__item eg-legend__item--arg"><b>37</b> მიზეზი, შედეგი, ანალოგია — 5 ქულა</li>
+        <li class="eg-legend__item eg-legend__item--doc"><b>38</b> ისტორიული დოკუმენტი — 14 ქულა</li>
+      </ul>
+      <p class="eg-card__text">ქულების ნახევარზე მეტი დახურულ კითხვებზე მოდის, მაგრამ დაახლოებით მესამედი (37-ე და 38-ე დავალებები — 19 ქულა) წერით პასუხს მოითხოვს.</p>
+    </section>
+
+    <section class="eg-card eg-card--test" aria-labelledby="egTest">
+      <h2 class="eg-card__title" id="egTest"><span class="eg-num">1–35</span> დახურული კითხვები</h2>
+      <ul class="eg-list">
+        <li>თითოეულ კითხვას ოთხი სავარაუდო პასუხი აქვს, რომელთაგან მხოლოდ ერთია სწორი; სწორი პასუხი 1 ქულით ფასდება.</li>
+        <li>კითხვები ქრონოლოგიურად მიჰყვება პროგრამის 11 თემას: ტესტი ძველი აღმოსავლეთით იწყება და XX საუკუნით მთავრდება. კითხვის ნომერიც მიგანიშნებს, რომელ ეპოქას ეხება ის.</li>
+        <li>ხშირი ფორმულირებებია: „რომელი ინფორმაციაა მართებული…?“, „რას ეწოდებოდა…?“, „სხვა მიზეზებთან ერთად, რა იყო…?“. ბოლო ნიშნავს, რომ მოვლენას რამდენიმე მიზეზი ჰქონდა და ვარიანტებს შორის მხოლოდ ერთი მათგანია.</li>
+        <li>პასუხი პასუხების ფურცელზე X ნიშნით აღინიშნება. გადასწორებისას უჯრა მთლიანად უნდა გაფერადდეს და ახალი პასუხი მოინიშნოს; გადასწორებული პასუხის ხელმეორედ არჩევა აღარ შეიძლება.</li>
+      </ul>
+    </section>
+
+    <section class="eg-card eg-card--map" aria-labelledby="egMap">
+      <h2 class="eg-card__title" id="egMap"><span class="eg-num">36</span> ისტორიული რუკა</h2>
+      <ul class="eg-list">
+        <li>მოცემულია რომელიმე ეპოქის რუკა და მასზე 6 დახურული კითხვა, თითო — 1 ქულა.</li>
+        <li>კითხვების უმეტესობა იწყება სიტყვებით „რუკის მიხედვით“: პასუხი რუკაზეა — ისრების ფერსა და მიმართულებაში, ბრძოლის ადგილებში, თარიღებსა და ლეგენდაში.</li>
+        <li>რუკაზე ხშირად არ წერია, რომელ მოვლენას ასახავს. ჯერ ეპოქა ამოიცანი ქალაქებით, სახელმწიფოებითა და თარიღებით, შემდეგ გადადი კითხვებზე.</li>
+      </ul>
+    </section>
+
+    <section class="eg-card eg-card--arg" aria-labelledby="egArg">
+      <h2 class="eg-card__title" id="egArg"><span class="eg-num">37</span> მიზეზი, შედეგი, ანალოგია</h2>
+      <p class="eg-card__text">მოცემულია ერთი ისტორიული მოვლენა და მასზე ოთხი კითხვა:</p>
+      <ul class="eg-points">
+        <li><span>37.1 — ერთი კონკრეტული მიზეზი ან შედეგი</span><b>1</b></li>
+        <li><span>37.2 — ვისთვის იყო მოვლენა დადებითი, არგუმენტით</span><b>1</b></li>
+        <li><span>37.3 — ვისთვის იყო უარყოფითი, არგუმენტით</span><b>1</b></li>
+        <li><span>37.4 — ანალოგიური მოვლენა და ორი არგუმენტი</span><b>2</b></li>
+      </ul>
+      <ul class="eg-list">
+        <li>ზოგადი პასუხი („ქვეყანა დასუსტდა“) არ ფასდება — საჭიროა კონკრეტული ფაქტი. 37.2-სა და 37.3-ში ჯგუფის დასახელება არგუმენტის გარეშე 0 ქულაა.</li>
+        <li>37.4 არ ფასდება, თუ დასახელებულია მხოლოდ ანალოგია არგუმენტების გარეშე, თუ არგუმენტები მოტანილია, მაგრამ ანალოგია არ არის დასახელებული, ან თუ ანალოგია და არგუმენტები ერთმანეთს არ შეესაბამება.</li>
+        <li>ნებისმიერ პასუხში ფაქტობრივი შეცდომა ქულას აკარგვინებს.</li>
+      </ul>
+      <p class="eg-tip">💡 ანალოგია — სხვა დროის ან ადგილის მოვლენა, რომელსაც მსგავსი მიზეზი, მიმდინარეობა ან შედეგი ჰქონდა; არგუმენტი სწორედ ამ მსგავსებას უნდა ასახელებდეს.</p>
+    </section>
+
+    <section class="eg-card eg-card--doc" aria-labelledby="egDoc">
+      <h2 class="eg-card__title" id="egDoc"><span class="eg-num">38</span> ისტორიული დოკუმენტი</h2>
+      <ul class="eg-list">
+        <li>მოცემულია 2–3 გვერდიანი ისტორიული ტექსტი და მასზე 10 კითხვა: 38.1–38.6 თითო ქულა ღირს, 38.7–38.10 — ორ-ორი. სულ 14 ქულა — მთელი ტესტის თითქმის მეოთხედი.</li>
+        <li>კითხვები ორი სახისაა. <b>„დოკუმენტის მიხედვით“</b> — პასუხი ტექსტშია და ზუსტად უნდა მოიძებნოს. <b>„ისტორიული კონტექსტის გათვალისწინებით“</b> — ტექსტი საკმარისი არ არის: საჭიროა თემის ცოდნა და არგუმენტი.</li>
+        <li>ორქულიანი კითხვა ხშირად ორ ნაწილს მოიცავს („რა ტაქტიკა აირჩია და რატომ?“) ან სრულ ჩამონათვალს ითხოვს („სრულად ჩამოთვალეთ…“) — ყოველი ნაწილი ცალკე ფასდება.</li>
+        <li>2026 წელს სამივე ვარიანტში დოკუმენტი XIX საუკუნის საქართველოს ისტორიიდან იყო (1812 წლის აჯანყება, 1819–1820 წლების აჯანყება იმერეთსა და გურიაში, 1832 წლის შეთქმულება). ეს წესი არ არის — დოკუმენტი ნებისმიერი თემიდან შეიძლება იყოს.</li>
+      </ul>
+    </section>
+
+    <section class="eg-card" aria-labelledby="egTime">
+      <h2 class="eg-card__title" id="egTime">⏱️ დროის განაწილება</h2>
+      <p class="eg-card__text">160 წუთი ბევრი ჩანს, მაგრამ 38-ე დავალება მარტო ტექსტის წაკითხვასა და 10 პასუხის დაწერას მოითხოვს. სასარგებლოა, დრო წინასწარ გაინაწილო, მაგალითად:</p>
+      <ul class="eg-points eg-points--time">
+        <li><span>1–35 — წუთნახევარი კითხვაზე</span><b>50 წთ</b></li>
+        <li><span>36 — რუკა</span><b>10 წთ</b></li>
+        <li><span>37 — მიზეზი, შედეგი, ანალოგია</span><b>20 წთ</b></li>
+        <li><span>38 — დოკუმენტი</span><b>50 წთ</b></li>
+        <li><span>შემოწმება და მარაგი</span><b>30 წთ</b></li>
+      </ul>
+      <ul class="eg-list">
+        <li>რთულ კითხვაზე დიდხანს ნუ შეჩერდები: მონიშნე და ბოლოს დაუბრუნდი.</li>
+        <li>წერითი დავალებები ბოლო წუთებისთვის ნუ დატოვე — ისინი ყველაზე მეტ ქულას იძლევა.</li>
+      </ul>
+    </section>
+
+    <section class="eg-card" aria-labelledby="egCourse">
+      <h2 class="eg-card__title" id="egCourse">🧭 როგორ დაგეხმარება ეს კურსი</h2>
+      <ul class="eg-list">
+        <li>თავები პროგრამის რიგითაა — ისე, როგორც ტესტის 1–35 კითხვები.</li>
+        <li>კითხვები გამოცდის ფორმულირებებს იყენებს; თავის ბოლოს „კარიბჭე“ მთელ თავს იმეორებს.</li>
+        <li>დოკუმენტებზე, რუკებსა და წერით პასუხებზე ცალკე ივარჯიშებ: წერით პასუხს კრიტერიუმებით თავად აფასებ, შემდეგ ნიმუშს ადარებ. ყველა პასუხი ინახება რვეულის ჩანართში „ჩემი პასუხები“.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

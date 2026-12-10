@@ -1,0 +1,197 @@
+/* ==========================================================
+   ისტორიის სამყარო — „გამოცდის გზამკვლევი“ (exam-guide.html)
+   ფერები: თითო დავალების ტიპს თავისი --eg (ქულების ზოლი, ნომერი, კიდე).
+   ========================================================== */
+
+.eg-top,
+.eg {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.eg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.eg {
+  padding-bottom: var(--space-7);
+}
+
+.eg-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.eg-hero__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  font-size: var(--fs-xl);
+  background-color: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
+  border-radius: var(--radius-xl);
+}
+
+.eg-hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+}
+
+.eg-hero__sub,
+.eg-note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.eg-note {
+  margin-bottom: var(--space-4);
+}
+
+/* დავალების ტიპის ფერი */
+.eg-bar__seg--test, .eg-legend__item--test, .eg-card--test { --eg: var(--color-primary); }
+.eg-bar__seg--map,  .eg-legend__item--map,  .eg-card--map  { --eg: var(--color-accent); }
+.eg-bar__seg--arg,  .eg-legend__item--arg,  .eg-card--arg  { --eg: var(--color-secondary); }
+.eg-bar__seg--doc,  .eg-legend__item--doc,  .eg-card--doc  { --eg: var(--color-hearts); }
+
+.eg-card {
+  --eg: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--side-card-shadow);
+}
+
+.eg-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+
+.eg-card__text {
+  margin: 0 0 var(--space-3);
+  line-height: 1.6;
+}
+
+.eg-num {
+  flex: none;
+  padding: 0 var(--space-2);
+  font-family: var(--font-main);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-heavy);
+  color: var(--color-surface);
+  background-color: var(--eg);
+  border-radius: var(--radius-pill);
+}
+
+/* ქულების ზოლი: 35 / 6 / 5 / 14 */
+.eg-bar {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.eg-bar__seg {
+  padding-block: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-heavy);
+  text-align: center;
+  color: var(--color-surface);
+  background-color: var(--eg);
+}
+
+.eg-bar__seg--test { flex: 35; }
+.eg-bar__seg--map  { flex: 6; }
+.eg-bar__seg--arg  { flex: 5; }
+.eg-bar__seg--doc  { flex: 14; }
+
+.eg-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.eg-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.eg-legend__item::before {
+  content: "";
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  background-color: var(--eg);
+  border-radius: 50%;
+}
+
+.eg-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+  line-height: 1.6;
+}
+
+.eg-list + .eg-tip,
+.eg-points + .eg-list {
+  margin-top: var(--space-3);
+}
+
+/* ქულები / წუთები: წარწერა მარცხნივ, რიცხვი მარჯვნივ */
+.eg-points {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eg-points li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: color-mix(in srgb, var(--eg) 8%, var(--color-surface));
+  border-radius: var(--radius-md);
+}
+
+.eg-points b {
+  flex: none;
+  color: color-mix(in srgb, var(--eg) 75%, var(--color-text));
+}
+
+.eg-points--time {
+  --eg: var(--color-primary);
+}
+
+.eg-tip {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  background-color: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  border-radius: var(--radius-md);
+}

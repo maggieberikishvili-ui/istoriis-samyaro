@@ -47,6 +47,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     gamesTab: document.getElementById("gamesTab"),
     mistakesLink: document.getElementById("mistakesLink"),
     notebookCard: document.getElementById("notebookCard"),
+    examGuideCard: document.getElementById("examGuideCard"),
     notebookText: document.getElementById("notebookText"),
     notebookMeta: document.getElementById("notebookMeta"),
     notebookCount: document.getElementById("notebookCount"),
@@ -211,6 +212,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.gamesLink.href = store.URLS.games + "?" + new URLSearchParams({ course: courseId }).toString();
     el.gamesTab.href = el.gamesLink.href;
     el.courseBtnText.textContent = data.getCourse(courseId).title;
+    // „გამოცდის გზამკვლევი“ — მხოლოდ აბიტურიენტების კურსში
+    el.examGuideCard.hidden = courseId !== "national-exams";
     renderCourses();
     // არჩეული კლასის მასალა იტვირთება მხოლოდ საჭიროებისას (js/data/<id>.js)
     el.pathSection.setAttribute("aria-busy", "true");
