@@ -64,7 +64,7 @@
     { id: "grade-11", badge: "11", title: "მე-11 კლასი", color: "red", lessonPrefix: "g11-l", lessonCount: 1 },
     { id: "grade-12", badge: "12", title: "მე-12 კლასი", color: "teal", lessonPrefix: "g12-l", lessonCount: 1 },
     // mode: "exam" - „მოსამზადებელი კაბინეტი“ (exam.html): ბილიკის გარეშე, ყველა გაკვეთილი ღიაა, სიცოცხლე არ აკლდება
-    { id: "national-exams", badge: "🎓", title: "აბიტურიენტები", color: "gold", lessonPrefix: "ne-l", lessonCount: 1, mode: "exam" },
+    { id: "national-exams", badge: "🎓", title: "აბიტურიენტები", color: "gold", lessonPrefix: "ne-l", lessonCount: 2, mode: "exam" },
   ];
 
   // კურსის ფაილები (js/data/<id>.js) - ამ სკრიპტის მისამართის მიხედვით
