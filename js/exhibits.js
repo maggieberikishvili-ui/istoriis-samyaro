@@ -17,6 +17,7 @@
   // ბარათის ფერები: css/variables.css → --acc-<სახელი>
   const CHAPTERS = {
     "g7-c5": { art: "scroll", obj: "ძველი ხელნაწერი რუკა", period: "საქართველოს მხარეები", acc: "green" },
+    "g7-c6": { art: "tablet", obj: "წარწერიანი თიხის ფირფიტა", period: "დრო, არქეოლოგია, წყაროები", acc: "bronze" },
     "g7-c1": { art: "flint", obj: "კაჟის ისრისპირი", period: "ქვის ხანა", acc: "ochre" },
     "g7-c2": { art: "tablet", obj: "ლურსმნული ფირფიტა", period: "ძვ. წ. IV–I ათასწლეულები", acc: "lapis" },
     "g7-c3": { art: "amphora", obj: "შავფიგურული ამფორა", period: "ძვ. წ. VIII–I საუკუნეები", acc: "terra" },

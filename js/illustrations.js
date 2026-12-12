@@ -126,6 +126,28 @@
         ],
       },
     ],
+    "g7-c6": [
+      {
+        id: "dig-layers",
+        after: "g7-l52",
+        title: "გათხრის ჭრილი ფენებით",
+        fact: "ძველ ნამოსახლარზე მიწა ფენებად გროვდება, ამიტომ, ჩვეულებრივ, ღრმა ფენაში ნაპოვნი ნივთია უფრო ძველი.",
+        shapes: [
+          el("path", { d: "M8 30 H112 V90 H8 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M8 44 C30 41 50 47 72 43 C88 40 100 45 112 43", class: "s-thin o" }),
+          el("path", { d: "M8 60 C28 63 52 57 74 61 C90 64 102 59 112 61", class: "s-thin o" }),
+          el("path", { d: "M8 76 C30 73 54 79 76 75 C92 72 104 77 112 75", class: "s-thin o" }),
+          el("path", { d: "M8 76 C30 73 54 79 76 75 C92 72 104 77 112 75 V90 H8 Z", class: "f-ochre" }),
+          el("path", { d: "M24 36 h10 l-2 4 h-6 Z", class: "f-terra s-ink" }),
+          el("circle", { cx: 84, cy: 52, r: 4, class: "f-paper s-ink" }),
+          el("path", { d: "M44 66 l8 -3 l3 6 l-9 2 Z", class: "f-ink" }),
+          el("path", { d: "M58 82 l10 -2 l2 4 l-10 2 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M96 8 L84 28", class: "s-ink w5 o" }),
+          el("path", { d: "M80 24 L88 30 L84 36 L76 31 Z", class: "f-ink" }),
+          el("path", { d: "M8 30 H112", class: "s-ink w4 o" }),
+        ],
+      },
+    ],
     "g7-c1": [
       {
         id: "hand-axe",
