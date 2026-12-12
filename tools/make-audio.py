@@ -261,7 +261,7 @@ REPLACE = [
     # ლათინური/ბერძნული სიტყვები (მე-7 კლასი) - ქართული ასოებით, რომ ქართულმა ხმამ წაიკითხოს
     (r"\bchronos\b", "ქრონოს"), (r"\blogos\b", "ლოგოს"), (r"\bethnos\b", "ეთნოს"),
     (r"\bsaecularis\b", "სეკულარის"),
-    (r"\bpalaios\b", "პალაიოს"), (r"\bmesos\b", "მესოს"), (r"\bneos\b", "ნეოს"), (r"\blithos\b", "ლითოს"),
+    (r"\bpalaios\b", "პალაიოს"), (r"\bmesos\b", "მესოს"), (r"\bneos\b", "ნეოს"), (r"\blithos\b", "ლითოს"), (r"\bmikros\b", "მიკროს"),
     (r"\baeneus\b", "ენეუს"), (r"\bantiquus\b", "ანტიკვუს"), (r"\barchaios\b", "არქაიოს"),
     (r"\bepigraphē\b", "ეპიგრაფე"), (r"\bScience\b", "საიენს"),
     (r"\bgrapho\b", "გრაფო"), (r"\bmageia\b", "მაგეია"), (r"\banima\b", "ანიმა"),

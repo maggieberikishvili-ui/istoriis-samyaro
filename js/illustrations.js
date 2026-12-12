@@ -148,9 +148,10 @@
         ],
       },
     ],
-    "g7-c1": [
+    "g7-c7": [
       {
         id: "hand-axe",
+        after: "g7-l3",
         title: "ქვის ხელის ცული (ბიფასი)",
         fact: "ბიფასი - ორივე მხრიდან ჩამოთლილი ქვის ცული. ქვის ხანის ადამიანი მას ჭრისთვის, თხრისა და ნადავლის დასაჭრელად იყენებდა.",
         shapes: [
@@ -161,6 +162,38 @@
           el("path", { d: "M18 88 L23 82 L28 88 Z", class: "f-sand s-ink" }),
         ],
       },
+      {
+        id: "bow-arrow",
+        after: "g7-l4",
+        title: "მშვილდ-ისარი",
+        fact: "მშვილდ-ისრით ნადირობა შორი მანძილიდან შეიძლებოდა - ეს გაცილებით უსაფრთხო და შედეგიანი იყო, ვიდრე შუბით ნადირთან ახლოს მისვლა.",
+        shapes: [
+          el("g", { transform: "translate(12 0)" }, [
+            el("path", { d: "M32 16 Q4 50 32 84", class: "s-ochre o w4" }),
+            el("path", { d: "M32 16 L44 50 L32 84", class: "s-thin o" }),
+            el("line", { x1: 44, y1: 50, x2: 82, y2: 50, class: "s-ink o" }),
+            el("path", { d: "M82 45 L92 50 L82 55 Z", class: "f-sand s-ink" }),
+            el("path", { d: "M48 50 L42 44 M48 50 L42 56 M53 50 L47 44 M53 50 L47 56", class: "s-terra o" }),
+          ]),
+        ],
+      },
+      {
+        id: "neolithic-pot",
+        after: "g7-l8",
+        title: "ორნამენტიანი თიხის ჭურჭელი",
+        fact: "ნეოლითში ადამიანმა თიხის ჭურჭლის გამოწვა ისწავლა - მასში მოსავალს ინახავდნენ და საკვებს ხარშავდნენ.",
+        shapes: [
+          ground(92),
+          el("g", { transform: "translate(-32 0)" }, [
+            el("path", { d: "M84 52 H100 V58 H84 Z", class: "f-ochre s-ink" }),
+            el("path", { d: "M84 58 C76 64 76 82 85 92 L99 92 C108 82 108 64 100 58 Z", class: "f-ochre s-ink" }),
+            el("polyline", { points: "80,72 84,67 88,72 92,67 96,72 100,67 104,72", class: "s-thin o" }),
+            el("path", { d: "M81 80 H103", class: "s-thin o" }),
+          ]),
+        ],
+      },
+    ],
+    "g7-c1": [
       {
         id: "hearth",
         title: "კერა და ცეცხლი",
@@ -194,20 +227,6 @@
             el("circle", { cx: 74, cy: 24, r: 2, class: "f-ochre" }),
             el("circle", { cx: 80, cy: 21, r: 2, class: "f-ochre" }),
             el("circle", { cx: 86, cy: 25, r: 2, class: "f-ochre" }),
-          ]),
-        ],
-      },
-      {
-        id: "bow-arrow",
-        title: "მშვილდ-ისარი",
-        fact: "მშვილდ-ისრით ნადირობა შორი მანძილიდან შეიძლებოდა - ეს გაცილებით უსაფრთხო და შედეგიანი იყო, ვიდრე შუბით ნადირთან ახლოს მისვლა.",
-        shapes: [
-          el("g", { transform: "translate(12 0)" }, [
-            el("path", { d: "M32 16 Q4 50 32 84", class: "s-ochre o w4" }),
-            el("path", { d: "M32 16 L44 50 L32 84", class: "s-thin o" }),
-            el("line", { x1: 44, y1: 50, x2: 82, y2: 50, class: "s-ink o" }),
-            el("path", { d: "M82 45 L92 50 L82 55 Z", class: "f-sand s-ink" }),
-            el("path", { d: "M48 50 L42 44 M48 50 L42 56 M53 50 L47 44 M53 50 L47 56", class: "s-terra o" }),
           ]),
         ],
       },
@@ -263,20 +282,6 @@
             el("path", { d: "M88 44 L93 50 L98 44", class: "s-ink o" }),
             el("path", { d: "M81 76 H105 M85 66 H101", class: "s-thin o" }),
             el("path", { d: "M89 90 V79 A4 4 0 0 1 97 79 V90 Z", class: "f-terra s-ink" }),
-          ]),
-        ],
-      },
-      {
-        id: "neolithic-pot",
-        title: "ორნამენტიანი თიხის ჭურჭელი",
-        fact: "ნეოლითში ადამიანმა თიხის ჭურჭლის გამოწვა ისწავლა - მასში მოსავალს ინახავდნენ და საკვებს ხარშავდნენ.",
-        shapes: [
-          ground(92),
-          el("g", { transform: "translate(-32 0)" }, [
-            el("path", { d: "M84 52 H100 V58 H84 Z", class: "f-ochre s-ink" }),
-            el("path", { d: "M84 58 C76 64 76 82 85 92 L99 92 C108 82 108 64 100 58 Z", class: "f-ochre s-ink" }),
-            el("polyline", { points: "80,72 84,67 88,72 92,67 96,72 100,67 104,72", class: "s-thin o" }),
-            el("path", { d: "M81 80 H103", class: "s-thin o" }),
           ]),
         ],
       },

@@ -18,7 +18,8 @@
   const CHAPTERS = {
     "g7-c5": { art: "scroll", obj: "ძველი ხელნაწერი რუკა", period: "საქართველოს მხარეები", acc: "green" },
     "g7-c6": { art: "tablet", obj: "წარწერიანი თიხის ფირფიტა", period: "დრო, არქეოლოგია, წყაროები", acc: "bronze" },
-    "g7-c1": { art: "flint", obj: "კაჟის ისრისპირი", period: "ქვის ხანა", acc: "ochre" },
+    "g7-c7": { art: "flint", obj: "კაჟის ისრისპირი", period: "ქვის ხანა საქართველოში", acc: "ochre" },
+    "g7-c1": { art: "flint", obj: "ქვის ხელცული", period: "პირველყოფილი საზოგადოება", acc: "olive" },
     "g7-c2": { art: "tablet", obj: "ლურსმნული ფირფიტა", period: "ძვ. წ. IV–I ათასწლეულები", acc: "lapis" },
     "g7-c3": { art: "amphora", obj: "შავფიგურული ამფორა", period: "ძვ. წ. VIII–I საუკუნეები", acc: "terra" },
     "g7-c4": { art: "coin", obj: "რომაული ვერცხლის მონეტა", period: "ძვ. წ. VIII ს. - ახ. წ. V ს.", acc: "purple" },
