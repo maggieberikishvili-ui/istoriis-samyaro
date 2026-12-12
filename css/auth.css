@@ -339,6 +339,7 @@ body.au {
   background: var(--ex-surface);
   border: 1px solid var(--ex-border);
   border-radius: var(--radius-md);
+  min-height: var(--au-input-h);
 }
 
 .au-input:focus-within {
@@ -362,6 +363,16 @@ body.au {
 }
 
 .au-input__field::placeholder { color: var(--ex-faint); }
+
+/* ბრაუზერის ავტომატური შევსება (autofill) ველს ღია ლურჯად ღებავს - ვფარავთ ველის ფერით */
+.au-input__field:-webkit-autofill,
+.au-input__field:-webkit-autofill:hover,
+.au-input__field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ex-text);
+  caret-color: var(--ex-text);
+  box-shadow: 0 0 0 100px var(--ex-surface) inset;
+  transition: background-color 9999s ease-out 0s;
+}
 
 .au-eye {
   display: grid;
