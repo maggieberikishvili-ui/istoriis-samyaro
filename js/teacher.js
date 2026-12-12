@@ -16,6 +16,17 @@ window.IMS_DATA.loadAll().then(function () {
   const quiz = window.IMS_QUIZ;
   const store = window.IMS_STORE;
 
+  // მასწავლებლის ანგარიშით შესულს teacher.html „სახლია“: „მთავარი“ აქვე დააბრუნებდა - ამიტომ „გასვლა“
+  const backLink = document.querySelector(".t-top__back");
+  if (backLink && store.isLoggedIn() && store.homeUrl() === store.URLS.teacher) {
+    backLink.lastChild.textContent = "გასვლა";
+    backLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      confirmAction({ title: "ანგარიშიდან გასვლა", text: "ნამდვილად გსურს გასვლა?", ok: "გასვლა", cancel: "დარჩენა" })
+        .then((ok) => { if (ok) store.logout(); });
+    });
+  }
+
   const TEAM_COUNTS = [2, 3, 4];
   const QUESTION_COUNTS = [10, 15, 20, 30];
   const TIME_LIMITS = [0, 20, 30, 45];

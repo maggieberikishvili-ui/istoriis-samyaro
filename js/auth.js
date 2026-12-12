@@ -192,6 +192,7 @@
     const salt = generateSalt();
     const passwordHash = await hashPassword(password, salt);
     const profile = store.createProfile(name, email, false);
+    profile.role = role === "teacher" ? "teacher" : "student";
 
     const users = store.getUsers();
     users[email] = {
@@ -233,6 +234,9 @@
     }
 
     const profile = Object.assign(store.createProfile("", email, false), account.profile);
+    // მასწავლებლის ანგარიში იხსნება teacher.html-ზე, სხვა - არჩეული კურსის დაფაზე/კაბინეტში
+    if (profile.role === "teacher") store.setTeacherHome(true);
+    else if (store.homeUrl() === store.URLS.teacher) data.selectCourse(saved ? saved.id : schoolCourses[0].id);
     beginSession(profile);
   }
 
@@ -281,12 +285,12 @@
     if (!sessionStarted) setBusy(false);
   });
 
-  /* ---------- ვინ ხარ? სკოლის მოსწავლე (+ კლასი) ან აბიტურიენტი; მასწავლებელი - teacher.html ბმულით ---------- */
+  /* ---------- ვინ ხარ? სკოლის მოსწავლე (+ კლასი), აბიტურიენტი ან მასწავლებელი (→ teacher.html) ---------- */
 
   const schoolCourses = data.courses.filter((c) => c.mode !== "exam");
   const examCourse = data.courses.find((c) => c.mode === "exam");
   const saved = data.getCourse(store.readString(store.KEYS.selectedCourse));
-  let role = saved && saved.mode === "exam" ? "abit" : "school";
+  let role = store.homeUrl() === store.URLS.teacher ? "teacher" : saved && saved.mode === "exam" ? "abit" : "school";
   let grade = saved && saved.mode !== "exam" ? saved.id : schoolCourses[0].id;
 
   function renderChoice() {
@@ -305,6 +309,7 @@
 
   /** რეგისტრაციის შემდეგ აპი არჩეულ კურსზე („სახლზე“) გაიხსნება - დაფა ან კაბინეტი. */
   function applyChoice() {
+    if (role === "teacher") { store.setTeacherHome(true); return; }
     data.selectCourse(role === "abit" && examCourse ? examCourse.id : grade);
   }
 

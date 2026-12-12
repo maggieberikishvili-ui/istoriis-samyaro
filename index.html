@@ -97,13 +97,13 @@
             შექმენი ანგარიში ამ ელფოსტით
           </button>
 
-          <!-- რეგისტრაცია: ვინ ხარ? (სკოლის მოსწავლე → კლასი; აბიტურიენტი → კაბინეტი; მასწავლებელი → teacher.html) -->
+          <!-- რეგისტრაცია: ვინ ხარ? (სკოლის მოსწავლე → კლასი; აბიტურიენტი → კაბინეტი; მასწავლებელი → ანგარიშის შემდეგ teacher.html) -->
           <div class="au-roles-step" id="roleStep" hidden>
             <p class="au-step"><span aria-hidden="true">1</span>ვინ ხარ?</p>
             <div class="au-roles" role="radiogroup" aria-label="ვინ ხარ?">
               <button type="button" class="au-role" id="roleStudent" role="radio" aria-checked="true" data-role="school"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-student"></use></svg><b>მოსწავლე</b><small>სკოლის კურსი</small></button>
               <button type="button" class="au-role" id="roleAbit" role="radio" aria-checked="false" data-role="abit"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-exam"></use></svg><b>აბიტურიენტი</b><small>ეროვნული გამოცდა</small></button>
-              <a class="au-role" href="teacher.html" id="roleTeacher"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-teacher"></use></svg><b>მასწავლებელი</b><small>კლასის აქტივობები</small></a>
+              <button type="button" class="au-role" id="roleTeacher" role="radio" aria-checked="false" data-role="teacher"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-teacher"></use></svg><b>მასწავლებელი</b><small>კლასის აქტივობები</small></button>
             </div>
             <div class="au-grades" id="gradeBox" role="radiogroup" aria-labelledby="gradeLabel">
               <span class="au-grades__label" id="gradeLabel">რომელ კლასში ხარ?</span>

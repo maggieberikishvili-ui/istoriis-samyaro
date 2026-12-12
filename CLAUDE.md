@@ -110,7 +110,8 @@
   მოსწავლის გვერდის ზედა ზოლი: მარცხნივ „დაფაზე“, მარჯვნივ დღე/ღამის გადამრთველი (გაკვეთილში - მხოლოდ ✕, „ნამდვილად გსურს?“-ით).
 - **შესვლა / რეგისტრაცია** (`index.html`, `js/auth.js`, `css/auth.css`; ფერები `--ex-*`; დრაფტი `brand/ui-drafts/auth-look.html`, A):
   მარცხნივ ლაჟვარდის პანელი ფრიზით, მარჯვნივ ფორმა. რეგისტრაცია ორ ნაბიჯად: „ვინ ხარ?“ (მოსწავლე + კლასი / აბიტურიენტი /
-  მასწავლებელი → `teacher.html`) და ანგარიში; არჩევანი → `IMS_DATA.selectCourse` → პირდაპირ დაფაზე ან კაბინეტში.
+  მასწავლებელი) და ანგარიში; არჩევანი → `IMS_DATA.selectCourse` → პირდაპირ დაფაზე ან კაბინეტში. მასწავლებელიც ანგარიშს ქმნის:
+  `profile.role = "teacher"`, „სახლი“ - `teacher.html` (`store.setTeacherHome`); იქ „მთავარის“ ნაცვლად „გასვლა“.
   ემოჯის ნაცვლად ხაზოვანი ხატულები (`ic-student`, `ic-exam`, `ic-teacher`, `ic-mail`, `ic-lock`, `ic-eye(-off)`, `ic-guest`,
   `ic-install`, `ic-course`, `ic-source`, `ic-map`, `ic-dingir` - `icons.js`, კლასი `ic-line--thin`, სავსე ნაწილი `ic-fill`).
 - **„სახლი“ - ერთი წესი:** დაბრუნების ყველა ბმული `<a href="dashboard.html" data-home>…<span data-home-label>დაფაზე</span></a>` -

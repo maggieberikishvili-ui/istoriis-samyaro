@@ -40,6 +40,7 @@
     login: "index.html",
     dashboard: "dashboard.html",
     exam: "exam.html",              // აბიტურიენტის „მოსამზადებელი კაბინეტი“
+    teacher: "teacher.html",        // მასწავლებლის აქტივობები (მასწავლებლის ანგარიშის „სახლი“)
     lesson: "lesson.html",
     games: "games.html",
     treasury: "treasury.html",
@@ -188,6 +189,7 @@
     if (!raw || typeof raw !== "object") return null;
     return {
       name: typeof raw.name === "string" && raw.name.trim() ? raw.name : "მოსწავლე",
+      role: raw.role === "teacher" ? "teacher" : "student", // მასწავლებლის ანგარიშის „სახლი“ - teacher.html
       email: typeof raw.email === "string" ? raw.email : null,
       isGuest: raw.isGuest === true || !raw.email,
       isPro: raw.isPro === true,
@@ -789,17 +791,30 @@
      ========================================================== */
 
   function homeUrl() {
-    return readString(KEYS.home) === URLS.exam ? URLS.exam : URLS.dashboard;
+    const home = readString(KEYS.home);
+    return home === URLS.exam || home === URLS.teacher ? home : URLS.dashboard;
+  }
+
+  /** მასწავლებელი: „სახლი“ - teacher.html (on); off - ისევ არჩეული კურსის დაფა/კაბინეტი. */
+  function setTeacherHome(on) {
+    if (on) writeString(KEYS.home, URLS.teacher);
+    else if (readString(KEYS.home) === URLS.teacher) writeString(KEYS.home, URLS.dashboard);
+  }
+
+  function homeLabelFor(url) {
+    if (url === URLS.exam) return "კაბინეტში";
+    if (url === URLS.teacher) return "მთავარზე";
+    return "დაფაზე";
   }
 
   function homeLabel() {
-    return homeUrl() === URLS.exam ? "კაბინეტში" : "დაფაზე";
+    return homeLabelFor(homeUrl());
   }
 
   /** url - სხვა „სახლი“ (მაგ. გაკვეთილი თავისი კურსის მიხედვით); არ არის - არჩეული კურსისა. */
   function bindHomeLinks(url) {
     const href = url || homeUrl();
-    const label = href === URLS.exam ? "კაბინეტში" : "დაფაზე";
+    const label = homeLabelFor(href);
     document.querySelectorAll("a[data-home]").forEach((a) => { a.href = href; });
     document.querySelectorAll("[data-home-label]").forEach((node) => {
       node.textContent = label + (node.dataset.homeLabel === "back" ? " დაბრუნება" : ""); // data-home-label="back" → „… დაბრუნება“
@@ -833,6 +848,7 @@
     KEYS: KEYS,
     URLS: URLS,
     homeUrl: homeUrl,
+    setTeacherHome: setTeacherHome,
     homeLabel: homeLabel,
     bindHomeLinks: bindHomeLinks,
     MAX_HEARTS: MAX_HEARTS,

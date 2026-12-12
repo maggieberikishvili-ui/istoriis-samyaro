@@ -80,6 +80,33 @@ test("რეგისტრაცია აბიტურიენტად →
   expect(errors).toEqual([]);
 });
 
+test("რეგისტრაცია მასწავლებლად → ანგარიში, შემდეგ მასწავლებლის გვერდი; გასვლა და შესვლა", async ({ page }) => {
+  const errors = watchErrors(page);
+  const email = "teacher" + Date.now() + "@example.com";
+  await page.goto("index.html");
+  await page.click("#tabRegister");
+  await page.click("#roleTeacher");
+  await expect(page.locator("#gradeBox")).toBeHidden();
+  await expect(page).toHaveURL(/index\.html/); // ანგარიშის გარეშე აღარ გადადის
+  await page.fill("#name", "მასწავლებელი");
+  await page.fill("#email", email);
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(/teacher\.html/);
+  expect((await page.evaluate(() => window.IMS_STORE.loadProfile())).role).toBe("teacher");
+  // „მთავარის“ ნაცვლად „გასვლა“ - „ნამდვილად გსურს?“ ფანჯრით
+  await expect(page.locator(".t-top__back")).toContainText("გასვლა");
+  await page.click(".t-top__back");
+  await Promise.all([page.waitForURL(/index\.html/), page.click(".confirm-dialog button >> text=გასვლა")]);
+  // ხელახლა შესვლა → ისევ მასწავლებლის გვერდი
+  await page.click("#tabLogin");
+  await page.fill("#email", email);
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(/teacher\.html/);
+  expect(errors).toEqual([]);
+});
+
 test("აბიტურიენტის კაბინეტი: ბილიკის გარეშე, ყველა გაკვეთილი ღიაა, სიცოცხლე არ ჩანს", async ({ page }) => {
   const errors = watchErrors(page);
   await register(page);
