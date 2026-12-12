@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ბარათების ჩაწერა</title>
+<link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+<aside class="side">
+  <h1 class="side__title">ჩაწერა</h1>
+  <p class="side__course" id="course"></p>
+  <div class="legend">
+    <span><i class="dot dot--rec"></i>შენი ხმა</span>
+    <span><i class="dot dot--tts"></i>ხელოვნური</span>
+    <span><i class="dot dot--stale"></i>ტექსტი შეიცვალა</span>
+  </div>
+  <nav id="list" class="list"></nav>
+</aside>
+
+<main class="main">
+  <header class="bar">
+    <span id="where" class="bar__where"></span>
+    <label class="bar__clean"><input type="checkbox" id="clean" checked> ხმაურის ჩახშობა</label>
+  </header>
+
+  <article class="prompter" id="prompter"></article>
+
+  <div class="dock">
+  <section class="controls">
+    <div class="meter" aria-hidden="true"><div class="meter__fill" id="meter"></div></div>
+    <span class="timer" id="timer">0:00</span>
+    <button type="button" class="btn btn--rec" id="recBtn">● ჩაწერა <kbd>ჰარი</kbd></button>
+    <button type="button" class="btn" id="prevBtn">წინა</button>
+    <button type="button" class="btn" id="nextBtn">შემდეგი <kbd>→</kbd></button>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <p class="result__label" id="resultLabel"></p>
+    <audio id="player" controls></audio>
+    <button type="button" class="btn btn--quiet" id="revertBtn">ხელოვნურ ხმაზე დაბრუნება</button>
+  </section>
+
+  <p class="status" id="status" role="status"></p>
+  </div>
+  <p class="tip">რჩევა: მიკროფონიდან 15-20 სმ, ფანჯარა და კარი დახურე, ტელეფონი - ჩუმ რეჟიმზე. ჩაწერის დაწყების შემდეგ ერთი წამი დაიცადე და შემდეგ დაიწყე კითხვა. შეცდომისას უბრალოდ თავიდან ჩაწერე - ძველი ჩანაწერი ჩანაცვლდება.</p>
+</main>
+<script src="recorder.js"></script>
+</body>
+</html>

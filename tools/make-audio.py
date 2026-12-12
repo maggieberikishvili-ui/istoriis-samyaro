@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ისტორიის სამყარო - თეორიული ბარათების აუდიო (ElevenLabs - ავტორის ხმა; Azure - სათადარიგო)
+ისტორიის სამყარო - თეორიული ბარათების აუდიო (Azure, ქართული ხელოვნური ხმა)
 ---------------------------------------------------------------------------
 გაკვეთილის თეორიულ ბარათებს ხმად აქცევს და ინახავს:
   assets/audio/<გაკვეთილი>/<ნაბიჯი>-<ჰეში>.mp3
@@ -9,10 +9,12 @@
 გამოყენება (პროექტის საქაღალდიდან):
   python3 tools/make-audio.py grade-8 g8-l37            - აუდიოს დამზადება
   python3 tools/make-audio.py grade-8 g8-l37 --print    - მხოლოდ ტექსტის ნახვა (ხმის გარეშე)
-  python3 tools/make-audio.py grade-8 g8-l37 --azure    - ძველი Azure-ის ხმით (სათადარიგო)
+  python3 tools/make-audio.py grade-8 g8-l37 --eleven   - ElevenLabs-ით (ავტორის ხმის კლონი) - იხ. ქვემოთ
 
-ხმა (2026-12-12-დან): ElevenLabs, ავტორის კლონი „georgian voice-Maggie“, მოდელი eleven_v4 (ავტორმა აირჩია
-v3-სა და Azure-თან შედარებით). ElevenLabs-ში ერთი სიმბოლო ≈ ერთი კრედიტი - ბარათი ≈ 900; გეგმის ლიმიტს უყურე.
+ხმა: Azure (ka-GE-EkaNeural). ავტორის ნამდვილი ხმით ჩაწერილი ბარათები (tools/record.py, ფაილი <ნაბიჯი>-rec-<ჰეში>.mp3)
+ამ სკრიპტით არ იცვლება და არ იშლება.
+--eleven: ElevenLabs-ის support-ის თქმით (2026-12-12), 18 წლამდე მომხმარებლების აპში მათი აუდიო მხოლოდ Enterprise
+ხელშეკრულებით შეიძლება - მოსწავლის გაკვეთილებისთვის ავტორის თანხმობის გარეშე ნუ გამოიყენებ.
 
 გასაღებები (პროექტის გარეთ - არასოდეს git-ში ან ჩატში!):
   ~/.config/istoriis-samyaro/elevenlabs.env     ELEVENLABS_API_KEY=sk_…
@@ -521,7 +523,7 @@ def synthesize(ssml, key, region):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     only_print = "--print" in sys.argv
-    use_azure = "--azure" in sys.argv
+    use_azure = "--eleven" not in sys.argv
     if len(args) < 2:
         print(__doc__)
         sys.exit(1)
@@ -537,8 +539,18 @@ def main():
             continue
         folder = os.path.join(ROOT, "assets", "audio", lesson_id)
         entries = {}
+        old = manifest.get(lesson_id, {})
         for card in cards:
             text = card_text(card)
+            rec = old.get(str(card["i"]), "")
+            if "-rec-" in rec and os.path.exists(os.path.join(ROOT, rec)):
+                # ავტორის ხმით ჩაწერილი - არ ვეხებით (tools/record.py)
+                if not only_print:
+                    print("🎙 %s ბარათი %d - ჩაწერილია ავტორის ხმით, ვტოვებ" % (lesson_id, card["i"]))
+                    if not rec.endswith("-rec-%s.mp3" % hashlib.sha1(("rec|" + text).encode("utf-8")).hexdigest()[:10]):
+                        print("   ⚠️  ტექსტი ჩაწერის შემდეგ შეიცვალა - თავიდან ჩაწერე: python3 tools/record.py %s %s" % (course_id, lesson_id))
+                    entries[str(card["i"])] = rec
+                continue
             if only_print:
                 print("\n[%s · ნაბიჯი %d] %s" % (lesson_id, card["i"], text))
                 continue
