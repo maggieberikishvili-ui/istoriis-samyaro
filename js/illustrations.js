@@ -19,6 +19,7 @@
 
    გასაღები - თავის id (js/data.js); ბარათები დალაგებულია
    გაკვეთილების ქრონოლოგიით.
+     g7-c5 - საქართველო - ქვეყანა და მისი მხარეები
      g7-c1 - პრეისტორიული ხანა
      g7-c2 - ბრინჯაოს ხანა / ძველი აღმოსავლეთი
      g7-c3 - ანტიკური საბერძნეთი და ელინისტური სამყარო
@@ -104,6 +105,27 @@
 
   const ILLUSTRATIONS = {
     /* ================= თავი I - პრეისტორიული ხანა ================= */
+    "g7-c5": [
+      {
+        id: "svan-tower",
+        after: "g7-l50",
+        title: "სვანური კოშკი",
+        fact: "სვანეთის სოფლებში თავდაცვითი კოშკები დგას - თავდასხმისას ოჯახი კოშკში იკეტებოდა და მტერს ზემოდან იგერიებდა.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M2 90 L26 40 L44 62 L68 22 L94 58 L118 36 V90 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M60 34 L68 22 L76 34", class: "f-paper s-thin" }),
+          el("path", { d: "M52 90 L55 26 H71 L74 90 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M51 26 H75 V18 H51 Z", class: "f-ochre s-ink" }),
+          el("path", { d: "M53 18 L63 9 L73 18 Z", class: "f-terra s-ink" }),
+          el("rect", { x: 61, y: 32, width: 4, height: 7, class: "f-ink" }),
+          el("rect", { x: 61, y: 50, width: 4, height: 7, class: "f-ink" }),
+          el("path", { d: "M74 90 V66 H100 V90 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M72 66 L87 56 L102 66", class: "f-terra s-ink" }),
+          el("path", { d: "M84 90 V80 H90 V90", class: "f-ink" }),
+        ],
+      },
+    ],
     "g7-c1": [
       {
         id: "hand-axe",
