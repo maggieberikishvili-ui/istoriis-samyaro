@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ისტორიის სამყარო - თეორიული ბარათების აუდიო (Azure, ქართული ხელოვნური ხმა)
+ისტორიის სამყარო - თეორიული ბარათების აუდიო (ElevenLabs - ავტორის ხმა; Azure - სათადარიგო)
 ---------------------------------------------------------------------------
 გაკვეთილის თეორიულ ბარათებს ხმად აქცევს და ინახავს:
   assets/audio/<გაკვეთილი>/<ნაბიჯი>-<ჰეში>.mp3
@@ -8,11 +8,15 @@
 
 გამოყენება (პროექტის საქაღალდიდან):
   python3 tools/make-audio.py grade-8 g8-l37            - აუდიოს დამზადება
-  python3 tools/make-audio.py grade-8 g8-l37 --print    - მხოლოდ ტექსტის ნახვა (Azure-ის გარეშე)
+  python3 tools/make-audio.py grade-8 g8-l37 --print    - მხოლოდ ტექსტის ნახვა (ხმის გარეშე)
+  python3 tools/make-audio.py grade-8 g8-l37 --azure    - ძველი Azure-ის ხმით (სათადარიგო)
 
-გასაღები: ~/.config/istoriis-samyaro/azure-speech.env (პროექტის გარეთ - არასოდეს git-ში!)
-  AZURE_SPEECH_KEY=…
-  AZURE_SPEECH_REGION=swedencentral
+ხმა (2026-12-12-დან): ElevenLabs, ავტორის კლონი „georgian voice-Maggie“, მოდელი eleven_v4 (ავტორმა აირჩია
+v3-სა და Azure-თან შედარებით). ElevenLabs-ში ერთი სიმბოლო ≈ ერთი კრედიტი - ბარათი ≈ 900; გეგმის ლიმიტს უყურე.
+
+გასაღებები (პროექტის გარეთ - არასოდეს git-ში ან ჩატში!):
+  ~/.config/istoriis-samyaro/elevenlabs.env     ELEVENLABS_API_KEY=sk_…
+  ~/.config/istoriis-samyaro/azure-speech.env   AZURE_SPEECH_KEY=…  AZURE_SPEECH_REGION=swedencentral
 
 უკვე დამზადებული ფაილი თავიდან არ მზადდება (ჰეში ტექსტზეა დამოკიდებული):
 ბარათის ტექსტი თუ შეიცვალა, ახალი ფაილი მზადდება, ძველი იშლება.
@@ -32,6 +36,9 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 KEY_FILE = os.path.expanduser("~/.config/istoriis-samyaro/azure-speech.env")
+ELEVEN_KEY_FILE = os.path.expanduser("~/.config/istoriis-samyaro/elevenlabs.env")
+ELEVEN_VOICE = "uy6jjDKAnXDZY69h1Txu"   # „georgian voice-Maggie“ - ავტორის ხმის კლონი
+ELEVEN_MODEL = "eleven_v4"
 MANIFEST = os.path.join(ROOT, "js", "audio-manifest.js")
 
 VOICE = "ka-GE-EkaNeural"   # ქალის ხმა
@@ -434,6 +441,42 @@ def write_manifest(data):
 
 # ---------- Azure ----------
 
+def eleven_text(card):
+    # ElevenLabs SSML-ის პაუზებს არ კითხულობს - სათაურს, პუნქტებსა და ფაქტს ცარიელი ხაზი ჰყოფს
+    return "\n\n".join(t for t, _ in card_segments(card))
+
+
+def read_eleven_key():
+    for line in open(ELEVEN_KEY_FILE, encoding="utf-8"):
+        if line.startswith("ELEVENLABS_API_KEY="):
+            return line.strip().split("=", 1)[1]
+    raise SystemExit("ElevenLabs-ის გასაღები ვერ მოიძებნა: " + ELEVEN_KEY_FILE)
+
+
+def synthesize_eleven(text, key):
+    body = json.dumps({"text": text, "model_id": ELEVEN_MODEL, "language_code": "ka"}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_64" % ELEVEN_VOICE,
+        data=body,
+        headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg",
+                 "User-Agent": "istoriis-samyaro-tts"},
+    )
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 3:
+                raise SystemExit("ElevenLabs: %d %s" % (e.code, e.read()[:300].decode("utf-8", "replace")))
+            print("… ElevenLabs-ის ლიმიტი, ველოდები")
+            time.sleep(20 * (attempt + 1))
+        except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == 3:
+                raise
+            print("… კავშირი გაწყდა (%s), ვიმეორებ" % type(e).__name__)
+            time.sleep(5 * (attempt + 1))
+
+
 def read_key():
     env = {}
     for line in open(KEY_FILE, encoding="utf-8"):
@@ -478,13 +521,14 @@ def synthesize(ssml, key, region):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     only_print = "--print" in sys.argv
+    use_azure = "--azure" in sys.argv
     if len(args) < 2:
         print(__doc__)
         sys.exit(1)
     course_id, lesson_ids = args[0], args[1:]
     theory = load_theory(course_id)
     manifest = read_manifest()
-    key = region = None
+    key = region = eleven_key = None
 
     for lesson_id in lesson_ids:
         cards = theory.get(lesson_id)
@@ -498,15 +542,24 @@ def main():
             if only_print:
                 print("\n[%s · ნაბიჯი %d] %s" % (lesson_id, card["i"], text))
                 continue
-            ssml = card_ssml(card)
-            digest = hashlib.sha1(ssml.encode("utf-8")).hexdigest()[:10]
+            if use_azure:
+                ssml = card_ssml(card)
+                digest = hashlib.sha1(ssml.encode("utf-8")).hexdigest()[:10]
+            else:
+                etext = eleven_text(card)
+                digest = hashlib.sha1(("eleven|%s|%s|%s" % (ELEVEN_MODEL, ELEVEN_VOICE, etext)).encode("utf-8")).hexdigest()[:10]
             name = "%d-%s.mp3" % (card["i"], digest)
             path = os.path.join(folder, name)
             if not os.path.exists(path):
-                if key is None:
-                    key, region = read_key()
                 os.makedirs(folder, exist_ok=True)
-                audio = synthesize(ssml, key, region)
+                if use_azure:
+                    if key is None:
+                        key, region = read_key()
+                    audio = synthesize(ssml, key, region)
+                else:
+                    if eleven_key is None:
+                        eleven_key = read_eleven_key()
+                    audio = synthesize_eleven(etext, eleven_key)
                 open(path, "wb").write(audio)
                 print("✓ %s/%s (%d KB)" % (lesson_id, name, len(audio) // 1024))
             else:
