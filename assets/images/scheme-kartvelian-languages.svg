@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="ქართველური ენების დაყოფის სქემა">
+<title>ქართველური ენების დაყოფის სქემა</title>
+<rect width="560" height="360" fill="#f3ebdc"/>
+<g fill="none" stroke="#8a5a3c" stroke-width="3" stroke-linecap="round">
+<path d="M280 300 V230"/>
+<path d="M280 230 C280 200 140 200 120 165"/>
+<path d="M280 230 C280 205 390 200 400 165"/>
+<path d="M400 140 C400 110 330 105 320 75"/>
+<path d="M400 140 C400 110 470 105 480 75"/>
+</g>
+<g font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif" text-anchor="middle">
+<rect x="150" y="300" width="260" height="44" rx="10" fill="#e6d3b3" stroke="#8a5a3c"/>
+<text x="280" y="320" font-size="15" font-weight="700" fill="#2b2623">საერთოქართველური ენა</text>
+<text x="280" y="337" font-size="12" fill="#6e655b">ძვ. წ. III-II ათასწლეულების მიჯნა</text>
+<rect x="40" y="120" width="160" height="44" rx="10" fill="#cfdcc0" stroke="#2e6f5e"/>
+<text x="120" y="140" font-size="15" font-weight="700" fill="#2b2623">სვანური</text>
+<text x="120" y="157" font-size="12" fill="#6e655b">ძვ. წ. II ათასწლ. I ნახ.</text>
+<rect x="300" y="120" width="200" height="44" rx="10" fill="#ecd9a6" stroke="#8a5a3c"/>
+<text x="400" y="140" font-size="15" font-weight="700" fill="#2b2623">ქართულ-ზანური</text>
+<text x="400" y="157" font-size="12" fill="#6e655b">ძვ. წ. II-I ათასწლეულები</text>
+<rect x="250" y="30" width="140" height="44" rx="10" fill="#cfdcc0" stroke="#2e6f5e"/>
+<text x="320" y="50" font-size="15" font-weight="700" fill="#2b2623">ქართული</text>
+<text x="320" y="67" font-size="12" fill="#6e655b">ძვ. წ. I ათასწლ. შუა</text>
+<rect x="405" y="30" width="150" height="44" rx="10" fill="#cfdcc0" stroke="#2e6f5e"/>
+<text x="480" y="50" font-size="15" font-weight="700" fill="#2b2623">მეგრულ-ჭანური</text>
+<text x="480" y="67" font-size="12" fill="#6e655b">ძვ. წ. I ათასწლ. შუა</text>
+</g>
+</svg>

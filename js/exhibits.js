@@ -19,6 +19,7 @@
     "g7-c5": { art: "scroll", obj: "ძველი ხელნაწერი რუკა", period: "საქართველოს მხარეები", acc: "green" },
     "g7-c6": { art: "tablet", obj: "წარწერიანი თიხის ფირფიტა", period: "დრო, არქეოლოგია, წყაროები", acc: "bronze" },
     "g7-c7": { art: "flint", obj: "კაჟის ისრისპირი", period: "ქვის ხანა საქართველოში", acc: "ochre" },
+    "g7-c8": { art: "goblet", obj: "თრიალეთის ოქროს თასი", period: "ბრინჯაოს და ადრე რკინის ხანა", acc: "bronze" },
     "g7-c1": { art: "flint", obj: "ქვის ხელცული", period: "პირველყოფილი საზოგადოება", acc: "olive" },
     "g7-c2": { art: "tablet", obj: "ლურსმნული ფირფიტა", period: "ძვ. წ. IV–I ათასწლეულები", acc: "lapis" },
     "g7-c3": { art: "amphora", obj: "შავფიგურული ამფორა", period: "ძვ. წ. VIII–I საუკუნეები", acc: "terra" },
@@ -37,7 +38,7 @@
   const FALLBACK = { art: "tablet", obj: "თიხის ფირფიტა", period: "", acc: "ochre" };
 
   // რამდენით ჩამოიწიოს ნივთი, რომ კვარცხლბეკზე დადგეს
-  const DY = { flint: 8.5, tablet: 8, amphora: 1.5, coin: 4, cross: 7, helmet: 9, astrolabe: 4, inkwell: 6, radio: 10, scroll: 6 };
+  const DY = { flint: 8.5, tablet: 8, amphora: 1.5, goblet: 6, coin: 4, cross: 7, helmet: 9, astrolabe: 4, inkwell: 6, radio: 10, scroll: 6 };
 
   function rng(str) {
     let h = 2166136261;
@@ -172,6 +173,25 @@
         <path d="M37 28q-5 20 0 50" stroke="#fff" stroke-opacity=".28" stroke-width="3.5" fill="none" filter="url(#ex-blur1)"/>
         <rect width="100" height="100" opacity="0" filter="url(#ex-grain)"/></g>
       <ellipse cx="50" cy="6" rx="7.5" ry="1.8" fill="#2a211b"/><ellipse cx="50" cy="6" rx="5" ry="1" fill="#050403"/>`;
+  }
+
+  // ოქროს თასი (თრიალეთის თასის მიხედვით): ოქროს ფურცელი, გრეხილი სპირალები, წითელი და მუქი თვლები
+  function goblet() {
+    const body = "M24 18h52l-4 40q-2 12-14 15v9q8 2 10 6v3H32v-3q2-4 10-6v-9q-12-3-14-15z";
+    let stones = "";
+    for (let k = 0; k < 9; k++) stones += `<circle cx="${28 + k * 5.5}" cy="23.5" r="1.7" fill="${k % 2 ? "#3c3a3a" : "#b5341f"}"/>`;
+    for (let k = 0; k < 7; k++) stones += `<circle cx="${33 + k * 5.6}" cy="61" r="1.5" fill="${k % 2 ? "#b5341f" : "#3c3a3a"}"/>`;
+    const spiral = (cx, flip) => `<path d="M${cx} 42m-9 0a9 9 0 1 1 9 9a6 6 0 1 1-6-6a3 3 0 1 1 3 3" transform="${flip ? `scale(-1 1) translate(${-2 * cx} 0)` : ""}" stroke="#8a5a12" stroke-width="1.3" fill="none" stroke-dasharray="1.6 .7"/>`;
+    return `<defs><linearGradient id="ex-gg" x1="0" x2="1"><stop offset="0" stop-color="#7a5310"/><stop offset=".3" stop-color="#d9a93a"/><stop offset=".45" stop-color="#f6dc84"/><stop offset=".65" stop-color="#c9952c"/><stop offset="1" stop-color="#6b470d"/></linearGradient>
+      <clipPath id="ex-gcl"><path d="${body}"/></clipPath></defs>
+      <ellipse cx="50" cy="93" rx="22" ry="2.5" fill="#000" opacity=".5" filter="url(#ex-blur1)"/>
+      <g clip-path="url(#ex-gcl)"><path d="${body}" fill="url(#ex-gg)"/>
+        <path d="M24 27h52M26 57h48" stroke="#8a5a12" stroke-width="1" stroke-dasharray="1.6 .7"/>${stones}
+        ${spiral(40, false)}${spiral(60, true)}
+        <circle cx="40" cy="42" r="1.6" fill="#b5341f"/><circle cx="60" cy="42" r="1.6" fill="#b5341f"/>
+        <path d="M33 20q-4 20 2 38" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" filter="url(#ex-blur1)"/>
+        <rect width="100" height="100" opacity="0" filter="url(#ex-grain)"/></g>
+      <ellipse cx="50" cy="18" rx="26" ry="2.6" fill="#5c3e0b"/><ellipse cx="50" cy="18" rx="24" ry="1.6" fill="#2a1c06"/>`;
   }
 
   // რომაული მონეტა: ვერცხლი, ცვეთა, რელიეფური პროფილი
@@ -342,7 +362,7 @@
       <ellipse cx="44" cy="30" rx="6" ry="9" fill="#fff" opacity=".12" filter="url(#ex-blur2)"/>`;
   }
 
-  const ART = { flint, tablet, amphora, coin, cross, helmet, astrolabe, inkwell, radio, scroll };
+  const ART = { flint, tablet, amphora, goblet, coin, cross, helmet, astrolabe, inkwell, radio, scroll };
 
   function info(chapterId) {
     const ex = CHAPTERS[chapterId];
