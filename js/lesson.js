@@ -507,8 +507,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const data = normalizeImage(image);
     if (!data) return null;
 
-    // რუკა (assets/images/map-….svg) - უფრო მაღალი; შეხებით სრული ზომით იხსნება
-    const isMap = /^assets\/images\/map-/.test(data.src);
+    // რუკა და სქემა (assets/images/map-… / scheme-….svg) - უფრო მაღალი; შეხებით სრული ზომით იხსნება
+    const isMap = /^assets\/images\/(?:map|scheme)-/.test(data.src);
     const figure = createEl("figure", isMap ? "lesson-figure lesson-figure--map" : "lesson-figure");
     const img = document.createElement("img");
     img.className = "lesson-figure__img";
@@ -523,7 +523,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       zoom.href = data.src;
       zoom.target = "_blank";
       zoom.rel = "noopener";
-      zoom.setAttribute("aria-label", "რუკის გადიდება");
+      zoom.setAttribute("aria-label", /\/scheme-/.test(data.src) ? "სქემის გადიდება" : "რუკის გადიდება");
       zoom.append(img);
       figure.append(zoom);
     } else {

@@ -23,6 +23,7 @@
     "g7-c9": { art: "coin", obj: "კოლხური თეთრი, ვერცხლის მონეტა", period: "ძვ. წ. XII-IV საუკუნეები", acc: "teal" },
     "g7-c10": { art: "helmet", obj: "მეომრის ჩაფხუტი", period: "ძვ. წ. IV-I საუკუნეები", acc: "lapis" },
     "g7-c4": { art: "cross", obj: "ადრექრისტიანული ჯვარი", period: "ძვ. წ. IV ს. - ახ. წ. VI ს.", acc: "purple" },
+    "g7w-c5": { art: "scroll", obj: "ძველი ხელნაწერი გრაგნილი", period: "ისტორია, წყაროები, დრო", acc: "bronze" },
     "g7w-c1": { art: "flint", obj: "ქვის ხელცული", period: "პირველყოფილი საზოგადოება", acc: "olive" },
     "g7w-c2": { art: "tablet", obj: "ლურსმნული ფირფიტა", period: "ძვ. წ. IV–I ათასწლეულები", acc: "lapis" },
     "g7w-c3": { art: "amphora", obj: "შავფიგურული ამფორა", period: "ძვ. წ. VIII–I საუკუნეები", acc: "terra" },
