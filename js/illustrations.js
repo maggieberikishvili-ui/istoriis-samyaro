@@ -463,8 +463,9 @@
     "g7w-c1": [
       {
         id: "hearth",
+        after: "g7w-l3",
         title: "კერა და ცეცხლი",
-        fact: "ცეცხლის მოთვინიერებამ ადამიანს სითბო, მოხარშული საკვები და მხეცებისგან დაცვა მისცა - კერის გარშემო შეკრებილი ჯგუფი ერთიან თემად ყალიბდებოდა.",
+        fact: "ცეცხლი ადამიანს ათბობდა, უნათებდა, მხეცებს აფრთხობდა და საკვების მოხარშვის საშუალებას აძლევდა.",
         shapes: [
           ground(90),
           el("g", { transform: "translate(-19 0)" }, [
@@ -481,74 +482,20 @@
         ],
       },
       {
-        id: "cave-bison",
-        title: "გამოქვაბულის მხატვრობა",
-        fact: "გამოქვაბულის მხატვრობის ზოგი ნიმუში 30 000 წელზე ძველია - ცხოველებს ოხრითა და ნახშირით ხატავდნენ.",
-        shapes: [
-          el("path", { d: "M6 22 Q60 6 114 22 L114 80 Q60 88 6 80 Z", class: "f-sand" }),
-          el("g", { transform: "translate(18 6)" }, [
-            el("path", { d: "M22 52 C22 42 32 36 42 38 C48 31 59 32 63 41 C67 45 67 53 63 55 L27 57 C24 56 22 54 22 52 Z", class: "f-terra" }),
-            el("path", { d: "M29 56 L28 66 M37 57 L37 66 M53 56 L54 66 M60 55 L61 64", class: "s-terra o" }),
-            el("path", { d: "M63 43 C69 40 71 44 69 49", class: "s-terra o" }),
-            el("path", { d: "M23 48 L17 54", class: "s-terra o" }),
-            el("circle", { cx: 74, cy: 24, r: 2, class: "f-ochre" }),
-            el("circle", { cx: 80, cy: 21, r: 2, class: "f-ochre" }),
-            el("circle", { cx: 86, cy: 25, r: 2, class: "f-ochre" }),
-          ]),
-        ],
-      },
-      {
-        id: "spear-point",
-        title: "ქვის შუბისპირი",
-        fact: "შუბისპირს კაჟისგან ან ობსიდიანისგან თლიდნენ და ხის ტარზე ძარღვითა და ფისით ამაგრებდნენ.",
-        shapes: [
-          el("path", { d: "M60 8 C72 30 72 54 60 70 C48 54 48 30 60 8 Z", class: "f-sand s-ink" }),
-          el("path", { d: "M60 18 L56 32 M60 30 L64 44 M60 44 L56 58", class: "s-thin o" }),
-          el("rect", { x: 54, y: 68, width: 12, height: 10, rx: 2, class: "f-ochre s-ink" }),
-          el("path", { d: "M54 71 H66 M54 75 H66", class: "s-thin o" }),
-          el("path", { d: "M60 78 V96", class: "s-ochre o w4" }),
-        ],
-      },
-      {
-        id: "bone-needle",
-        title: "ძვლის ნემსი",
-        fact: "ძვლის ნემსით ცხოველის ტყავისგან ტანსაცმელს კერავდნენ - ასე გადაურჩა ადამიანი დიდი გამყინვარების სიცივეს.",
+        id: "neo-grain-pot",
+        after: "g7w-l4",
+        title: "თიხის ჭურჭელი მარცვლისთვის",
+        fact: "მარცვლის შესანახად თიხის ჭურჭელი დასჭირდათ - ასე გაჩნდა მეთუნეობა.",
         shapes: [
           ground(92),
-          el("g", { transform: "translate(12 0)" }, [
-            el("line", { x1: 16, y1: 84, x2: 66, y2: 22, class: "s-ink o w8" }),
-            el("line", { x1: 16, y1: 84, x2: 66, y2: 22, class: "s-sand o w5" }),
-            el("ellipse", { cx: 62, cy: 27, rx: 1.4, ry: 3.2, transform: "rotate(39 62 27)", class: "f-ink" }),
-            el("path", { d: "M62 27 C78 30 72 46 86 50 C94 52 92 40 100 38", class: "s-terra o" }),
+          el("g", { transform: "translate(-20 0)" }, [
+            el("path", { d: "M84 52 H100 V58 H84 Z", class: "f-ochre s-ink" }),
+            el("path", { d: "M84 58 C76 64 76 82 85 92 L99 92 C108 82 108 64 100 58 Z", class: "f-ochre s-ink" }),
+            el("path", { d: "M81 76 H103", class: "s-thin o" }),
           ]),
-        ],
-      },
-      {
-        id: "petroglyph",
-        title: "პეტროგლიფი",
-        fact: "პეტროგლიფი ბერძნულად „ქვაზე ამოკვეთილს“ ნიშნავს - ქვაზე ამოკვეთილი ადამიანებისა და ცხოველების გამოსახულებები ჩვენი წინაპრების ნადირობასა და რწმენაზე მოგვითხრობს.",
-        shapes: [
-          ground(90),
-          el("g", { transform: "translate(24 0)" }, [
-            el("path", { d: "M6 90 C4 64 16 44 38 42 C60 40 70 60 68 90 Z", class: "f-sand s-ink" }),
-            el("circle", { cx: 24, cy: 55, r: 2.6, class: "s-terra o" }),
-            el("path", { d: "M24 58 V70 M24 62 L19 66 M24 62 L29 66 M24 70 L20 77 M24 70 L28 77", class: "s-terra o" }),
-            el("path", { d: "M40 66 H52 M42 66 V73 M50 66 V73 M52 66 L55 61 M55 61 L53 57 M55 61 L58 57", class: "s-terra o" }),
-            el("path", { d: "M38 82 a3 3 0 1 1 3 3", class: "s-terra o" }),
-          ]),
-        ],
-      },
-      {
-        id: "hut",
-        title: "უძველესი ქოხი",
-        fact: "ბინადარ ცხოვრებაზე გადასვლისას ადამიანებმა ტოტების, თიხისა და ტყავისგან ქოხების აშენება დაიწყეს - ასე გაჩნდა პირველი დასახლებები.",
-        shapes: [
-          ground(90),
-          el("g", { transform: "translate(-33 0)" }, [
-            el("path", { d: "M74 90 L93 50 L112 90 Z", class: "f-ochre s-ink" }),
-            el("path", { d: "M88 44 L93 50 L98 44", class: "s-ink o" }),
-            el("path", { d: "M81 76 H105 M85 66 H101", class: "s-thin o" }),
-            el("path", { d: "M89 90 V79 A4 4 0 0 1 97 79 V90 Z", class: "f-terra s-ink" }),
+          el("g", { transform: "translate(0 0)" }, [
+            el("path", { d: "M44 92 V60", class: "s-ink o" }),
+            el("path", { d: "M44 62 c-4 -3 -4 -8 0 -11 c4 3 4 8 0 11 Z M44 70 c-5 -2 -6 -7 -3 -10 c4 2 5 7 3 10 Z M44 70 c5 -2 6 -7 3 -10 c-4 2 -5 7 -3 10 Z", class: "f-ochre s-ink" }),
           ]),
         ],
       },
