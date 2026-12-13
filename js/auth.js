@@ -287,11 +287,13 @@
 
   /* ---------- ვინ ხარ? სკოლის მოსწავლე (+ კლასი), აბიტურიენტი ან მასწავლებელი (→ teacher.html) ---------- */
 
-  const schoolCourses = data.courses.filter((c) => c.mode !== "exam");
+  // კლასის არჩევანში თითო კლასი ერთხელ ჩანს (მეორე საგანი - subject: "world" - დაფაზე ირჩევა)
+  const schoolCourses = data.courses.filter((c) => c.mode !== "exam" && !c.subject);
   const examCourse = data.courses.find((c) => c.mode === "exam");
   const saved = data.getCourse(store.readString(store.KEYS.selectedCourse));
   let role = store.homeUrl() === store.URLS.teacher ? "teacher" : saved && saved.mode === "exam" ? "abit" : "school";
-  let grade = saved && saved.mode !== "exam" ? saved.id : schoolCourses[0].id;
+  const savedGrade = saved && saved.mode !== "exam" && schoolCourses.find((c) => c.badge === saved.badge);
+  let grade = savedGrade ? savedGrade.id : schoolCourses[0].id;
 
   function renderChoice() {
     roleButtons.forEach((b) => {
