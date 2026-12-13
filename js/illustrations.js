@@ -23,6 +23,7 @@
      g7-c7 - ქვის ხანა საქართველოში
      g7-c8 - ბრინჯაოს და ადრე რკინის ხანა საქართველოში
      g7-c9 - უძველესი ქართული სახელმწიფოები
+     g7-c10 - ქართლის (იბერიის) სამეფო
      g7-c1 - პრეისტორიული ხანა
      g7-c2 - ბრინჯაოს ხანა / ძველი აღმოსავლეთი
      g7-c3 - ანტიკური საბერძნეთი და ელინისტური სამყარო
@@ -321,6 +322,55 @@
         ),
       },
     ],
+    /* ===== მე-7 კლასი, თავი VI - ქართლის (იბერიის) სამეფო ===== */
+    "g7-c10": [
+      {
+        id: "alexander-stater",
+        after: "g7-l31",
+        title: "ოქროს სტატერი",
+        fact: "ალექსანდრე მაკედონელისა და ლისიმაქეს ოქროს მონეტებს ქართლში ადგილზე ბაძავდნენ.",
+        shapes: [
+          ground(92),
+          el("circle", { cx: 60, cy: 52, r: 34, class: "f-ochre s-ink" }),
+          el("circle", { cx: 60, cy: 52, r: 28, class: "s-thin o" }),
+          el("path", { d: "M72 40 C70 30 58 28 50 34 C44 39 44 47 47 52 C45 56 46 60 50 62 L49 70 H62 L62 64 C68 62 72 58 72 52 L76 50 L72 46 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M50 34 C46 30 42 34 44 38 M47 44 C42 42 40 48 45 50", class: "s-ink o" }),
+          el("path", { d: "M58 36 C64 32 68 36 66 40", class: "s-thin o" }),
+        ],
+      },
+      {
+        id: "antiochus-coin",
+        after: "g7-l59",
+        title: "სელევკიდების მონეტა",
+        fact: "სელევკიდების მეფე ანტიოქოს I-მა ფარნავაზს მეგობრობა დაუდასტურა და მხარდაჭერა აღუთქვა.",
+        shapes: [
+          ground(92),
+          el("circle", { cx: 46, cy: 54, r: 30, class: "f-sand s-ink" }),
+          el("circle", { cx: 46, cy: 54, r: 24, class: "s-thin o" }),
+          el("path", { d: "M56 42 C54 34 44 32 38 37 C33 41 33 49 36 53 C34 57 35 61 39 63 L38 70 H49 L49 65 C54 63 57 59 57 54 L60 52 L57 48 Z", class: "f-paper s-ink" }),
+          el("path", { d: "M36 41 C42 38 50 38 56 41", class: "s-terra o w4" }),
+          el("circle", { cx: 88, cy: 70, r: 18, class: "f-sand s-ink" }),
+          el("circle", { cx: 88, cy: 70, r: 13, class: "s-thin o" }),
+          el("path", { d: "M82 78 V66 C82 62 86 60 88 62 C90 60 94 62 94 66 V78 M80 79 H96", class: "s-ink o" }),
+        ],
+      },
+      {
+        id: "nekresi-ruins",
+        after: "g7-l61",
+        title: "ნეკრესის ნაქალაქარი",
+        fact: "ნეკრესის შენება ქართლის მეფე ფარნაჯომმა დაიწყო, არშაკმა კი დაასრულა.",
+        shapes: [
+          el("path", { d: "M6 46 L26 30 L42 40 L62 22 L84 38 L100 28 L114 40", class: "s-sand o w4" }),
+          ground(90),
+          el("path", { d: "M18 90 V70 H34 V64 H50 V90", class: "f-sand s-ink" }),
+          el("path", { d: "M58 90 V58 H72 V66 H88 V90", class: "f-sand s-ink" }),
+          el("path", { d: "M94 90 V76 H106 V90", class: "f-sand s-ink" }),
+          el("path", { d: "M18 80 H50 M58 74 H88 M58 82 H88 M94 83 H106", class: "s-thin o" }),
+          el("path", { d: "M26 70 V80 M42 64 V72 M66 58 V66 M80 66 V74", class: "s-thin o" }),
+        ],
+      },
+    ],
+
     "g7-c1": [
       {
         id: "hearth",

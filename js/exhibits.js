@@ -21,6 +21,7 @@
     "g7-c7": { art: "flint", obj: "კაჟის ისრისპირი", period: "ქვის ხანა საქართველოში", acc: "ochre" },
     "g7-c8": { art: "goblet", obj: "თრიალეთის ოქროს თასი", period: "ბრინჯაოს და ადრე რკინის ხანა", acc: "bronze" },
     "g7-c9": { art: "coin", obj: "კოლხური თეთრი, ვერცხლის მონეტა", period: "ძვ. წ. XII-IV საუკუნეები", acc: "teal" },
+    "g7-c10": { art: "helmet", obj: "მეომრის ჩაფხუტი", period: "ძვ. წ. IV-I საუკუნეები", acc: "lapis" },
     "g7-c1": { art: "flint", obj: "ქვის ხელცული", period: "პირველყოფილი საზოგადოება", acc: "olive" },
     "g7-c2": { art: "tablet", obj: "ლურსმნული ფირფიტა", period: "ძვ. წ. IV–I ათასწლეულები", acc: "lapis" },
     "g7-c3": { art: "amphora", obj: "შავფიგურული ამფორა", period: "ძვ. წ. VIII–I საუკუნეები", acc: "terra" },
