@@ -22,6 +22,7 @@
      g7-c5 - საქართველო - ქვეყანა და მისი მხარეები
      g7-c7 - ქვის ხანა საქართველოში
      g7-c8 - ბრინჯაოს და ადრე რკინის ხანა საქართველოში
+     g7-c9 - უძველესი ქართული სახელმწიფოები
      g7-c1 - პრეისტორიული ხანა
      g7-c2 - ბრინჯაოს ხანა / ძველი აღმოსავლეთი
      g7-c3 - ანტიკური საბერძნეთი და ელინისტური სამყარო
@@ -243,6 +244,83 @@
         ],
       },
     ],
+    "g7-c9": [
+      {
+        id: "colchian-axe",
+        after: "g7-l17",
+        title: "კოლხური ცული",
+        fact: "კოლხური ცულების აღმოჩენის ადგილებით არქეოლოგები კოლხური კულტურის საზღვრებს ადგენენ.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M40 34 H49 L50 88 H39 Z", class: "f-terra s-ink" }),
+          el("path", { d: "M24 30 C40 27 58 27 74 25 L94 14 C102 26 102 46 94 58 L74 45 C58 43 40 43 24 40 Z", class: "f-ochre s-ink" }),
+          el("ellipse", { cx: 44.5, cy: 35, rx: 4, ry: 5, class: "f-paper s-ink" }),
+          el("path", { d: "M56 31 C64 30 70 30 76 29 M56 39 C64 40 70 40 76 41", class: "s-thin o" }),
+          el("path", { d: "M80 30 l5 5 l-5 5", class: "s-thin o" }),
+        ],
+      },
+      {
+        id: "golden-fleece",
+        after: "g7-l56",
+        title: "ოქროს საწმისი",
+        fact: "ბერძნული მითის მიხედვით, არგონავტები ოქროს საწმისისთვის კოლხეთში, აიეტ მეფის ქვეყანაში ჩავიდნენ; სტრაბონი მითს კოლხების მიერ ცხვრის ტყავით ოქროს მოპოვებას უკავშირებს.",
+        shapes: [
+          el("path", { d: "M30 90 V40 C30 31 34 27 40 26", class: "s-ochre o w6" }),
+          ground(90),
+          el("g", { transform: "translate(-32 4)" }, [
+            el("path", { d: "M70 22 C84 18 100 20 114 24", class: "s-ink o" }),
+            el("path", { d: "M92 21 V30", class: "s-thin o" }),
+            el("circle", { cx: 86, cy: 38, r: 7, class: "f-ochre s-ink" }),
+            el("circle", { cx: 98, cy: 38, r: 7, class: "f-ochre s-ink" }),
+            el("circle", { cx: 84, cy: 49, r: 7, class: "f-ochre s-ink" }),
+            el("circle", { cx: 100, cy: 49, r: 7, class: "f-ochre s-ink" }),
+            el("circle", { cx: 92, cy: 56, r: 7, class: "f-ochre s-ink" }),
+            el("circle", { cx: 92, cy: 45, r: 7, class: "f-ochre" }),
+            el("path", { d: "M84 31 C80 26 86 24 88 28 M100 31 C104 26 98 24 96 28", class: "s-ink o" }),
+          ]),
+        ],
+      },
+      {
+        id: "urartian-inscription",
+        after: "g7-l16",
+        title: "ურარტული წარწერა",
+        fact: "დიაოხსა და კოლხაზე უძველეს ცნობებს ურარტუს მეფეების ლურსმული წარწერები გვაწვდის.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M30 90 L32 22 C32 16 36 14 42 14 H78 C84 14 88 16 88 22 L90 90 Z", class: "f-sand s-ink" }),
+          el("path", { d: "M38 22 H82", class: "s-thin o" }),
+        ].concat(cuneiform(40, 30, 7, 6)),
+      },
+      {
+        id: "vani-gold",
+        after: "g7-l19",
+        title: "ვანის ოქროს სამკაული",
+        fact: "ვანში აღმოჩენილი ოქროს ნივთები კოლხეთის სიმდიდრესა და ოქრომჭედლების ოსტატობას გვიჩვენებს.",
+        shapes: [
+          el("path", { d: "M24 24 C30 62 90 62 96 24", class: "s-ink o" }),
+        ].concat(
+          [[30, 40], [38, 49], [48, 55], [60, 57], [72, 55], [82, 49], [90, 40]].map((p, i) =>
+            el("path", { d: "M" + (p[0] - 5) + " " + p[1] + " L" + p[0] + " " + (p[1] + 12) + " L" + (p[0] + 5) + " " + p[1] + " Z", class: (i % 2 ? "f-terra" : "f-ochre") + " s-ink" })),
+          [[27, 32], [34, 45], [43, 52], [54, 56], [66, 56], [77, 52], [86, 45], [93, 32]].map((p) =>
+            el("circle", { cx: p[0], cy: p[1], r: 2.6, class: "f-ochre s-ink" })),
+          [el("circle", { cx: 60, cy: 76, r: 9, class: "f-ochre s-ink" }), el("circle", { cx: 60, cy: 76, r: 3.5, class: "f-terra" }),
+            el("path", { d: "M60 69 V60", class: "s-ink o" })]
+        ),
+      },
+      {
+        id: "colchian-house",
+        after: "g7-l57",
+        title: "კოლხური ხის სახლი",
+        fact: "კოლხები სახლს მთლიანი ხეებისგან აგებდნენ და გვირგვინისებრი სახურავით ხურავდნენ.",
+        shapes: [
+          ground(90),
+        ].concat(
+          [0, 1, 2, 3, 4].map((r) => el("rect", { x: r % 2 ? 28 : 22, y: 80 - r * 9, width: r % 2 ? 64 : 76, height: 8, rx: 4, class: "f-terra s-ink" })),
+          [0, 1, 2, 3, 4].map((r) => el("rect", { x: 26 + r * 7, y: 34 - r * 6, width: 68 - r * 14, height: 6, rx: 3, class: "f-sand s-ink" })),
+          [el("rect", { x: 54, y: 68, width: 12, height: 21, class: "f-ink" })]
+        ),
+      },
+    ],
     "g7-c1": [
       {
         id: "hearth",
@@ -423,26 +501,6 @@
           el("circle", { cx: 67, cy: 31, r: 3, class: "f-ink" }),
           el("path", { d: "M63 44 V36 H71 V44", class: "s-ink o" }),
         ].concat(cuneiform(46, 52, 5, 4)),
-      },
-      {
-        id: "golden-fleece",
-        title: "ოქროს საწმისი",
-        fact: "ბერძნული მითის მიხედვით, არგონავტები ოქროს საწმისისთვის კოლხეთში, აიეტ მეფის ქვეყანაში ჩავიდნენ; სტრაბონი მითს კოლხების მიერ ცხვრის ტყავით ოქროს მოპოვებას უკავშირებს.",
-        shapes: [
-          el("path", { d: "M30 90 V40 C30 31 34 27 40 26", class: "s-ochre o w6" }),
-          ground(90),
-          el("g", { transform: "translate(-32 4)" }, [
-            el("path", { d: "M70 22 C84 18 100 20 114 24", class: "s-ink o" }),
-            el("path", { d: "M92 21 V30", class: "s-thin o" }),
-            el("circle", { cx: 86, cy: 38, r: 7, class: "f-ochre s-ink" }),
-            el("circle", { cx: 98, cy: 38, r: 7, class: "f-ochre s-ink" }),
-            el("circle", { cx: 84, cy: 49, r: 7, class: "f-ochre s-ink" }),
-            el("circle", { cx: 100, cy: 49, r: 7, class: "f-ochre s-ink" }),
-            el("circle", { cx: 92, cy: 56, r: 7, class: "f-ochre s-ink" }),
-            el("circle", { cx: 92, cy: 45, r: 7, class: "f-ochre" }),
-            el("path", { d: "M84 31 C80 26 86 24 88 28 M100 31 C104 26 98 24 96 28", class: "s-ink o" }),
-          ]),
-        ],
       },
     ],
 
