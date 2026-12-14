@@ -634,6 +634,37 @@
           el("circle", { cx: 98, cy: 24, r: 8, class: "f-ochre s-ink" }),
         ],
       },
+      {
+        id: "urkesh-lion",
+        after: "g7w-l56",
+        title: "ურქეშის ლომი",
+        fact: "ურქეშის მეფე თიშ-ათალმა ტაძრის საძირკველში ბრინჯაოს ლომები ჩადო; მათ ფირფიტაზე ხურიტულ ენაზე დაწერილი ყველაზე ძველი ტექსტია.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M52 90 L60 62 L68 90 Z", class: "f-ochre s-ink" }),
+          el("rect", { x: 30, y: 56, width: 60, height: 8, rx: 2, class: "f-sand s-ink" }),
+          el("path", { d: "M44 56 C44 40 52 30 62 28 C72 26 82 34 80 46 C79 52 74 56 70 56 Z", class: "f-ochre s-ink" }),
+          el("circle", { cx: 66, cy: 38, r: 13, class: "f-terra s-ink" }),
+          el("circle", { cx: 66, cy: 39, r: 8, class: "f-ochre s-ink" }),
+          el("path", { d: "M62 43 Q66 47 70 43", class: "s-ink o" }),
+          el("circle", { cx: 63, cy: 37, r: 1.3, class: "f-ink" }),
+          el("circle", { cx: 69, cy: 37, r: 1.3, class: "f-ink" }),
+          el("path", { d: "M46 56 v-6 M52 56 v-6", class: "s-ink o" }),
+        ],
+      },
+      {
+        id: "urartu-shield",
+        after: "g7w-l58",
+        title: "ურარტული ფარი",
+        fact: "ურარტუს მეფეები ბრინჯაოს ფარებსა და ჩაფხუტებზე თავიანთ სახელს ამოატვიფრავდნენ - მაგალითად, არგიშთი I და სარდური II.",
+        shapes: [
+          el("circle", { cx: 60, cy: 50, r: 38, class: "f-ochre s-ink" }),
+          el("circle", { cx: 60, cy: 50, r: 30, class: "s-thin o" }),
+          el("circle", { cx: 60, cy: 50, r: 18, class: "s-thin o" }),
+          el("circle", { cx: 60, cy: 50, r: 9, class: "f-terra s-ink" }),
+          el("path", { d: "M30 46 h6 l2 -3 l2 3 h4 M78 54 h6 l2 -3 l2 3 h4 M54 24 h6 l2 -3 l2 3 h2 M54 78 h6 l2 -3 l2 3 h2", class: "s-ink o" }),
+        ],
+      },
     ],
 
     "g7w-c3": [
