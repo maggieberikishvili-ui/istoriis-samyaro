@@ -665,6 +665,21 @@
           el("path", { d: "M30 46 h6 l2 -3 l2 3 h4 M78 54 h6 l2 -3 l2 3 h4 M54 24 h6 l2 -3 l2 3 h2 M54 78 h6 l2 -3 l2 3 h2", class: "s-ink o" }),
         ],
       },
+      {
+        id: "ark-covenant",
+        after: "g7w-l60",
+        title: "აღთქმის კიდობანი",
+        fact: "ბიბლიის მიხედვით, იერუსალიმის ტაძრის ყველაზე წმინდა ადგილას აღთქმის კიდობანი იდგა - მოოქროვილი სკივრი ათი მცნების ფილებით.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M14 80 H106", class: "s-ink o" }),
+          el("rect", { x: 30, y: 50, width: 60, height: 30, rx: 2, class: "f-ochre s-ink" }),
+          el("rect", { x: 26, y: 44, width: 68, height: 8, rx: 2, class: "f-sand s-ink" }),
+          el("path", { d: "M36 44 C34 30 42 24 50 30 L52 44 Z M84 44 C86 30 78 24 70 30 L68 44 Z", class: "f-ochre s-ink" }),
+          el("rect", { x: 40, y: 58, width: 40, height: 14, rx: 1, class: "s-thin o" }),
+          el("path", { d: "M14 64 H30 M90 64 H106", class: "s-ink o" }),
+        ],
+      },
     ],
 
     "g7w-c3": [
