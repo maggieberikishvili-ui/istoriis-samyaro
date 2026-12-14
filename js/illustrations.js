@@ -616,6 +616,24 @@
           el("path", { d: "M96 52 C104 54 106 62 102 68", class: "s-ink o" }),
         ],
       },
+      {
+        id: "step-pyramid",
+        after: "g7w-l54",
+        title: "საფეხუროვანი პირამიდა",
+        fact: "ფარაონ ჯოსერის საფეხუროვანი პირამიდა პირველი დიდი ნაგებობაა, რომელიც მთლიანად თლილი ქვით აშენდა.",
+        shapes: [
+          ground(90),
+          el("rect", { x: 20, y: 76, width: 80, height: 14, class: "f-sand s-ink" }),
+          el("rect", { x: 28, y: 63, width: 64, height: 13, class: "f-sand s-ink" }),
+          el("rect", { x: 36, y: 51, width: 48, height: 12, class: "f-sand s-ink" }),
+          el("rect", { x: 43, y: 40, width: 34, height: 11, class: "f-sand s-ink" }),
+          el("rect", { x: 49, y: 30, width: 22, height: 10, class: "f-sand s-ink" }),
+          el("rect", { x: 54, y: 21, width: 12, height: 9, class: "f-sand s-ink" }),
+          el("path", { d: "M30 83 H90 M38 70 H82 M45 57 H75", class: "s-thin o" }),
+          el("rect", { x: 56, y: 80, width: 8, height: 10, class: "f-ink" }),
+          el("circle", { cx: 98, cy: 24, r: 8, class: "f-ochre s-ink" }),
+        ],
+      },
     ],
 
     "g7w-c3": [
