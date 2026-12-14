@@ -696,7 +696,28 @@
           el("path", { d: "M44 30 L44 64", class: "s-thin o" }),
         ],
       },
+      {
+        id: "ashoka-lions",
+        after: "g7w-l64",
+        title: "აშოკას ლომები",
+        fact: "აშოკას სვეტის თავზე ზურგით მიბჯენილი ოთხი ლომი დგას; ეს ქანდაკება დღეს ინდოეთის სახელმწიფო გერბია.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M44 88 C44 76 50 72 60 72 C70 72 76 76 76 88 Z", class: "f-sand s-ink" }),
+          el("rect", { x: 36, y: 62, width: 48, height: 10, rx: 2, class: "f-ochre s-ink" }),
+          el("circle", { cx: 60, cy: 67, r: 3.5, class: "s-thin o" }),
+          el("path", { d: "M40 62 C38 48 42 36 50 32 C54 30 58 32 60 36 C62 32 66 30 70 32 C78 36 82 48 80 62 Z", class: "f-sand s-ink" }),
+          el("circle", { cx: 50, cy: 38, r: 9, class: "f-ochre s-ink" }),
+          el("circle", { cx: 70, cy: 38, r: 9, class: "f-ochre s-ink" }),
+          el("circle", { cx: 50, cy: 38, r: 4.5, class: "f-sand s-thin" }),
+          el("circle", { cx: 70, cy: 38, r: 4.5, class: "f-sand s-thin" }),
+          el("path", { d: "M47 37 h1 M52 37 h1 M67 37 h1 M72 37 h1 M48 41 q2 1.5 4 0 M68 41 q2 1.5 4 0", class: "s-thin o" }),
+          el("path", { d: "M48 62 V52 M54 62 V52 M66 62 V52 M72 62 V52", class: "s-thin o" }),
+        ],
+      },
     ],
+
+    "g7w-c3": [    ],
 
     "g7w-c3": [
       {
