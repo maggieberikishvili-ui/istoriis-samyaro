@@ -15,7 +15,9 @@
        შემდეგი ქვეთავის start-მდე. გაკვეთილები თავში რჩება (პროგრესი არ
        იცვლება); ფაილის ბოლოს ივსება section.lessons, section.number
        („1.2“) და lesson.sectionId.
-     lesson  { id, title, description, xp, steps: [...] }
+     lesson  { id, title, description, xp, steps: [...], hidden? }
+       hidden: true - გაკვეთილი დამალულია (ძველი ვერსია, რომელიც ახალმა
+       შეცვალა); ტექსტი ფაილში რჩება, lessonCount მას არ ითვლის.
 
    ID-ების წესი (უნიკალური ყველა კურსში):
      თავი      g7-c1, g7-c2, …   (აბიტურიენტები: ne-c1, …)
@@ -58,7 +60,7 @@
 
   const COURSES = [
     { id: "grade-7", badge: "7", title: "მე-7 კლასი · საქართველოს ისტორია", color: "green", lessonPrefix: "g7-l", lessonCount: 33 },
-    { id: "grade-7-world", badge: "7", title: "მე-7 კლასი · მსოფლიოს ისტორია", color: "green", lessonPrefix: "g7w-l", lessonCount: 31, subject: "world" },
+    { id: "grade-7-world", badge: "7", title: "მე-7 კლასი · მსოფლიოს ისტორია", color: "green", lessonPrefix: "g7w-l", lessonCount: 30, subject: "world" },
     { id: "grade-8", badge: "8", title: "მე-8 კლასი", color: "blue", lessonPrefix: "g8-l", lessonCount: 78 },
     { id: "grade-9", badge: "9", title: "მე-9 კლასი", color: "purple", lessonPrefix: "g9-l", lessonCount: 100 },
     { id: "grade-10", badge: "10", title: "მე-10 კლასი", color: "orange", lessonPrefix: "g10-l", lessonCount: 29 },
@@ -110,6 +112,8 @@
     course.lessons = [];
     course.chapters.forEach((chapter, i) => {
       chapter.number = i + 1;
+      // hidden: true - დამალული გაკვეთილი (მასალა ფაილში რჩება, აპში არ ჩანს)
+      chapter.lessons = chapter.lessons.filter((lesson) => !lesson.hidden);
       chapter.lessons.forEach((lesson) => {
         lesson.chapterId = chapter.id;
         course.lessons.push(lesson);
