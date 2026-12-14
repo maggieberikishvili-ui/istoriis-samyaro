@@ -60,7 +60,7 @@
 
   const COURSES = [
     { id: "grade-7", badge: "7", title: "მე-7 კლასი · საქართველოს ისტორია", color: "green", lessonPrefix: "g7-l", lessonCount: 33 },
-    { id: "grade-7-world", badge: "7", title: "მე-7 კლასი · მსოფლიოს ისტორია", color: "green", lessonPrefix: "g7w-l", lessonCount: 38, subject: "world" },
+    { id: "grade-7-world", badge: "7", title: "მე-7 კლასი · მსოფლიოს ისტორია", color: "green", lessonPrefix: "g7w-l", lessonCount: 39, subject: "world" },
     { id: "grade-8", badge: "8", title: "მე-8 კლასი", color: "blue", lessonPrefix: "g8-l", lessonCount: 78 },
     { id: "grade-9", badge: "9", title: "მე-9 კლასი", color: "purple", lessonPrefix: "g9-l", lessonCount: 100 },
     { id: "grade-10", badge: "10", title: "მე-10 კლასი", color: "orange", lessonPrefix: "g10-l", lessonCount: 29 },

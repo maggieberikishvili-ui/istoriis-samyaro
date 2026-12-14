@@ -680,6 +680,22 @@
           el("path", { d: "M14 64 H30 M90 64 H106", class: "s-ink o" }),
         ],
       },
+      {
+        id: "gold-daric",
+        after: "g7w-l62",
+        title: "ოქროს დარიკი",
+        fact: "დარიოს I-ის ოქროს მონეტას, დარიკს, მხოლოდ მეფე ჭრიდა; მასზე მეფე მშვილდით ხელში იყო გამოსახული.",
+        shapes: [
+          ground(90),
+          el("circle", { cx: 60, cy: 50, r: 32, class: "f-ochre s-ink" }),
+          el("circle", { cx: 60, cy: 50, r: 26, class: "s-thin o" }),
+          el("circle", { cx: 56, cy: 32, r: 5, class: "f-sand s-ink" }),
+          el("path", { d: "M52 30 L54 25 L56 29 L58 25 L60 30", class: "s-ink o" }),
+          el("path", { d: "M56 37 L52 56 L44 70 M54 52 L66 70 M54 42 L70 40", class: "s-ink o" }),
+          el("path", { d: "M44 30 C36 40 36 54 44 64", class: "s-ink o" }),
+          el("path", { d: "M44 30 L44 64", class: "s-thin o" }),
+        ],
+      },
     ],
 
     "g7w-c3": [
