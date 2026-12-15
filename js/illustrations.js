@@ -715,9 +715,21 @@
           el("path", { d: "M48 62 V52 M54 62 V52 M66 62 V52 M72 62 V52", class: "s-thin o" }),
         ],
       },
+      {
+        id: "sinan-compass",
+        after: "g7w-l66",
+        title: "სინანი - ჩინური კომპასი",
+        fact: "ხანის პერიოდში მაგნიტის ქვისგან გამოთლილი კოვზი ბრინჯაოს ფირფიტაზე ყოველთვის სამხრეთისკენ ტრიალდებოდა.",
+        shapes: [
+          ground(90),
+          el("path", { d: "M18 84 L102 84 L92 64 L28 64 Z", class: "f-ochre s-ink" }),
+          el("ellipse", { cx: 60, cy: 74, rx: 20, ry: 6, class: "f-sand s-ink" }),
+          el("path", { d: "M24 70 L96 70 M34 66 L86 82 M86 66 L34 82", class: "s-thin o" }),
+          el("ellipse", { cx: 68, cy: 70, rx: 11, ry: 6, class: "f-sand s-ink" }),
+          el("path", { d: "M58 70 L36 63", class: "s-ink" }),
+        ],
+      },
     ],
-
-    "g7w-c3": [    ],
 
     "g7w-c3": [
       {

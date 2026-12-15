@@ -894,6 +894,26 @@ window.IMS_AUDIO = Object.freeze(/* DATA */{
     "6": "assets/audio/g7w-l64/6-3d409a2d5b.mp3",
     "7": "assets/audio/g7w-l64/7-e3fb04291f.mp3"
   },
+  "g7w-l65": {
+    "0": "assets/audio/g7w-l65/0-957fff49de.mp3",
+    "1": "assets/audio/g7w-l65/1-026fc278e1.mp3",
+    "2": "assets/audio/g7w-l65/2-8d932c72c0.mp3",
+    "3": "assets/audio/g7w-l65/3-15dc3721cc.mp3",
+    "4": "assets/audio/g7w-l65/4-5fd159818c.mp3",
+    "5": "assets/audio/g7w-l65/5-721688adcb.mp3",
+    "6": "assets/audio/g7w-l65/6-75c7664275.mp3",
+    "7": "assets/audio/g7w-l65/7-eb87691d27.mp3"
+  },
+  "g7w-l66": {
+    "0": "assets/audio/g7w-l66/0-c2ef4be228.mp3",
+    "1": "assets/audio/g7w-l66/1-47d940a9dc.mp3",
+    "2": "assets/audio/g7w-l66/2-75dfdc6896.mp3",
+    "3": "assets/audio/g7w-l66/3-1e9c09e11e.mp3",
+    "4": "assets/audio/g7w-l66/4-3c8b3299d9.mp3",
+    "5": "assets/audio/g7w-l66/5-2eb1248a5c.mp3",
+    "6": "assets/audio/g7w-l66/6-ad6762af1e.mp3",
+    "7": "assets/audio/g7w-l66/7-93cdf5479a.mp3"
+  },
   "g8-l1": {
     "0": "assets/audio/g8-l1/0-210cdc2bc8.mp3",
     "1": "assets/audio/g8-l1/1-b909f5870f.mp3",
