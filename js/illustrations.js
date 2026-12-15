@@ -562,22 +562,6 @@
         ],
       },
       {
-        id: "sphinx",
-        after: "g7w-l20",
-        title: "დიდი სფინქსი",
-        fact: "დიდი სფინქსი - ლომის სხეულისა და ადამიანის თავის მქონე ქანდაკება გიზაში; იგი ერთიანი კლდისგან არის გამოკვეთილი.",
-        shapes: [
-          ground(90),
-          el("path", { d: "M12 90 V76 C12 68 20 64 28 64 H80 C90 64 98 70 98 78 V90 Z", class: "f-sand s-ink" }),
-          el("path", { d: "M96 84 H112 V90 H96", class: "f-sand s-ink" }),
-          el("path", { d: "M72 66 V44 C72 32 94 32 94 44 V66 Z", class: "f-ochre s-ink" }),
-          el("path", { d: "M76 46 V64 M90 46 V64", class: "s-thin o" }),
-          el("rect", { x: 78, y: 42, width: 10, height: 16, rx: 2, class: "f-sand s-ink" }),
-          el("path", { d: "M80 48 H82 M84 48 H86 M81 53 H85", class: "s-thin o" }),
-          el("path", { d: "M24 72 H64", class: "s-thin o" }),
-        ],
-      },
-      {
         id: "hammurabi-stele",
         after: "g7w-l50",
         title: "ხამურაბის კანონების სტელა",

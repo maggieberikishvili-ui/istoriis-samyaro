@@ -73,7 +73,7 @@
 <path d="M306.0 398.2 C298.4 387.5 273.5 353.3 260.5 334.0 C247.5 314.7 233.3 291.2 227.9 282.6" fill="none" stroke="#b85d3b" stroke-width="3" stroke-linecap="round" marker-end="url(#a-terra)"/>
 <path d="M332.1 385.4 C329.9 371.1 326.2 324.0 319.1 299.7 C312.1 275.4 301.2 259.8 289.8 239.8 C278.4 219.8 257.2 189.8 250.7 179.8" fill="none" stroke="#a8382f" stroke-width="3" stroke-linecap="round" marker-end="url(#a-red)"/>
 <rect x="319.8" y="415.1" width="9" height="9" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
-<text x="333.3" y="432.6" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">ტუშფა</text>
+<text x="333.3" y="432.6" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">თუშფა</text>
 <circle cx="399.2" cy="279.2" r="3.6" fill="#2b2623" stroke="#f7f3ea" stroke-width="1.5"/>
 <text x="408.2" y="283.2" font-size="13" font-weight="600" fill="#2b2623" text-anchor="start" class="t">ერებუნი</text>
 </g>
