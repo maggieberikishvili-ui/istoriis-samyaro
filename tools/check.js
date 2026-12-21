@@ -90,8 +90,48 @@
 
   const lessonIndex = new Map(); // id → { course, lesson, chapter }
   DATA.courses.forEach((c) => c.chapters.forEach((ch) => ch.lessons.forEach((l) => {
+    if (lessonIndex.has(l.id)) err(l.id + ": გაკვეთილის id მეორდება (" + lessonIndex.get(l.id).course.id + " და " + c.id + ")");
     lessonIndex.set(l.id, { course: c, lesson: l, chapter: ch });
   })));
+
+  /* ---------- 1ა. id-ების დაცვა: პროგრესი id-ზეა მიბმული (CLAUDE.md) ----------
+     tools/lesson-ids.txt - ყველა კურსის, თავის, ქვეთავისა და გაკვეთილის id, რაც ოდესმე გამოქვეყნდა.
+     სიიდან id გაქრა (წაიშალა ან სახელი შეეცვალა) → შეცდომა: მოსწავლეების პროგრესი დაიკარგებოდა.
+     ახალი id → კომპიუტერზე (Node) სიას თავისით ემატება - ფაილი commit-ში უნდა მოხვდეს;
+     GitHub-ზე (CI) ან jsc-ით - გაფრთხილება. სიიდან ხაზს ხელით მხოლოდ მაშინ შლი, როცა id
+     განზრახ უქმდება და პროგრესის გადატანა მოგვარებულია. */
+  const ID_FILE = "tools/lesson-ids.txt";
+  const idKind = new Map(); // id → რა არის (შეცდომის ტექსტისთვის)
+  DATA.courses.forEach((c) => {
+    idKind.set(c.id, "კურსი");
+    c.chapters.forEach((ch) => {
+      if (idKind.has(ch.id)) err(ch.id + ": თავის id მეორდება");
+      idKind.set(ch.id, "თავი");
+      (ch.sections || []).forEach((sec) => {
+        if (idKind.has(sec.id)) err(sec.id + ": ქვეთავის id მეორდება");
+        idKind.set(sec.id, "ქვეთავი");
+      });
+      ch.lessons.forEach((l) => idKind.set(l.id, "გაკვეთილი"));
+    });
+  });
+  if (!exists(ID_FILE)) {
+    err(ID_FILE + ": id-ების სია არ არსებობს");
+  } else {
+    const saved = readText(ID_FILE).split("\n").map((x) => x.trim()).filter((x) => x && x[0] !== "#");
+    const savedSet = new Set(saved);
+    saved.forEach((id) => {
+      if (!idKind.has(id)) err(id + ": id გაქრა (წაიშალა ან სახელი შეეცვალა) - მოსწავლეების პროგრესი დაიკარგება. იხ. " + ID_FILE);
+    });
+    const fresh = [...idKind.keys()].filter((id) => !savedSet.has(id));
+    if (fresh.length) {
+      if (IS_NODE && !process.env.CI) {
+        fs.appendFileSync(ID_FILE, fresh.join("\n") + "\n");
+        out("  + " + ID_FILE + ": სიას დაემატა " + fresh.length + " ახალი id (" + fresh.slice(0, 5).join(", ") + (fresh.length > 5 ? " …" : "") + ") - commit-ში ჩართე");
+      } else {
+        warn(ID_FILE + ": " + fresh.length + " ახალი id სიაში არ არის (" + fresh.slice(0, 5).join(", ") + (fresh.length > 5 ? " …" : "") + ") - გაუშვი node tools/check.js კომპიუტერზე");
+      }
+    }
+  }
 
   /* ---------- 2. გაკვეთილები: დამატებითი წესები (CLAUDE.md) ---------- */
 
@@ -127,6 +167,11 @@
       if (s.ref && !l.steps.slice(0, i).some((x) => x.type === "source")) err(where + ": ref: true - წინ source ნაბიჯი არ არის");
       if (QUESTION[s.type] && !(s.explanation && String(s.explanation).trim())) err(where + ": explanation აკლია");
       if (s.type === "fill" && (s.options || []).length < 2) err(where + ": fill-ს 2+ ვარიანტი სჭირდება");
+      if ((s.type === "choice" || s.type === "fill") &&
+        !(Number.isInteger(s.answer) && s.answer >= 0 && s.answer < (s.options || []).length)) {
+        err(where + ": answer (" + s.answer + ") არსებულ ვარიანტზე არ მიუთითებს - ვარიანტები 0-დან " + ((s.options || []).length - 1) + "-მდეა");
+      }
+      if (s.type === "truefalse" && typeof s.answer !== "boolean") err(where + ": truefalse-ის answer უნდა იყოს true ან false");
       if (s.type === "match" && (s.pairs || []).length < 2) err(where + ": match-ს 2+ წყვილი სჭირდება");
       if (s.type === "truefalse") {
         tfs.push(s.answer);
