@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" width="560" height="600" role="img" aria-label="რომის რესპუბლიკის მმართველობის სქემა">
+<title>რომის რესპუბლიკის მმართველობის სქემა</title>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5a4a3c"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a8382f"/></marker>
+</defs>
+<rect width="560" height="600" fill="#f3ebdc"/>
+<g fill="none" stroke-width="2.5" stroke-linecap="round">
+<path d="M60 372 V166" stroke="#5a4a3c" marker-end="url(#ab)"/>
+<path d="M500 372 V166" stroke="#5a4a3c" marker-end="url(#ab)"/>
+<path d="M280 222 V166" stroke="#5a4a3c" marker-end="url(#ab)"/>
+<path d="M200 166 V222" stroke="#5a4a3c" stroke-dasharray="6 5" marker-end="url(#ab)"/>
+<path d="M392 125 H356" stroke="#a8382f" marker-end="url(#ar)"/>
+<path d="M100 526 V490" stroke="#5a4a3c" marker-end="url(#ab)"/>
+<path d="M280 526 V490" stroke="#5a4a3c" marker-end="url(#ab)"/>
+<path d="M460 526 V490" stroke="#5a4a3c" marker-end="url(#ab)"/>
+</g>
+<g font-family="'Noto Sans Georgian', 'BPG Arial', 'Sylfaen', sans-serif" fill="#2b2623">
+<rect x="20" y="16" width="330" height="144" rx="10" fill="#e6d3b3" stroke="#8a5a3c"/>
+<text x="188" y="38" font-size="15" font-weight="700" text-anchor="middle">მაგისტრატები</text>
+<text x="188" y="55" font-size="11.5" fill="#6e655b" text-anchor="middle">ირჩევენ 1 წლით, თითო თანამდებობაზე 2 ან მეტი</text>
+<text x="34" y="78" font-size="12.5"><tspan font-weight="700">2 კონსული</tspan> - ჯარი და მმართველობა</text>
+<text x="34" y="96" font-size="12.5"><tspan font-weight="700">პრეტორები</tspan> - სასამართლო</text>
+<text x="34" y="114" font-size="12.5"><tspan font-weight="700">2 ცენზორი</tspan> - მოქალაქეთა აღწერა</text>
+<text x="34" y="132" font-size="12.5"><tspan font-weight="700">ედილები</tspan> - ქალაქის წესრიგი, ბაზრები</text>
+<text x="34" y="150" font-size="12.5"><tspan font-weight="700">კვესტორები</tspan> - სახელმწიფო ხაზინა</text>
+<rect x="394" y="16" width="146" height="62" rx="10" fill="#f0d6cf" stroke="#a8382f"/>
+<text x="467" y="38" font-size="14" font-weight="700" text-anchor="middle">დიქტატორი</text>
+<text x="467" y="55" font-size="11.5" text-anchor="middle">საგანგებო დროს,</text>
+<text x="467" y="70" font-size="11.5" text-anchor="middle">არაუმეტეს 6 თვისა</text>
+<rect x="394" y="90" width="146" height="70" rx="10" fill="#cfdcc0" stroke="#2e6f5e"/>
+<text x="466" y="108" font-size="13" font-weight="700" text-anchor="middle">სახალხო</text>
+<text x="466" y="123" font-size="13" font-weight="700" text-anchor="middle">ტრიბუნები</text>
+<text x="466" y="139" font-size="11" text-anchor="middle">პლებეების დამცველები;</text>
+<text x="466" y="153" font-size="11" text-anchor="middle">ვეტოს უფლება</text>
+<text x="372" y="145" font-size="12" font-weight="700" fill="#a8382f" text-anchor="middle">ვეტო</text>
+<rect x="130" y="224" width="300" height="72" rx="10" fill="#ddd0e6" stroke="#6d4f86"/>
+<text x="280" y="248" font-size="15" font-weight="700" text-anchor="middle">სენატი (300 წევრი)</text>
+<text x="280" y="266" font-size="11.5" text-anchor="middle">ყოფილი მაგისტრატები, სამუდამოდ;</text>
+<text x="280" y="282" font-size="11.5" text-anchor="middle">ხაზინა, საგარეო საქმეები, რჩევები</text>
+<text x="290" y="198" font-size="11.5" fill="#5a4a3c">რჩევა</text>
+<text x="192" y="198" font-size="11.5" fill="#5a4a3c" text-anchor="end">შედიან</text>
+<text x="68" y="330" font-size="11.5" fill="#5a4a3c">ირჩევენ</text>
+<text x="492" y="330" font-size="11.5" fill="#5a4a3c" text-anchor="end">ირჩევს</text>
+<rect x="20" y="374" width="160" height="114" rx="10" fill="#dce6ea" stroke="#3d6b7d"/>
+<text x="100" y="396" font-size="13" font-weight="700" text-anchor="middle">ცენტურიული</text>
+<text x="100" y="412" font-size="13" font-weight="700" text-anchor="middle">კომიცია</text>
+<text x="100" y="432" font-size="11.5" text-anchor="middle">ირჩევს კონსულებს,</text>
+<text x="100" y="447" font-size="11.5" text-anchor="middle">პრეტორებს, ცენზორებს;</text>
+<text x="100" y="462" font-size="11.5" text-anchor="middle">წყვეტს ომისა და</text>
+<text x="100" y="477" font-size="11.5" text-anchor="middle">მშვიდობის საკითხს</text>
+<rect x="200" y="374" width="160" height="114" rx="10" fill="#dce6ea" stroke="#3d6b7d"/>
+<text x="280" y="396" font-size="13" font-weight="700" text-anchor="middle">ტრიბუტული</text>
+<text x="280" y="412" font-size="13" font-weight="700" text-anchor="middle">კომიცია</text>
+<text x="280" y="432" font-size="11.5" text-anchor="middle">იკრიბება ტრიბების</text>
+<text x="280" y="447" font-size="11.5" text-anchor="middle">მიხედვით; ირჩევს</text>
+<text x="280" y="462" font-size="11.5" text-anchor="middle">ედილებს, კვესტორებს;</text>
+<text x="280" y="477" font-size="11.5" text-anchor="middle">იღებს კანონებს</text>
+<rect x="380" y="374" width="160" height="114" rx="10" fill="#cfdcc0" stroke="#2e6f5e"/>
+<text x="460" y="396" font-size="13" font-weight="700" text-anchor="middle">პლებსის კრება</text>
+<text x="460" y="416" font-size="11.5" text-anchor="middle">მხოლოდ პლებეები;</text>
+<text x="460" y="431" font-size="11.5" text-anchor="middle">ირჩევს ტრიბუნებს;</text>
+<text x="460" y="446" font-size="11.5" text-anchor="middle">იღებს პლებისციტებს;</text>
+<text x="460" y="461" font-size="11.5" text-anchor="middle">287 წლიდან ისინი</text>
+<text x="460" y="476" font-size="11.5" text-anchor="middle">ყველას ავალდებულებს</text>
+<rect x="20" y="528" width="520" height="52" rx="10" fill="#e6d3b3" stroke="#8a5a3c"/>
+<text x="280" y="550" font-size="14" font-weight="700" text-anchor="middle">რომის მოქალაქეები</text>
+<text x="280" y="568" font-size="11.5" text-anchor="middle">სრულწლოვანი მამაკაცები - პატრიციები და პლებეები</text>
+</g>
+</svg>
