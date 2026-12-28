@@ -116,6 +116,11 @@ test("აბიტურიენტის კაბინეტი: ბილ�
   await page.goto("dashboard.html");
   await page.waitForURL(/exam\.html/);
   await expect(page.locator(".ex-ch").first()).toBeVisible();
+  // გამოცდის ტიპის ტესტები (practice: true) - თავის ბოლოს ცალკე ბლოკად, გაკვეთილების სიაში აღარ მეორდება
+  const practice = await page.evaluate((id) => window.IMS_DATA.getCourse(id).lessons.filter((l) => l.practice).length, exam.id);
+  expect(practice).toBeGreaterThan(0);
+  await expect(page.locator(".ex-exam .ex-btn")).toHaveCount(practice);
+  await expect(page.locator(".ex-lessons .ex-lesson", { hasText: "ვარჯიში:" })).toHaveCount(0);
   // ბოლო გაკვეთილიც იხსნება (ჩვეულებრივ კურსში დაბლოკილი იქნებოდა)
   const last = await page.evaluate(async (id) => {
     await window.IMS_DATA.load([id]);

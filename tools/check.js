@@ -92,6 +92,8 @@
   DATA.courses.forEach((c) => c.chapters.forEach((ch) => ch.lessons.forEach((l) => {
     if (lessonIndex.has(l.id)) err(l.id + ": გაკვეთილის id მეორდება (" + lessonIndex.get(l.id).course.id + " და " + c.id + ")");
     lessonIndex.set(l.id, { course: c, lesson: l, chapter: ch });
+    // გამოცდის ტიპის ტესტი კაბინეტში ცალკე ბლოკად ჩანს practice: true-ით (js/exam.js)
+    if (c.mode === "exam" && /^ვარჯიში:/.test(l.title) !== Boolean(l.practice)) err(l.id + ": სათაური „ვარჯიში: …“ და practice: true ერთად უნდა იყოს");
   })));
 
   /* ---------- 1ა. id-ების დაცვა: პროგრესი id-ზეა მიბმული (CLAUDE.md) ----------

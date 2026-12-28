@@ -15,9 +15,11 @@
        შემდეგი ქვეთავის start-მდე. გაკვეთილები თავში რჩება (პროგრესი არ
        იცვლება); ფაილის ბოლოს ივსება section.lessons, section.number
        („1.2“) და lesson.sectionId.
-     lesson  { id, title, description, xp, steps: [...], hidden? }
+     lesson  { id, title, description, xp, steps: [...], hidden?, practice? }
        hidden: true - გაკვეთილი დამალულია (ძველი ვერსია, რომელიც ახალმა
        შეცვალა); ტექსტი ფაილში რჩება, lessonCount მას არ ითვლის.
+       practice: true - გამოცდის ტიპის ტესტი (აბიტურიენტები, „ვარჯიში: …“): კაბინეტში
+       თავის ბოლოს ცალკე ბლოკად ჩანს და არა გაკვეთილების სიაში.
 
    ID-ების წესი (უნიკალური ყველა კურსში):
      თავი      g7-c1, g7-c2, …   (აბიტურიენტები: ne-c1, …)

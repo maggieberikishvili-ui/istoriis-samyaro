@@ -545,6 +545,25 @@ button.ex-avatar[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ex-accent-s
 
 .ex-lesson__go:hover { text-decoration: underline; }
 
+/* გამოცდის ტიპის ტესტები - თავის ბოლოს, გამოკვეთილი ბლოკი */
+.ex-exam {
+  padding: var(--space-4) var(--space-5) var(--space-3) calc(44px + var(--space-5) + var(--space-3));
+  background: var(--ex-accent-soft);
+  border-top: 1px solid var(--ex-border);
+}
+
+.ex-exam__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  color: var(--ex-accent-ink);
+}
+
+.ex-exam__note { margin: 0; font-size: var(--fs-xs); color: var(--ex-muted); }
+.ex-exam__list { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.ex-exam .ex-lesson__title { font-weight: 600; }
+.ex-exam .ex-btn { flex: none; }
+
 .ex-ch__test {
   display: flex;
   align-items: center;
@@ -641,5 +660,6 @@ button.ex-avatar[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ex-accent-s
   .ex-ch__chev { grid-row: 1; grid-column: 3; }
 
   .ex-lessons,
+  .ex-exam,
   .ex-ch__test { padding-left: var(--space-4); padding-right: var(--space-4); }
 }

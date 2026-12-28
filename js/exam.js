@@ -149,6 +149,29 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     return li;
   }
 
+  /** თავის ბოლოს, ცალკე ბლოკად - გამოცდის ტიპის ტესტები (გაკვეთილები practice: true). */
+  function buildPractice(lessons, done) {
+    const box = createEl("div", "ex-exam");
+    box.append(
+      createEl("h3", "ex-exam__title", "ეროვნული გამოცდის ტიპის ტესტები"),
+      createEl("p", "ex-exam__note", "35 ტესტი, რუკა, 37-ე და 38-ე დავალებები")
+    );
+    const list = createEl("ul", "ex-exam__list");
+    lessons.forEach((lesson) => {
+      const passed = done.has(lesson.id);
+      const li = createEl("li", "ex-lesson" + (passed ? " is-done" : ""));
+      const dot = createEl("span", "ex-dot");
+      dot.setAttribute("aria-hidden", "true");
+      const go = createEl("a", "ex-btn", passed ? "თავიდან" : "დაწყება");
+      go.href = lessonUrl(lesson);
+      go.setAttribute("aria-label", go.textContent + ": " + lesson.title + (passed ? " (გავლილია)" : ""));
+      li.append(dot, createEl("span", "ex-lesson__title", lesson.title), go);
+      list.append(li);
+    });
+    box.append(list);
+    return box;
+  }
+
   function buildChapter(chapter, done, openId) {
     const total = chapter.lessons.length;
     const completed = chapter.lessons.filter((l) => done.has(l.id)).length;
@@ -185,12 +208,14 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     body.id = listId;
     const list = createEl("ol", "ex-lessons");
     const sections = chapter.sections || [];
-    chapter.lessons.forEach((lesson, k) => {
+    chapter.lessons.filter((l) => !l.practice).forEach((lesson, k) => {
       const section = sections.find((s) => s.start === lesson.id);
       if (section) list.append(createEl("li", "ex-section", section.number + ". " + section.title));
       list.append(buildLessonRow(lesson, k, done));
     });
     body.append(list);
+    const practice = chapter.lessons.filter((l) => l.practice);
+    if (practice.length) body.append(buildPractice(practice, done));
     if (tests.hasTest(chapter)) {
       const foot = createEl("div", "ex-ch__test");
       foot.append(createEl("span", "", "თავის ტესტი - " + tests.SIZE + " კითხვა მთელი თავიდან"));
