@@ -154,6 +154,8 @@
       return;
     }
     sessionStarted = true;
+    // წინა ანგარიშის ავტორის რეჟიმი ახალს არ გადაჰყვება (index.html?author=1 - შეგნებული ჩართვა, რჩება)
+    if (new URLSearchParams(window.location.search).get("author") !== "1") store.setAuthor(false);
     // სახელი გამოდის მხოლოდ textContent-ით
     showMessage("მოგესალმებით, " + profile.name + "!", "success");
     setTimeout(() => store.redirect(store.homeUrl()), REDIRECT_DELAY_MS);

@@ -171,6 +171,13 @@ test("ერთ ბრაუზერში ორი ანგარიში: 
   await signIn(first);
   await expect(page.locator("#courseList .course-card")).toHaveCount(2);
   expect(await cardIds(page)).toEqual(["grade-7", "grade-7-world"]);
+  // ავტორის რეჟიმი შემდეგ შესვლას არ გადაჰყვება: ისევ მხოლოდ თავისი კლასი
+  await page.goto("dashboard.html?author=1");
+  expect((await cardIds(page)).length).toBeGreaterThan(2);
+  await logout();
+  await signIn(first);
+  await expect(page.locator("#courseList .course-card")).toHaveCount(2);
+  await expect(page.locator(".author-badge")).toHaveCount(0);
   await logout();
   // სტუმარი „შესვლის“ ფორმიდან: კლასს ვეკითხებით
   await page.click("#tabLogin");
