@@ -554,7 +554,8 @@
   }
 
   .dashboard {
-    padding-inline: 0 var(--space-2);
+    padding-top: var(--space-6); /* „დღეს“ ბარათებსა და პირველ თავს შორის - როგორც თავებს შორის */
+    padding-inline: 0; /* თავის ბარათი - ზედა ბარათების სიგანეზე */
     border-inline: 0;
   }
 
@@ -653,6 +654,10 @@
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
+  .topbar__logo {
+    flex: none;
+  }
+
   .topbar__logo img {
     display: block;
     width: var(--logo-mark-sm);
@@ -673,6 +678,30 @@
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
     cursor: pointer;
+    white-space: nowrap;
+    min-width: 0; /* დიდი XP-ის დროს ღილაკი ვიწროვდება და არა გვერდი განზე იწევს */
+  }
+
+  .topbar__course-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .topbar__course-text > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar__course-subject {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-muted);
+  }
+
+  .topbar__course-subject[hidden] {
+    display: none;
   }
 
   .topbar__stats {
@@ -863,9 +892,9 @@
     cursor: pointer;
   }
 
-  .tabbar__tab > span:first-child {
-    font-size: var(--fs-lg);
-    line-height: 1;
+  .tabbar__icon {
+    --icon-size: var(--tabbar-icon-size);
+    display: grid;
   }
 
   .tabbar__tab:hover {
@@ -903,6 +932,13 @@
 
   .toast {
     bottom: calc(var(--tabbar-height) + var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ვიწრო ტელეფონი: ლოგოს ადგილს კურსის ღილაკი და ქულები იკავებს */
+@media (max-width: 400px) {
+  .topbar__logo {
+    display: none;
   }
 }
 

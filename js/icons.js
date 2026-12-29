@@ -9,7 +9,7 @@
      ic-night  - ღამე: მთა და ინანას რვაქიმიანი ვარსკვლავი (თქმულება „ინანა და ებიხი“)
      ic-broken - გატეხილი ლაჟვარდის გული (სიცოცხლეები ამოიწურა)
      ic-user, ic-chart, ic-logout - მენიუს ხაზოვანი ნიშნები (ტექსტის ფერით)
-     ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown - დაფის მენიუს ხაზოვანი ნიშნები (24×24)
+     ic-menu, ic-path, ic-games, ic-jar, ic-redo, ic-scroll, ic-crown - დაფის მენიუს ხაზოვანი ნიშნები (24×24)
      ic-close, ic-full, ic-back, ic-next, ic-tune - მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
      ic-student, ic-exam, ic-teacher, ic-mail, ic-lock, ic-eye, ic-eye-off, ic-guest, ic-install,
      ic-course, ic-source, ic-map, ic-dingir - შესვლის გვერდისა და ზოგადი ხაზოვანი ნიშნები (24×24, თხელი ხაზი)
@@ -95,6 +95,7 @@
     '<symbol id="ic-chart" viewBox="0 0 32 32"><path class="ic-line" d="M5 27h22M9 27V17M16 27V8M23 27V13"/></symbol>' +
     '<symbol id="ic-logout" viewBox="0 0 32 32"><path class="ic-line" d="M18 27H8V9a5 5 0 0 1 10 0v4M5 27h15M14 19h14M24 15l4 4-4 4"/></symbol>' +
     // დაფის მენიუ: ბილიკი, თამაშები, საგანძური (ქილა), შეცდომები, რვეული (გრაგნილი), მეფეები (გვირგვინი)
+    '<symbol id="ic-menu" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>' +
     '<symbol id="ic-path" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 20c0-5 7-4 7-9s7-4 7-8M5 20h.01M19 3h.01M3 20h4M17 3h4"/></symbol>' +
     '<symbol id="ic-games" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>' +
     '<symbol id="ic-jar" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9 3h6M10 3v3C6 8 5 12 6.5 16 7.6 19 9.6 21 12 21s4.4-2 5.5-5C19 12 18 8 14 6V3M7 12h10"/></symbol>' +

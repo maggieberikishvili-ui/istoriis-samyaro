@@ -60,6 +60,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     continueMeta: document.getElementById("continueMeta"),
     courseBtn: document.getElementById("courseBtn"),
     courseBtnText: document.getElementById("courseBtnText"),
+    courseBtnSubject: document.getElementById("courseBtnSubject"),
     meTab: document.getElementById("meTab"),
     menuClose: document.getElementById("menuClose"),
     menuScrim: document.getElementById("menuScrim"),
@@ -215,7 +216,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     // თამაშები - არჩეული კურსის მასალით
     el.gamesLink.href = store.URLS.games + "?" + new URLSearchParams({ course: courseId }).toString();
     el.gamesTab.href = el.gamesLink.href;
-    el.courseBtnText.textContent = data.getCourse(courseId).title;
+    // ტელეფონის ღილაკი: კლასი და მის ქვეშ საგანი; ეკრანის წამკითხველი სრულ სახელს კითხულობს
+    const course = data.getCourse(courseId);
+    const [grade, subject] = course.short || [course.title];
+    el.courseBtnText.textContent = grade;
+    el.courseBtnSubject.textContent = subject || "";
+    el.courseBtnSubject.hidden = !subject;
+    el.courseBtn.setAttribute("aria-label", "კურსი: " + course.title);
     renderCourses();
     // არჩეული კლასის მასალა იტვირთება მხოლოდ საჭიროებისას (js/data/<id>.js)
     el.pathSection.setAttribute("aria-busy", "true");

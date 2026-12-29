@@ -50,7 +50,7 @@
       <img src="icons/logo-mark.svg" alt="" width="64" height="64">
     </a>
     <button type="button" class="topbar__course" id="courseBtn" aria-controls="sideMenu" aria-expanded="false">
-      <span id="courseBtnText">კლასი</span> <span aria-hidden="true">▾</span>
+      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span aria-hidden="true">▾</span>
     </button>
     <ul class="topbar__stats" aria-label="შენი სტატისტიკა">
       <li class="mini-stat mini-stat--streak"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-streak"></use></svg><span data-stat="streak">0</span><span class="visually-hidden">უწყვეტი დღე</span></li>
@@ -217,11 +217,11 @@
 
   <!-- ტელეფონი: ქვედა ჩანართები -->
   <nav class="tabbar" aria-label="ჩანართები">
-    <a class="tabbar__tab is-active" href="dashboard.html" aria-current="page"><span aria-hidden="true">🗺️</span>ბილიკი</a>
-    <a class="tabbar__tab" id="gamesTab" href="games.html"><span aria-hidden="true">🎮</span>თამაშები</a>
-    <a class="tabbar__tab" href="progress.html"><span aria-hidden="true">📊</span>პროგრესი</a>
+    <a class="tabbar__tab is-active" href="dashboard.html" aria-current="page"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-path"></use></svg></span>ბილიკი</a>
+    <a class="tabbar__tab" id="gamesTab" href="games.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-games"></use></svg></span>თამაშები</a>
+    <a class="tabbar__tab" href="progress.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>პროგრესი</a>
     <button type="button" class="tabbar__tab" id="meTab" aria-controls="sideMenu" aria-expanded="false">
-      <span aria-hidden="true">☰</span>მენიუ<span class="tabbar__dot" id="meDot" hidden></span>
+      <span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-menu"></use></svg></span>მენიუ<span class="tabbar__dot" id="meDot" hidden></span>
     </button>
   </nav>
   <div class="menu-scrim" id="menuScrim" hidden></div>
