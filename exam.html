@@ -34,6 +34,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/chapter-test.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
   <script src="js/exam.js" defer></script>
 </head>
 <body class="ex">
@@ -41,7 +42,7 @@
     <!-- მარცხენა მენიუ (ტელეფონზე - ზემოთ) -->
     <nav class="ex-nav" aria-label="მენიუ">
       <a class="ex-brand" href="exam.html" data-home aria-label="Edubba - კაბინეტის თავი"><img src="icons/icon.svg" alt="" class="ex-brand__mark">Edubba</a>
-      <label class="ex-course">
+      <label class="ex-course" id="exCourseBox">
         <span class="ex-course__label">კურსი</span>
         <span class="ex-course__box"><select class="ex-course__select" id="exCourse"></select></span>
       </label>
@@ -72,6 +73,7 @@
         <button type="button" class="ex-menu__item" role="menuitem" aria-disabled="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-user"></use></svg> ჩემი პროფილი<span class="ex-menu__soon">მალე</span></button>
         <a class="ex-menu__item" role="menuitem" href="progress.html"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg> ჩემი პროგრესი</a>
         <a class="ex-menu__item" role="menuitem" href="notebook.html"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg> რვეული და პასუხები</a>
+        <button type="button" class="ex-menu__item" role="menuitem" id="exGrade"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-student"></use></svg> კლასის შეცვლა</button>
         <hr class="ex-menu__sep">
         <button type="button" class="ex-menu__item ex-menu__item--danger" role="menuitem" id="exMenuLogout"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-logout"></use></svg> გასვლა</button>
       </div>

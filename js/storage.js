@@ -131,6 +131,7 @@
       name: name,
       email: email,
       isGuest: isGuest,
+      grade: "",
       isPro: false,
       xp: 0,
       streak: 1,
@@ -190,6 +191,8 @@
     return {
       name: typeof raw.name === "string" && raw.name.trim() ? raw.name : "მოსწავლე",
       role: raw.role === "teacher" ? "teacher" : "student", // მასწავლებლის ანგარიშის „სახლი“ - teacher.html
+      // მოსწავლის კლასი (კურსის id, მაგ. "grade-7"; აბიტურიენტს - "national-exams") - IMS_DATA.setGrade
+      grade: typeof raw.grade === "string" && /^[a-z0-9-]{1,40}$/.test(raw.grade) ? raw.grade : "",
       email: typeof raw.email === "string" ? raw.email : null,
       isGuest: raw.isGuest === true || !raw.email,
       isPro: raw.isPro === true,

@@ -58,6 +58,82 @@ test("ყველა გვერდი იხსნება შეცდო�
   }
 });
 
+/** პროფილის მენიუ → „კლასის შეცვლა“ → კლასი ფანჯრიდან. */
+async function pickGrade(page, menuBtn, item, courseId) {
+  await page.click(menuBtn);
+  await page.click(item);
+  await page.click('.grade-pick__item[data-course="' + courseId + '"]');
+}
+
+const cardIds = (page) => page.locator("#courseList .course-card").evaluateAll((els) => els.map((e) => e.id.replace("course-tab-", "")));
+
+test("მოსწავლე მხოლოდ თავის კლასს ხედავს; კლასი იცვლება და პროგრესი რჩება", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  // მე-7 კლასი: ორივე საგანი, სხვა არაფერი - დაფაზე და თამაშებში
+  await expect(page.locator("#courseList .course-card")).toHaveCount(2);
+  expect(await cardIds(page)).toEqual(["grade-7", "grade-7-world"]);
+  // სხვა კლასის მისამართიც თავის კლასს ხსნის
+  await page.goto("games.html?course=grade-9");
+  await expect(page.locator("#courseChips button")).toHaveCount(2);
+  await expect(page.locator("#hubCourse")).toContainText("მე-7 კლასი");
+  await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.completedLessons.push("g7-l1"); }));
+  // „კლასის შეცვლა“ → მე-8: ერთი კურსი, თამაშებში არჩევანი აღარ ჩანს
+  await page.goto("dashboard.html");
+  await pickGrade(page, "[data-profile-btn]:visible", "#gradeBtn", "grade-8");
+  await expect(page.locator("#courseList .course-card")).toHaveCount(1);
+  expect(await cardIds(page)).toEqual(["grade-8"]);
+  await page.goto("games.html");
+  await expect(page.locator("#hubCourse")).toContainText("მე-8 კლასი");
+  await expect(page.locator("#courseScope")).toBeHidden();
+  const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
+  expect(profile.grade).toBe("grade-8");
+  expect(profile.completedLessons).toContain("g7-l1");
+  // ავტორის რეჟიმი - ყველა კურსი
+  await page.goto("dashboard.html?author=1");
+  const total = await page.evaluate(() => window.IMS_DATA.courses.length);
+  await expect(page.locator("#courseList .course-card")).toHaveCount(total);
+  expect(errors).toEqual([]);
+});
+
+test("ერთ ბრაუზერში ორი ანგარიში: თითოს თავისი კლასი ეხსნება", async ({ page }) => {
+  const errors = watchErrors(page);
+  const signIn = async (email) => {
+    await page.click("#tabLogin");
+    await page.fill("#email", email);
+    await page.fill("#password", "test-password-123");
+    await page.click("#submitBtn");
+    await page.waitForURL(/dashboard\.html/);
+  };
+  const logout = () => Promise.all([page.waitForURL(/index\.html/), page.evaluate(() => window.IMS_STORE.logout())]);
+  await register(page); // მე-7
+  const first = await page.evaluate(() => window.IMS_STORE.loadProfile().email);
+  await logout();
+  // მეორე: მე-9 კლასი
+  await page.click("#tabRegister");
+  await page.click('.au-grade[data-course="grade-9"]');
+  await page.fill("#name", "და");
+  await page.fill("#email", "sister" + Date.now() + "@example.com");
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(/dashboard\.html/);
+  await expect(page.locator("#courseList .course-card")).toHaveCount(1);
+  expect(await cardIds(page)).toEqual(["grade-9"]);
+  await logout();
+  await signIn(first);
+  await expect(page.locator("#courseList .course-card")).toHaveCount(2);
+  expect(await cardIds(page)).toEqual(["grade-7", "grade-7-world"]);
+  await logout();
+  // სტუმარი „შესვლის“ ფორმიდან: კლასს ვეკითხებით
+  await page.click("#tabLogin");
+  await page.click("#guestBtn");
+  await page.click('.grade-pick__item[data-course="grade-10"]');
+  await page.waitForURL(/dashboard\.html/);
+  await expect(page.locator("#courseList .course-card")).toHaveCount(1);
+  expect(await cardIds(page)).toEqual(["grade-10"]);
+  expect(errors).toEqual([]);
+});
+
 test("რეგისტრაცია აბიტურიენტად → პირდაპირ კაბინეტში", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("index.html");
@@ -111,10 +187,10 @@ test("აბიტურიენტის კაბინეტი: ბილ�
   const errors = watchErrors(page);
   await register(page);
   const exam = await page.evaluate(() => window.IMS_DATA.courses.find((c) => c.mode === "exam"));
-  // დაფაზე გამოცდის კურსის არჩევა → exam.html
-  await page.evaluate((id) => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, id), exam.id);
-  await page.goto("dashboard.html");
+  // პროფილის მენიუ → „კლასის შეცვლა“ → აბიტურიენტი → exam.html
+  await pickGrade(page, "[data-profile-btn]:visible", "#gradeBtn", exam.id);
   await page.waitForURL(/exam\.html/);
+  await expect(page.locator("#exCourseBox")).toBeHidden(); // სხვა კლასები აღარ ჩანს
   await expect(page.locator(".ex-ch").first()).toBeVisible();
   // გამოცდის ტიპის ტესტები (practice: true) - თავის ბოლოს ცალკე ბლოკად, გაკვეთილების სიაში აღარ მეორდება
   const practice = await page.evaluate((id) => window.IMS_DATA.getCourse(id).lessons.filter((l) => l.practice).length, exam.id);
@@ -138,7 +214,7 @@ test("აბიტურიენტის კაბინეტი: ბილ�
   await expect(page.locator("a[data-home]")).toContainText("კაბინეტში");
   // სხვა კურსის არჩევა → ისევ ბილიკიანი დაფა
   await page.goto("exam.html");
-  await page.selectOption("#exCourse", "grade-7");
+  await pickGrade(page, "#exAvatarBtn", "#exGrade", "grade-7");
   await page.waitForURL(/dashboard\.html/);
   await page.goto("notebook.html");
   await expect(page.locator("a[data-home]")).toHaveAttribute("href", "dashboard.html");
@@ -317,7 +393,11 @@ test("მეფეების ხე: მეფე იხსნება, ნ�
   await page.click('.kt-node[data-id="tamar"]');
   await expect(page.locator("#infoName")).toHaveAttribute("aria-label", /თამარ მეფე/);
   await expect(page.locator("#infoKin .kt-chip")).toHaveCount(3);
-  // ახალ მოსწავლეს მე-8 კლასის გაკვეთილი დახურული აქვს → ბილიკზე
+  // მე-7 კლასელს მე-8 კლასის ბმული არ უჩანს; მერვეკლასელს გაკვეთილი დახურული აქვს → ბილიკზე
+  await expect(page.locator("#infoGo")).toBeHidden();
+  await page.evaluate(() => window.IMS_DATA.setGrade("grade-8"));
+  await page.goto("kings.html");
+  await page.click('.kt-node[data-id="tamar"]');
   await expect(page.locator("#infoGo")).toHaveAttribute("href", /dashboard\.html\?course=grade-8/);
   await page.click('#infoKin .kt-chip >> text=გიორგი III');
   await expect(page.locator("#infoName")).toHaveAttribute("aria-label", /გიორგი III/);

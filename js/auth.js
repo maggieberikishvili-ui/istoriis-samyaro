@@ -192,7 +192,7 @@
     const salt = generateSalt();
     const passwordHash = await hashPassword(password, salt);
     const profile = store.createProfile(name, email, false);
-    profile.role = role === "teacher" ? "teacher" : "student";
+    applyChoice(profile);
 
     const users = store.getUsers();
     users[email] = {
@@ -206,7 +206,7 @@
       showMessage("ანგარიშის შენახვა ვერ მოხერხდა.", "error");
       return;
     }
-    applyChoice();
+    openHome(profile, true);
     beginSession(profile);
   }
 
@@ -235,8 +235,7 @@
 
     const profile = Object.assign(store.createProfile("", email, false), account.profile);
     // მასწავლებლის ანგარიში იხსნება teacher.html-ზე, სხვა - არჩეული კურსის დაფაზე/კაბინეტში
-    if (profile.role === "teacher") store.setTeacherHome(true);
-    else if (store.homeUrl() === store.URLS.teacher) data.selectCourse(saved ? saved.id : schoolCourses[0].id);
+    openHome(profile);
     beginSession(profile);
   }
 
@@ -275,13 +274,21 @@
 
   /* ---------- სტუმარი ---------- */
 
-  guestBtn.addEventListener("click", () => {
+  guestBtn.addEventListener("click", async () => {
     if (busy) return;
     clearMessage();
     setBusy(true);
-    if (mode === "register") applyChoice(); // რეგისტრაციის ფორმიდან - არჩეული კურსით
     // ადრინდელი სტუმრის პროფილი აღდგება (პროგრესი და სიცოცხლეები არ ნულდება)
-    beginSession(store.loadGuestProfile() || store.createProfile("სტუმარი", null, true));
+    const profile = store.loadGuestProfile() || store.createProfile("სტუმარი", null, true);
+    if (mode === "register") applyChoice(profile); // რეგისტრაციის ფორმიდან - არჩეული კურსით
+    else if (!profile.grade && profile.role !== "teacher") {
+      // „შესვლის“ ფორმაში კლასი არ ირჩევა - ვკითხოთ
+      const picked = await window.IMS_GRADE_PICKER.choose(null);
+      if (!picked) { setBusy(false); return; }
+      profile.grade = picked;
+    }
+    openHome(profile);
+    beginSession(profile);
     if (!sessionStarted) setBusy(false);
   });
 
@@ -309,10 +316,21 @@
     });
   }
 
-  /** რეგისტრაციის შემდეგ აპი არჩეულ კურსზე („სახლზე“) გაიხსნება - დაფა ან კაბინეტი. */
-  function applyChoice() {
-    if (role === "teacher") { store.setTeacherHome(true); return; }
-    data.selectCourse(role === "abit" && examCourse ? examCourse.id : grade);
+  /** ფორმის არჩევანი იწერება პროფილში: როლი და კლასი. */
+  function applyChoice(profile) {
+    const isTeacher = role === "teacher";
+    profile.role = isTeacher ? "teacher" : "student";
+    profile.grade = isTeacher ? "" : role === "abit" && examCourse ? examCourse.id : grade;
+  }
+
+  /** აპი იხსნება პროფილის „სახლზე“: მასწავლებელი - teacher.html, მოსწავლე - თავისი კლასი.
+      ბოლოს არჩეული საგანი რჩება, თუ ამავე კლასისაა (fresh - ახალი ანგარიში: კლასის მთავარი კურსი). */
+  function openHome(profile, fresh) {
+    if (profile.role === "teacher") { store.setTeacherHome(true); return; }
+    const own = data.gradeOf(profile.grade);
+    const last = data.getCourse(store.readString(store.KEYS.selectedCourse));
+    const keepLast = last && !fresh && (!own || data.gradeOf(last.id) === own);
+    data.selectCourse(keepLast ? last.id : own || schoolCourses[0].id);
   }
 
   schoolCourses.forEach((c) => {

@@ -7,7 +7,7 @@
    სხვა კურსის არჩევისას - dashboard.html. ტექსტი - მხოლოდ textContent-ით.
    ========================================================== */
 
-window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
+window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
   const { createEl, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
@@ -24,7 +24,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   if (!daily) return;
   let profile = daily.profile;
 
-  const courseId = data.currentCourseId();
+  data.rememberGrade();
+  const courseId = data.myCourseId();
   if (data.homeUrl(courseId) !== "exam.html") {
     store.redirect(data.homeUrl(courseId)); // ჩვეულებრივი კურსი - ბილიკიანი დაფა
     return;
@@ -50,8 +51,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   function renderCourseSelect() {
     const select = $("exCourse");
+    const courses = data.myCourses();
+    $("exCourseBox").hidden = courses.length < 2; // აბიტურიენტი მხოლოდ თავის კურსს ხედავს
     select.replaceChildren();
-    data.courses.forEach((c) => {
+    courses.forEach((c) => {
       const option = createEl("option", "", c.title);
       option.value = c.id;
       option.selected = c.id === course.id;
@@ -341,6 +344,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     }).then((ok) => { if (ok) store.logout(); });
   }
 
+  $("exGrade").addEventListener("click", () => {
+    setMenu(false, true);
+    window.IMS_GRADE_PICKER.change();
+  });
   $("exLogout").addEventListener("click", askLogout);
   $("exMenuLogout").addEventListener("click", askLogout);
 

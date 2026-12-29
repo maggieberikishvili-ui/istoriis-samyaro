@@ -41,6 +41,7 @@
   <script src="js/chapter-test.js" defer></script>
   <script src="js/notebook.js" defer></script>
   <script src="js/treasure.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
   <script src="js/dashboard.js" defer></script>
 </head>
 <body>
@@ -50,7 +51,7 @@
       <img src="icons/logo-mark.svg" alt="" width="64" height="64">
     </a>
     <button type="button" class="topbar__course" id="courseBtn" aria-controls="sideMenu" aria-expanded="false">
-      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span aria-hidden="true">▾</span>
+      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span class="topbar__course-arrow" aria-hidden="true">▾</span>
     </button>
     <ul class="topbar__stats" aria-label="შენი სტატისტიკა">
       <li class="mini-stat mini-stat--streak"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-streak"></use></svg><span data-stat="streak">0</span><span class="visually-hidden">უწყვეტი დღე</span></li>
@@ -241,6 +242,9 @@
     <a class="profile-menu__item" role="menuitem" href="progress.html">
       <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg>ჩემი პროგრესი
     </a>
+    <button type="button" class="profile-menu__item" role="menuitem" id="gradeBtn">
+      <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-student"></use></svg>კლასის შეცვლა
+    </button>
     <!-- ტელეფონზე გადამრთველი ზოლში არ ეტევა - აქ არის -->
     <div class="profile-menu__theme">
       <span id="themeMenuLabel">ღამის რეჟიმი</span>

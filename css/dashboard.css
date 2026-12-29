@@ -682,6 +682,15 @@
     min-width: 0; /* დიდი XP-ის დროს ღილაკი ვიწროვდება და არა გვერდი განზე იწევს */
   }
 
+  /* მოსწავლეს ერთი კურსი აქვს - ღილაკი მხოლოდ წარწერაა */
+  .topbar__course:disabled {
+    cursor: default;
+  }
+
+  .topbar__course:disabled .topbar__course-arrow {
+    display: none;
+  }
+
   .topbar__course-text {
     display: grid;
     min-width: 0;

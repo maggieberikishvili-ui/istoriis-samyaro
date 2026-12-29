@@ -46,14 +46,14 @@
 
   /** კლასები ჩანართებად: რომელშიც რამე გავლილია + მიმდინარე. */
   function courseIds() {
-    const current = data.currentCourseId();
+    const current = data.myCourseId();
     const done = profile.completedLessons;
-    return data.courses
+    return data.myCourses()
       .filter((c) => c.id === current || done.some((id) => id.startsWith(c.lessonPrefix)))
       .map((c) => c.id);
   }
 
-  let courseId = data.currentCourseId();
+  let courseId = data.myCourseId();
 
   /* ---------- ჩანართები ---------- */
 

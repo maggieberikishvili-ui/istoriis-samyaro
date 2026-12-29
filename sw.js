@@ -67,6 +67,7 @@ const CORE_FILES = [
   "./js/storage.js",
   "./js/progress.js",
   "./js/utils.js",
+  "./js/grade-picker.js",
   "./js/activities.js",
   "./js/data.js",
   "./js/audio-manifest.js",

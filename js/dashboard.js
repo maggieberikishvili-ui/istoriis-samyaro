@@ -6,7 +6,7 @@
    ========================================================== */
 
 // ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
-window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
+window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
   const { createEl, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
@@ -153,7 +153,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function renderCourses() {
     el.courseList.replaceChildren();
 
-    data.courses.forEach((course) => {
+    data.myCourses().forEach((course) => {
       const selected = course.id === state.courseId;
       const progress = courseProgress(course);
 
@@ -190,7 +190,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (!keys.includes(e.key)) return;
     e.preventDefault();
 
-    const ids = data.courses.map((c) => c.id);
+    const ids = data.myCourses().map((c) => c.id);
     let i = ids.indexOf(state.courseId);
     if (e.key === "ArrowRight" || e.key === "ArrowDown") i = (i + 1) % ids.length;
     if (e.key === "ArrowLeft" || e.key === "ArrowUp") i = (i - 1 + ids.length) % ids.length;
@@ -202,7 +202,6 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function selectCourse(courseId) {
-    if (!data.getCourse(courseId)) courseId = data.courses[0].id;
     data.selectCourse(courseId);
     // აბიტურიენტების კურსს ბილიკი არ აქვს - მისი დაფაა „მოსამზადებელი კაბინეტი“ (exam.html)
     if (data.homeUrl(courseId) !== store.URLS.dashboard) {
@@ -223,6 +222,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.courseBtnSubject.textContent = subject || "";
     el.courseBtnSubject.hidden = !subject;
     el.courseBtn.setAttribute("aria-label", "კურსი: " + course.title);
+    el.courseBtn.disabled = data.myCourses().length < 2; // ერთი კურსი - ღილაკი მხოლოდ წარწერაა
     renderCourses();
     // არჩეული კლასის მასალა იტვირთება მხოლოდ საჭიროებისას (js/data/<id>.js)
     el.pathSection.setAttribute("aria-busy", "true");
@@ -1149,7 +1149,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   let menuOwner = null;
 
   function menuItems() {
-    return Array.from(el.profileMenu.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])'));
+    return Array.from(el.profileMenu.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"]):not([hidden])'));
   }
 
   function closeProfileMenu(returnFocus) {
@@ -1209,6 +1209,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- გასვლა ---------- */
 
+  const gradeBtn = document.getElementById("gradeBtn");
+  gradeBtn.hidden = state.profile.role === "teacher"; // მასწავლებელი ყველა კლასს ხედავს
+  gradeBtn.addEventListener("click", () => {
+    closeProfileMenu(true);
+    window.IMS_GRADE_PICKER.change();
+  });
+
   el.logoutBtn.addEventListener("click", () => {
     closeProfileMenu(false);
     const guest = state.profile && state.profile.isGuest;
@@ -1248,6 +1255,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   store.renderAuthorBadge();
   store.bindThemeToggle(document.getElementById("themeToggle"));
   store.bindThemeToggle(document.getElementById("themeToggleMenu"));
-  selectCourse(data.currentCourseId());
+  data.rememberGrade();
+  selectCourse(data.myCourseId());
   setupInstallBanner();
 }, window.IMS_DATA.showLoadError);

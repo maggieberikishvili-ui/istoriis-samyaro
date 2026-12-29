@@ -24,7 +24,7 @@
    ========================================================== */
 
 // ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
-window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
+window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
   const { createEl, shuffle, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
@@ -68,11 +68,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   const session = store.checkDaily();
   if (!session) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const course =
-    data.getCourse(params.get("course")) ||
-    data.getCourse(store.readString(store.KEYS.selectedCourse)) ||
-    data.courses[0];
+  const course = data.getCourse(data.myCourseId());
 
   if (GAMES_PRO_ONLY && !session.profile.isPro) {
     store.redirect(store.homeUrl());
@@ -1366,8 +1362,10 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      ========================================================== */
 
   function renderCourseChips() {
+    const courses = data.myCourses();
+    $("courseScope").hidden = courses.length < 2; // ერთი კურსი - არჩევანი არ სჭირდება
     el.courseChips.replaceChildren();
-    data.courses.forEach((c) => {
+    courses.forEach((c) => {
       const btn = createEl("button", "games-scope__chip", c.title);
       btn.type = "button";
       btn.setAttribute("role", "radio");

@@ -267,14 +267,79 @@
     return lesson.steps.find((s) => isQuestion(s) && stepFingerprint(s) === fingerprint) || null;
   }
 
-  /** მიმდინარე კურსი: ?course=… → დაფაზე ბოლოს არჩეული → პირველი. */
-  function currentCourseId() {
-    const fromUrl = new URLSearchParams(window.location.search).get("course");
-    if (getCourse(fromUrl)) return fromUrl;
+  /* ----------------------------------------------------------
+     ჩემი კლასი: მოსწავლე მხოლოდ თავისი კლასის კურსებს ხედავს (profile.grade).
+     კლასის კურსები - ერთი badge (მე-7: საქართველოს და მსოფლიოს ისტორია); მთავარი - subject-ის გარეშე.
+     ყველა კურსს ხედავს მასწავლებელი და ავტორის რეჟიმი.
+     ---------------------------------------------------------- */
+
+  /** კლასები არჩევისთვის: თითო კლასი ერთხელ + აბიტურიენტები. */
+  function grades() {
+    return COURSES.filter((c) => !c.subject);
+  }
+
+  /** კურსის კლასი (მთავარი კურსის id): "grade-7-world" → "grade-7". */
+  function gradeOf(courseId) {
+    const course = getCourse(courseId);
+    const main = course && grades().find((c) => c.badge === course.badge);
+    return main ? main.id : null;
+  }
+
+  function savedCourseId() {
     const store = window.IMS_STORE;
     const saved = store ? store.readString(store.KEYS.selectedCourse) : null;
-    if (getCourse(saved)) return saved;
-    return COURSES[0].id;
+    return getCourse(saved) ? saved : null;
+  }
+
+  /** მოსწავლის კლასი; ძველ ანგარიშს, სადაც კლასი ჯერ არ წერია, - ბოლოს არჩეული კურსის კლასი. */
+  function myGrade() {
+    const store = window.IMS_STORE;
+    const profile = store ? store.loadProfile() : null;
+    return gradeOf(profile && profile.grade) || gradeOf(savedCourseId()) || COURSES[0].id;
+  }
+
+  function seesAllCourses() {
+    const store = window.IMS_STORE;
+    const profile = store ? store.loadProfile() : null;
+    return !profile || profile.role === "teacher" || store.isAuthor();
+  }
+
+  /** კურსები, რომლებსაც ეს მომხმარებელი ხედავს. */
+  function myCourses() {
+    if (seesAllCourses()) return COURSES.slice();
+    const grade = myGrade();
+    return COURSES.filter((c) => gradeOf(c.id) === grade);
+  }
+
+  /** კლასის არჩევა/შეცვლა: ინახება ანგარიშში და იქცევა მიმდინარე კურსად. */
+  function setGrade(courseId) {
+    const grade = gradeOf(courseId);
+    const store = window.IMS_STORE;
+    if (!grade || !store) return;
+    store.updateProfile((p) => { p.grade = grade; });
+    selectCourse(courseId);
+  }
+
+  /** ძველი ანგარიში კლასის გარეშე → კლასი ერთხელ ჩაიწერება (დაფა, კაბინეტი). */
+  function rememberGrade() {
+    const store = window.IMS_STORE;
+    if (!store || seesAllCourses() || gradeOf(store.loadProfile().grade)) return;
+    const grade = myGrade();
+    store.updateProfile((p) => { p.grade = grade; });
+  }
+
+  /** ჩემი მიმდინარე კურსი (დაფა, თამაშები, საგანძური, კაბინეტი): ?course=… → ბოლოს არჩეული → ჩემი კლასი.
+      სხვა კლასის კურსი აქ არ იხსნება. */
+  function myCourseId() {
+    const mine = myCourses().map((c) => c.id);
+    const fromUrl = new URLSearchParams(window.location.search).get("course");
+    return [fromUrl, savedCourseId(), myGrade()].find((id) => mine.includes(id)) || mine[0];
+  }
+
+  /** გაკვეთილის გვერდის კურსი: ?course=… ნებისმიერია (მაგ. ძველი კლასის ჩანაწერიდან), ისე - ჩემი. */
+  function currentCourseId() {
+    const fromUrl = new URLSearchParams(window.location.search).get("course");
+    return getCourse(fromUrl) ? fromUrl : myCourseId();
   }
 
   /** კურსის მთავარი გვერდი: გამოცდის რეჟიმის კურსს - exam.html („კაბინეტი“), სხვას - dashboard.html. */
@@ -312,6 +377,14 @@
     load: load,
     loadAll: loadAll,
     currentCourseId: currentCourseId,
+    grades: grades,
+    gradeOf: gradeOf,
+    myGrade: myGrade,
+    seesAllCourses: seesAllCourses,
+    myCourses: myCourses,
+    myCourseId: myCourseId,
+    setGrade: setGrade,
+    rememberGrade: rememberGrade,
     homeUrl: homeUrl,
     selectCourse: selectCourse,
     showLoadError: showLoadError,
