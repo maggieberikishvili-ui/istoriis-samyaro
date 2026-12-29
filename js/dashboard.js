@@ -109,10 +109,18 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     return !store.hasUnlimitedHearts(state.profile) && state.profile.hearts <= 0;
   }
 
-  function nudgeRefill() {
-    el.refillBtn.classList.remove("is-attention");
-    void el.refillBtn.offsetWidth; // ანიმაციის თავიდან გაშვება
-    el.refillBtn.classList.add("is-attention");
+  /** 0 სიცოცხლე → ფანჯარა შუაში: აღდგენის სავარჯიშოს შეთავაზება. true - გაკვეთილი არ უნდა გაიხსნას. */
+  function stopWithoutHearts() {
+    if (!isOutOfHearts() || store.isAuthor()) return false;
+    window.IMS_UTILS.confirmAction({
+      icon: "broken",
+      title: "სიცოცხლეები ამოიწურა",
+      text: "გაიარე 3 კითხვა და 1 სიცოცხლეს დაიბრუნებ. ხვალ კი ხუთივე სიცოცხლე თავისით შეივსება.",
+      ok: "აღდგენა",
+      cancel: "მოგვიანებით",
+      danger: false,
+    }).then((ok) => { if (ok) window.location.href = el.refillBtn.href; });
+    return true;
   }
 
   /* ---------- დღიური შემოწმება და სიცოცხლეები ---------- */
@@ -331,10 +339,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   // 0 ❤️ - ახალ გაკვეთილს ვერ დაიწყებს (იგივე წესი, რაც ბილიკზე)
   el.continueCard.addEventListener("click", (e) => {
-    if (!isOutOfHearts()) return;
-    e.preventDefault();
-    showToast("💔 სიცოცხლეები ამოიწურა! გაიარე სავარჯიშო სიცოცხლის აღსადგენად.");
-    nudgeRefill();
+    if (stopWithoutHearts()) e.preventDefault();
   });
 
   /* ---------- ტელეფონი: მენიუ ქვემოდან (კლასის ღილაკი / „მე“) ---------- */
@@ -794,11 +799,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
         showToast("🔒 ჯერ დაასრულე წინა გაკვეთილი");
         return;
       }
-      if (isOutOfHearts() && !author) {
-        showToast("💔 სიცოცხლეები ამოიწურა! გაიარე სავარჯიშო სიცოცხლის აღსადგენად.");
-        nudgeRefill();
-        return;
-      }
+      if (stopWithoutHearts()) return;
       window.location.href = lessonUrl(course.id, lesson.id);
     });
 

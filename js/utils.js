@@ -60,6 +60,13 @@
     return new Promise((resolve) => {
       const dialog = createEl("dialog", "confirm-dialog");
       dialog.setAttribute("aria-labelledby", "confirmTitle");
+      // icon: "broken" → ხატულა სათაურის ზემოთ (გვერდს სჭირდება js/icons.js)
+      if (o.icon && window.IMS_ICONS) {
+        const icon = createEl("div", "confirm-dialog__icon");
+        icon.append(window.IMS_ICONS.el(o.icon));
+        dialog.classList.add("confirm-dialog--icon");
+        dialog.append(icon);
+      }
       const title = createEl("h2", "confirm-dialog__title", o.title || "ნამდვილად?");
       title.id = "confirmTitle";
       dialog.append(title);

@@ -96,6 +96,30 @@ test("მოსწავლე მხოლოდ თავის კლას�
   expect(errors).toEqual([]);
 });
 
+test("0 სიცოცხლე: ფანჯარა შუაში, უარი - დაფაზე რჩება, თანხმობა - აღდგენის სავარჯიშო", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.hearts = 0; }));
+  await page.goto("dashboard.html");
+  const dialog = page.locator(".confirm-dialog");
+  // „გააგრძელე“ ბარათი → ფანჯარა, გაკვეთილი არ იხსნება
+  await page.click("#continueCard");
+  await expect(dialog).toContainText("სიცოცხლეები ამოიწურა");
+  await page.click(".confirm-dialog button >> text=მოგვიანებით");
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/dashboard\.html/);
+  // ბილიკის მიმდინარე გაკვეთილი → თანხმობა → სავარჯიშო
+  await page.click('#chapterList [aria-current="step"]');
+  await page.click(".confirm-dialog button >> text=აღდგენა");
+  await page.waitForURL(/lesson\.html\?mode=practice&course=grade-7/);
+  await expect(page.locator("#primaryBtn")).toBeVisible();
+  // ავტორს სიცოცხლე არ სჭირდება
+  await page.goto("dashboard.html?author=1");
+  await page.click("#continueCard");
+  await page.waitForURL(/lesson\.html\?course=/);
+  expect(errors).toEqual([]);
+});
+
 test("ერთ ბრაუზერში ორი ანგარიში: თითოს თავისი კლასი ეხსნება", async ({ page }) => {
   const errors = watchErrors(page);
   const signIn = async (email) => {
