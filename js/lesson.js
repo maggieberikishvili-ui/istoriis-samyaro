@@ -6,7 +6,7 @@
      აჩვენებს წინა source-ს გასაშლელად; open - წერითი პასუხი, შემდეგ ნიმუში და
      კრიტერიუმები, მოსწავლე თავად აფასებს (სიცოცხლე არ აკლდება, სიზუსტეში არ ითვლება)
    - არასწორი პასუხი = −1 სიცოცხლე (მაშინვე ინახება პროფილში)
-   - 0 სიცოცხლე → „სიცოცხლეები ამოიწურა“ → dashboard.html
+   - 0 სიცოცხლე → „სიცოცხლეები ამოიწურა“: აღდგენის სავარჯიშო ან დაფა (მოსწავლე ირჩევს)
    - დასრულება: პირველად → სრული XP, განმეორებით → +5 XP;
      თუ სიცოცხლე 5-ზე ნაკლებია → +1 ❤️
    - სიცოცხლის აღდგენის სავარჯიშო (lesson.html?mode=practice):
@@ -41,7 +41,6 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   const REPEAT_XP = 5;
   const HEART_REWARD = 1;
-  const GAME_OVER_REDIRECT_MS = 4000;
 
   const PRACTICE_SIZE = 3;
   const PRACTICE_XP = 5;
@@ -1469,9 +1468,11 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (state.finished) return;
     state.finished = true;
     hideLesson();
+    // აღდგენის სავარჯიშო - იმავე კურსის კითხვებით; გადასვლა მხოლოდ მოსწავლის არჩევანით
+    const refill = document.getElementById("gameOverRefill");
+    if (lessonCourse) refill.href = store.URLS.lesson + "?" + new URLSearchParams({ mode: "practice", course: lessonCourse.id }).toString();
     el.gameOver.hidden = false;
-    el.gameOver.querySelector(".result__btn").focus();
-    setTimeout(() => store.redirect(DASHBOARD_URL), GAME_OVER_REDIRECT_MS);
+    refill.focus();
   }
 
   /* ==========================================================

@@ -631,6 +631,10 @@
   max-width: 320px;
 }
 
+.result__btn + .result__btn {
+  margin-top: var(--space-3);
+}
+
 .result__btn:hover {
   text-decoration: none;
 }

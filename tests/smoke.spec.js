@@ -113,6 +113,30 @@ test("0 სიცოცხლე: ფანჯარა შუაში, უა�
   await page.click(".confirm-dialog button >> text=აღდგენა");
   await page.waitForURL(/lesson\.html\?mode=practice&course=grade-7/);
   await expect(page.locator("#primaryBtn")).toBeVisible();
+  // ბოლო სიცოცხლე გაკვეთილში იკარგება → ეკრანი აღდგენის ღილაკით; თავისით არსად გადადის
+  await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.hearts = 1; }));
+  await page.goto("dashboard.html");
+  await page.click("#continueCard");
+  await page.waitForSelector("#primaryBtn");
+  await page.evaluate(() => {
+    const id = new URLSearchParams(window.location.search).get("lesson");
+    const primary = document.getElementById("primaryBtn");
+    for (const step of window.IMS_DATA.getLesson("grade-7", id).steps) {
+      if (!["choice", "fill", "truefalse"].includes(step.type)) { primary.click(); continue; }
+      const right = step.type === "truefalse" ? (step.answer ? "✓ სწორია" : "✕ მცდარია") : step.options[step.answer];
+      Array.from(document.querySelectorAll("#stage .option")).find((o) => !o.textContent.includes(right)).click();
+      primary.click(); // „შემოწმება“ - არასწორია
+      primary.click(); // „გაგრძელება“
+      return;
+    }
+  });
+  await expect(page.locator("#gameOverScreen")).toBeVisible();
+  expect(await page.evaluate(() => window.IMS_STORE.loadProfile().hearts)).toBe(0);
+  await page.waitForTimeout(4500); // ადრე 4 წამში დაფაზე გადადიოდა
+  await expect(page.locator("#gameOverScreen a[data-home]")).toHaveAttribute("href", "dashboard.html");
+  await page.click("#gameOverRefill");
+  await page.waitForURL(/lesson\.html\?mode=practice&course=grade-7/);
+  await expect(page.locator("#primaryBtn")).toBeVisible();
   // ავტორს სიცოცხლე არ სჭირდება
   await page.goto("dashboard.html?author=1");
   await page.click("#continueCard");
