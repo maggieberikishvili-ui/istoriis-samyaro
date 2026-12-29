@@ -2,7 +2,9 @@
    ისტორიის სამყარო - „ჩემი რვეული“ (notebook.html)
    ----------------------------------------------------------
    ყველა გაკვეთილის ჩანაწერი ერთად (profile.notes, js/notebook.js):
-   ძებნა, კლასის ფილტრი, შეცვლა, წაშლა, გაკვეთილზე გადასვლა.
+   ძებნა, საგნის ფილტრი, შეცვლა, წაშლა, გაკვეთილზე გადასვლა.
+   კომპიუტერზე - ბილიკის ჩარჩო (js/side.js): მარცხნივ კურსზე დაჭერაც ფილტრია,
+   მარჯვნივ - „სარჩევი“. სტილი - css/pages.css.
    ჩანართი „ჩემი პასუხები“ - წერითი პასუხები (profile.answers, open ნაბიჯი
    js/lesson.js-ში); ჩანს მხოლოდ მაშინ, თუ ერთი პასუხი მაინც არის.
    ტექსტი DOM-ში მხოლოდ textContent-ით.
@@ -11,217 +13,195 @@
 (function () {
   "use strict";
 
-  const { createEl, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconEl, fillSwitch, dayLabel, confirmAction } = window.IMS_UTILS;
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
   const nb = window.IMS_NOTEBOOK;
   const $ = (id) => document.getElementById(id);
 
   if (!store.requireAuth()) return;
+  if (!store.checkDaily()) return;
 
-  let filter = "all";
-  let mode = "notes"; // notes | answers
+  const COLORS = 4;     // ჩანაწერის ფერები (--nb-c0…c3)
 
-  function courseTitle(id) {
+  let filter = "all";   // "all" ან კურსის id
+  let mode = "notes";   // notes | answers
+
+  // მარცხენა სვეტში კურსზე დაჭერა - ფილტრი; იმავეზე მეორედ - ისევ ყველა
+  const side = window.IMS_SIDE.mount({
+    active: "scroll",
+    courses: "toggle",
+    selected: null,
+    onCourse: (id) => setFilter(filter === id ? "all" : id),
+  });
+
+  function setFilter(id) {
+    filter = id;
+    render();
+  }
+
+  /** მოკლე სახელი ბარათზე: „საქართველო“, თუ კლასს ორი საგანი აქვს; სხვა კლასის - სრული. */
+  function courseName(id) {
     const c = data.courses.find((x) => x.id === id);
-    return c ? c.title : "";
+    if (!c) return "";
+    return c.short && data.myCourses().includes(c) ? c.short[1] : c.title;
   }
 
   function when(at) {
     if (!at) return "";
     const d = new Date(at);
-    const today = new Date();
-    const days = Math.round((new Date(today.toDateString()) - new Date(d.toDateString())) / 86400000);
+    const days = Math.round((new Date(new Date().toDateString()) - new Date(d.toDateString())) / 86400000);
     if (days <= 0) return "დღეს";
     if (days === 1) return "გუშინ";
     if (days < 7) return days + " დღის წინ";
-    return d.toLocaleDateString("ka-GE");
+    return dayLabel(d);
   }
 
-  function lessonHref(courseId, lessonId) {
-    return store.URLS.lesson + "?" + new URLSearchParams({ course: courseId, lesson: lessonId }).toString();
-  }
+  /* ---------- მონაცემები ერთ ფორმატში: [{ id, course, title, items: [{ text, search, … }] }] ---------- */
 
-  /** „ჩანაწერები“ / „ჩემი პასუხები“ - მეორე ჩანართი მხოლოდ პასუხების არსებობისას. */
-  function renderTabs(profile) {
-    const tabs = $("notesTabs");
-    const hasAnswers = Object.keys(profile.answers || {}).length > 0;
-    if (!hasAnswers) mode = "notes";
-    tabs.textContent = "";
-    tabs.hidden = !hasAnswers;
-    [["notes", "ჩანაწერები"], ["answers", "ჩემი პასუხები"]].forEach(([id, title]) => {
-      const b = createEl("button", "nbp-chip nbp-tab" + (mode === id ? " is-on" : ""), title);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(mode === id));
-      b.addEventListener("click", () => {
-        mode = id;
-        filter = "all";
-        render();
-      });
-      tabs.append(b);
+  function noteGroups(profile) {
+    return Object.keys(profile.notes).map((id) => {
+      const n = profile.notes[id];
+      return {
+        id: id, course: n.course, title: n.title,
+        items: n.items.map((item, index) => ({ item: item, index: index, at: item.at, search: item.text + " " + item.card })),
+      };
     });
-    $("notesSearch").placeholder = mode === "answers" ? "ძებნა პასუხებში…" : "ძებნა რვეულში…";
   }
+
+  function answerGroups(profile) {
+    const answers = profile.answers || {};
+    return Object.keys(answers).map((id) => {
+      const a = answers[id];
+      return {
+        id: id, course: a.course, title: a.title,
+        items: Object.keys(a.items).sort((x, y) => Number(x) - Number(y))
+          .map((k) => ({ item: a.items[k], at: a.items[k].at, search: a.items[k].q + " " + a.items[k].text })),
+      };
+    });
+  }
+
+  const countItems = (groups) => groups.reduce((sum, g) => sum + g.items.length, 0);
+  const latestAt = (group) => Math.max.apply(null, group.items.map((x) => x.at));
+
+  /* ---------- გვერდი ---------- */
 
   function render() {
     const profile = store.loadProfile();
     if (!profile) return;
-    renderTabs(profile);
-    if (mode === "answers") {
-      renderAnswers(profile);
-      return;
-    }
-    const notes = profile.notes;
-    const ids = Object.keys(notes);
-    const total = nb.total(profile);
+    const hasAnswers = Object.keys(profile.answers || {}).length > 0;
+    if (!hasAnswers) mode = "notes";
+    const groups = (mode === "answers" ? answerGroups(profile) : noteGroups(profile)).filter((g) => g.items.length);
+    const total = countItems(groups);
+
     $("notesSummary").textContent = total
-      ? total + " ჩანაწერი · " + ids.length + " გაკვეთილში"
+      ? total + (mode === "answers" ? " პასუხი · " : " ჩანაწერი · ") + groups.length + " გაკვეთილი"
       : "ჯერ ცარიელია";
+    $("notesEmpty").hidden = total > 0;
+    $("notesSearch").parentElement.hidden = total === 0;
+    $("notesTools").hidden = total === 0 && !hasAnswers;
 
-    // კლასის ფილტრი - მხოლოდ ის კლასები, სადაც ჩანაწერია
-    renderChips(ids.map((id) => notes[id].course));
-    renderNotes(profile, notes, ids, total);
-  }
+    renderTabs(hasAnswers);
+    renderFilter(groups);
 
-  /** კლასის ფილტრი - მხოლოდ ის კლასები, რომლებიც სიაშია. */
-  function renderChips(courseIds) {
-    const courses = data.courses.filter((c) => courseIds.includes(c.id));
-    if (filter !== "all" && !courses.some((c) => c.id === filter)) filter = "all";
-    const chips = $("notesChips");
-    chips.textContent = "";
-    chips.hidden = courses.length < 2;
-    [{ id: "all", title: "ყველა" }].concat(courses).forEach((c) => {
-      const b = createEl("button", "nbp-chip" + (filter === c.id ? " is-on" : ""), c.title);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(filter === c.id));
-      b.addEventListener("click", () => {
-        filter = c.id;
-        render();
-      });
-      chips.append(b);
-    });
-  }
-
-  function renderNotes(profile, notes, ids, total) {
     const q = $("notesSearch").value.trim().toLowerCase();
-    const list = $("notesList");
-    list.textContent = "";
-    if (!total) {
-      list.append(createEl("p", "nbp__empty", "რვეული ჯერ ცარიელია. გაკვეთილზე დააჭირე 📜-ს და ჩაიწერე, რაც დაგამახსოვრდა - ჩანაწერები აქ შეიკრიბება."));
-      return;
+    const shown = groups
+      .filter((g) => filter === "all" || g.course === filter)
+      .map((g) => Object.assign({}, g, { items: g.items.filter((x) => !q || (x.search + " " + g.title).toLowerCase().includes(q)) }))
+      .filter((g) => g.items.length)
+      .sort((a, b) => latestAt(b) - latestAt(a)); // ახალი ჩანაწერის მქონე გაკვეთილები - ზემოთ
+
+    $("notesList").replaceChildren(...shown.map(sheet));
+    if (total && !shown.length) {
+      $("notesList").append(createEl("p", "pg-none", q ? "ვერაფერი მოიძებნა." : "ამ საგანში ჩანაწერი ჯერ არ გაქვს."));
     }
+    renderToc(shown);
+    side.update({ profile: profile });
+  }
 
-    // ახალი ჩანაწერის მქონე გაკვეთილები - ზემოთ
-    const latestAt = (id) => Math.max.apply(null, notes[id].items.map((it) => it.at));
-    let shown = 0;
-    ids.sort((a, b) => latestAt(b) - latestAt(a)).forEach((id) => {
-      const n = notes[id];
-      if (filter !== "all" && n.course !== filter) return;
-      const items = n.items.map((item, index) => ({ item, index }))
-        .filter(({ item }) => !q || (item.text + " " + item.card + " " + n.title).toLowerCase().includes(q));
-      if (!items.length) return;
-      const group = createEl("section", "nbp-group");
-      const head = createEl("div", "nbp-group__head");
-      head.append(createEl("h2", "nbp-group__title", n.title));
-      head.append(createEl("span", "nbp-group__course", courseTitle(n.course)));
-      group.append(head);
-      items.forEach(({ item, index }, k) => {
-        group.append(noteCard(id, n, item, index, k));
-        shown += 1;
-      });
-      // „გაკვეთილზე“ - საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css)
-      const go = createEl("a", "rd-link rd-link--go nbp-group__go", "გაკვეთილზე");
-      const arrow = createEl("span", "rd");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.append(IMS_ICONS.el("next"));
-      go.append(arrow);
-      go.href = lessonHref(n.course, id);
-      group.append(go);
-      list.append(group);
+  /** „ჩანაწერები“ / „ჩემი პასუხები“ - მეორე ჩანართი მხოლოდ პასუხების არსებობისას. */
+  function renderTabs(hasAnswers) {
+    $("notesTabs").hidden = !hasAnswers;
+    fillSwitch($("notesTabs"), [{ id: "notes", text: "ჩანაწერები" }, { id: "answers", text: "ჩემი პასუხები" }], mode, (id) => {
+      mode = id;
+      setFilter("all");
     });
-    if (!shown) list.append(createEl("p", "nbp__empty", "ვერაფერი მოიძებნა."));
+    $("notesSearch").placeholder = mode === "answers" ? "ძებნა პასუხებში" : "ძებნა რვეულში";
   }
 
-  /** „გაკვეთილზე“ - საერთო მრგვალი ღილაკი-ბმული (.rd-link--go, css/global.css). */
-  function goLink(courseId, lessonId) {
-    const go = createEl("a", "rd-link rd-link--go nbp-group__go", "გაკვეთილზე");
-    const arrow = createEl("span", "rd");
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.append(IMS_ICONS.el("next"));
-    go.append(arrow);
-    go.href = lessonHref(courseId, lessonId);
-    return go;
+  /** საგნის ფილტრი - მხოლოდ ის კურსები, რომლებიც სიაშია (მარცხენა სვეტიდან - ცარიელიც შეიძლება). */
+  function renderFilter(groups) {
+    const courses = data.courses.filter((c) => groups.some((g) => g.course === c.id));
+    if (filter !== "all" && !courses.some((c) => c.id === filter) && !data.myCourses().some((c) => c.id === filter)) filter = "all";
+    $("notesCourses").hidden = courses.length < 2;
+    fillSwitch($("notesCourses"), [{ id: "all", text: "ყველა" }]
+      .concat(courses.map((c) => ({ id: c.id, text: courseName(c.id) }))), filter, setFilter);
+    side.select(filter === "all" ? null : filter);
   }
 
-  /** ჩემი პასუხები: გაკვეთილების მიხედვით, უახლესი - ზემოთ. */
-  function renderAnswers(profile) {
-    const answers = profile.answers;
-    const ids = Object.keys(answers);
-    const count = ids.reduce((sum, id) => sum + Object.keys(answers[id].items).length, 0);
-    $("notesSummary").textContent = count + " პასუხი · " + ids.length + " გაკვეთილში";
-    renderChips(ids.map((id) => answers[id].course));
-
-    const q = $("notesSearch").value.trim().toLowerCase();
-    const list = $("notesList");
-    list.textContent = "";
-    const latestAt = (id) => Math.max.apply(null, Object.values(answers[id].items).map((it) => it.at));
-    let shown = 0;
-    ids.sort((a, b) => latestAt(b) - latestAt(a)).forEach((id) => {
-      const a = answers[id];
-      if (filter !== "all" && a.course !== filter) return;
-      const items = Object.keys(a.items).sort((x, y) => Number(x) - Number(y)).map((k) => a.items[k])
-        .filter((it) => !q || (it.q + " " + it.text + " " + a.title).toLowerCase().includes(q));
-      if (!items.length) return;
-      const group = createEl("section", "nbp-group");
-      const head = createEl("div", "nbp-group__head");
-      head.append(createEl("h2", "nbp-group__title", a.title), createEl("span", "nbp-group__course", courseTitle(a.course)));
-      group.append(head);
-      items.forEach((it, k) => {
-        const card = createEl("article", "nbp-note nbp-answer nbk__item--c" + (k % 4));
-        card.append(createEl("span", "nbp-note__card", it.q));
-        card.append(createEl("p", "nbp-note__text", it.text));
-        const row = createEl("div", "nbp-note__row");
-        row.append(createEl("span", "nbp-note__date", when(it.at)),
-          createEl("span", "nbp-answer__score", "ქულა: " + it.score + " / " + it.total));
-        card.append(row);
-        group.append(card);
-        shown += 1;
-      });
-      group.append(goLink(a.course, id));
-      list.append(group);
-    });
-    if (!shown) list.append(createEl("p", "nbp__empty", "ვერაფერი მოიძებნა."));
+  /** ერთი გაკვეთილი: სათაური (ბმული გაკვეთილზე) და მისი ჩანაწერები / პასუხები. */
+  function sheet(group) {
+    const box = createEl("section", "pg-tile pg-sheet");
+    box.id = "sheet-" + group.id;
+    const head = createEl("a", "pg-sheet__head");
+    head.href = window.IMS_SIDE.lessonUrl(group.course, group.id);
+    head.setAttribute("aria-label", "გაკვეთილზე: " + group.title);
+    const body = createEl("span", "pg-body");
+    body.append(
+      createEl("span", "pg-name", group.title),
+      createEl("span", "pg-meta", courseName(group.course) + " · " + group.items.length + (mode === "answers" ? " პასუხი" : " ჩანაწერი"))
+    );
+    head.append(body, iconEl("pg-go", "next"));
+    box.append(head, ...group.items.map((x, k) => (mode === "answers" ? answerCard(x.item, k) : noteCard(group.id, x.item, x.index, k))));
+    return box;
   }
 
-  function noteCard(lessonId, n, item, index, k) {
-    const card = createEl("article", "nbp-note nbk__item--c" + (k % 4));
-    card.append(createEl("span", "nbp-note__card", item.card));
-    const text = createEl("p", "nbp-note__text", item.text);
-    card.append(text);
-    const row = createEl("div", "nbp-note__row");
-    row.append(createEl("span", "nbp-note__date", when(item.at)));
-    const edit = createEl("button", "nbp-note__btn", "შეცვლა");
-    edit.type = "button";
-    const del = createEl("button", "nbp-note__btn", "წაშლა");
-    del.type = "button";
-    row.append(edit, del);
-    card.append(row);
+  function card(k) {
+    return createEl("article", "pg-note pg-note--c" + (k % COLORS));
+  }
+
+  function answerCard(item, k) {
+    const node = card(k);
+    const foot = createEl("div", "pg-note__foot");
+    foot.append(createEl("span", "pg-note__src", when(item.at)),
+      createEl("span", "pg-note__score", "ქულა: " + item.score + " / " + item.total));
+    node.append(createEl("span", "pg-note__question", item.q), createEl("p", "pg-note__text", item.text), foot);
+    return node;
+  }
+
+  function tool(icon, label) {
+    const btn = createEl("button", "pg-tool");
+    btn.type = "button";
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+    btn.append(window.IMS_ICONS.el(icon));
+    return btn;
+  }
+
+  function noteCard(lessonId, item, index, k) {
+    const node = card(k);
+    const foot = createEl("div", "pg-note__foot");
+    const edit = tool("pencil", "შეცვლა");
+    const del = tool("trash", "წაშლა");
+    foot.append(createEl("span", "pg-note__src", [when(item.at), item.card].filter(Boolean).join(" · ")), edit, del);
+    node.append(createEl("p", "pg-note__text", item.text), foot);
 
     edit.addEventListener("click", () => {
-      const area = createEl("textarea", "nbk__input nbp-note__edit");
+      const box = createEl("div", "pg-note__edit");
+      const area = createEl("textarea", "pg-note__input");
       area.rows = 3;
       area.maxLength = nb.MAX_TEXT;
       area.value = item.text;
       area.setAttribute("aria-label", "ჩანაწერის შეცვლა");
-      const save = createEl("button", "btn nbk__add", "შენახვა");
+      const save = createEl("button", "btn", "შენახვა");
       save.type = "button";
-      text.replaceWith(area);
-      row.replaceWith(save);
-      area.focus();
       save.addEventListener("click", () => {
         nb.edit(lessonId, index, area.value);
         render();
       });
+      box.append(area, save);
+      node.replaceChildren(box);
+      area.focus();
     });
     del.addEventListener("click", () => {
       confirmAction({
@@ -235,10 +215,24 @@
         render();
       });
     });
-    return card;
+    return node;
+  }
+
+  /** სარჩევი (მარჯვენა სვეტი): სათაურზე დაჭერა → ამ გაკვეთილის ჩანაწერები. */
+  function renderToc(groups) {
+    $("notesToc").hidden = groups.length === 0;
+    $("tocList").replaceChildren(...groups.map((g) => {
+      const li = createEl("li");
+      const a = createEl("a", "pg-toc__link", g.title);
+      a.href = "#sheet-" + g.id;
+      a.append(createEl("span", "pg-toc__count", String(g.items.length)));
+      li.append(a);
+      return li;
+    }));
   }
 
   store.bindThemeToggle($("themeToggle"));
   $("notesSearch").addEventListener("input", render);
+  window.IMS_SIDE.linkNextLesson($("notesEmptyLink"));
   render();
 })();

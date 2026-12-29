@@ -42,6 +42,40 @@
     return out || String(n);
   }
 
+  const MONTHS = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი",
+    "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"];
+
+  /** თარიღი ქართულად: „22 დეკემბერი“ (სხვა წლის - „22 დეკემბერი, 2025“). */
+  function dayLabel(date) {
+    const text = date.getDate() + " " + MONTHS[date.getMonth()];
+    return date.getFullYear() === new Date().getFullYear() ? text : text + ", " + date.getFullYear();
+  }
+
+  /** ხატულა ელემენტში (js/icons.js): iconEl("pg-ico", "timer") → <span class="pg-ico"><svg…></span>. */
+  function iconEl(className, icon) {
+    const node = createEl("span", className);
+    node.setAttribute("aria-hidden", "true");
+    node.append(window.IMS_ICONS.el(icon));
+    return node;
+  }
+
+  /**
+   * საგნის/კლასის გადამრთველი (თამაშები, რვეული; სტილი - css/pages.css).
+   *   options: [{ id, text }], selected: id, onPick(id). ორ-სამ მოკლე წარწერაზე - ერთი ზოლი, მეტზე - ღილაკები.
+   */
+  function fillSwitch(box, options, selected, onPick) {
+    const row = options.length <= 3;
+    box.className = row ? "pg-seg" : "pg-chips";
+    box.replaceChildren(...options.map((o) => {
+      const on = o.id === selected;
+      const btn = createEl("button", (row ? "pg-seg__btn" : "pg-chip") + (on ? " is-on" : ""), o.text);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(on));
+      btn.addEventListener("click", () => onPick(o.id));
+      return btn;
+    }));
+  }
+
   /** მთელ ეკრანზე გადართვა / დაბრუნება (პროექტორი). */
   function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -53,7 +87,7 @@
    * (გაკვეთილიდან/თამაშიდან გასვლა, ანგარიშიდან გასვლა და სხვა შეუქცევადი ნაბიჯები).
    *   opts: { title, text, ok = "დიახ", cancel = "არა, დავრჩები", danger = true }
    * აბრუნებს Promise<boolean>-ს: true - დაადასტურა. Esc / ფონზე დაჭერა / „არა“ → false.
-   * ფოკუსი თავიდან „არა“-ზეა - შემთხვევითი Enter არაფერს წაშლის.
+   * ფოკუსი თავიდან „არა“-ზეა - შემთხვევითი Enter არაფერს წაშლის (focusOk: true → „დიახ“-ზე, უვნებელი ფანჯრისთვის).
    */
   function confirmAction(opts) {
     const o = opts || {};
@@ -96,7 +130,7 @@
       (document.fullscreenElement || document.body).append(dialog);
       if (typeof dialog.showModal === "function") {
         dialog.showModal();
-        cancel.focus();
+        (o.focusOk ? ok : cancel).focus();
       } else {
         dialog.remove();
         resolve(window.confirm((o.title || "") + (o.text ? "\n" + o.text : "")));
@@ -104,5 +138,5 @@
     });
   }
 
-  window.IMS_UTILS = Object.freeze({ createEl, shuffle, toRoman, toggleFullscreen, confirmAction });
+  window.IMS_UTILS = Object.freeze({ createEl, shuffle, toRoman, dayLabel, iconEl, fillSwitch, toggleFullscreen, confirmAction });
 })();

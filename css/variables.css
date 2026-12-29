@@ -78,6 +78,15 @@
   --side-badge-size: 38px;
   --today-icon-size: 44px;
   --today-arrow-size: 28px;
+  /* თამაშები / რვეული / პროგრესი (css/pages.css) */
+  --page-max: 720px;                      /* ერთი სვეტი: ტელეფონი, ტაბლეტი, აბიტურიენტი */
+  --page-icon-size: 56px;                 /* გვერდის სათაურის ხატულა */
+  --page-empty-icon-size: 76px;           /* ცარიელი გვერდის ხატულა */
+  --page-chip-size: 40px;                 /* არჩევანის ღილაკები, შეცვლა/წაშლა */
+  --page-chart-height: 104px;             /* კვირის დიაგრამა */
+  --page-line: color-mix(in srgb, var(--color-text) 9%, transparent);
+  --page-seg-on: var(--color-surface);    /* გადამრთველში არჩეული */
+  --page-purple: var(--color-purple);     /* თამაშების ფერი ტექსტად (ბნელში უფრო ღია) */
   --rd-size: 44px;                   /* მრგვალი ღილაკი (.rd) - თითით მოსახერხებელი */
   --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
   --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
@@ -375,6 +384,8 @@
     --tr-sil-edge: #4d3c29;
     --bead-cord: #b08a64;
     --color-hearts: #9fb4f2;
+    --page-seg-on: color-mix(in srgb, var(--color-text) 18%, var(--color-surface));
+    --page-purple: color-mix(in srgb, var(--color-purple) 65%, var(--color-text));
     --switch-track: #2f2b26;
     --switch-knob-bg: #45403a;
     --switch-shadow: rgba(0, 0, 0, 0.5);
@@ -464,6 +475,8 @@
   --tr-sil-edge: #4d3c29;
   --bead-cord: #b08a64;
   --color-hearts: #9fb4f2;
+  --page-seg-on: color-mix(in srgb, var(--color-text) 18%, var(--color-surface));
+  --page-purple: color-mix(in srgb, var(--color-purple) 65%, var(--color-text));
   --switch-track: #2f2b26;
   --switch-knob-bg: #45403a;
   --switch-shadow: rgba(0, 0, 0, 0.5);

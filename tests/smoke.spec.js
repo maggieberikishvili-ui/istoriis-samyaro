@@ -476,7 +476,59 @@ test("რვეული: ჩანაწერი ბარათზე, ორ
   await page.goto("dashboard.html");
   await expect(page.locator("#notebookText")).toHaveText("ტესტის ჩანაწერი");
   await page.goto("notebook.html");
-  await expect(page.locator(".nbp-note__text")).toHaveText("ტესტის ჩანაწერი");
+  await expect(page.locator(".pg-note__text")).toHaveText("ტესტის ჩანაწერი");
+  expect(errors).toEqual([]);
+});
+
+test("თამაშები, რვეული, პროგრესი: კომპიუტერზე ბილიკის ჩარჩო, ვიწროზე და აბიტურიენტთან - ერთი სვეტი", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await register(page);
+  for (const [name, icon] of [["games", "games"], ["notebook", "scroll"], ["progress", "chart"]]) {
+    await page.goto(name + ".html");
+    await expect(page.locator("#continueCard")).toBeVisible();
+    await expect(page.locator(".side--left .side-link.is-active")).toHaveClass(new RegExp("side-link--" + icon));
+    await expect(page.locator("#courseList .course-card")).toHaveCount(2); // მხოლოდ თავისი კლასი
+    await expect(page.locator("a[data-home]")).toBeHidden();
+  }
+  // მარჯვენა სვეტის ბარათი ვიწრო ეკრანზე შუა სვეტში ბრუნდება
+  await page.goto("games.html");
+  await expect(page.locator(".side--right #dailyCard")).toBeVisible();
+  await page.setViewportSize({ width: 800, height: 900 });
+  await expect(page.locator("main #dailyCard")).toBeVisible();
+  await expect(page.locator("#sideMenu")).toBeHidden();
+  await expect(page.locator("a[data-home]")).toBeVisible();
+  // აბიტურიენტს ბილიკი არ აქვს - ჩარჩოც არ უჩანს
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await page.evaluate(() => window.IMS_DATA.setGrade("national-exams"));
+  await page.goto("progress.html");
+  await expect(page.locator("#sideMenu")).toBeHidden();
+  await expect(page.locator("a[data-home]")).toHaveAttribute("href", /exam\.html$/);
+  expect(errors).toEqual([]);
+});
+
+test("თამაშები: მთელი ბარათი იხსნება, წესი - მხოლოდ პირველად, გასვლა მენიუში", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await register(page);
+  await page.evaluate(async () => {
+    await window.IMS_DATA.loadAll();
+    const ids = window.IMS_DATA.getCourse(window.IMS_DATA.myCourseId()).lessons.map((l) => l.id);
+    window.IMS_STORE.updateProfile((p) => { p.completedLessons = ids; });
+  });
+  await page.goto("games.html");
+  for (const id of ["race", "memory", "timeline", "who", "detective"]) {
+    await page.click("#" + id + "Card");
+    await page.click(".confirm-dialog .btn >> nth=1");
+    await expect(page.locator("#" + id)).toBeVisible();
+    await expect(page.locator("#hub")).toBeHidden();
+    await page.click("#" + id + " .games-exit");
+    await page.click(".confirm-dialog .btn--danger");
+    await expect(page.locator("#hub")).toBeVisible();
+  }
+  await page.click("#raceCard");
+  await expect(page.locator("#race")).toBeVisible();
+  await expect(page.locator(".confirm-dialog")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -531,7 +583,7 @@ test("ყველა გაკვეთილი ბოლომდე გა�
 test("ტელეფონი: გვერდები ეკრანზე ეტევა (გვერდითი სქროლის გარეშე) @phone", async ({ page }) => {
   const errors = watchErrors(page);
   await register(page);
-  for (const name of ["dashboard", "games", "treasury", "progress", "lesson"]) {
+  for (const name of ["dashboard", "games", "notebook", "treasury", "progress", "lesson"]) {
     await page.goto(name + ".html");
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -11,6 +11,8 @@
 
   <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
   <script src="js/storage.js" data-auth="required"></script>
+  <!-- კომპიუტერზე - ბილიკის ჩარჩო (სამი სვეტი); defer-ის გარეშე, რომ განლაგება არ „გადახტეს“ -->
+  <script src="js/side.js" data-frame></script>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -28,57 +30,98 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/icons.css">
-  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/side.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/gems.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/utils.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/gems.js" defer></script>
+  <script src="js/notebook.js" defer></script>
+  <script src="js/treasure.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
   <script src="js/progress.js" defer></script>
 </head>
 <body>
-  <header class="progress-top">
-    <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
-    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
-      <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
-      <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
-    </button>
-  </header>
+  <div class="layout">
+    <!-- მარცხენა სვეტი: კურსები და მენიუ (js/side.js; მხოლოდ კომპიუტერზე) -->
+    <aside class="side side--left" id="sideMenu" aria-label="მენიუ"></aside>
 
-  <main class="progress-page">
-    <section class="progress-hero">
-      <p class="progress-hero__eyebrow">📊 სწავლის შეჯამება</p>
-      <h1 class="progress-hero__title" id="reportTitle">ჩემი პროგრესი</h1>
-      <p class="progress-hero__period" id="reportPeriod"></p>
-    </section>
+    <main class="dashboard pg pg--stats">
+      <div class="pg-top pg-narrow">
+        <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </div>
+      <header class="pg-head">
+        <span class="pg-ico pg-ico--lg" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>
+        <div class="pg-head__body">
+          <h1 class="pg-head__title">ჩემი პროგრესი</h1>
+          <p class="pg-head__sub"><span class="pg-wide" id="reportWho"></span><span class="pg-narrow" id="reportName"></span><span class="pg-narrow" id="reportStreak"></span><span class="pg-narrow" id="reportXp"></span></p>
+        </div>
+      </header>
 
-    <!-- ბოლო 7 დღე: ციფრები -->
-    <section class="card progress-card" aria-labelledby="weekTitle">
-      <h2 class="progress-card__title" id="weekTitle">ბოლო 7 დღე</h2>
-      <ul class="progress-stats" id="weekStats"></ul>
-      <div class="week-chart" id="weekChart" role="img"></div>
-    </section>
+      <div id="report">
+        <!-- ბოლო 7 დღე -->
+        <section aria-labelledby="weekTitle">
+          <div class="pg-sec__head"><h2 class="pg-sec__title" id="weekTitle">ბოლო 7 დღე</h2><span class="pg-sec__note" id="reportPeriod"></span></div>
+          <div class="pg-tile pg-week">
+            <ul class="pg-stats" id="weekStats"></ul>
+            <p class="pg-better" id="weekBetter" hidden>წინა კვირასთან შედარებით <strong id="weekBetterXp"></strong></p>
+            <div class="pg-chart" id="weekChart" role="img"></div>
+          </div>
+        </section>
 
-    <!-- კურსები -->
-    <section class="card progress-card" aria-labelledby="coursesTitle">
-      <h2 class="progress-card__title" id="coursesTitle">გავლილი მასალა</h2>
-      <ul class="progress-courses" id="courseRows"></ul>
-    </section>
+        <!-- კურსები: კომპიუტერზე ეს რიცხვები მარცხენა სვეტშია - აქ მხოლოდ მაშინ, თუ სხვა კლასშიც აქვს პროგრესი -->
+        <section class="pg-sec" id="coursesSection" aria-labelledby="passedTitle" hidden>
+          <div class="pg-sec__head"><h2 class="pg-sec__title" id="passedTitle">გავლილი მასალა</h2></div>
+          <ul class="pg-tile pg-list" id="courseRows"></ul>
+        </section>
 
-    <!-- გასამეორებელი თემები -->
-    <section class="card progress-card" aria-labelledby="weakTitle">
-      <h2 class="progress-card__title" id="weakTitle">გასამეორებელი თემები</h2>
-      <p class="progress-card__hint">გაკვეთილები, სადაც ბოლო დროს ყველაზე მეტი შეცდომა იყო.</p>
-      <ul class="progress-weak" id="weakList"></ul>
-    </section>
+        <!-- გასამეორებელი თემები -->
+        <section class="pg-sec" aria-labelledby="weakTitle">
+          <div class="pg-sec__head"><h2 class="pg-sec__title" id="weakTitle">გასამეორებელი თემები</h2></div>
+          <ul class="pg-tile pg-list" id="weakList"></ul>
+          <a class="pg-tile pg-act" id="fixCard" href="lesson.html?mode=mistakes" hidden>
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>
+            <span class="pg-body"><span class="pg-name">გაასწორე შეცდომები</span><span class="pg-meta" id="fixMeta"></span></span>
+            <span class="pg-go" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></span>
+          </a>
+        </section>
 
-    <div class="progress-actions">
-      <button type="button" class="btn btn--block" id="shareBtn">📤 გაუზიარე მშობელს</button>
-      <p class="progress-actions__status" id="shareStatus" role="status" aria-live="polite"></p>
-      <textarea class="input progress-actions__text" id="shareText" rows="7" readonly hidden
-                aria-label="შეჯამების ტექსტი კოპირებისთვის"></textarea>
-    </div>
+        <!-- გაზიარება -->
+        <div class="pg-share" id="shareCard">
+          <button type="button" class="pg-tile pg-act pg-act--share" id="shareBtn">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-send"></use></svg></span>
+            <span class="pg-body"><span class="pg-name">გაუზიარე მშობელს</span><span class="pg-meta">კვირის მოკლე შეჯამება მესიჯად</span></span>
+            <span class="pg-go" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
+          </button>
+          <p class="pg-share__status" id="shareStatus" role="status" aria-live="polite"></p>
+          <textarea class="input pg-share__text" id="shareText" rows="7" readonly hidden
+                    aria-label="შეჯამების ტექსტი კოპირებისთვის"></textarea>
+        </div>
+      </div>
 
-    <p class="progress-note">მონაცემები ინახება ამ მოწყობილობაზე. დღიური სტატისტიკა აღირიცხება ამ გვერდის დამატების დღიდან.</p>
-  </main>
+      <!-- ახალი მოსწავლე -->
+      <section class="pg-tile pg-empty" id="reportEmpty" hidden>
+        <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>
+        <h2 class="pg-name pg-name--lg">პირველი კვირა წინ გაქვს</h2>
+        <p>გაიარე ერთი გაკვეთილი და აქ გამოჩნდება შენი დღეები, XP და გასამეორებელი თემები.</p>
+        <a class="btn" id="reportEmptyLink" href="dashboard.html">პირველი გაკვეთილი</a>
+      </section>
+
+      <p class="pg-foot">მონაცემები ინახება ამ მოწყობილობაზე.</p>
+    </main>
+
+    <aside class="side side--right" aria-label="დღეს">
+      <div data-side-part="today"></div>
+      <div data-side-slot="fixCard"></div>
+      <div data-side-part="continue"></div>
+      <div data-side-slot="shareCard"></div>
+    </aside>
+  </div>
 </body>
 </html>

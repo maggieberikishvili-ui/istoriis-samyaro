@@ -11,6 +11,8 @@
 
   <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
   <script src="js/storage.js" data-auth="required"></script>
+  <!-- კომპიუტერზე - ბილიკის ჩარჩო (სამი სვეტი); defer-ის გარეშე, რომ განლაგება არ „გადახტეს“ -->
+  <script src="js/side.js" data-frame></script>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -28,6 +30,9 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/side.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/gems.css">
   <link rel="stylesheet" href="css/lesson.css">
   <link rel="stylesheet" href="css/games.css">
   <link rel="stylesheet" href="css/timeline-board.css">
@@ -37,6 +42,9 @@
 
   <script src="js/utils.js" defer></script>
   <script src="js/icons.js" defer></script>
+  <script src="js/gems.js" defer></script>
+  <script src="js/notebook.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
   <script src="js/beads.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/timeline-data.js" defer></script>
@@ -50,112 +58,129 @@
   <script src="js/games.js" defer></script>
 </head>
 <body>
-  <main class="lesson-app games-app">
+  <!-- ============ თამაშების მენიუ ============ -->
+  <div class="layout" id="hub">
+    <!-- მარცხენა სვეტი: კურსები და მენიუ (js/side.js; მხოლოდ კომპიუტერზე) -->
+    <aside class="side side--left" id="sideMenu" aria-label="მენიუ"></aside>
 
-    <!-- ============ თამაშების მენიუ ============ -->
-    <section class="games-hub" id="hub" aria-labelledby="hubTitle">
-      <div class="games-hub__bar">
+    <main class="dashboard pg pg--games" aria-labelledby="hubTitle">
+      <div class="pg-top pg-narrow">
         <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
         </button>
       </div>
-      <header class="games-hub__top">
-        <div>
-          <h1 class="games-hub__title" id="hubTitle">თამაშები</h1>
-          <p class="games-hub__course" id="hubCourse"></p>
+      <header class="pg-head">
+        <span class="pg-ico pg-ico--lg" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-games"></use></svg></span>
+        <div class="pg-head__body">
+          <h1 class="pg-head__title" id="hubTitle">თამაშები</h1>
+          <p class="pg-head__sub">
+            <span id="hubCourse"></span>
+            <span class="pg-narrow" id="xpNote"></span>
+          </p>
         </div>
       </header>
 
-      <div class="games-scope" id="courseScope">
-        <p class="games-scope__label" id="courseLabel">კლასი</p>
-        <div class="games-scope__list games-courses" id="courseChips" role="radiogroup" aria-labelledby="courseLabel"></div>
+      <!-- საგანი/კლასი: კომპიუტერზე - მარცხენა სვეტიდან -->
+      <div class="pg-narrow" id="courseScope">
+        <div id="courseChips" role="group" aria-label="საგანი"></div>
       </div>
 
-      <!-- დღის გამოწვევა -->
-      <article class="daily-card" id="dailyCard">
-        <div class="daily-card__top">
-          <span class="daily-card__icon" aria-hidden="true">📅</span>
-          <div class="daily-card__body">
-            <h2 class="daily-card__title">დღის გამოწვევა</h2>
-            <p class="daily-card__date" id="dailyDate"></p>
-          </div>
-          <span class="daily-card__streak" id="dailyStreak" hidden></span>
+      <!-- დღის გამოწვევა (კომპიუტერზე - მარჯვენა სვეტში) -->
+      <article class="pg-tile pg-daily" id="dailyCard">
+        <span class="pg-ico pg-ico--lg" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-star"></use></svg></span>
+        <div class="pg-body">
+          <span class="pg-kicker"><span id="dailyDate"></span><span class="pg-daily__streak" id="dailyStreak" hidden></span></span>
+          <h2 class="pg-name pg-name--lg">დღის გამოწვევა</h2>
+          <p class="pg-meta" id="dailyStatus"></p>
         </div>
-        <p class="daily-card__text" id="dailyText">10 კითხვა - დღეს ყველასთვის ერთნაირი (ვინც ამ კლასში ერთსა და იმავე ეტაპზეა). შეადარე შედეგი კლასელებს!</p>
-        <p class="daily-card__status" id="dailyStatus" hidden></p>
-        <button type="button" class="btn btn--block" id="dailyStart">დაწყება</button>
+        <button type="button" class="btn" id="dailyStart">დაწყება</button>
       </article>
 
-      <div class="games-scope">
-        <p class="games-scope__label" id="scopeLabel">რომელი მასალით ითამაშებ?</p>
-        <div class="games-scope__list" id="scopeList" role="radiogroup" aria-labelledby="scopeLabel"></div>
-      </div>
+      <section class="pg-sec" aria-labelledby="scopeLabel">
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="scopeLabel">რომელი თავით ითამაშებ?</h2></div>
+        <div class="pg-chips" id="scopeList" role="group" aria-labelledby="scopeLabel"></div>
+        <div class="pg-chips pg-chips--sub" id="sectionList" role="group" aria-label="ქვეთავი" hidden></div>
+        <p class="pg-scope-note" id="scopeNote" aria-live="polite"></p>
 
-      <div class="games-list">
-        <article class="game-card" id="raceCard">
-          <div class="game-card__icon" aria-hidden="true">⏱️</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">დროსთან რბოლა</h2>
-            <p class="game-card__text">60 წამში უპასუხე რაც შეიძლება მეტ კითხვას. ზედიზედ სწორი პასუხები ქულას ამრავლებს (×2, ×3).</p>
-            <p class="game-card__record" id="raceRecord"></p>
-          </div>
-          <button type="button" class="btn game-card__btn" id="raceStart">თამაში</button>
-        </article>
+        <div class="pg-games">
+          <article class="pg-tile pg-game pg-game--race" id="raceCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-timer"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">დროსთან რბოლა</h3>
+              <p class="pg-meta">60 წამი - რაც შეიძლება მეტი სწორი პასუხი</p>
+              <p class="pg-game__record" id="raceRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="raceStart" aria-label="თამაში: დროსთან რბოლა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+          <article class="pg-tile pg-game pg-game--memory" id="memoryCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-cards"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">მეხსიერების ბარათები</h3>
+              <p class="pg-meta">დააწყვილე ცნება და მისი განმარტება</p>
+              <p class="pg-game__record" id="memoryRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="memoryStart" aria-label="თამაში: მეხსიერების ბარათები"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+          <article class="pg-tile pg-game pg-game--time" id="timelineCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-bricks"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">დროის ხაზის არქიტექტორი</h3>
+              <p class="pg-meta">დაალაგე მოვლენები ძველიდან ახლისკენ</p>
+              <p class="pg-game__record" id="timelineRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="timelineStart" aria-label="თამაში: დროის ხაზის არქიტექტორი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+          <article class="pg-tile pg-game pg-game--who" id="whoCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-mask"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">ვინ ვარ მე?</h3>
+              <p class="pg-meta">გამოიცანი პიროვნება, ადგილი ან ნივთი</p>
+              <p class="pg-game__record" id="whoRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="whoStart" aria-label="თამაში: ვინ ვარ მე?"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+          <article class="pg-tile pg-game pg-game--det" id="detectiveCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-doc"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">დროში მოგზაურის დეტექტივი</h3>
+              <p class="pg-meta">იპოვე ყალბი დეტალები ძველ დოკუმენტში</p>
+              <p class="pg-game__record" id="detectiveRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="detectiveStart" aria-label="თამაში: დროში მოგზაურის დეტექტივი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+          <article class="pg-tile pg-game pg-game--ur" id="urCard">
+            <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-ur"></use></svg></span>
+            <div class="pg-body">
+              <h3 class="pg-name">ურის სამეფო თამაში</h3>
+              <p class="pg-meta">4500 წლის სამაგიდო თამაში შუმერიდან</p>
+              <p class="pg-game__record" id="urRecord"></p>
+            </div>
+            <button type="button" class="pg-go" id="urStart" aria-label="თამაში: ურის სამეფო თამაში"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+          </article>
+        </div>
+      </section>
+    </main>
 
-        <article class="game-card" id="memoryCard">
-          <div class="game-card__icon" aria-hidden="true">🧠</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">მეხსიერების ბარათები</h2>
-            <p class="game-card__text">გადააბრუნე ბარათები და დააწყვილე ცნება მის განმარტებასთან. რაც ნაკლები სვლით - მით მეტი ვარსკვლავი.</p>
-            <p class="game-card__record" id="memoryRecord"></p>
+    <aside class="side side--right" aria-label="დღეს">
+      <div data-side-part="today"></div>
+      <div data-side-slot="dailyCard"></div>
+      <section class="pg-tile pg-rc pg-rc--xp" aria-label="თამაშების XP დღეს">
+        <div class="pg-rc__head">
+          <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-xp"></use></svg></span>
+          <div class="pg-body">
+            <p class="pg-name" id="xpValue"></p>
+            <p class="pg-meta" id="xpMeta"></p>
           </div>
-          <button type="button" class="btn btn--secondary game-card__btn" id="memoryStart">თამაში</button>
-        </article>
-        <article class="game-card" id="timelineCard">
-          <div class="game-card__icon" aria-hidden="true">🧱</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">დროის ხაზის არქიტექტორი</h2>
-            <p class="game-card__text">ააშენე დროის კედელი: საძირკველში - ყველაზე ძველი მოვლენა, ზემოთ - უფრო გვიანდელი. 3 რაუნდი, თითოში - 5 აგური.</p>
-            <p class="game-card__record" id="timelineRecord"></p>
-          </div>
-          <button type="button" class="btn btn--accent game-card__btn" id="timelineStart">თამაში</button>
-        </article>
+        </div>
+        <div class="pg-bar" aria-hidden="true"><span id="xpBar"></span></div>
+      </section>
+      <div data-side-part="continue"></div>
+    </aside>
+  </div>
 
-        <article class="game-card" id="whoCard">
-          <div class="game-card__icon" aria-hidden="true">🎭</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">ვინ ვარ მე?</h2>
-            <p class="game-card__text">გამოიცანი ისტორიული პიროვნება, ადგილი ან ნივთი მინიშნებებით. რაც ნაკლებ მინიშნებას გამოიყენებ - მით მეტ ქულას მიიღებ.</p>
-            <p class="game-card__record" id="whoRecord"></p>
-          </div>
-          <button type="button" class="btn btn--purple game-card__btn" id="whoStart">თამაში</button>
-        </article>
-
-        <article class="game-card" id="detectiveCard">
-          <div class="game-card__icon" aria-hidden="true">🔍</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">დროში მოგზაურის დეტექტივი</h2>
-            <p class="game-card__text">ძველ დოკუმენტში ყალბი დეტალებია გაპარული - შეცდომები და ანაქრონიზმები. იპოვე ისინი! 3 საქმე.</p>
-            <p class="game-card__record" id="detectiveRecord"></p>
-          </div>
-          <button type="button" class="btn btn--secondary game-card__btn" id="detectiveStart">თამაში</button>
-        </article>
-
-        <article class="game-card" id="urCard">
-          <div class="game-card__icon" aria-hidden="true">🎲</div>
-          <div class="game-card__body">
-            <h2 class="game-card__title">ურის სამეფო თამაში</h2>
-            <p class="game-card__text">4500 წლის სამაგიდო თამაში შუმერული ქალაქ ურიდან. ააგდე კამათლები და შენი 7 ლაჟვარდის ქვა ბოლომდე მიიყვანე - კომპიუტერზე ადრე.</p>
-            <p class="game-card__record" id="urRecord"></p>
-          </div>
-          <button type="button" class="btn game-card__btn" id="urStart">თამაში</button>
-        </article>
-      </div>
-
-      <p class="games-hub__note" id="xpNote"></p>
-    </section>
+  <main class="lesson-app games-app" id="gameArea" hidden>
 
     <!-- ============ დროსთან რბოლა ============ -->
     <section class="game-screen" id="race" hidden>

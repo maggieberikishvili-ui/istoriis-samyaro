@@ -51,8 +51,8 @@
       host.setCardState(
         el.card, el.start, el.record,
         casesInScope().length >= MIN_CASES,
-        rec ? "🏅 რეკორდი: " + rec.score + " / " + rec.max + " · " + "★".repeat(rec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
-        "🔒 ჯერ გაიარე მეტი გაკვეთილი - საქმეები ჯერ არ ჰყოფნის"
+        rec ? "რეკორდი: " + rec.score + " / " + rec.max + " " + "★".repeat(rec.stars) : null,
+        "ჯერ გაიარე მეტი გაკვეთილი - საქმეები ჯერ არ ჰყოფნის"
       );
     }
 
@@ -144,7 +144,10 @@
       });
     }
 
-    el.start.addEventListener("click", start);
+    el.start.addEventListener("click", () => host.playWithRules("detective", {
+      title: "დროში მოგზაურის დეტექტივი",
+      text: "ძველ დოკუმენტში ყალბი დეტალებია გაპარული - შეცდომები და ანაქრონიზმები. იპოვე ისინი! 3 საქმე.",
+    }, start));
     el.btn.addEventListener("click", () => {
       if (!game.checked) {
         if (!el.btn.disabled) check();

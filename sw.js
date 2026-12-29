@@ -19,7 +19,7 @@
      მაქსიმუმ MAX_IMAGES ფაილი. აუდიო ოფლაინისთვის არ ინახება.
    ========================================================== */
 
-const VERSION = "v131";
+const VERSION = "v132";
 const STATIC_CACHE = "ims-static-" + VERSION;
 const IMAGE_CACHE = "ims-images";
 const MAX_IMAGES = 120;
@@ -63,8 +63,10 @@ const CORE_FILES = [
   "./css/treasury.css",
   "./css/beads.css",
   "./css/icons.css",
-  "./css/progress.css",
+  "./css/side.css",
+  "./css/pages.css",
   "./js/storage.js",
+  "./js/side.js",
   "./js/progress.js",
   "./js/utils.js",
   "./js/grade-picker.js",

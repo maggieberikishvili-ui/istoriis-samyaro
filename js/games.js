@@ -27,7 +27,7 @@
 window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
-  const { createEl, shuffle, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
+  const { createEl, shuffle, toRoman, dayLabel, fillSwitch, confirmAction } = window.IMS_UTILS; // js/utils.js
 
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
@@ -75,13 +75,26 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     return;
   }
 
+  /** კურსის (საგნის) შეცვლა - გვერდი ახალი მასალით თავიდან იტვირთება. */
+  function openCourse(id) {
+    if (id === course.id) return;
+    data.selectCourse(id);
+    window.location.href = store.URLS.games + "?" + new URLSearchParams({ course: id }).toString();
+  }
+
+  // კომპიუტერზე - ბილიკის ჩარჩო: კურსები და მენიუ მარცხნივ, „დღეს“ მარჯვნივ (js/side.js)
+  const side = window.IMS_SIDE.mount({ active: "games", courses: "toggle", selected: course.id, onCourse: openCourse });
+
   /* ---------- DOM ---------- */
 
   const $ = (id) => document.getElementById(id);
   const el = {
-    hub: $("hub"),
+    hub: $("hub"),               // მენიუ სვეტებიანად (.layout); თამაშის დროს დამალულია
+    gameArea: $("gameArea"),
     hubCourse: $("hubCourse"),
     scopeList: $("scopeList"),
+    sectionList: $("sectionList"),
+    scopeNote: $("scopeNote"),
     raceCard: $("raceCard"),
     raceRecord: $("raceRecord"),
     raceStart: $("raceStart"),
@@ -101,6 +114,9 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     dailyStatus: $("dailyStatus"),
     dailyStart: $("dailyStart"),
     xpNote: $("xpNote"),
+    xpValue: $("xpValue"),
+    xpMeta: $("xpMeta"),
+    xpBar: $("xpBar"),
 
     daily: $("daily"),
     dailyProgress: $("dailyProgress"),
@@ -322,7 +338,10 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   function show(screen) {
     state.screen = screen;
-    el.hub.hidden = screen !== "hub";
+    const playing = screen !== "hub";
+    el.hub.hidden = playing;
+    el.gameArea.hidden = !playing;
+    document.documentElement.toggleAttribute("data-playing", playing);
     el.race.hidden = screen !== "race";
     el.memory.hidden = screen !== "memory";
     el.timeline.hidden = screen !== "timeline";
@@ -373,40 +392,91 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      მენიუ
      ========================================================== */
 
-  function renderScope() {
-    const unlocked = unlockedLessons();
-    const chapters = course.chapters.filter((ch) => unlocked.some((l) => l.chapterId === ch.id));
-    // ქვეთავები - თავის შემდეგ, მხოლოდ ღია გაკვეთილებით
-    const options = [{ id: "all", label: "ყველა გავლილი", title: "ყველა გავლილი თავის მასალა" }];
-    chapters.forEach((ch) => {
-      options.push({ id: ch.id, label: "თავი " + toRoman(ch.number), title: ch.title });
-      (ch.sections || []).forEach((sec) => {
-        if (unlocked.some((l) => l.sectionId === sec.id)) {
-          options.push({ id: sec.id, label: "ქვეთავი " + sec.number, title: sec.title });
-        }
-      });
-    });
-    if (!options.some((opt) => opt.id === state.scope)) state.scope = "all";
-
-    el.scopeList.replaceChildren();
-    options.forEach((opt) => {
-      const btn = createEl("button", "games-scope__chip", opt.label);
+  /** ღილაკების რიგი; კლავიატურით არჩევისას ფოკუსი არჩეულზე რჩება. */
+  function fillScopeRow(box, options, selected) {
+    const hadFocus = box.contains(document.activeElement);
+    box.replaceChildren(...options.map((opt) => {
+      const on = opt.id === selected;
+      const btn = createEl("button", "pg-chip" + (on ? " is-on" : ""), opt.label);
       btn.type = "button";
       btn.title = opt.title;
-      btn.setAttribute("role", "radio");
-      btn.setAttribute("aria-checked", String(opt.id === state.scope));
+      btn.setAttribute("aria-label", opt.name);
+      btn.setAttribute("aria-pressed", String(on));
       btn.addEventListener("click", () => {
         state.scope = opt.id;
         renderHub();
       });
-      el.scopeList.append(btn);
-    });
+      return btn;
+    }));
+    if (hadFocus) box.querySelector(".is-on").focus();
   }
 
-  function setCardState(card, button, recordEl, enabled, recordText, lockedText) {
+  /** ზედა რიგი - თავები; თუ არჩეულ თავს ქვეთავები აქვს - მეორე რიგი. ქვემოთ - არჩეულის სათაური. */
+  function renderScope() {
+    const unlocked = unlockedLessons();
+    const chapters = course.chapters.filter((ch) => unlocked.some((l) => l.chapterId === ch.id));
+    const sectionsOf = (ch) => (ch.sections || []).filter((sec) => unlocked.some((l) => l.sectionId === sec.id));
+    const inChapter = (ch) => ch.id === state.scope || sectionsOf(ch).some((sec) => sec.id === state.scope);
+    const chapter = chapters.find(inChapter) || null;
+    if (!chapter) state.scope = "all";
+
+    fillScopeRow(el.scopeList, [{ id: "all", label: "ყველა", name: "ყველა გავლილი გაკვეთილი", title: "" }]
+      .concat(chapters.map((ch) => {
+        const label = toRoman(ch.number);
+        return { id: ch.id, label: label, name: "თავი " + label + ": " + ch.title, title: ch.title };
+      })), chapter ? chapter.id : "all");
+
+    const sections = chapter ? sectionsOf(chapter) : [];
+    el.sectionList.hidden = sections.length === 0;
+    if (sections.length) {
+      fillScopeRow(el.sectionList, [{ id: chapter.id, label: "მთელი თავი", name: "მთელი თავი", title: chapter.title }]
+        .concat(sections.map((sec) => ({ id: sec.id, label: sec.number, name: "ქვეთავი " + sec.number + ": " + sec.title, title: sec.title }))), state.scope);
+    }
+
+    const section = sections.find((sec) => sec.id === state.scope);
+    el.scopeNote.textContent = section ? section.title : chapter ? chapter.title : "ყველა გავლილი გაკვეთილი";
+  }
+
+  /** თამაშის ბარათი: ღია - რეკორდი (record - ტექსტი ან null), დახურული - მიზეზი (lockedText). */
+  function setCardState(card, button, recordEl, enabled, record, lockedText) {
     card.classList.toggle("is-locked", !enabled);
     button.disabled = !enabled;
-    recordEl.textContent = enabled ? recordText : lockedText;
+    recordEl.classList.toggle("is-none", !enabled || !record);
+    if (!enabled) recordEl.replaceChildren(window.IMS_ICONS.el("lock"), lockedText);
+    else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("star"), record);
+    else recordEl.textContent = "ჯერ არ გითამაშია";
+  }
+
+  const stars = (n) => " " + "★".repeat(n);
+
+  /* ---------- წესები: თამაშის პირველ გახსნაზე, ერთხელ ----------
+     ვისაც ამ თამაშში რეკორდი უკვე აქვს, წესი იცის - აღარ ვაჩვენებთ. */
+
+  const RULES = {
+    race: { title: "დროსთან რბოლა", text: "60 წამში უპასუხე რაც შეიძლება მეტ კითხვას. ზედიზედ სწორი პასუხები ქულას ამრავლებს (×2, ×3)." },
+    memory: { title: "მეხსიერების ბარათები", text: "გადააბრუნე ბარათები და დააწყვილე ცნება მის განმარტებასთან. რაც ნაკლები სვლით - მით მეტი ვარსკვლავი." },
+    timeline: { title: "დროის ხაზის არქიტექტორი", text: "ააშენე დროის კედელი: საძირკველში - ყველაზე ძველი მოვლენა, ზემოთ - უფრო გვიანდელი. 3 რაუნდი, თითოში - 5 აგური." },
+    who: { title: "ვინ ვარ მე?", text: "გამოიცანი ისტორიული პიროვნება, ადგილი ან ნივთი მინიშნებებით. რაც ნაკლებ მინიშნებას გამოიყენებ - მით მეტ ქულას მიიღებ." },
+    daily: { title: "დღის გამოწვევა", text: "10 კითხვა - დღეს ყველასთვის ერთნაირი (ვინც ამ კლასში ერთსა და იმავე ეტაპზეა). შედეგი დღეში ერთხელ ითვლება, შემდეგ - მხოლოდ ვარჯიში." },
+  };
+
+  /** ღილაკზე დაჭერა: პირველად - წესი, შემდეგ start(). */
+  function playWithRules(id, rules, start) {
+    const mine = userGames();
+    const played = (mine.rulesSeen || []).includes(id) ||
+      Object.keys(mine.records || {}).some((key) => key.indexOf(id + ":") === 0) ||
+      (id === "daily" && Boolean(mine.dailyStreak));
+    if (played) {
+      start();
+      return;
+    }
+    confirmAction({ title: rules.title, text: rules.text, ok: "დავიწყოთ", cancel: "უკან", danger: false, focusOk: true }).then((ok) => {
+      if (!ok) return;
+      const fresh = userGames();
+      fresh.rulesSeen = (fresh.rulesSeen || []).concat(id);
+      saveUserGames(fresh);
+      start();
+    });
   }
 
   function renderHub() {
@@ -423,16 +493,16 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setCardState(
       el.raceCard, el.raceStart, el.raceRecord,
       questions.length >= RACE_MIN_QUESTIONS,
-      race ? "🏅 რეკორდი: " + race.score + " ქულა" : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი ამ კურსში"
+      race ? "რეკორდი: " + race.score + " ქულა" : null,
+      "ჯერ გაიარე მეტი გაკვეთილი ამ კურსში"
     );
 
     const mem = getRecord("memory");
     setCardState(
       el.memoryCard, el.memoryStart, el.memoryRecord,
       pairs.length >= MEMORY_PAIRS,
-      mem ? "🏅 რეკორდი: " + mem.moves + " სვლა · " + "★".repeat(mem.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი - საკმარისი წყვილი არ არის"
+      mem ? "რეკორდი: " + mem.moves + " სვლა" + stars(mem.stars) : null,
+      "ჯერ გაიარე მეტი გაკვეთილი - საკმარისი წყვილი არ არის"
     );
 
     const lessonIds = new Set(lessons.map((l) => l.id));
@@ -441,8 +511,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setCardState(
       el.timelineCard, el.timelineStart, el.timelineRecord,
       maxDisjoint(tlEvents) >= TIMELINE_SIZE,
-      tlRec ? "🏅 რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + " · " + "★".repeat(tlRec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი - თარიღიანი მოვლენები არ ჰყოფნის"
+      tlRec ? "რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + stars(tlRec.stars) : null,
+      "ჯერ გაიარე მეტი გაკვეთილი - თარიღიანი მოვლენები არ ჰყოფნის"
     );
 
     const heroes = whoHeroes().filter((h) => lessonIds.has(h.lesson));
@@ -450,22 +520,27 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setCardState(
       el.whoCard, el.whoStart, el.whoRecord,
       heroes.length >= WHO_ROUNDS,
-      whoRec ? "🏅 რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + " · " + "★".repeat(whoRec.stars) : "რეკორდი ჯერ არ გაქვს - დაამყარე პირველი!",
-      "🔒 ჯერ გაიარე მეტი გაკვეთილი - გმირები ჯერ არ ჰყოფნის"
+      whoRec ? "რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + stars(whoRec.stars) : null,
+      "ჯერ გაიარე მეტი გაკვეთილი - გმირები ჯერ არ ჰყოფნის"
     );
 
     plugins.forEach((p) => p.renderCard());
 
-    const earned = xpEarnedToday();
-    el.xpNote.replaceChildren(window.IMS_ICONS.el("xp"), " ", earned >= GAMES_XP_DAILY_CAP
-      ? "დღევანდელი XP-ის ლიმიტი თამაშებიდან ამოიწურა (" + GAMES_XP_DAILY_CAP + "). შეგიძლია ითამაშო რეკორდისთვის!"
-      : "თამაშებით დღეს მიღებული XP: " + earned + " / " + GAMES_XP_DAILY_CAP);
+    // XP თამაშებიდან: ტელეფონზე - სათაურთან, კომპიუტერზე - მარჯვენა სვეტის ბარათი
+    const earned = Math.min(xpEarnedToday(), GAMES_XP_DAILY_CAP);
+    const ofCap = earned + " / " + GAMES_XP_DAILY_CAP + " XP";
+    const full = earned >= GAMES_XP_DAILY_CAP;
+    el.xpNote.replaceChildren(window.IMS_ICONS.el("xp"), " " + (full ? "დღევანდელი ლიმიტი შევსებულია: " : "დღეს მიღებული: ") + ofCap);
+    el.xpValue.textContent = ofCap;
+    el.xpMeta.textContent = full ? "დღევანდელი ლიმიტი შეივსო - ითამაშე რეკორდისთვის!" : "თამაშებით დღეს მიღებული";
+    el.xpBar.style.setProperty("--progress", Math.round(earned / GAMES_XP_DAILY_CAP * 100) + "%");
+    side.update({ profile: store.loadProfile() });
   }
 
-  el.raceStart.addEventListener("click", startRace);
-  el.memoryStart.addEventListener("click", startMemory);
-  el.timelineStart.addEventListener("click", startTimeline);
-  el.whoStart.addEventListener("click", startWho);
+  el.raceStart.addEventListener("click", () => playWithRules("race", RULES.race, startRace));
+  el.memoryStart.addEventListener("click", () => playWithRules("memory", RULES.memory, startMemory));
+  el.timelineStart.addEventListener("click", () => playWithRules("timeline", RULES.timeline, startTimeline));
+  el.whoStart.addEventListener("click", () => playWithRules("who", RULES.who, startWho));
 
   /* ==========================================================
      შედეგის ეკრანი
@@ -1136,9 +1211,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      ქულა ითვლება დღეში ერთხელ; შემდეგ - მხოლოდ ვარჯიში.
      ========================================================== */
 
-  const MONTHS = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი",
-    "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"];
-
   /** სტრიქონიდან 32-ბიტიანი რიცხვი (FNV-1a). */
   function hashSeed(text) {
     let h = 2166136261;
@@ -1169,9 +1241,10 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     return a;
   }
 
+  /** გასაზიარებელი ტექსტისთვის - წლით. */
   function todayLabel() {
     const d = new Date();
-    return d.getDate() + " " + MONTHS[d.getMonth()] + ", " + d.getFullYear();
+    return dayLabel(d) + ", " + d.getFullYear();
   }
 
   /** დღის 10 კითხვა: მთელი კურსის კითხვები დღის მიხედვით არეულია, შემდეგ - მხოლოდ ღია გაკვეთილებიდან. */
@@ -1201,25 +1274,22 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   }
 
   function renderDaily() {
-    el.dailyDate.textContent = todayLabel() + " · " + course.title;
+    el.dailyDate.textContent = dayLabel(new Date());
     const streak = dailyStreak();
     el.dailyStreak.hidden = streak < 2;
     el.dailyStreak.replaceChildren(window.IMS_ICONS.el("streak"), " " + streak + " დღე");
 
     const enough = dailyQuestions().length >= DAILY_SIZE;
     const rec = dailyRecord();
-    el.dailyCard.classList.toggle("is-done", Boolean(rec));
-    el.dailyCard.classList.toggle("is-locked", !enough);
     el.dailyStart.disabled = !enough;
-    el.dailyStatus.hidden = !rec && enough;
+    el.dailyStart.classList.toggle("btn--outline", enough && Boolean(rec));
+    el.dailyStart.textContent = enough && rec ? "ვარჯიში" : "დაწყება";
     if (!enough) {
-      el.dailyStatus.textContent = "🔒 ჯერ გაიარე მეტი გაკვეთილი - საჭიროა მინიმუმ " + DAILY_SIZE + " კითხვა.";
-      el.dailyStart.textContent = "დაწყება";
+      el.dailyStatus.replaceChildren(window.IMS_ICONS.el("lock"), " ჯერ გაიარე მეტი გაკვეთილი - საჭიროა მინიმუმ " + DAILY_SIZE + " კითხვა");
     } else if (rec) {
-      el.dailyStatus.textContent = "✅ დღეს შესრულებულია: " + rec.correct + " / " + DAILY_SIZE + " · " + formatTime(rec.seconds) + ". ახალი გამოწვევა - ხვალ!";
-      el.dailyStart.textContent = "ხელახლა (ვარჯიში)";
+      el.dailyStatus.replaceChildren(window.IMS_ICONS.el("check"), " შესრულებულია: " + rec.correct + " / " + DAILY_SIZE + " · " + formatTime(rec.seconds) + ". ახალი - ხვალ!");
     } else {
-      el.dailyStart.textContent = "დაწყება";
+      el.dailyStatus.textContent = DAILY_SIZE + " კითხვა. შეადარე შედეგი კლასელებს!";
     }
   }
 
@@ -1334,7 +1404,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     });
   }
 
-  el.dailyStart.addEventListener("click", startDaily);
+  el.dailyStart.addEventListener("click", () => playWithRules("daily", RULES.daily, startDaily));
 
   el.resultShare.addEventListener("click", async () => {
     const text = state.shareText || "";
@@ -1361,22 +1431,14 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      კლასის (კურსის) არჩევა
      ========================================================== */
 
+  /** ტელეფონზე - გადამრთველი; კომპიუტერზე კურსი მარცხენა სვეტიდან იცვლება. ერთი კურსი - არჩევანი არ სჭირდება. */
   function renderCourseChips() {
     const courses = data.myCourses();
-    $("courseScope").hidden = courses.length < 2; // ერთი კურსი - არჩევანი არ სჭირდება
-    el.courseChips.replaceChildren();
-    courses.forEach((c) => {
-      const btn = createEl("button", "games-scope__chip", c.title);
-      btn.type = "button";
-      btn.setAttribute("role", "radio");
-      btn.setAttribute("aria-checked", String(c.id === course.id));
-      btn.addEventListener("click", () => {
-        if (c.id === course.id) return;
-        data.selectCourse(c.id);
-        window.location.href = store.URLS.games + "?" + new URLSearchParams({ course: c.id }).toString();
-      });
-      el.courseChips.append(btn);
-    });
+    $("courseScope").hidden = courses.length < 2;
+    // ერთი კლასის ორი საგანი - მოკლედ („საქართველო“ / „მსოფლიო“); ავტორს და მასწავლებელს - ყველა კლასი სრულად
+    const brief = courses.length < 4 && courses.every((c) => c.short);
+    el.hubCourse.classList.toggle("pg-wide", brief && courses.length > 1); // გადამრთველი უკვე ამბობს, რომელი საგანია
+    fillSwitch(el.courseChips, courses.map((c) => ({ id: c.id, text: brief ? c.short[1] : c.title })), course.id, openCourse);
   }
 
   /* ---------- კლავიატურა: 1–4 რბოლაში, „ვინ ვარ მე?“-სა და დღის გამოწვევაში ---------- */
@@ -1407,6 +1469,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     saveRecord: saveRecord,
     awardXp: awardXp,
     setCardState: setCardState,
+    /** პირველ გახსნაზე - წესი: playWithRules(id, { title, text }, start). */
+    playWithRules: playWithRules,
     statBox: statBox,
     showResult: showResult,
     goHub: goHub,

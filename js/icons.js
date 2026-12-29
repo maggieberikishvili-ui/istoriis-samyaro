@@ -121,7 +121,22 @@
     '<symbol id="ic-full" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>' +
     '<symbol id="ic-back" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M19 12H5M11 6l-6 6 6 6"/></symbol>' +
     '<symbol id="ic-next" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 12h14M13 6l6 6-6 6"/></symbol>' +
-    '<symbol id="ic-tune" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></symbol>';
+    '<symbol id="ic-tune" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></symbol>' +
+    // თამაშები, რვეული, პროგრესი (ბარათების ნიშნები)
+    '<symbol id="ic-timer" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 8v5l3 2M9.5 2.5h5M12 5a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></symbol>' +
+    '<symbol id="ic-cards" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9 7h9a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 18 21H9a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 9 7zM4.5 16V5A1.5 1.5 0 0 1 6 3.5h9M13.5 11.5l2.3 2.5-2.3 2.5-2.3-2.5z"/></symbol>' +
+    '<symbol id="ic-bricks" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19M6 9.7v4.6"/></symbol>' +
+    '<symbol id="ic-mask" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 5c4.5 1.5 9.5 1.5 14 0v7c0 4.5-3.2 7.5-7 8.7-3.8-1.2-7-4.2-7-8.7zM8.7 10.5h1.8M13.5 10.5h1.8M9.3 14.7c1.7 1.4 3.7 1.4 5.4 0"/></symbol>' +
+    '<symbol id="ic-lens" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3l5.2 5.2"/></symbol>' +
+    '<symbol id="ic-ur" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 3.5h14A1.5 1.5 0 0 1 20.5 5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5zM12 7v10M7 12h10M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>' +
+    '<symbol id="ic-doc" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M13 20.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5H14l4 4V10M8.5 8.5h4M8.5 12H11M15.5 12.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM17.7 17.7l2.3 2.3"/></symbol>' +
+    '<symbol id="ic-star" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5l2.5 5.6 6 .6-4.5 4.1 1.3 6-5.3-3.1-5.3 3.1 1.3-6-4.5-4.1 6-.6z"/></symbol>' +
+    '<symbol id="ic-pencil" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 19l.9-3.8L16 5.1a1.7 1.7 0 0 1 2.4 0l.5.5a1.7 1.7 0 0 1 0 2.4L8.8 18.1zM14 7l3 3"/></symbol>' +
+    '<symbol id="ic-trash" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 7h14M10 4h4M7 7l.8 12.2a1 1 0 0 0 1 .8h6.4a1 1 0 0 0 1-.8L17 7M10.5 11v5M13.5 11v5"/></symbol>' +
+    '<symbol id="ic-check" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8.5 12.3l2.4 2.4 4.6-5"/></symbol>' +
+    '<symbol id="ic-days" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 6h14v13.5H5zM5 10.5h14M8.5 3.5V7M15.5 3.5V7M9 14.8l2 2 4-3.8"/></symbol>' +
+    '<symbol id="ic-send" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 15V4M8 7.5l4-4 4 4M6 12H5v8h14v-8h-1"/></symbol>' +
+    '<symbol id="ic-play" viewBox="0 0 24 24"><path class="ic-fill" d="M8 5.5v13l11-6.5z"/></symbol>';
 
   function inject() {
     if (document.getElementById("imsIcons")) return;
