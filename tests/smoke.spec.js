@@ -189,6 +189,47 @@ test("ერთ ბრაუზერში ორი ანგარიში: 
   expect(errors).toEqual([]);
 });
 
+test("მეილის შეცდომა: ხშირ შეცდომებზე მინიშნება ჩნდება, სწორ მეილებზე - არა", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.clock.install(); // მინიშნების 600 მწმ პაუზას არ ველოდებით
+  await page.goto("index.html");
+  await page.click("#tabRegister");
+  const hint = page.locator("#emailSuggest");
+  for (const bad of ["gmial.com", "gmail.ge", "gmal.com", "gmail.con", "gmail,com", "yaho.com", "hotmial.com", "outlok.com", "iclod.com"]) {
+    await page.fill("#email", "nino@" + bad);
+    await page.clock.runFor(700);
+    await expect(hint, bad).toBeVisible();
+  }
+  for (const good of ["gmail.com", "mail.com", "ymail.com", "mail.ru", "bk.ru", "yahoo.fr", "tsu.ge", "example.com", "school.edu.ge"]) {
+    await page.fill("#email", "nino@" + good);
+    await page.clock.runFor(700);
+    await expect(hint, good).toBeHidden();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("მეილის შეცდომა: დაჭერა ასწორებს; რეგისტრაცია პირველად ჩერდება, მეორედ გადის", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("index.html");
+  await page.click("#tabRegister");
+  const hint = page.locator("#emailSuggest");
+  // დაჭერა ასწორებს
+  await page.fill("#email", "nino@gmial.com");
+  await hint.click();
+  await expect(page.locator("#email")).toHaveValue("nino@gmail.com");
+  await expect(hint).toBeHidden();
+  // საეჭვო მეილი: პირველად ვეკითხებით, მეორედ ვუშვებთ
+  await page.fill("#name", "ნინო");
+  await page.fill("#email", "nino@gmai.com");
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await expect(page.locator("#emailSuggestNote")).toBeVisible();
+  await expect(page).toHaveURL(/index\.html/);
+  await page.click("#submitBtn");
+  await page.waitForURL(/dashboard\.html/);
+  expect(errors).toEqual([]);
+});
+
 test("რეგისტრაცია აბიტურიენტად → პირდაპირ კაბინეტში", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("index.html");

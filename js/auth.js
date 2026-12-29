@@ -161,6 +161,76 @@
     setTimeout(() => store.redirect(store.homeUrl()), REDIRECT_DELAY_MS);
   }
 
+  /* ---------- მეილის ხშირი შეცდომები: gmial.com → „ხომ არ გულისხმობდი …@gmail.com?“ ----------
+     მხოლოდ მინიშნებაა: სწორია თუ არა მეილი, ამას სერვერის ეტაპზე წერილი დაადასტურებს. */
+
+  const MAIL_DOMAINS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "mail.ru"];
+  // ნამდვილი მისამართები, რომლებიც ზემოთ ჩამოთვლილებს ჰგავს - ამაზე არ ვეკითხებით
+  const OTHER_DOMAINS = ["mail.com", "ymail.com", "email.com", "googlemail.com", "gmx.com", "live.com", "me.com", "bk.ru"];
+
+  /** რამდენი შეცდომით განსხვავდება ორი სიტყვა (ასოს გამოტოვება, დამატება, შეცვლა, ადგილის გაცვლა). */
+  function typoDistance(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  /** შესწორებული მეილი, თუ დომენი ცნობილს ჰგავს, მაგრამ არ ემთხვევა; სხვა შემთხვევაში null. */
+  function suggestEmail(email) {
+    const at = email.lastIndexOf("@");
+    if (at < 1) return null;
+    const domain = email.slice(at + 1);
+    if (!domain || MAIL_DOMAINS.includes(domain) || OTHER_DOMAINS.includes(domain)) return null;
+    // gmail და icloud მხოლოდ .com-ზეა (gmail.ge არ არსებობს)
+    const onlyCom = /^(gmail|icloud)\.[a-z.]+$/.exec(domain);
+    const match = onlyCom ? onlyCom[1] + ".com"
+      : MAIL_DOMAINS.find((known) => typoDistance(domain, known) <= (known.length > 8 ? 2 : 1));
+    return match ? email.slice(0, at + 1) + match : null;
+  }
+
+  const emailSuggest = document.getElementById("emailSuggest");
+  const emailSuggestNote = document.getElementById("emailSuggestNote"); // „კიდევ ერთხელ დააჭირე“ - შეჩერების შემდეგ
+  const SUGGEST_DELAY_MS = 600; // წერის დროს არ ვაწყვეტინებთ
+  let suggestTimer = null;
+  let askedEmail = null; // რომელ მეილზე უკვე ვკითხეთ - მეორე დაჭერაზე ვენდობით
+
+  /** აჩვენებს (ან მალავს) მინიშნებას; აბრუნებს შემოთავაზებულ მეილს ან null-ს. */
+  function renderSuggestion() {
+    clearTimeout(suggestTimer);
+    const email = emailInput.value.trim().toLowerCase();
+    const fixed = store.findAccount(email) ? null : suggestEmail(email);
+    emailSuggest.hidden = !fixed;
+    emailSuggestNote.hidden = true;
+    if (fixed) {
+      emailSuggest.dataset.email = fixed;
+      emailSuggest.replaceChildren("ხომ არ გულისხმობდი ", createEl("b", "", fixed), "?");
+    }
+    return fixed;
+  }
+
+  emailInput.addEventListener("input", () => {
+    clearTimeout(suggestTimer);
+    emailSuggest.hidden = true;
+    emailSuggestNote.hidden = true;
+    suggestTimer = setTimeout(renderSuggestion, SUGGEST_DELAY_MS);
+  });
+
+  emailSuggest.addEventListener("click", () => {
+    emailInput.value = emailSuggest.dataset.email;
+    emailSuggest.hidden = true;
+    emailSuggestNote.hidden = true;
+    clearMessage();
+    passwordInput.focus();
+  });
+
   /* ---------- ვალიდაცია ---------- */
 
   function validate() {
@@ -172,12 +242,21 @@
       markInvalid(nameInput, "სახელი უნდა შეიცავდეს " + NAME_MIN + "-" + NAME_MAX + " სიმბოლოს.");
       return null;
     }
+    const suggested = renderSuggestion();
     if (!EMAIL_PATTERN.test(email)) {
       markInvalid(emailInput, "შეიყვანე სწორი ელ-ფოსტა.");
       return null;
     }
     if (password.length < PASSWORD_MIN) {
       markInvalid(passwordInput, "პაროლი უნდა იყოს მინიმუმ " + PASSWORD_MIN + " სიმბოლო.");
+      return null;
+    }
+    // რეგისტრაცია საეჭვო მეილით: ერთხელ ვაჩერებთ, მეორე დაჭერაზე - ვუშვებთ
+    if (mode === "register" && suggested && askedEmail !== email) {
+      askedEmail = email;
+      emailSuggestNote.hidden = false;
+      emailInput.setAttribute("aria-invalid", "true");
+      emailInput.focus();
       return null;
     }
     return { name, email, password };
