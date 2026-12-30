@@ -23,6 +23,13 @@
    - ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
 
+// ახალი მოსწავლის ბარათი - მასალის ჩატვირთვამდე, თორემ თამაშების სია შემდეგ ქვემოთ ჩამოხტება (აზუსტებს renderFirst)
+(function () {
+  const profile = window.IMS_STORE.loadProfile();
+  const isNew = Boolean(profile) && !window.IMS_STORE.isAuthor() && !profile.completedLessons.length;
+  document.getElementById("firstCard").hidden = !isNew;
+})();
+
 // ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
 window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
@@ -415,7 +422,11 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const chapterLabel = now.chapter ? "თავი " + toRoman(now.chapter.number) : "";
     el.scopeName.textContent = now.section ? now.section.number + ". " + now.section.title
       : now.chapter ? chapterLabel + ". " + now.chapter.title : allName;
-    el.scopeMeta.textContent = (now.section ? chapterLabel + " · " : "") + count(state.scope);
+    // ჯერ არაფერია გავლილი: რა სჭირდება თამაშებს (ზოგ კლასში რბოლას პირველი გაკვეთილის კითხვებიც ჰყოფნის და უკვე ღიაა)
+    const fresh = !isPreview && !course.lessons.some((l) => done.has(l.id)) && inScope(unlocked, state.scope).length > 0;
+    const raceOpen = fresh && questionPool(unlocked).length >= RACE_MIN_QUESTIONS;
+    el.scopeMeta.textContent = fresh ? (raceOpen ? "დანარჩენი თამაშების" : "თამაშების") + " ჩასართავად გაიარე მინიმუმ 1 გაკვეთილი"
+      : (now.section ? chapterLabel + " · " : "") + count(state.scope);
 
     const rows = [];
     const addPick = (id, num, name, sub) => {
@@ -1557,5 +1568,4 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   window.IMS_SIDE.linkNextLesson($("firstLink")); // მისამართი და „სიცოცხლე არ გაქვს“ ფანჯარა
   renderHub();
   show("hub");
-  window.IMS_SIDE.ready();
 }, window.IMS_DATA.showLoadError);

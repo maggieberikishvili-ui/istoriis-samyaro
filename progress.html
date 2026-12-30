@@ -66,7 +66,7 @@
         </div>
       </header>
 
-      <div id="report">
+      <div id="report" hidden>
         <!-- ბოლო 7 დღე -->
         <section aria-labelledby="weekTitle">
           <div class="pg-sec__head"><h2 class="pg-sec__title" id="weekTitle">ბოლო 7 დღე</h2><span class="pg-sec__note" id="reportPeriod"></span></div>
@@ -87,7 +87,7 @@
         <section class="pg-sec" aria-labelledby="weakTitle">
           <div class="pg-sec__head"><h2 class="pg-sec__title" id="weakTitle">გასამეორებელი თემები</h2></div>
           <ul class="pg-tile pg-list" id="weakList"></ul>
-          <a class="pg-tile pg-act" id="fixCard" href="lesson.html?mode=mistakes" hidden>
+          <a class="pg-tile pg-act pg-moves" id="fixCard" href="lesson.html?mode=mistakes" hidden>
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>
             <span class="pg-body"><span class="pg-name">გაასწორე შეცდომები</span><span class="pg-meta" id="fixMeta"></span></span>
             <span class="pg-go" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></span>
@@ -95,7 +95,7 @@
         </section>
 
         <!-- გაზიარება -->
-        <div class="pg-share" id="shareCard">
+        <div class="pg-share pg-moves" id="shareCard">
           <button type="button" class="pg-tile pg-act pg-act--share" id="shareBtn">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-send"></use></svg></span>
             <span class="pg-body"><span class="pg-name">გაუზიარე მშობელს</span><span class="pg-meta">კვირის მოკლე შეჯამება მესიჯად</span></span>

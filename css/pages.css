@@ -384,9 +384,9 @@ html[data-frame] .pg-head {
 /* ----------------------------------------------------------
    მარჯვენა სვეტის ბარათები
    ---------------------------------------------------------- */
-/* სანამ გვერდი შეივსება, ბარათები არ ჩანს - თორემ ჯერ შუაში გაიელვებს და შემდეგ გადახტება (js/side.js → ready) */
-html[data-wait] .pg > :not(.pg-top, .pg-head) {
-  visibility: hidden;
+/* ბარათი, რომელიც კომპიუტერზე მარჯვნივ გადადის (data-side-slot): შუა სვეტში არ ჩანს, თორემ გახსნისას წამით გაიელვებს */
+html[data-frame] .pg .pg-moves {
+  display: none;
 }
 
 [data-side-slot]:empty {
@@ -455,6 +455,11 @@ html[data-wait] .pg > :not(.pg-top, .pg-head) {
 .pg-rc--xp { --c: var(--color-accent-dark); }
 .pg-rc--xp .pg-bar { margin-top: var(--space-3); }
 .pg-rc--xp .pg-bar > span { background-color: var(--color-accent); }
+
+/* მასალის ჩატვირთვამდე ხაზი ცარიელია, მაგრამ ადგილი უჭირავს - ბარათები შემდეგ არ ხტება */
+:is(#hubCourse, #xpNote, #dailyStatus, #scopeMeta, #firstNote, .pg-game__record):empty::before {
+  content: "\00a0";
+}
 
 /* „რომელი თავით ითამაშებ?“ - ღილაკი, რომელიც თავებს ჩამოშლის */
 .pg-scope {

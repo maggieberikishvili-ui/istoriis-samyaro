@@ -277,7 +277,6 @@
   $("reportXp").hidden = isNew;
   if (isNew) {
     window.IMS_SIDE.linkNextLesson($("reportEmptyLink"));
-    window.IMS_SIDE.ready();
     return;
   }
 
@@ -287,5 +286,5 @@
 
   // სუსტი თემებისთვის საჭიროა იმ კლასების მასალა, სადაც შეცდომებია
   const courseIds = Array.from(new Set(profile.mistakes.map((m) => m.c))).filter((id) => data.getCourse(id));
-  data.load(courseIds).then(renderWeak, data.showLoadError).then(window.IMS_SIDE.ready);
+  data.load(courseIds).then(renderWeak, data.showLoadError);
 })();

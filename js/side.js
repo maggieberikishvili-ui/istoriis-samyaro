@@ -11,7 +11,7 @@
    HTML-ში:
      <aside class="side side--left" id="sideMenu">     - ცარიელია, აქედან ივსება
      <div data-side-part="today"> / "continue">        - ამის ადგილას ჯდება თავი / ბარათი
-     <div data-side-slot="<id>">                       - კომპიუტერზე აქ გადმოდის <id> ელემენტი
+     <div data-side-slot="<id>">                       - კომპიუტერზე აქ გადმოდის <id> ელემენტი (კლასით pg-moves)
                                                          შუა სვეტიდან, ვიწროზე - თავის ადგილას ბრუნდება
    ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
@@ -30,14 +30,6 @@
     return on;
   }
   setFrame();
-
-  /* შუა სვეტის ბარათები დამალულია (<html data-wait>, css/pages.css), სანამ გვერდი არ შეივსება და მარჯვენა სვეტის
-     ბარათები თავის ადგილზე არ გადავა. გვერდი პირველი ხატვის ბოლოს იძახებს ready()-ს; 3 წამში თავისით იხსნება. */
-  const ready = () => root.removeAttribute("data-wait");
-  if (optional) {
-    root.setAttribute("data-wait", "");
-    setTimeout(ready, 3000);
-  }
 
   const MENU = [
     { icon: "path", text: "ბილიკი", href: store.URLS.dashboard },
@@ -580,5 +572,5 @@
     };
   }
 
-  window.IMS_SIDE = Object.freeze({ mount, ready, lessonUrl, modeUrl, linkNextLesson });
+  window.IMS_SIDE = Object.freeze({ mount, lessonUrl, modeUrl, linkNextLesson });
 })();

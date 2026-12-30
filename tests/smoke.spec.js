@@ -817,7 +817,8 @@ test("თამაშები: ახალ მოსწავლეს უხ�
   await registerAs(page, "student", "ლუკა", "grade-8");
   await page.goto("games.html");
   await expect(page.locator("#firstNote")).toContainText("დროსთან რბოლა");
-  // თავების სია ახალ მოსწავლესაც უჩანს და ირჩევა
+  // თავების სია ახალ მოსწავლესაც უჩანს და ირჩევა; რა სჭირდება თამაშებს - ღილაკზევე წერია
+  await expect(page.locator("#scopeMeta")).toHaveText("თამაშების ჩასართავად გაიარე მინიმუმ 1 გაკვეთილი");
   await page.click("#scopeBtn");
   await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(3);
   await page.locator("#scopeList .is-off button").first().click();
@@ -842,6 +843,7 @@ test("თამაშები: ახალ მოსწავლეს უხ�
   await pass(12);
   await page.reload();
   await expect(page.locator("#firstCard")).toBeHidden();
+  await expect(page.locator("#scopeMeta")).toContainText("გავლილია 12 / ");
   await expect(page.locator("#scopeList")).toBeHidden();
   await page.click("#scopeBtn");
   await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(3); // ყველა, I და II თავი
