@@ -14,6 +14,7 @@ window.IMS_DATA.loadAll().then(function () {
   const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const quiz = window.IMS_QUIZ;
   const team = window.IMS_TEAM_GAME;
+  const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
 
   const MIN = window.IMS_ACTIVITIES.get("race").min;
@@ -29,18 +30,17 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const material = team.material({
-    courseBox: $("courseChips"), chapterBox: $("chapterList"), info: $("poolInfo"),
-    min: MIN, unit: "კითხვა", count: quiz.countQuestions,
+  const material = start.material({
+    unit: "კითხვა", count: quiz.countQuestions, enough: (lessons) => quiz.countQuestions(lessons) >= MIN,
   });
   const teams = team.teams($("teamCountChips"), $("teamNames"));
 
   function renderGameChips() {
-    team.chips($("timeChips"), TIMES.map((s) => ({ value: s, label: s + " წამი" })), settings.seconds, (s) => {
+    start.chips($("timeChips"), TIMES.map((s) => ({ value: s, label: s + " წამი" })), settings.seconds, (s) => {
       settings.seconds = s;
       renderGameChips();
     });
-    team.chips($("roundChips"), ROUNDS, settings.rounds, (n) => {
+    start.chips($("roundChips"), ROUNDS, settings.rounds, (n) => {
       settings.rounds = n;
       renderGameChips();
     });
@@ -68,11 +68,9 @@ window.IMS_DATA.loadAll().then(function () {
 
   function startGame() {
     const pool = quiz.collectQuestions(material.lessons());
-    $("setupError").hidden = pool.length >= MIN;
-    if (pool.length < MIN) {
-      $("setupError").textContent = "არჩეულ მასალაში ცოტა კითხვაა (საჭიროა " + MIN + " მაინც). დაამატე გაკვეთილები.";
-      return;
-    }
+    const few = pool.length < MIN;
+    material.error(few ? "არჩეულ მასალაში ცოტა კითხვაა (საჭიროა " + MIN + " მაინც). დაამატე გაკვეთილები." : "");
+    if (few) return;
     game = {
       pool: pool, queue: [], turn: 0, mistakes: new Map(),
       teams: teams.names().map((name, i) => ({ index: i, name: name, score: 0, correct: 0, answered: 0 })),

@@ -1,6 +1,6 @@
 /* ==========================================================
    ისტორიის სამყარო - „ისტორიული არჩევანი“ (მასწავლებლის რეჟიმი)
-   საერთო განლაგება (t-top, t-chips, t-play, t-results) - teacher.css.
+   საერთო განლაგება (t-play, t-results) - teacher.css, საწყისი ეკრანი - game-start.css.
    ფერები, ზომები - მხოლოდ variables.css-ის ცვლადებით.
    ========================================================== */
 
@@ -8,47 +8,6 @@
 .d-scale--economy { --scale: var(--color-accent); }
 .d-scale--army { --scale: var(--color-slate); }
 .d-scale--legitimacy { --scale: var(--color-purple); }
-
-/* ---------------- სცენარების სია ---------------- */
-
-.d-scenarios {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.d-scenario {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  background-color: var(--parchment);
-  border: var(--border-width) solid var(--color-border);
-  border-left: var(--space-2) solid var(--color-secondary);
-  border-radius: var(--radius-lg);
-}
-
-.d-scenario__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-}
-
-.d-scenario__who {
-  margin: 0;
-  font-weight: var(--fw-bold);
-  color: var(--color-secondary);
-}
-
-.d-scenario__meta,
-.d-scenario__lessons {
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-}
-
-.d-scenario__start {
-  justify-self: start;
-  margin-top: var(--space-2);
-}
 
 /* ---------------- სკალები ---------------- */
 

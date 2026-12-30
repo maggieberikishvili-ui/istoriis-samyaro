@@ -45,11 +45,12 @@
   <link rel="stylesheet" href="css/detective.css">
   <link rel="stylesheet" href="css/exam.css">
   <link rel="stylesheet" href="css/cabinet.css">
+  <link rel="stylesheet" href="css/game-start.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/utils.js" defer></script>
-  <script src="js/activities.js" defer></script>
   <script src="js/lesson-picker.js" defer></script>
+  <script src="js/game-start.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/detective-data.js" defer></script>
   <script src="js/detective-board.js" defer></script>
@@ -63,40 +64,34 @@
     <section class="t-setup" id="setup" aria-labelledby="setupTitle">
       <header class="t-top">
         <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
-        <div class="t-top__text">
-          <p class="t-top__eyebrow">საკლასო აქტივობა</p>
-          <h1 class="t-top__title" id="setupTitle">დროში მოგზაურის დეტექტივი</h1>
-        </div>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
         </button>
       </header>
 
-      <nav class="t-activities" aria-label="აქტივობა" data-activities="detective"></nav>
+      <div class="ex-panel gs gs--detective">
+        <div class="gs-intro">
+          <div class="gs-intro__frieze" aria-hidden="true"></div>
+          <span class="gs-intro__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-lens"></use></svg></span>
+          <h1 class="gs-intro__title" id="setupTitle">დროში მოგზაურის დეტექტივი</h1>
+          <p class="gs-intro__line">იპოვეთ ყალბი ფაქტები ძველ დოკუმენტში.</p>
+          <ol class="gs-rules">
+            <li>ეკრანზე დოკუმენტია, რომელშიც ყალბი დეტალებია.</li>
+            <li>კლასი საეჭვო ადგილებს ასახელებს, შენ ნიშნავ.</li>
+            <li>„შემოწმება“ სიმართლეს აჩვენებს.</li>
+          </ol>
+        </div>
 
-      <p class="t-intro">
-        ეკრანზე „ძველი დოკუმენტია“, რომელშიც დროში მოგზაურმა ყალბი დეტალები გააპარა - ფაქტობრივი შეცდომები
-        და ანაქრონიზმები. კლასი მსჯელობს, რომელი დეტალია საეჭვო და რატომ; შენ მათ ეკრანზე ნიშნავ.
-        „შემოწმება“ აჩვენებს სიმართლეს და განმარტებებს.
-      </p>
-
-      <div class="t-form">
-        <fieldset class="card t-block">
-          <legend class="t-block__title">1. კლასი</legend>
-          <div class="t-chips" id="courseChips" role="radiogroup" aria-label="კლასი"></div>
-        </fieldset>
-
-        <fieldset class="card t-block">
-          <legend class="t-block__title">2. მასალა</legend>
-          <p class="t-block__hint">აირჩიე გავლილი თავები ან გაკვეთილები - ქვემოთ მათი საქმეები გამოჩნდება.</p>
-          <div class="t-chapters" id="chapterList"></div>
-        </fieldset>
-
-        <fieldset class="card t-block">
-          <legend class="t-block__title">3. საქმე</legend>
-          <div class="dc-cases" id="caseList"></div>
-        </fieldset>
+        <div class="gs-form">
+          <div class="gs-field" id="topic">
+            <p class="gs-label">თემა</p>
+          </div>
+          <div class="gs-field">
+            <p class="gs-label" id="caseListLabel">აირჩიე საქმე</p>
+            <div class="gs-items" id="caseList" role="group" aria-labelledby="caseListLabel"></div>
+          </div>
+        </div>
       </div>
     </section>
 

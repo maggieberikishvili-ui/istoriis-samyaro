@@ -12,28 +12,22 @@ window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
   const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
-  const data = window.IMS_DATA;
   const quiz = window.IMS_QUIZ;
   const team = window.IMS_TEAM_GAME; // გუნდები, ქულების დაფა, ადგილები - js/team-game.js
+  const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
 
   const QUESTION_COUNTS = [10, 15, 20, 30];
   const TIME_LIMITS = [0, 20, 30, 45];
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
-  const MIN_COURSE_QUESTIONS = 10; // კურსი, სადაც ჯერ ცოტა კითხვაა, სიაში არ ჩანს
+  const MIN_COURSE_QUESTIONS = 10; // კურსს, სადაც ჯერ ცოტა კითხვაა, „მალე“ აწერია
 
   const $ = (id) => document.getElementById(id);
   const el = {
     setup: $("setup"),
     form: $("setupForm"),
-    courseChips: $("courseChips"),
-    chapterList: $("chapterList"),
-    poolInfo: $("poolInfo"),
-    teamCountChips: $("teamCountChips"),
-    teamNames: $("teamNames"),
     countChips: $("countChips"),
     timeChips: $("timeChips"),
-    setupError: $("setupError"),
     play: $("play"),
     counter: $("qCounter"),
     source: $("qSource"),
@@ -57,70 +51,23 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const courses = data.courses.filter((c) => quiz.countQuestions(c.lessons) >= MIN_COURSE_QUESTIONS);
-
-  const settings = {
-    courseId: (courses[0] || {}).id,
-    lessonIds: new Set(),
-    count: 15,
-    timeLimit: 30,
-  };
-
-  function currentCourse() {
-    return data.getCourse(settings.courseId);
-  }
-
-  function selectedLessons() {
-    return currentCourse().lessons.filter((l) => settings.lessonIds.has(l.id));
-  }
-
-  const renderChips = team.chips;
-  const teams = team.teams(el.teamCountChips, el.teamNames);
-
-  function renderCourseChips() {
-    renderChips(el.courseChips, courses.map((c) => ({ value: c.id, label: c.title })), settings.courseId, (id) => {
-      if (id === settings.courseId) return;
-      settings.courseId = id;
-      selectDefaultLessons();
-      renderSetup();
-    });
-  }
-
-  /** ნაგულისხმევად - პირველი თავის ყველა გაკვეთილი. */
-  function selectDefaultLessons() {
-    const first = currentCourse().chapters.find((ch) => ch.lessons.length);
-    settings.lessonIds = new Set(first ? first.lessons.map((l) => l.id) : []);
-  }
-
-  function renderChapters() {
-    window.IMS_LESSON_PICKER.render(el.chapterList, currentCourse(), settings.lessonIds, renderPoolInfo);
-  }
-
-  function renderPoolInfo() {
-    const lessons = selectedLessons();
-    const n = quiz.countQuestions(lessons);
-    el.poolInfo.textContent = lessons.length
-      ? "არჩეულია " + lessons.length + " გაკვეთილი · " + n + " კითხვა"
-      : "აირჩიე ერთი გაკვეთილი მაინც.";
-  }
+  const material = start.material({
+    unit: "კითხვა",
+    count: quiz.countQuestions,
+    enough: (lessons) => quiz.countQuestions(lessons) >= MIN_COURSE_QUESTIONS,
+  });
+  const teams = team.teams($("teamCountChips"), $("teamNames"));
+  const settings = { count: 15, timeLimit: 30 };
 
   function renderGameChips() {
-    renderChips(el.countChips, QUESTION_COUNTS.map((n) => ({ value: n, label: String(n) })), settings.count, (n) => {
+    start.chips(el.countChips, QUESTION_COUNTS.map((n) => ({ value: n, label: String(n) })), settings.count, (n) => {
       settings.count = n;
       renderGameChips();
     });
-    renderChips(el.timeChips, TIME_LIMITS.map((s) => ({ value: s, label: s ? s + " წამი" : "დროის გარეშე" })), settings.timeLimit, (s) => {
+    start.chips(el.timeChips, TIME_LIMITS.map((s) => ({ value: s, label: s ? s + " წამი" : "დროის გარეშე" })), settings.timeLimit, (s) => {
       settings.timeLimit = s;
       renderGameChips();
     });
-  }
-
-  function renderSetup() {
-    renderCourseChips();
-    renderChapters();
-    renderPoolInfo();
-    teams.render();
-    renderGameChips();
   }
 
   /* ---------- ეკრანების გადართვა ---------- */
@@ -139,13 +86,10 @@ window.IMS_DATA.loadAll().then(function () {
   let deadline = 0;
 
   function startGame() {
-    const lessons = selectedLessons();
-    if (!lessons.length || !quiz.countQuestions(lessons)) {
-      el.setupError.textContent = "აირჩიე მასალა, რომელშიც კითხვებია.";
-      el.setupError.hidden = false;
-      return;
-    }
-    el.setupError.hidden = true;
+    const lessons = material.lessons();
+    const empty = !quiz.countQuestions(lessons);
+    material.error(empty ? "აირჩიე მასალა, რომელშიც კითხვებია." : "");
+    if (empty) return;
     game = quiz.createGame({
       lessons: lessons,
       teamNames: teams.names(),
@@ -309,9 +253,7 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
-  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
-  if (asked) settings.courseId = asked.courseId;
-  selectDefaultLessons();
-  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
-  renderSetup();
+  material.render();
+  teams.render();
+  renderGameChips();
 }, window.IMS_DATA.showLoadError);

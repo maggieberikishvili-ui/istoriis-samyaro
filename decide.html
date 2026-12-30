@@ -44,10 +44,11 @@
   <link rel="stylesheet" href="css/decide.css">
   <link rel="stylesheet" href="css/exam.css">
   <link rel="stylesheet" href="css/cabinet.css">
+  <link rel="stylesheet" href="css/game-start.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/utils.js" defer></script>
-  <script src="js/activities.js" defer></script>
+  <script src="js/game-start.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/decide-data.js" defer></script>
   <script src="js/decide.js" defer></script>
@@ -60,34 +61,35 @@
     <section class="t-setup" id="setup" aria-labelledby="setupTitle">
       <header class="t-top">
         <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
-        <div class="t-top__text">
-          <p class="t-top__eyebrow">საკლასო აქტივობა</p>
-          <h1 class="t-top__title" id="setupTitle">ისტორიული არჩევანი</h1>
-        </div>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
         </button>
       </header>
 
-      <nav class="t-activities" aria-label="აქტივობა" data-activities="decide"></nav>
+      <div class="ex-panel gs gs--decide">
+        <div class="gs-intro">
+          <div class="gs-intro__frieze" aria-hidden="true"></div>
+          <span class="gs-intro__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-map"></use></svg></span>
+          <h1 class="gs-intro__title" id="setupTitle">ისტორიული არჩევანი</h1>
+          <p class="gs-intro__line">კლასი სახელმწიფოს მართავს და ერთად იღებს გადაწყვეტილებებს.</p>
+          <ol class="gs-rules">
+            <li>ეკრანზე ისტორიული პირის არჩევანი ჩანს.</li>
+            <li>კლასი მსჯელობს და ხმას აძლევს, შენ არჩეულ გზას აჭერ.</li>
+            <li>ბოლოს ადარებთ, რა მოხდა სინამდვილეში.</li>
+          </ol>
+        </div>
 
-      <p class="t-intro">
-        კლასი ისტორიული პერსონაჟის როლშია და რთულ არჩევანს აკეთებს. ბარათი ეკრანზე ჩანს - მოსწავლეები მსჯელობენ
-        და ხმას აძლევენ, შენ კი არჩეულ გზას აჭერ (ან ← / → კლავიშს). ყოველი გადაწყვეტილება ცვლის ხაზინას,
-        ლაშქარსა და ნდობას, ბოლოს კი ჩანს, რა მოხდა სინამდვილეში.
-      </p>
-
-      <div class="t-form">
-        <fieldset class="card t-block">
-          <legend class="t-block__title">1. კლასი</legend>
-          <div class="t-chips" id="courseChips" role="radiogroup" aria-label="კლასი"></div>
-        </fieldset>
-
-        <fieldset class="card t-block">
-          <legend class="t-block__title">2. სცენარი</legend>
-          <div class="d-scenarios" id="scenarioList"></div>
-        </fieldset>
+        <div class="gs-form">
+          <div class="gs-field">
+            <label class="gs-label" for="courseSelect">კლასი</label>
+            <select class="tc-select" id="courseSelect"></select>
+          </div>
+          <div class="gs-field">
+            <p class="gs-label" id="scenarioListLabel">აირჩიე სცენარი</p>
+            <div class="gs-items" id="scenarioList" role="group" aria-labelledby="scenarioListLabel"></div>
+          </div>
+        </div>
       </div>
     </section>
 

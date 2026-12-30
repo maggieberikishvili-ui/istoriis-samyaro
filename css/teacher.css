@@ -1,5 +1,6 @@
 /* ==========================================================
-   ისტორიის სამყარო - მასწავლებლის რეჟიმი (გუნდური ვიქტორინა)
+   ისტორიის სამყარო - საკლასო თამაშების საერთო ნაწილი: თამაში (პროექტორი), შედეგები,
+   გაკვეთილების სია. საწყისი ეკრანი - css/game-start.css.
    ფერები, ზომები - მხოლოდ variables.css-ის ცვლადებით.
    ========================================================== */
 
@@ -17,127 +18,13 @@
 
 /* ---------------- პარამეტრები ---------------- */
 
+/* ზედა ზოლი: მარცხნივ დაბრუნება, მარჯვნივ დღე/ღამე (სათაური პანელშია - game-start.css) */
 .t-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-/* „მთავარი“ - საერთო მრგვალი ღილაკი (.rd-link, css/global.css); სათაურისგან ხაზით გამოყოფილი */
-.t-top__back {
-  flex: none;
-  padding-right: var(--space-3);
-  border-right: 2px solid var(--color-border);
-  border-radius: 0;
-}
-
-.t-top__text {
-  flex: 1;
-  min-width: 0;
-}
-
-.t-top__eyebrow {
-  margin: 0;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--color-secondary);
-}
-
-.t-top__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-xl);
-}
-
-/* აქტივობის ჩანართები: ვიქტორინა / ისტორიული არჩევანი */
-.t-activities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.t-activity {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-pill);
-}
-
-.t-activity:hover {
-  background-color: var(--color-bg-soft);
-}
-
-.t-activity[aria-current="page"] {
-  color: var(--color-text-inverse);
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-}
-
-.t-intro {
-  margin: 0 0 var(--space-5);
-  color: var(--color-text-muted);
-}
-
-.t-form {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.t-block {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-  margin: 0;
-}
-
-.t-block__title {
-  padding: 0 var(--space-2);
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
-}
-
-.t-block__hint,
-.t-block__label {
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--color-text-muted);
-}
-
-.t-block__label {
-  font-weight: var(--fw-bold);
-}
-
-.t-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.t-chip {
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  font: inherit;
-  font-weight: var(--fw-bold);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-}
-
-.t-chip[aria-checked="true"] {
-  color: var(--color-text-inverse);
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  margin-bottom: var(--space-5);
 }
 
 .t-chapters {
@@ -191,38 +78,6 @@
   margin-top: var(--space-2);
   padding-left: var(--space-5);
   font-size: var(--fs-sm);
-}
-
-.t-pool {
-  margin: 0;
-  font-weight: var(--fw-bold);
-  color: var(--color-primary);
-}
-
-.t-teams {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-2);
-}
-
-.t-team-field {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.t-team-field__dot,
-.t-score__dot {
-  flex: none;
-  width: var(--space-4);
-  height: var(--space-4);
-  background-color: var(--team);
-  border-radius: var(--radius-pill);
-}
-
-.t-start {
-  min-height: 56px;
-  font-size: var(--fs-md);
 }
 
 /* ---------------- თამაში (პროექტორი) ---------------- */

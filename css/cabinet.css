@@ -64,12 +64,6 @@ body.tc-game .ex-nav { display: none; }
 }
 
 :root[data-cabinet] .teacher-app { width: 100%; }
-:root[data-cabinet] .t-setup .t-chip[aria-checked="true"],
-:root[data-cabinet] .t-setup .t-activity[aria-current="page"] {
-  color: var(--ex-on-accent);
-  background-color: var(--ex-accent);
-  border-color: var(--ex-accent);
-}
 
 /* ---------- საერთო ნაწილები ---------- */
 
@@ -574,10 +568,6 @@ a.tc-item__title:hover { text-decoration: underline; }
   .tc-cols, .tc-scope__fields, .tc-newclass { grid-template-columns: minmax(0, 1fr); }
   .tc-body, .tc-doc__body { padding: var(--space-4); }
   .tc-doc__head, .tc-doc__switch, .tc-item, .tc-empty, .tc .ex-panel__head, .tc .ex-empty { padding-inline: var(--space-4); }
-  /* თამაშის სათაური ვიწრო ეკრანზე: უკან და გადამრთველი ზემოთ, სათაური მათ ქვეშ */
-  :root[data-cabinet] .t-top { flex-wrap: wrap; justify-content: space-between; }
-  :root[data-cabinet] .t-top__back { border-right: 0; }
-  :root[data-cabinet] .t-top__text { flex: 1 0 100%; order: 3; }
   .tc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tc-sheet { padding: var(--space-4); }
   .tc-task__options { grid-template-columns: minmax(0, 1fr); }

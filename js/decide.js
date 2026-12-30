@@ -14,6 +14,7 @@
   const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const data = window.IMS_DATA;
   const decide = window.IMS_DECIDE;
+  const start = window.IMS_GAME_START; // კლასი და სცენარების სია - js/game-start.js
   const store = window.IMS_STORE;
 
   const START_VALUE = 50;
@@ -51,7 +52,7 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     setup: $("setup"),
-    courseChips: $("courseChips"),
+    courseSelect: $("courseSelect"),
     scenarioList: $("scenarioList"),
     play: $("play"),
     counter: $("dCounter"),
@@ -107,64 +108,21 @@
      სცენარის არჩევა
      ========================================================== */
 
-  function renderCourseChips() {
-    el.courseChips.replaceChildren();
-    courses.forEach((c) => {
-      const count = decide.forCourse(c.id).length;
-      const chip = createEl("button", "t-chip", count ? c.title : c.title + " · მალე");
-      chip.type = "button";
-      chip.setAttribute("role", "radio");
-      chip.setAttribute("aria-checked", String(c.id === courseId));
-      chip.disabled = !count;
-      chip.addEventListener("click", () => {
-        courseId = c.id;
-        renderCourseChips();
-        renderScenarios();
-      });
-      el.courseChips.append(chip);
-    });
-  }
-
   function renderScenarios() {
-    el.scenarioList.replaceChildren();
-    const list = decide.forCourse(courseId);
-    if (!list.length) {
-      el.scenarioList.append(createEl("p", "t-block__hint", "ამ კლასისთვის სცენარი ჯერ არ არის."));
-      return;
-    }
-    list.forEach((scenario) => {
-      const item = createEl("article", "d-scenario");
-      const lessons = createEl("p", "d-scenario__lessons", "გაკვეთილები: " + scenario.lessons.join(", "));
-      const start = createEl("button", "btn d-scenario__start", "▶ დაწყება");
-      start.type = "button";
-      start.addEventListener("click", () => startGame(scenario));
-      item.append(
-        createEl("h3", "d-scenario__title", scenario.title),
-        createEl("p", "d-scenario__who", scenario.character + " · " + scenario.years),
-        createEl("p", "d-scenario__meta", "≈ " + countRounds(scenario) + " გადაწყვეტილება · 15–25 წუთი"),
-        lessons,
-        start
-      );
-      el.scenarioList.append(item);
-      showLessonTitles(scenario, lessons);
+    start.courseSelect(el.courseSelect, courses, (c) => decide.forCourse(c.id).length > 0, courseId, (id) => {
+      courseId = id;
+      renderScenarios();
     });
+    start.items(el.scenarioList, decide.forCourse(courseId).map((scenario) => ({
+      title: scenario.title,
+      meta: scenario.years + " · " + countRounds(scenario) + " გადაწყვეტილება",
+      onPick: () => startGame(scenario),
+    })), "ამ კლასისთვის სცენარი ჯერ არ არის.");
   }
 
   /** რამდენ ბარათს ხედავს კლასი ისტორიული გზით (ალტერნატიული ბარათების გარეშე). */
   function countRounds(scenario) {
     return scenario.cards.filter((c) => !c.alternative).length;
-  }
-
-  /** გაკვეთილების სათაურები (და შემოწმება, რომ ასეთი გაკვეთილები არსებობს). */
-  function showLessonTitles(scenario, target) {
-    data.load([scenario.course]).then(() => {
-      const titles = scenario.lessons.map((id) => {
-        const lesson = data.getLesson(scenario.course, id);
-        if (!lesson) console.warn("IMS_DECIDE - " + scenario.id + ": გაკვეთილი " + id + " არ არსებობს");
-        return lesson ? lesson.title : id;
-      });
-      target.textContent = "გაკვეთილები: " + titles.join(" · ");
-    }, () => { /* სათაურების გარეშეც მუშაობს */ });
   }
 
   /* ==========================================================
@@ -485,6 +443,5 @@
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
-  renderCourseChips();
   renderScenarios();
 })();

@@ -328,6 +328,32 @@ test("მასწავლებლის კაბინეტი: ყვე�
   expect(errors).toEqual([]);
 });
 
+test("საკლასო თამაშების საწყისი ეკრანი: თემა ერთ ხაზად, წესები, მასალის შემოწმება", async ({ page }) => {
+  const errors = watchErrors(page);
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-activities.html?course=grade-8&lesson=g8-l5");
+  await expect(page.locator("#actCards .tc-game-card")).toHaveCount(7);
+  const games = await page.evaluate(() => window.IMS_ACTIVITIES.list.map((a) => ({ title: a.title, url: window.IMS_ACTIVITIES.url(a, "grade-8", "g8-l5") })));
+  for (const game of games) {
+    await page.goto(game.url);
+    await expect(page.locator("h1")).toHaveText(game.title);
+    await expect(page.locator(".gs-rules li")).toHaveCount(3);
+    await expect(page.locator(".gs-start, .gs-item").first()).toBeVisible();
+    await expect(page.locator("#topicPanel:visible")).toHaveCount(0); // გაკვეთილების სია დახურულია
+  }
+  // რბოლას ერთი გაკვეთილი არ ჰყოფნის: შეტყობინება თემის ქვეშ, სია თავისით იხსნება
+  await page.goto("team-race.html?course=grade-8&lesson=g8-l5");
+  await page.click(".gs-start");
+  await expect(page.locator("#setupError")).toBeVisible();
+  await expect(page.locator("#topicPanel")).toBeVisible();
+  await page.locator("#chapterList .t-check--chapter input").first().check();
+  await expect(page.locator("#setupError")).toBeHidden();
+  await expect(page.locator(".gs-topic__name")).toContainText("თავი I.");
+  await page.click(".gs-start");
+  await expect(page.locator("#readyTeam")).toHaveText("გუნდი 1");
+  expect(errors).toEqual([]);
+});
+
 test("საკლასო თამაშები გუნდებით: ერთ ბლოკშია, რბოლა და მეხსიერების ბარათები ბოლომდე", async ({ page }) => {
   const errors = watchErrors(page);
   await registerAs(page, "teacher", "მასწავლებელი");
@@ -338,10 +364,10 @@ test("საკლასო თამაშები გუნდებით: �
   await page.click(".tc-game-card--memory .ex-btn");
   await page.waitForURL(/team-memory\.html/);
   await expect(page.locator(".ex-nav .ex-link--on")).toHaveText("აქტივობები");
-  await page.click("#teamCountChips .t-chip >> nth=1");
+  await page.click("#teamCountChips .gs-chip >> nth=1");
   await page.fill("#teamNames input >> nth=0", "ვეფხვები");
-  await page.click("#pairChips .t-chip >> nth=0");
-  await page.click(".t-start");
+  await page.click("#pairChips .gs-chip >> nth=0");
+  await page.click(".gs-start");
   await expect(page.locator(".mem-card")).toHaveCount(12);
   const pairs = await page.evaluate(() => {
     const all = window.IMS_PAIRS.fromLessons(window.IMS_DATA.getCourse("grade-8").lessons);
@@ -372,7 +398,7 @@ test("საკლასო თამაშები გუნდებით: �
   await expect(page.locator("#actLesson")).toHaveValue("g8-l12"); // თემა რჩება
   await page.click(".tc-game-card--race .ex-btn");
   await page.waitForURL(/team-race\.html/);
-  await page.click(".t-start");
+  await page.click(".gs-start");
   await page.evaluate(() => { const now = Date.now.bind(Date); window.skip = 0; Date.now = () => now() + window.skip; });
   const answer = (right) => page.evaluate((ok) => {
     const prompt = document.getElementById("qPrompt").textContent;
@@ -411,7 +437,7 @@ test("მასწავლებელი: გაკვეთილი პა�
   await page.click("#goGame");
   await page.click(".tc-game-card--quiz .ex-btn");
   await page.waitForURL(/quiz\.html/);
-  await expect(page.locator("#poolInfo, .t-pool").first()).toContainText("1 გაკვეთილი");
+  await expect(page.locator(".gs-topic__name")).toContainText(lesson.title);
   await expect(page.locator(".ex-nav .ex-link--on")).toHaveText("აქტივობები");
   // მოსწავლის ხედი
   await page.goto("lesson.html?course=grade-8&lesson=" + id);

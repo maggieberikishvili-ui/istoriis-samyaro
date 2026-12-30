@@ -11,18 +11,15 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
-  const data = window.IMS_DATA;
+  const { toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const detective = window.IMS_DETECTIVE;
   const boardApi = window.IMS_DETECTIVE_BOARD;
-  const picker = window.IMS_LESSON_PICKER;
+  const start = window.IMS_GAME_START; // თემა და საქმეების სია - js/game-start.js
   const store = window.IMS_STORE;
 
   const $ = (id) => document.getElementById(id);
   const el = {
     setup: $("setup"),
-    courseChips: $("courseChips"),
-    chapterList: $("chapterList"),
     caseList: $("caseList"),
     play: $("play"),
     counter: $("dcCounter"),
@@ -38,78 +35,35 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const courses = data.courses.filter((c) => /^grade-/.test(c.id) || detective.forCourse(c.id).length);
-  const settings = {
-    courseId: (courses.find((c) => detective.forCourse(c.id).length) || courses[0]).id,
-    lessonIds: new Set(),
-  };
-
-  function currentCourse() {
-    return data.getCourse(settings.courseId);
-  }
-
-  function lessonTitle(id) {
-    const lesson = currentCourse().lessons.find((l) => l.id === id);
-    return lesson ? lesson.title : id;
-  }
-
-  /** არჩეული მასალის საქმეები - გაკვეთილების რიგით. */
-  function casesInScope() {
-    const order = currentCourse().lessons.map((l) => l.id);
-    return detective.forCourse(settings.courseId)
-      .filter((c) => settings.lessonIds.has(c.lesson))
+  /** ამ გაკვეთილების საქმეები - გაკვეთილების რიგით. */
+  function casesIn(lessons, course) {
+    const order = lessons.map((l) => l.id);
+    return detective.forCourse(course.id)
+      .filter((c) => order.includes(c.lesson))
       .sort((a, b) => order.indexOf(a.lesson) - order.indexOf(b.lesson));
   }
 
-  function renderCourseChips() {
-    el.courseChips.replaceChildren();
-    courses.forEach((c) => {
-      const count = detective.forCourse(c.id).length;
-      const chip = createEl("button", "t-chip", count ? c.title : c.title + " · მალე");
-      chip.type = "button";
-      chip.setAttribute("role", "radio");
-      chip.setAttribute("aria-checked", String(c.id === settings.courseId));
-      chip.disabled = !count;
-      chip.addEventListener("click", () => {
-        if (c.id === settings.courseId) return;
-        settings.courseId = c.id;
-        selectDefaultLessons();
-        renderSetup();
-      });
-      el.courseChips.append(chip);
-    });
+  const material = start.material({
+    unit: "საქმე",
+    count: (lessons, course) => casesIn(lessons, course).length,
+    enough: (lessons, course) => casesIn(lessons, course).length > 0,
+    wholeCourse: true,
+    onChange: renderCases,
+  });
+
+  function casesInScope() {
+    return casesIn(material.lessons(), material.course());
   }
 
-  /** ნაგულისხმევად - კლასის ყველა გაკვეთილი, რომელსაც საქმე აქვს. */
-  function selectDefaultLessons() {
-    settings.lessonIds = new Set(detective.forCourse(settings.courseId).map((c) => c.lesson));
+  function lessonTitle(id) {
+    const lesson = material.course().lessons.find((l) => l.id === id);
+    return lesson ? lesson.title : id;
   }
 
   function renderCases() {
-    el.caseList.replaceChildren();
-    const list = casesInScope();
-    if (!list.length) {
-      el.caseList.append(createEl("p", "t-block__hint", "არჩეულ მასალაში საქმე ჯერ არ არის."));
-      return;
-    }
-    list.forEach((c, i) => {
-      const item = createEl("article", "dc-case");
-      const start = createEl("button", "btn dc-case__start", "🔍 გამოძიება");
-      start.type = "button";
-      start.addEventListener("click", () => openCase(i));
-      item.append(
-        createEl("h3", "dc-case__title", c.title),
-        createEl("p", "dc-case__meta", "📜 " + c.source + " · " + lessonTitle(c.lesson)),
-        start
-      );
-      el.caseList.append(item);
-    });
-  }
-
-  function renderSetup() {
-    renderCourseChips();
-    picker.render(el.chapterList, currentCourse(), settings.lessonIds, renderCases);
-    renderCases();
+    start.items(el.caseList, casesInScope().map((c, i) => ({
+      title: c.title, meta: lessonTitle(c.lesson), onPick: () => openCase(i),
+    })), "არჩეულ მასალაში საქმე ჯერ არ არის.");
   }
 
   /* ---------- გამოძიება ---------- */
@@ -189,9 +143,5 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
-  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
-  if (asked) settings.courseId = asked.courseId;
-  selectDefaultLessons();
-  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
-  renderSetup();
+  material.render();
 }, window.IMS_DATA.showLoadError);

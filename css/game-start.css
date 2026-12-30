@@ -1,0 +1,261 @@
+/* ==========================================================
+   Edubba - საკლასო თამაშის საწყისი ეკრანი (js/game-start.js)
+   ----------------------------------------------------------
+   ორი სვეტი: მარცხნივ ლაჟვარდის პანელი (თამაში და წესები), მარჯვნივ თემა და პარამეტრები.
+   საერთოა შვიდივე თამაშისთვის; გაკვეთილების სია - .t-chapters (teacher.css).
+   ფერები - მხოლოდ --ex-* (variables.css). დრაფტი - brand/ui-drafts/game-start/ (ვარიანტი B).
+   ========================================================== */
+
+.gs {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+}
+
+/* სიის ხატულის ფერი - თამაშის ბარათისა (cabinet.css, .tc-game-card--…) */
+.gs--decide    { --mc: var(--color-secondary); }
+.gs--detective { --mc: var(--color-teal); }
+
+/* ---------------- მარცხნივ: თამაში და წესები ---------------- */
+
+.gs-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: calc(var(--ex-frieze-h) + var(--space-6)) var(--space-6) var(--space-6);
+  color: var(--ex-banner-ink);
+  background: var(--ex-banner);
+}
+
+.gs-intro__frieze {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--ex-frieze-h);
+  background: var(--ex-frieze);
+  opacity: var(--ex-frieze-opacity);
+  -webkit-mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+  mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+}
+
+.gs-intro__icon {
+  --icon-size: 30px;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: color-mix(in srgb, var(--ex-banner-ink) 14%, transparent);
+  border-radius: 50%;
+}
+
+.gs-intro__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}
+
+.gs-intro__line { margin: 0; color: var(--ex-banner-muted); }
+
+.gs-rules {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-5) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--ex-banner-ink) 20%, transparent);
+  counter-reset: rule;
+}
+
+.gs-rules li { display: flex; gap: var(--space-3); counter-increment: rule; }
+
+.gs-rules li::before {
+  content: counter(rule);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ex-banner-ink) 16%, transparent);
+  border-radius: 50%;
+}
+
+/* ---------------- მარჯვნივ: თემა და პარამეტრები ---------------- */
+
+.gs-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-content: start;
+  padding: var(--space-6);
+  color: var(--ex-text);
+}
+
+.gs-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.gs-label { margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--ex-muted); }
+
+/* კლასის სია („ისტორიული არჩევანი“) - თემის ხაზის სიმაღლისა */
+.gs-field > .tc-select { min-height: 56px; padding-left: var(--space-4); background-color: var(--ex-surface-2); }
+
+.gs-topic {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  color: var(--ex-text);
+  text-align: left;
+  background: var(--ex-surface-2);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.gs-topic:hover { border-color: var(--ex-accent); }
+.gs-topic__text { flex: 1; min-width: 0; font-size: var(--fs-sm); }
+.gs-topic__name,
+.gs-topic__meta { display: block; }
+.gs-topic__meta { font-size: var(--fs-xs); color: var(--ex-muted); }
+.gs-topic__edit { flex: none; font-size: var(--fs-sm); font-weight: 600; color: var(--ex-accent-ink); }
+
+.gs-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.gs-picker[hidden] { display: none; }
+
+.gs-picker__list {
+  position: relative; /* offsetTop - სიის დასაწყისიდან */
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-md);
+}
+
+.gs-picker__list .t-chapter { background: var(--ex-surface-2); }
+.gs-picker__list .t-check { padding-block: var(--space-1); }
+.gs-picker__list .t-check input { accent-color: var(--ex-accent); }
+.gs-picker__list .t-check__count { color: var(--ex-muted); }
+.gs-picker__list .t-chapter__lessons summary { color: var(--ex-accent-ink); }
+
+/* ერთი არჩეული ღილაკი: გუნდები, დრო, რაოდენობა */
+.gs-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.gs-chip {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ex-text);
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.gs-chip:hover { background: var(--ex-surface-2); }
+.gs-chip:disabled { cursor: default; opacity: 0.5; }
+
+.gs-chip[aria-checked="true"] {
+  color: var(--ex-accent-ink);
+  background: var(--ex-accent-soft);
+  border-color: var(--ex-accent);
+}
+
+.gs-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.gs-team { position: relative; display: block; }
+
+.gs-team::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  width: 10px;
+  height: 10px;
+  background: var(--team);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.gs-team .tc-input { padding-left: calc(var(--space-3) * 2 + 10px); }
+
+.gs-start {
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 56px;
+  font-family: inherit;
+  font-size: var(--fs-md);
+  cursor: pointer;
+}
+
+.gs-start .ims-icon { --icon-size: 16px; }
+
+/* სცენარები და საქმეები: დაჭერა მაშინვე იწყებს */
+.gs-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  max-height: 430px;
+  padding-bottom: var(--space-5);
+  overflow-y: auto;
+  /* ქვედა კიდე ქრება - ჩანს, რომ სია გრძელდება */
+  -webkit-mask: linear-gradient(var(--ex-text) calc(100% - var(--space-5)), transparent);
+  mask: linear-gradient(var(--ex-text) calc(100% - var(--space-5)), transparent);
+}
+
+.gs-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  color: var(--ex-text);
+  text-align: left;
+  background: var(--ex-surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.gs-item:hover { background: var(--ex-accent-soft); }
+.gs-item__text { flex: 1; min-width: 0; }
+.gs-item__text b { display: block; font-size: var(--fs-sm); }
+.gs-item__text small { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+
+.gs-item__go {
+  --icon-size: 14px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: color-mix(in srgb, var(--mc) 80%, var(--ex-text));
+  background: color-mix(in srgb, var(--mc) 14%, var(--ex-surface));
+  border-radius: 50%;
+}
+
+.gs-empty { margin: 0; font-size: var(--fs-sm); color: var(--ex-muted); }
+
+.gs-topic:focus-visible,
+.gs-chip:focus-visible,
+.gs-item:focus-visible,
+.gs-start:focus-visible {
+  outline: 3px solid var(--ex-accent);
+  outline-offset: -3px;
+}
+
+.gs-start:focus-visible { outline-offset: 3px; }
+
+@media (max-width: 859px) {
+  .gs { grid-template-columns: minmax(0, 1fr); }
+  .gs-intro { padding: calc(var(--ex-frieze-h) + var(--space-4)) var(--space-4) var(--space-5); }
+  .gs-rules { margin-top: 0; padding-top: var(--space-4); }
+  .gs-form { padding: var(--space-5) var(--space-4); }
+  .gs-items { max-height: none; padding-bottom: 0; -webkit-mask: none; mask: none; } /* ტელეფონზე გვერდი თვითონ სქროლავს */
+}

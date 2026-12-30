@@ -15,6 +15,7 @@ window.IMS_DATA.loadAll().then(function () {
   const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const pairs = window.IMS_PAIRS;
   const team = window.IMS_TEAM_GAME;
+  const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
 
   const SIZES = [6, 8, 10];
@@ -26,9 +27,9 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const material = team.material({
-    courseBox: $("courseChips"), chapterBox: $("chapterList"), info: $("poolInfo"),
-    min: MIN, unit: "წყვილი", count: (lessons) => pairs.fromLessons(lessons).length, onChange: renderSizes,
+  const countPairs = (lessons) => pairs.fromLessons(lessons).length;
+  const material = start.material({
+    unit: "წყვილი", count: countPairs, enough: (lessons) => countPairs(lessons) >= MIN, onChange: renderSizes,
   });
   const teams = team.teams($("teamCountChips"), $("teamNames"));
 
@@ -38,8 +39,8 @@ window.IMS_DATA.loadAll().then(function () {
   }
 
   function renderSizes() {
-    const have = pairs.fromLessons(material.lessons()).length;
-    team.chips($("pairChips"), SIZES.map((n) => ({ value: n, label: n + " წყვილი", disabled: n > have })), fitSize(have), (n) => {
+    const have = countPairs(material.lessons());
+    start.chips($("pairChips"), SIZES.map((n) => ({ value: n, label: String(n), disabled: n > have })), fitSize(have), (n) => {
       size = n;
       renderSizes();
     });
@@ -60,11 +61,9 @@ window.IMS_DATA.loadAll().then(function () {
 
   function startGame() {
     const pool = pairs.fromLessons(material.lessons());
-    $("setupError").hidden = pool.length >= MIN;
-    if (pool.length < MIN) {
-      $("setupError").textContent = "არჩეულ მასალაში ცოტა წყვილია (საჭიროა " + MIN + " მაინც). დაამატე გაკვეთილები.";
-      return;
-    }
+    const few = pool.length < MIN;
+    material.error(few ? "არჩეულ მასალაში ცოტა წყვილია (საჭიროა " + MIN + " მაინც). დაამატე გაკვეთილები." : "");
+    if (few) return;
     const chosen = shuffle(pool).slice(0, fitSize(pool.length));
     const cards = shuffle(chosen.flatMap((p, i) => [
       { pair: i, kind: "term", text: p.left },

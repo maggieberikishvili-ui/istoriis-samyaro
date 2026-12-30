@@ -12,10 +12,9 @@ window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
   const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
-  const data = window.IMS_DATA;
   const timeline = window.IMS_TIMELINE;
   const board = window.IMS_TL_BOARD;
-  const picker = window.IMS_LESSON_PICKER;
+  const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
 
   const ROUNDS = [3, 5, 7];
@@ -25,12 +24,8 @@ window.IMS_DATA.loadAll().then(function () {
   const el = {
     setup: $("setup"),
     form: $("setupForm"),
-    courseChips: $("courseChips"),
-    chapterList: $("chapterList"),
-    poolInfo: $("poolInfo"),
     roundChips: $("roundChips"),
     sizeChips: $("sizeChips"),
-    setupError: $("setupError"),
     play: $("play"),
     counter: $("aCounter"),
     score: $("aScore"),
@@ -53,83 +48,29 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const courses = data.courses.filter((c) => /^grade-/.test(c.id) || timeline.forCourse(c.id).length);
+  const settings = { rounds: 3, size: 5 };
   const minSize = Math.min.apply(null, SIZES);
-  const ready = (id) => board.maxDisjoint(timeline.forCourse(id)) >= minSize;
 
-  const settings = {
-    courseId: (courses.find((c) => ready(c.id)) || courses[0]).id,
-    lessonIds: new Set(),
-    rounds: 3,
-    size: 5,
-  };
-
-  function currentCourse() {
-    return data.getCourse(settings.courseId);
+  function eventsIn(lessons, course) {
+    const ids = new Set(lessons.map((l) => l.id));
+    return timeline.forCourse(course.id).filter((e) => ids.has(e.lesson));
   }
 
-  function eventsInScope() {
-    return timeline.forCourse(settings.courseId).filter((e) => settings.lessonIds.has(e.lesson));
-  }
-
-  /** ღილაკების ჯგუფი, სადაც ერთი არჩეულია (role="radio"). */
-  function renderChips(container, items, value, onPick) {
-    container.replaceChildren();
-    items.forEach((item) => {
-      const chip = createEl("button", "t-chip", item.label);
-      chip.type = "button";
-      chip.setAttribute("role", "radio");
-      chip.setAttribute("aria-checked", String(item.value === value));
-      chip.disabled = !!item.disabled;
-      chip.addEventListener("click", () => onPick(item.value));
-      container.append(chip);
-    });
-  }
-
-  function renderCourseChips() {
-    const items = courses.map((c) => ({
-      value: c.id,
-      label: ready(c.id) ? c.title : c.title + " · მალე",
-      disabled: !ready(c.id),
-    }));
-    renderChips(el.courseChips, items, settings.courseId, (id) => {
-      if (id === settings.courseId) return;
-      settings.courseId = id;
-      selectDefaultLessons();
-      renderSetup();
-    });
-  }
-
-  /** ნაგულისხმევად - პირველი თავი, რომელშიც დათარიღებული მოვლენებია. */
-  function selectDefaultLessons() {
-    const dated = new Set(timeline.forCourse(settings.courseId).map((e) => e.lesson));
-    const first = currentCourse().chapters.find((ch) => ch.lessons.some((l) => dated.has(l.id)));
-    settings.lessonIds = new Set(first ? first.lessons.map((l) => l.id) : []);
-  }
-
-  function renderPoolInfo() {
-    const events = eventsInScope();
-    el.poolInfo.textContent = settings.lessonIds.size
-      ? "არჩეულია " + settings.lessonIds.size + " გაკვეთილი · " + events.length + " დათარიღებული მოვლენა"
-      : "აირჩიე ერთი გაკვეთილი მაინც.";
-  }
+  const material = start.material({
+    unit: "მოვლენა",
+    count: (lessons, course) => eventsIn(lessons, course).length,
+    enough: (lessons, course) => board.maxDisjoint(eventsIn(lessons, course)) >= minSize,
+  });
 
   function renderGameChips() {
-    renderChips(el.roundChips, ROUNDS.map((n) => ({ value: n, label: String(n) })), settings.rounds, (n) => {
+    start.chips(el.roundChips, ROUNDS.map((n) => ({ value: n, label: String(n) })), settings.rounds, (n) => {
       settings.rounds = n;
       renderGameChips();
     });
-    renderChips(el.sizeChips, SIZES.map((n) => ({ value: n, label: String(n) })), settings.size, (n) => {
+    start.chips(el.sizeChips, SIZES.map((n) => ({ value: n, label: String(n) })), settings.size, (n) => {
       settings.size = n;
       renderGameChips();
     });
-  }
-
-  function renderSetup() {
-    renderCourseChips();
-    picker.render(el.chapterList, currentCourse(), settings.lessonIds, renderPoolInfo);
-    renderPoolInfo();
-    renderGameChips();
   }
 
   /* ---------- ეკრანები ---------- */
@@ -147,14 +88,11 @@ window.IMS_DATA.loadAll().then(function () {
   // game = { pool, used, round, rounds, size, events, board, checked, score }
 
   function startGame() {
-    const pool = eventsInScope();
-    if (board.maxDisjoint(pool) < settings.size) {
-      el.setupError.textContent = "არჩეულ მასალაში ცოტა დათარიღებული მოვლენაა " + settings.size +
-        " აგურისთვის. დაამატე გაკვეთილები ან აირჩიე ნაკლები აგური.";
-      el.setupError.hidden = false;
-      return;
-    }
-    el.setupError.hidden = true;
+    const pool = eventsIn(material.lessons(), material.course());
+    const few = board.maxDisjoint(pool) < settings.size;
+    material.error(few ? "არჩეულ მასალაში ცოტა დათარიღებული მოვლენაა " + settings.size +
+      " აგურისთვის. დაამატე გაკვეთილები ან აირჩიე ნაკლები აგური." : "");
+    if (few) return;
     game = { pool: pool, used: new Set(), round: 0, rounds: settings.rounds, size: settings.size, score: 0 };
     show("play");
     nextRound();
@@ -276,9 +214,6 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
-  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
-  if (asked) settings.courseId = asked.courseId;
-  selectDefaultLessons();
-  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
-  renderSetup();
+  material.render();
+  renderGameChips();
 }, window.IMS_DATA.showLoadError);

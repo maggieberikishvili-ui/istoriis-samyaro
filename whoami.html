@@ -44,11 +44,12 @@
   <link rel="stylesheet" href="css/whoami.css">
   <link rel="stylesheet" href="css/exam.css">
   <link rel="stylesheet" href="css/cabinet.css">
+  <link rel="stylesheet" href="css/game-start.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/utils.js" defer></script>
-  <script src="js/activities.js" defer></script>
   <script src="js/lesson-picker.js" defer></script>
+  <script src="js/game-start.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/whoami-data.js" defer></script>
   <script src="js/whoami.js" defer></script>
@@ -61,46 +62,36 @@
     <section class="t-setup" id="setup" aria-labelledby="setupTitle">
       <header class="t-top">
         <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
-        <div class="t-top__text">
-          <p class="t-top__eyebrow">საკლასო აქტივობა</p>
-          <h1 class="t-top__title" id="setupTitle">ვინ ვარ მე?</h1>
-        </div>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
           <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
         </button>
       </header>
 
-      <nav class="t-activities" aria-label="აქტივობა" data-activities="whoami"></nav>
+      <div class="ex-panel gs">
+        <div class="gs-intro">
+          <div class="gs-intro__frieze" aria-hidden="true"></div>
+          <span class="gs-intro__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-mask"></use></svg></span>
+          <h1 class="gs-intro__title" id="setupTitle">ვინ ვარ მე?</h1>
+          <p class="gs-intro__line">გამოიცანით გმირი მინიშნებებით.</p>
+          <ol class="gs-rules">
+            <li>ჩნდება პირველი, ყველაზე რთული მინიშნება.</li>
+            <li>თუ ვერ გამოიცნეს, შემდეგ მინიშნებას ხსნი.</li>
+            <li>საჭიროებისას აჩვენე ოთხი ვარიანტი, ბოლოს - პასუხი.</li>
+          </ol>
+        </div>
 
-      <p class="t-intro">
-        ეკრანზე ჩნდება ისტორიული გმირის პირველი, ყველაზე რთული მინიშნება. კლასი ცდილობს გამოცნობას;
-        თუ ვერ ხვდებიან, შენ შემდეგ მინიშნებას ხსნი (→ ან ჰარი). საჭიროებისას აჩვენე 4 ვარიანტი,
-        ბოლოს კი - პასუხი (Enter).
-      </p>
-
-      <form class="t-form" id="setupForm" novalidate>
-        <fieldset class="card t-block">
-          <legend class="t-block__title">1. კლასი</legend>
-          <div class="t-chips" id="courseChips" role="radiogroup" aria-label="კლასი"></div>
-        </fieldset>
-
-        <fieldset class="card t-block">
-          <legend class="t-block__title">2. მასალა</legend>
-          <p class="t-block__hint">აირჩიე თავები ან ცალკეული გაკვეთილები - გმირები მხოლოდ მათგან იქნება.</p>
-          <div class="t-chapters" id="chapterList"></div>
-          <p class="t-pool" id="poolInfo" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="card t-block">
-          <legend class="t-block__title">3. თამაში</legend>
-          <p class="t-block__label" id="countLabel">გმირების რაოდენობა</p>
-          <div class="t-chips" id="countChips" role="radiogroup" aria-labelledby="countLabel"></div>
-        </fieldset>
-
-        <div class="alert alert--error" id="setupError" role="alert" hidden></div>
-        <button type="submit" class="btn btn--block t-start">▶ თამაშის დაწყება</button>
-      </form>
+        <form class="gs-form" id="setupForm" novalidate>
+          <div class="gs-field" id="topic">
+            <p class="gs-label">თემა</p>
+          </div>
+          <div class="gs-field">
+            <p class="gs-label" id="countChipsLabel">გმირების რაოდენობა</p>
+            <div class="gs-chips" id="countChips" role="radiogroup" aria-labelledby="countChipsLabel"></div>
+          </div>
+          <button type="submit" class="ex-btn gs-start"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg>დაწყება</button>
+        </form>
+      </div>
     </section>
 
     <!-- ============ თამაში (პროექტორი) ============ -->

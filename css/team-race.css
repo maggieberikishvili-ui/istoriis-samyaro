@@ -54,7 +54,9 @@
 
 .r-ready__go {
   min-width: min(100%, 320px);
+  min-height: 56px;
   margin-top: var(--space-3);
+  font-size: var(--fs-md);
 }
 
 /* ---------------- კითხვა ---------------- */

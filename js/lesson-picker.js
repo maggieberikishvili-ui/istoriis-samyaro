@@ -2,8 +2,7 @@
    ისტორიის სამყარო - მასალის არჩევა (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
    თავები ჩამრთველებით + ცალკეული გაკვეთილები (<details>-ში).
-   საერთოა მასწავლებლის აქტივობებისთვის: ვიქტორინა (quiz.js),
-   „ვინ ვარ მე?“ (whoami.js), „დროის ხაზის არქიტექტორი“ (architect.js).
+   საერთოა საკლასო თამაშებისთვის (js/game-start.js → material).
 
    IMS_LESSON_PICKER.render(container, course, selected, onChange)
      course   - IMS_DATA.getCourse(...) (chapters[].lessons[])

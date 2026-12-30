@@ -12,9 +12,8 @@ window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
   const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
-  const data = window.IMS_DATA;
   const whoami = window.IMS_WHOAMI;
-  const picker = window.IMS_LESSON_PICKER;
+  const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
 
   const COUNTS = [5, 10, 15];
@@ -25,11 +24,7 @@ window.IMS_DATA.loadAll().then(function () {
   const el = {
     setup: $("setup"),
     form: $("setupForm"),
-    courseChips: $("courseChips"),
-    chapterList: $("chapterList"),
-    poolInfo: $("poolInfo"),
     countChips: $("countChips"),
-    setupError: $("setupError"),
     play: $("play"),
     counter: $("wCounter"),
     kind: $("wKind"),
@@ -51,74 +46,24 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const courses = data.courses.filter((c) => /^grade-/.test(c.id) || whoami.forCourse(c.id).length);
-  const settings = {
-    courseId: (courses.find((c) => whoami.forCourse(c.id).length >= MIN_HEROES) || courses[0]).id,
-    lessonIds: new Set(),
-    count: 10,
-  };
+  const settings = { count: 10 };
 
-  function currentCourse() {
-    return data.getCourse(settings.courseId);
+  function heroesIn(lessons, course) {
+    const ids = new Set(lessons.map((l) => l.id));
+    return whoami.forCourse(course.id).filter((h) => ids.has(h.lesson));
   }
 
-  function heroesInScope() {
-    return whoami.forCourse(settings.courseId).filter((h) => settings.lessonIds.has(h.lesson));
-  }
-
-  /** ღილაკების ჯგუფი, სადაც ერთი არჩეულია (role="radio"). */
-  function renderChips(container, items, value, onPick) {
-    container.replaceChildren();
-    items.forEach((item) => {
-      const chip = createEl("button", "t-chip", item.label);
-      chip.type = "button";
-      chip.setAttribute("role", "radio");
-      chip.setAttribute("aria-checked", String(item.value === value));
-      chip.disabled = !!item.disabled;
-      chip.addEventListener("click", () => onPick(item.value));
-      container.append(chip);
-    });
-  }
-
-  function renderCourseChips() {
-    const items = courses.map((c) => {
-      const ready = whoami.forCourse(c.id).length >= MIN_HEROES;
-      return { value: c.id, label: ready ? c.title : c.title + " · მალე", disabled: !ready };
-    });
-    renderChips(el.courseChips, items, settings.courseId, (id) => {
-      if (id === settings.courseId) return;
-      settings.courseId = id;
-      selectDefaultLessons();
-      renderSetup();
-    });
-  }
-
-  /** ნაგულისხმევად - პირველი თავი, რომელშიც გმირები არიან. */
-  function selectDefaultLessons() {
-    const withHeroes = new Set(whoami.forCourse(settings.courseId).map((h) => h.lesson));
-    const first = currentCourse().chapters.find((ch) => ch.lessons.some((l) => withHeroes.has(l.id)));
-    settings.lessonIds = new Set(first ? first.lessons.map((l) => l.id) : []);
-  }
-
-  function renderPoolInfo() {
-    const n = heroesInScope().length;
-    el.poolInfo.textContent = settings.lessonIds.size
-      ? "არჩეულია " + settings.lessonIds.size + " გაკვეთილი · " + n + " გმირი"
-      : "აირჩიე ერთი გაკვეთილი მაინც.";
-  }
+  const material = start.material({
+    unit: "გმირი",
+    count: (lessons, course) => heroesIn(lessons, course).length,
+    enough: (lessons, course) => heroesIn(lessons, course).length >= MIN_HEROES,
+  });
 
   function renderCountChips() {
-    renderChips(el.countChips, COUNTS.map((n) => ({ value: n, label: String(n) })), settings.count, (n) => {
+    start.chips(el.countChips, COUNTS.map((n) => ({ value: n, label: String(n) })), settings.count, (n) => {
       settings.count = n;
       renderCountChips();
     });
-  }
-
-  function renderSetup() {
-    renderCourseChips();
-    picker.render(el.chapterList, currentCourse(), settings.lessonIds, renderPoolInfo);
-    renderPoolInfo();
-    renderCountChips();
   }
 
   /* ---------- ეკრანები ---------- */
@@ -136,13 +81,10 @@ window.IMS_DATA.loadAll().then(function () {
   // game = { pool, heroes, index, shown, options (null | []), revealed, fresh (ახალი მინიშნების ინდექსი), log }
 
   function startGame() {
-    const pool = heroesInScope();
-    if (pool.length < MIN_HEROES) {
-      el.setupError.textContent = "არჩეულ მასალაში ცოტა გმირია (საჭიროა " + MIN_HEROES + " მაინც). დაამატე გაკვეთილები.";
-      el.setupError.hidden = false;
-      return;
-    }
-    el.setupError.hidden = true;
+    const pool = heroesIn(material.lessons(), material.course());
+    const few = pool.length < MIN_HEROES;
+    material.error(few ? "არჩეულ მასალაში ცოტა გმირია (საჭიროა " + MIN_HEROES + " მაინც). დაამატე გაკვეთილები." : "");
+    if (few) return;
     game = { pool: pool, heroes: shuffle(pool).slice(0, settings.count), index: -1, log: [] };
     show("play");
     nextHero();
@@ -283,9 +225,6 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
-  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
-  if (asked) settings.courseId = asked.courseId;
-  selectDefaultLessons();
-  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
-  renderSetup();
+  material.render();
+  renderCountChips();
 }, window.IMS_DATA.showLoadError);
