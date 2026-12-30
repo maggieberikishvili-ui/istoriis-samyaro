@@ -4,7 +4,7 @@
 const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
-const PAGES = ["dashboard", "lesson", "games", "quiz", "decide", "whoami", "architect",
+const PAGES = ["dashboard", "lesson", "games", "quiz", "team-race", "team-memory", "decide", "whoami", "architect",
   "detective", "treasury", "progress", "notebook", "kings", "exam-guide", "exam"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
@@ -328,6 +328,74 @@ test("მასწავლებლის კაბინეტი: ყვე�
   expect(errors).toEqual([]);
 });
 
+test("საკლასო თამაშები გუნდებით: ერთ ბლოკშია, რბოლა და მეხსიერების ბარათები ბოლომდე", async ({ page }) => {
+  const errors = watchErrors(page);
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-activities.html?course=grade-8&lesson=g8-l12");
+  await expect(page.locator("#actCards .tc-game-card")).toHaveCount(7);
+
+  // მეხსიერების ბარათები: სამი გუნდი; შეცდომა → რიგი გადადის, წყვილი → იგივე გუნდი აგრძელებს
+  await page.click(".tc-game-card--memory .ex-btn");
+  await page.waitForURL(/team-memory\.html/);
+  await expect(page.locator(".ex-nav .ex-link--on")).toHaveText("აქტივობები");
+  await page.click("#teamCountChips .t-chip >> nth=1");
+  await page.fill("#teamNames input >> nth=0", "ვეფხვები");
+  await page.click("#pairChips .t-chip >> nth=0");
+  await page.click(".t-start");
+  await expect(page.locator(".mem-card")).toHaveCount(12);
+  const pairs = await page.evaluate(() => {
+    const all = window.IMS_PAIRS.fromLessons(window.IMS_DATA.getCourse("grade-8").lessons);
+    const found = {};
+    document.querySelectorAll(".mem-card__text").forEach((x, i) => {
+      const k = all.findIndex((p) => (x.closest(".mem-card--term") ? p.left : p.right) === x.textContent);
+      (found[k] = found[k] || []).push(i);
+    });
+    return Object.values(found);
+  });
+  const flip = (i) => page.click(".mem-card >> nth=" + i);
+  await flip(pairs[0][0]);
+  await flip(pairs[1][0]);
+  await expect(page.locator("#turnTeam")).toHaveText("ვეფხვები");
+  await page.click("#mainBtn");
+  await expect(page.locator("#turnTeam")).toHaveText("გუნდი 2");
+  for (const [a, b] of pairs) {
+    await flip(a);
+    await flip(b);
+  }
+  await expect(page.locator("#turnTeam")).toHaveText("გუნდი 2");
+  await page.click("#mainBtn");
+  await expect(page.locator("#podium .t-podium__row")).toHaveCount(3);
+  await expect(page.locator("#podium .place-1")).toContainText("გუნდი 26 წყვილი");
+
+  // დროსთან რბოლა: ორი გუნდი, თითოს თავისი დრო
+  await page.goto("teacher-activities.html");
+  await expect(page.locator("#actLesson")).toHaveValue("g8-l12"); // თემა რჩება
+  await page.click(".tc-game-card--race .ex-btn");
+  await page.waitForURL(/team-race\.html/);
+  await page.click(".t-start");
+  await page.evaluate(() => { const now = Date.now.bind(Date); window.skip = 0; Date.now = () => now() + window.skip; });
+  const answer = (right) => page.evaluate((ok) => {
+    const prompt = document.getElementById("qPrompt").textContent;
+    const same = window.IMS_QUIZ.collectQuestions(window.IMS_DATA.getCourse("grade-8").lessons).filter((q) => q.prompt === prompt);
+    const buttons = Array.from(document.querySelectorAll("#qOptions .t-option"));
+    const isRight = (b) => same.some((q) => q.options[q.correct] === b.querySelector(".t-option__text").textContent);
+    buttons.find((b) => isRight(b) === ok).click();
+  }, right);
+  const timeOver = () => page.evaluate(() => { window.skip += 70000; });
+  await expect(page.locator("#readyTeam")).toHaveText("გუნდი 1");
+  await page.click("#goBtn");
+  await answer(true);
+  await expect(page.locator("#scoreboard .team-0 .t-score__value")).toHaveText("10");
+  await timeOver();
+  await expect(page.locator("#readyTeam")).toHaveText("გუნდი 2");
+  await page.click("#goBtn");
+  await answer(false);
+  await timeOver();
+  await expect(page.locator("#podium .place-1")).toContainText("გუნდი 1");
+  await expect(page.locator("#reviewList li")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
 test("მასწავლებელი: გაკვეთილი პასუხებით, თამაში იმავე თემით, მოსწავლის ხედი არაფერს ინახავს", async ({ page }) => {
   const errors = watchErrors(page);
   await registerAs(page, "teacher", "მასწავლებელი");
@@ -352,47 +420,6 @@ test("მასწავლებელი: გაკვეთილი პა�
   expect(result.error, JSON.stringify(result)).toBeUndefined();
   const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
   expect([profile.xp, profile.completedLessons.length]).toEqual([0, 0]);
-  expect(errors).toEqual([]);
-});
-
-test("მასწავლებელი: მოსწავლის ყველა თამაში იხსნება, თემა რჩება, არაფერი ინახება", async ({ page }) => {
-  const errors = watchErrors(page);
-  await registerAs(page, "teacher", "მასწავლებელი");
-  const saved = () => page.evaluate(() => {
-    const p = window.IMS_STORE.loadProfile();
-    return JSON.stringify([localStorage.getItem(window.IMS_STORE.KEYS.games), p.xp, p.completedLessons, p.beads]);
-  });
-  const before = await saved();
-  // მოსწავლის მენიუს ნაცვლად - „აქტივობები“
-  await page.goto("games.html");
-  await page.waitForURL(/teacher-activities\.html/);
-  await page.goto("teacher-activities.html?course=grade-8&lesson=g8-l12");
-  await expect(page.locator("#actCards .tc-game-card")).toHaveCount(5);
-  await expect(page.locator("#playCards .tc-game-card")).toHaveCount(7);
-  for (const id of ["race", "memory", "timeline", "who", "detective", "daily", "ur"]) {
-    await page.click("#playCards .tc-game-card--" + id + " .ex-btn");
-    await page.waitForURL(new RegExp("games\\.html.*play=" + id));
-    if (id === "ur") await page.click("#urHowtoGo");
-    else await page.click(".confirm-dialog button >> text=დავიწყოთ");
-    await expect(page.locator("#" + id)).toBeVisible();
-    await expect(page.locator("#hub")).toBeHidden();
-    await page.click("#" + id + " .games-exit");
-    await page.click(".confirm-dialog button >> text=დიახ, შევწყვიტოთ");
-    await page.waitForURL(/teacher-activities\.html/);
-    await expect(page.locator("#actLesson")).toHaveValue("g8-l12");
-  }
-  // „ვინ ვარ მე?“ ბოლომდე: შედეგში XP არ არის, ღილაკი „აქტივობებში“ აბრუნებს
-  await page.click("#playCards .tc-game-card--who .ex-btn");
-  await page.click(".confirm-dialog button >> text=დავიწყოთ");
-  for (let round = 0; round < 5; round++) {
-    while (await page.locator("#whoNext").isDisabled()) await page.locator("#whoOptions .option:not([disabled])").first().click();
-    await page.click("#whoNext");
-  }
-  await expect(page.locator("#result")).toBeVisible();
-  await expect(page.locator("#result .result-stat--xp")).toHaveCount(0);
-  await page.click("#resultMenu");
-  await page.waitForURL(/teacher-activities\.html/);
-  expect(await saved()).toBe(before);
   expect(errors).toEqual([]);
 });
 

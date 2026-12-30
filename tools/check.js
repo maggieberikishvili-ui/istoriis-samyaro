@@ -295,7 +295,7 @@
     if (!exists(f)) err("css/fonts.css: შრიფტის ფაილი არ არსებობს - " + f);
   });
 
-  const PAGES = ["index", "dashboard", "lesson", "games", "quiz", "decide", "whoami", "architect",
+  const PAGES = ["index", "dashboard", "lesson", "games", "quiz", "team-race", "team-memory", "decide", "whoami", "architect",
     "detective", "treasury", "progress", "notebook", "kings", "exam-guide", "exam",
     "teacher", "teacher-lessons", "teacher-activities", "teacher-tests", "teacher-classes", "teacher-tasks"].map((n) => n + ".html");
   // CSP: ყველა გვერდზე ერთი და იგივე წესი (იხ. CLAUDE.md → უსაფრთხოება)

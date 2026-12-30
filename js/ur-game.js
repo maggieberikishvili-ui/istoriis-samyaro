@@ -172,7 +172,7 @@
     /* ---------- გახსნა: პირველი დასრულებული ბლოკი (js/treasure.js) ---------- */
 
     function unlocked() {
-      return host.isTeacher || window.IMS_TREASURE.firstBlockDone(host.course, store.loadProfile());
+      return window.IMS_TREASURE.firstBlockDone(host.course, store.loadProfile());
     }
 
     function renderCard() {
@@ -448,7 +448,7 @@
         const prev = host.getRecord("ur") || { wins: 0, played: 0 };
         host.saveRecord("ur", { wins: prev.wins + (meWon ? 1 : 0), played: prev.played + 1 }, () => true);
         xp = host.awardXp(meWon ? XP_WIN : XP_PLAY);
-        if (meWon && !host.isTeacher) window.IMS_BEADS.give("u1"); // პირველი მოგება კომპიუტერთან → მძივი (მეორედ აღარ ემატება)
+        if (meWon) window.IMS_BEADS.give("u1"); // პირველი მოგება კომპიუტერთან → მძივი (მეორედ აღარ ემატება)
       }
       const rec = host.getRecord("ur");
       host.showResult({
@@ -461,9 +461,9 @@
         stats: vsAi()
           ? [
               host.statBox("შენი ქვები", mine + " / " + PIECES, "result-stat--accuracy"),
-              rec && host.statBox("მოგება", rec.wins + " / " + rec.played, "result-stat--accuracy"),
+              host.statBox("მოგება", rec ? rec.wins + " / " + rec.played : "-", "result-stat--accuracy"),
               host.statBox("XP", "+" + xp, "result-stat--xp"),
-            ].filter(Boolean)
+            ]
           : [
               host.statBox("ლაჟვარდისფერი", mine + " / " + PIECES, "result-stat--accuracy"),
               host.statBox("ლალისფერი", theirs + " / " + PIECES, "result-stat--accuracy"),
@@ -618,22 +618,19 @@
       reset();
     }
 
-    let howtoSeen = false; // მასწავლებელს რეკორდი არ ეწერება - წესი გვერდის გახსნაზე ერთხელ
-
     function start() {
       if (!unlocked()) {
         host.goHub();
         return;
       }
       host.open("ur");
-      DECO = host.isTeacher ? 2 : window.IMS_TREASURE.urDecoLevel(host.course, store.loadProfile()); // მასწავლებელს - სრული დაფა
+      DECO = window.IMS_TREASURE.urDecoLevel(host.course, store.loadProfile());
       el.settings.hidden = true;
       reset();
       window.requestAnimationFrame(fit);
       // „როგორ ვითამაშო?“ - პირველ თამაშამდე
       const rec = host.getRecord("ur");
-      el.howto.hidden = Boolean(rec && rec.played) || (host.isTeacher && howtoSeen);
-      howtoSeen = true;
+      el.howto.hidden = Boolean(rec && rec.played);
     }
 
     el.start.addEventListener("click", start);

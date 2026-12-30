@@ -1,0 +1,76 @@
+/* ==========================================================
+   Edubba - „მეხსიერების ბარათები“ გუნდებით (team-memory.html)
+   ბარათი (.mem-card) - games.css, საერთო განლაგება (.t-*) - teacher.css; აქ - დიდი ეკრანის ზომები,
+   ნომრები და გუნდის ფერი. ფერები, ზომები - მხოლოდ variables.css-ის ცვლადებით.
+   ========================================================== */
+
+/* პროექტორზე ბარათებს მთელი სიგანე სჭირდება */
+.teacher-app:has(.m-play:not([hidden])) {
+  max-width: 1500px;
+}
+
+.m-status {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+}
+
+@media (max-width: 719px) {
+  .m-status { order: 1; flex-basis: 100%; }
+  .m-found { flex: 1; font-size: var(--fs-sm); white-space: nowrap; }
+}
+
+.m-found {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* ყველა ბარათი ერთ ეკრანზე: სიმაღლე ეკრანის დარჩენილ ადგილს იყოფს რიგებზე */
+.m-grid {
+  --cols: 2;
+  --rows: 6;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.m-num {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary-dark);
+}
+
+@media (min-width: 720px) {
+  .m-grid { --cols: 4; --rows: 3; gap: var(--space-3); }
+  .m-grid[data-cards="16"] { --rows: 4; }
+  .m-grid[data-cards="20"] { --cols: 5; --rows: 4; }
+
+  .m-grid .mem-card { min-height: max(110px, calc((100vh - 15rem) / var(--rows))); }
+  .m-grid .mem-card__face { padding: var(--space-2); }
+  .m-grid .mem-card__kind { font-size: var(--fs-xs); }
+  .m-grid .mem-card__text { font-size: var(--fs-md); }
+  .m-grid .mem-card--term .mem-card__text { font-size: var(--fs-lg); }
+}
+
+/* დაბალ ეკრანზე (ლეპტოპი) ტექსტი პატარა რჩება - ყველა რიგი რომ ეტეოდეს */
+@media (min-width: 1200px) and (min-height: 820px) {
+  .m-grid .mem-card__text { font-size: var(--fs-lg); }
+  .m-grid .mem-card--term .mem-card__text { font-size: var(--fs-option); }
+}
+
+/* ნაპოვნი წყვილი - იმ გუნდის ფერი და სახელი, რომელმაც იპოვა */
+.m-grid .mem-card.is-matched .mem-card__front { border-color: var(--team); }
+.m-grid .mem-card.is-matched .mem-card__kind {
+  padding: 0 var(--space-3);
+  color: var(--color-text-inverse);
+  background-color: var(--team);
+  border-radius: var(--radius-pill);
+}
+
+.m-grid .mem-card--term .mem-card__text { color: var(--color-text); }
+
+/* ღილაკს ადგილი ყოველთვის აქვს - ბარათები არ „ხტუნავს“ */
+.m-play .t-play__main:disabled { visibility: hidden; }

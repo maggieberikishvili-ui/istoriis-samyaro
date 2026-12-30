@@ -231,7 +231,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-height: calc(100vh - var(--space-6));
+  min-height: calc(100vh - 2 * var(--space-4));
+}
+
+/* თამაშისას ეკრანი ზუსტად ივსება - ზედმეტი სქროლი არ ჩნდება */
+.teacher-app:has(> .t-play:not([hidden])) {
+  padding-bottom: var(--space-4);
 }
 
 .t-play__bar {
@@ -309,6 +314,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* ოთხი ვარიანტი - ორ რიგად, არა „სამი + ერთი“ */
+@media (min-width: 720px) {
+  .t-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .t-option {
@@ -443,6 +455,22 @@
   padding: var(--space-1) var(--space-3);
   background-color: var(--color-bg-soft);
   border-radius: var(--radius-pill);
+}
+
+/* გუნდი, რომლის რიგიცაა */
+.t-score__team.is-active {
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 var(--border-width) var(--team);
+}
+
+.t-turn.is-on {
+  max-width: 100%;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--fs-lg);
+  color: var(--color-text-inverse);
+  background-color: var(--team);
+  border-radius: var(--radius-pill);
+  overflow-wrap: anywhere;
 }
 
 .t-score__value {

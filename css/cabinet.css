@@ -359,10 +359,8 @@ a.tc-item__title:hover { text-decoration: underline; }
 
 /* ---------- აქტივობები ---------- */
 
-.tc-games-sec { display: grid; gap: var(--space-1); }
-.tc-games-sec + .tc-games-sec { margin-top: var(--space-6); }
-.tc-games-sec__title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-lg); }
-.tc-games-sec__sub { margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--ex-muted); }
+.tc-games__title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-lg); }
+.tc-games__sub { margin: var(--space-1) 0 var(--space-4); font-size: var(--fs-sm); color: var(--ex-muted); }
 
 .tc-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-4); }
 
@@ -371,12 +369,8 @@ a.tc-item__title:hover { text-decoration: underline; }
 .tc-game-card--whoami    { --mc: var(--color-purple); }
 .tc-game-card--architect { --mc: var(--color-accent-dark); }
 .tc-game-card--detective { --mc: var(--color-teal); }
-.tc-game-card--race      { --mc: var(--color-primary); }
-.tc-game-card--memory    { --mc: var(--color-secondary); }
-.tc-game-card--timeline  { --mc: var(--color-accent-dark); }
-.tc-game-card--who       { --mc: var(--color-purple); }
-.tc-game-card--daily     { --mc: var(--color-accent-dark); }
-.tc-game-card--ur        { --mc: var(--color-hearts); }
+.tc-game-card--race      { --mc: var(--ex-bad); }
+.tc-game-card--memory    { --mc: var(--ex-ok); }
 
 .tc-ic {
   display: grid;

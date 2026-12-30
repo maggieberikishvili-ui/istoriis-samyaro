@@ -518,6 +518,3 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-
-/* მასწავლებელი (js/teacher-frame.js): თამაში „აქტივობებიდან“ პირდაპირ იხსნება, მენიუ არ ჩანს */
-:root[data-cabinet] #hub { display: none; }

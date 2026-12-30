@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="საკლასო და მოსწავლის თამაშები ისტორიის გაკვეთილისთვის არჩეული თემის მასალით.">
+  <meta name="description" content="გუნდური და საკლასო თამაშები ისტორიის გაკვეთილისთვის არჩეული თემის მასალით.">
   <title>აქტივობები - Edubba</title>
   <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
   <meta name="robots" content="noindex">
@@ -41,8 +41,7 @@
   <script src="js/whoami-data.js" defer></script>
   <script src="js/timeline-data.js" defer></script>
   <script src="js/detective-data.js" defer></script>
-  <script src="js/timeline-board.js" defer></script>
-  <script src="js/game-pool.js" defer></script>
+  <script src="js/match-pairs.js" defer></script>
   <script src="js/teacher-activities.js" defer></script>
 </head>
 <body class="ex tc">
@@ -70,15 +69,10 @@
           </div>
         </div>
       </section>
-      <section class="tc-games-sec" aria-labelledby="actTitle">
-        <h2 class="tc-games-sec__title" id="actTitle">მთელი კლასისთვის</h2>
-        <p class="tc-games-sec__sub">ეკრანზე ერთად თამაშობთ და ქულას შენ წერ. მოსწავლეებს ტელეფონი არ სჭირდებათ.</p>
+      <section aria-labelledby="actTitle">
+        <h2 class="tc-games__title" id="actTitle">მთელი კლასისთვის</h2>
+        <p class="tc-games__sub">ჩართე ეკრანი და ითამაშეთ ერთად. მოსწავლეებს ტელეფონი არ სჭირდებათ.</p>
         <div class="tc-games" id="actCards"></div>
-      </section>
-      <section class="tc-games-sec" aria-labelledby="playTitle">
-        <h2 class="tc-games-sec__title" id="playTitle">მოსწავლის თამაშები</h2>
-        <p class="tc-games-sec__sub">იგივე თამაშები, რაც მოსწავლეს ეხსნება. აქ ყველა ღიაა და შედეგი არსად ინახება.</p>
-        <div class="tc-games" id="playCards"></div>
       </section>
     </main>
   </div>

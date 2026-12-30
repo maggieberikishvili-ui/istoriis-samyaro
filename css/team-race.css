@@ -1,0 +1,141 @@
+/* ==========================================================
+   Edubba - „დროსთან რბოლა“ გუნდებით (team-race.html)
+   საერთო განლაგება (t-play, t-options, t-timer, t-podium) - teacher.css.
+   ფერები, ზომები - მხოლოდ variables.css-ის ცვლადებით.
+   ========================================================== */
+
+.r-combo {
+  padding: var(--space-1) var(--space-3);
+  font-weight: var(--fw-heavy);
+  color: var(--color-text);
+  background-color: var(--parchment);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------------- გუნდის რიგი ---------------- */
+
+.r-ready {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  margin: auto 0;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.r-ready__last {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  background-color: var(--color-bg-soft);
+  border-radius: var(--radius-lg);
+}
+
+.r-ready__label,
+.r-ready__hint {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.r-ready__team {
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  color: var(--color-text-inverse);
+  background-color: var(--team);
+  border-radius: var(--radius-xl);
+  overflow-wrap: anywhere;
+}
+
+.r-ready__go {
+  min-width: min(100%, 320px);
+  margin-top: var(--space-3);
+}
+
+/* ---------------- კითხვა ---------------- */
+
+.teacher-app:has(.r-play:not([hidden])) {
+  max-width: 1300px;
+}
+
+.r-run {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-4);
+}
+
+/* დრო მიდის: კითხვა და ყველა ვარიანტი ერთ ეკრანზე უნდა ეტეოდეს */
+.r-run .t-question {
+  margin: 0;
+  font-size: var(--fs-option);
+}
+
+.r-option {
+  width: 100%;
+  font-size: var(--fs-lg);
+  font-family: inherit;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+}
+
+/* პროექტორზე: ტექსტი შორიდან იკითხება, ღილაკები დიდია (ადვილი დასაჭერი).
+   .is-tight - კითხვა ასე ეკრანზე ვერ ეტევა (js/team-race.js), ტექსტი პატარა რჩება */
+@media (min-width: 1000px) {
+  .r-run { min-height: min(36rem, calc(100vh - 13rem)); }
+  .r-run .t-options { grid-auto-rows: 1fr; }
+  .r-run:not(.is-tight) .t-question { font-size: calc(var(--fs-option) * 1.4); }
+  .r-run:not(.is-tight) .r-option { font-size: var(--fs-option); }
+}
+
+.r-option:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.r-option:disabled {
+  cursor: default;
+}
+
+.r-option.is-wrong {
+  --team: var(--color-danger);
+}
+
+/* ---------------- გასამეორებელი კითხვები ---------------- */
+
+.r-review {
+  width: 100%;
+  max-width: 640px;
+}
+
+.r-review__title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+}
+
+.r-review__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.r-review__item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.r-review__answer {
+  color: var(--color-primary);
+}

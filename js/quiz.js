@@ -14,13 +14,12 @@ window.IMS_DATA.loadAll().then(function () {
   const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const data = window.IMS_DATA;
   const quiz = window.IMS_QUIZ;
+  const team = window.IMS_TEAM_GAME; // გუნდები, ქულების დაფა, ადგილები - js/team-game.js
   const store = window.IMS_STORE;
 
-  const TEAM_COUNTS = [2, 3, 4];
   const QUESTION_COUNTS = [10, 15, 20, 30];
   const TIME_LIMITS = [0, 20, 30, 45];
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
-  const MEDALS = ["🥇", "🥈", "🥉"];
   const MIN_COURSE_QUESTIONS = 10; // კურსი, სადაც ჯერ ცოტა კითხვაა, სიაში არ ჩანს
 
   const $ = (id) => document.getElementById(id);
@@ -63,8 +62,6 @@ window.IMS_DATA.loadAll().then(function () {
   const settings = {
     courseId: (courses[0] || {}).id,
     lessonIds: new Set(),
-    teamCount: 2,
-    teamNames: ["გუნდი 1", "გუნდი 2", "გუნდი 3", "გუნდი 4"],
     count: 15,
     timeLimit: 30,
   };
@@ -77,18 +74,8 @@ window.IMS_DATA.loadAll().then(function () {
     return currentCourse().lessons.filter((l) => settings.lessonIds.has(l.id));
   }
 
-  /** ღილაკების ჯგუფი, სადაც ერთი არჩეულია (role="radio"). */
-  function renderChips(container, items, value, onPick) {
-    container.replaceChildren();
-    items.forEach((item) => {
-      const chip = createEl("button", "t-chip", item.label);
-      chip.type = "button";
-      chip.setAttribute("role", "radio");
-      chip.setAttribute("aria-checked", String(item.value === value));
-      chip.addEventListener("click", () => onPick(item.value));
-      container.append(chip);
-    });
-  }
+  const renderChips = team.chips;
+  const teams = team.teams(el.teamCountChips, el.teamNames);
 
   function renderCourseChips() {
     renderChips(el.courseChips, courses.map((c) => ({ value: c.id, label: c.title })), settings.courseId, (id) => {
@@ -117,28 +104,6 @@ window.IMS_DATA.loadAll().then(function () {
       : "აირჩიე ერთი გაკვეთილი მაინც.";
   }
 
-  function renderTeams() {
-    renderChips(el.teamCountChips, TEAM_COUNTS.map((n) => ({ value: n, label: n + " გუნდი" })), settings.teamCount, (n) => {
-      settings.teamCount = n;
-      renderTeams();
-    });
-    el.teamNames.replaceChildren();
-    for (let i = 0; i < settings.teamCount; i++) {
-      const field = createEl("label", "t-team-field team-" + i);
-      field.append(createEl("span", "t-team-field__dot"));
-      const input = createEl("input", "input");
-      input.type = "text";
-      input.maxLength = 20;
-      input.value = settings.teamNames[i];
-      input.setAttribute("aria-label", "გუნდი " + (i + 1) + " - სახელი");
-      input.addEventListener("input", () => {
-        settings.teamNames[i] = input.value;
-      });
-      field.append(input);
-      el.teamNames.append(field);
-    }
-  }
-
   function renderGameChips() {
     renderChips(el.countChips, QUESTION_COUNTS.map((n) => ({ value: n, label: String(n) })), settings.count, (n) => {
       settings.count = n;
@@ -154,7 +119,7 @@ window.IMS_DATA.loadAll().then(function () {
     renderCourseChips();
     renderChapters();
     renderPoolInfo();
-    renderTeams();
+    teams.render();
     renderGameChips();
   }
 
@@ -173,10 +138,6 @@ window.IMS_DATA.loadAll().then(function () {
   let timerId = null;
   let deadline = 0;
 
-  function teamNames() {
-    return settings.teamNames.slice(0, settings.teamCount).map((name, i) => name.trim() || "გუნდი " + (i + 1));
-  }
-
   function startGame() {
     const lessons = selectedLessons();
     if (!lessons.length || !quiz.countQuestions(lessons)) {
@@ -187,7 +148,7 @@ window.IMS_DATA.loadAll().then(function () {
     el.setupError.hidden = true;
     game = quiz.createGame({
       lessons: lessons,
-      teamNames: teamNames(),
+      teamNames: teams.names(),
       count: settings.count,
       timeLimit: settings.timeLimit,
     });
@@ -257,14 +218,7 @@ window.IMS_DATA.loadAll().then(function () {
   }
 
   function renderScoreboard() {
-    el.scoreboard.replaceChildren();
-    quiz.scores(game).forEach((row) => {
-      const li = createEl("li", "t-score__team team-" + row.index);
-      li.append(createEl("span", "t-score__dot"));
-      li.append(createEl("span", "t-score__name", row.name));
-      li.append(createEl("strong", "t-score__value", String(row.score)));
-      el.scoreboard.append(li);
-    });
+    team.scoreboard(el.scoreboard, quiz.scores(game));
   }
 
   function mainAction() {
@@ -310,17 +264,7 @@ window.IMS_DATA.loadAll().then(function () {
   /* ---------- შედეგები ---------- */
 
   function renderResults() {
-    el.podium.replaceChildren();
-    quiz.ranking(game).forEach((row) => {
-      const li = createEl("li", "t-podium__row team-" + row.index + " place-" + row.place);
-      li.append(createEl("span", "t-podium__medal", MEDALS[row.place - 1] || row.place + "."));
-      const text = createEl("span", "t-podium__text");
-      text.append(createEl("strong", "t-podium__name", row.name));
-      text.append(createEl("span", "t-podium__meta", row.correct + " სწორი პასუხი " + game.questions.length + "-დან"));
-      li.append(text);
-      li.append(createEl("strong", "t-podium__score", String(row.score)));
-      el.podium.append(li);
-    });
+    team.podium(el.podium, quiz.ranking(game), (row) => row.correct + " სწორი პასუხი " + game.questions.length + "-დან");
   }
 
   /* ---------- მოვლენები ---------- */

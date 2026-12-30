@@ -21,8 +21,6 @@
      თითოეული მომხმარებლისთვის ცალ-ცალკე.
    - XP: დღეში მაქსიმუმ GAMES_XP_DAILY_CAP თამაშებიდან.
    - ტექსტი DOM-ში მხოლოდ textContent-ით.
-   - მასწავლებელი: games.html?course=…&chapterOf=<გაკვეთილი>&play=<თამაში> - ერთი თამაში პირდაპირ
-     „აქტივობებიდან“, მენიუს გარეშე. მთელი მასალა ღიაა, რეკორდი, XP და მძივი არ ინახება.
    ========================================================== */
 
 // ჯერ იტვირთება საჭირო კლასის მასალა (js/data/), შემდეგ - გვერდი
@@ -38,27 +36,26 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   const GAMES_PRO_ONLY = false;          // true → თამაშები მხოლოდ Pro-სთვის
   const RACE_SECONDS = 60;
-  const pools = window.IMS_GAME_POOL;    // მასალა და მინიმუმები - js/game-pool.js
-  const RACE_TYPES = pools.QUESTION_TYPES;
-  const RACE_MIN_QUESTIONS = pools.MIN.race;
+  const RACE_TYPES = ["choice", "truefalse", "fill"];
+  const RACE_MIN_QUESTIONS = 6;
   const RACE_POINTS = 10;
   const RACE_XP_CAP = 15;                // ერთ რბოლაში მაქსიმუმ
   const FEEDBACK_OK_MS = 380;
   const FEEDBACK_BAD_MS = 1300;
 
-  const MEMORY_PAIRS = pools.MIN.memory;
+  const MEMORY_PAIRS = 6;
   const MEMORY_MISMATCH_MS = 1000;
   const MEMORY_XP = { 3: 10, 2: 7, 1: 4 };
 
   const TIMELINE_ROUNDS = 3;
-  const TIMELINE_SIZE = pools.MIN.timeline;
+  const TIMELINE_SIZE = 5;
   const TIMELINE_XP_CAP = 15;
 
-  const WHO_ROUNDS = pools.MIN.who;
+  const WHO_ROUNDS = 5;
   const WHO_CLUES = 4;
   const WHO_XP_CAP = 15;
 
-  const DAILY_SIZE = pools.MIN.daily;
+  const DAILY_SIZE = 10;
   const DAILY_XP_PER = 2;                // სწორ პასუხზე, დღეში ერთხელ
 
   const GAMES_XP_DAILY_CAP = 60;
@@ -73,18 +70,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   if (GAMES_PRO_ONLY && !session.profile.isPro) {
     store.redirect(store.homeUrl());
-    return;
-  }
-
-  /* ---------- მასწავლებელი: ერთი თამაში კაბინეტის „აქტივობებიდან“ ---------- */
-
-  const TEACHER_HUB = "teacher-activities.html";
-  const isTeacher = session.profile.role === "teacher";
-  const params = new URLSearchParams(window.location.search);
-  const askedGame = ["race", "memory", "timeline", "who", "detective", "daily", "ur"].find((id) => id === params.get("play"));
-  const askedLesson = isTeacher ? data.getLesson(course.id, params.get("chapterOf")) : null;
-  if (isTeacher && !askedGame) {
-    store.redirect(TEACHER_HUB);
     return;
   }
 
@@ -209,7 +194,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      ========================================================== */
 
   function unlockedLessons() {
-    if (isTeacher) return course.lessons;
     const profile = store.loadProfile();
     const done = new Set(profile ? profile.completedLessons : []);
     const currentIndex = course.lessons.findIndex((l) => !done.has(l.id));
@@ -217,7 +201,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   }
 
   const state = {
-    scope: askedLesson ? askedLesson.chapterId : "all", // "all", თავის id ან ქვეთავის id
+    scope: "all",        // "all", თავის id ან ქვეთავის id
     screen: "hub",
     lastGame: null,      // "race" | "memory"
   };
@@ -227,8 +211,17 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     return state.scope === "all" ? lessons : lessons.filter((l) => l.chapterId === state.scope || l.sectionId === state.scope);
   }
 
-  const questionPool = pools.questions;
-  const pairPool = pools.pairs;
+  function questionPool(lessons) {
+    const pool = [];
+    lessons.forEach((l) => {
+      (l.steps || []).forEach((s) => {
+        if (RACE_TYPES.includes(s.type) && !s.ref) pool.push(s);
+      });
+    });
+    return pool;
+  }
+
+  const pairPool = window.IMS_PAIRS.fromLessons; // ცნება ↔ განმარტება (js/match-pairs.js)
 
   /** „დროის ხაზის“ მოვლენები ამ კურსისთვის (js/timeline-data.js). */
   function timelineEvents() {
@@ -281,7 +274,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /** ინახავს რეკორდს, თუ შედეგი უკეთესია. აბრუნებს true-ს ახალ რეკორდზე. */
   function saveRecord(game, result, isBetter) {
-    if (isTeacher) return false;
     const mine = userGames();
     mine.records = mine.records || {};
     const prev = mine.records[recordKey(game)] || null;
@@ -301,7 +293,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /** დაამატებს XP-ს დღიური ლიმიტის ფარგლებში; აბრუნებს რეალურად დამატებულს. */
   function awardXp(amount) {
-    if (isTeacher) return 0;
     const left = Math.max(0, GAMES_XP_DAILY_CAP - xpEarnedToday());
     const gain = Math.min(left, Math.max(0, Math.floor(amount)));
     if (gain <= 0) return 0;
@@ -345,10 +336,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   function goHub() {
     stopTimer();
-    if (isTeacher) {
-      window.location.href = TEACHER_HUB;
-      return;
-    }
     renderHub();
     show("hub");
   }
@@ -452,23 +439,17 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     daily: { title: "დღის გამოწვევა", text: "10 კითხვა - დღეს ყველასთვის ერთნაირი (ვინც ამ კლასში ერთსა და იმავე ეტაპზეა). შედეგი დღეში ერთხელ ითვლება, შემდეგ - მხოლოდ ვარჯიში." },
   };
 
-  /** ღილაკზე დაჭერა: პირველად - წესი, შემდეგ start(). მასწავლებელს წესი ყოველთვის უჩანს -
-      კლასს ხმამაღლა წაუკითხავს და თამაში მხოლოდ „დავიწყოთ“-ზე იწყება. */
+  /** ღილაკზე დაჭერა: პირველად - წესი, შემდეგ start(). */
   function playWithRules(id, rules, start) {
     const mine = userGames();
     const played = (mine.rulesSeen || []).includes(id) ||
       Object.keys(mine.records || {}).some((key) => key.indexOf(id + ":") === 0) ||
       (id === "daily" && Boolean(mine.dailyStreak));
-    if (played && !isTeacher) {
+    if (played) {
       start();
       return;
     }
     confirmAction({ title: rules.title, text: rules.text, ok: "დავიწყოთ", cancel: "უკან", danger: false, focusOk: true }).then((ok) => {
-      if (isTeacher) {
-        if (ok) start();
-        else goHub();
-        return;
-      }
       if (!ok) return;
       const fresh = userGames();
       fresh.rulesSeen = (fresh.rulesSeen || []).concat(id);
@@ -558,9 +539,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.resultRecord.hidden = !opts.newRecord;
     el.resultShare.hidden = !opts.share;
     el.resultShareNote.hidden = true;
-    // მასწავლებელს XP და მძივი არ ეძლევა - არც უჩანს
-    el.resultStats.replaceChildren(...opts.stats.filter((box) => !isTeacher || !box.classList.contains("result-stat--xp")));
-    if (!isTeacher) window.IMS_BEADS.showNew(el.resultBeads);
+    el.resultStats.replaceChildren(...opts.stats);
+    window.IMS_BEADS.showNew(el.resultBeads);
 
     el.resultMistakes.replaceChildren();
     const mistakes = opts.mistakes || [];
@@ -1246,12 +1226,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     return dayLabel(d) + ", " + d.getFullYear();
   }
 
-  /** მასწავლებელთან - არჩეულ თემამდე: ზუსტად ის კითხვები, რომლებსაც დღეს ამ თემაზე მყოფი მოსწავლე იღებს. */
-  function dailyLessons() {
-    if (!askedLesson) return unlockedLessons();
-    return course.lessons.slice(0, course.lessons.findIndex((l) => l.id === askedLesson.id) + 1);
-  }
-
   /** დღის 10 კითხვა: მთელი კურსის კითხვები დღის მიხედვით არეულია, შემდეგ - მხოლოდ ღია გაკვეთილებიდან. */
   function dailyQuestions() {
     const all = [];
@@ -1260,7 +1234,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
         if (RACE_TYPES.includes(s.type) && !s.ref) all.push({ step: s, lesson: l.id, n: all.length });
       });
     });
-    const open = new Set(dailyLessons().map((l) => l.id));
+    const open = new Set(unlockedLessons().map((l) => l.id));
     const rnd = seededRandom(hashSeed(store.todayKey() + "|" + course.id));
     return seededShuffle(all, rnd).filter((q) => open.has(q.lesson)).slice(0, DAILY_SIZE);
   }
@@ -1320,7 +1294,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       mistakes: [],
       startedAt: Date.now(),
       locked: false,
-      practice: isTeacher || Boolean(dailyRecord()),
+      practice: Boolean(dailyRecord()),
     });
     show("daily");
     renderDailyQuestion();
@@ -1394,10 +1368,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
     showResult({
       emblem: perfect ? "🏆" : daily.correct >= 7 ? "🎯" : "📅",
-      title: isTeacher ? "დღის გამოწვევა დასრულდა" : daily.practice ? "ვარჯიში დასრულდა" : perfect ? "იდეალური შედეგი!" : "დღის გამოწვევა შესრულდა!",
-      subtitle: isTeacher
-        ? (askedLesson ? "ამ თემაზე მყოფ მოსწავლეებს" : "ვინც კლასის მასალა ბოლომდე გაიარა, იმ მოსწავლეებს") + " დღეს იგივე კითხვები აქვთ."
-        : daily.practice
+      title: daily.practice ? "ვარჯიში დასრულდა" : perfect ? "იდეალური შედეგი!" : "დღის გამოწვევა შესრულდა!",
+      subtitle: daily.practice
         ? "დღევანდელი ქულა უკვე შენახულია - ეს ვარჯიში იყო. ახალი გამოწვევა ხვალ გელოდება!"
         : "შეადარე შედეგი კლასელებს - დღეს მათაც იგივე კითხვები აქვთ.",
       newRecord: false,
@@ -1471,7 +1443,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   const host = Object.freeze({
     course: course,
-    isTeacher: isTeacher,
     scopeLessons: scopeLessons,
     getRecord: getRecord,
     saveRecord: saveRecord,
@@ -1495,13 +1466,5 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   store.bindThemeToggle(document.getElementById("themeToggle"));
   renderHub();
-  if (isTeacher) {
-    // მენიუ არ ჩანს (css/games.css): არჩეული თამაში მაშინვე იხსნება, ბოლოს - ისევ „აქტივობები“
-    el.resultMenu.textContent = "აქტივობები";
-    const button = $(askedGame + "Start");
-    if (button.disabled) goHub();
-    else button.click();
-    return;
-  }
   show("hub");
 }, window.IMS_DATA.showLoadError);

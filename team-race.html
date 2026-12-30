@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="„დროსთან რბოლა“ - გუნდური საკლასო თამაში: ვინ უპასუხებს მეტ კითხვას, სანამ დრო ამოიწურება.">
+  <title>დროსთან რბოლა გუნდებით - Edubba</title>
+  <link rel="canonical" href="https://maggieberikishvili-ui.github.io/istoriis-samyaro/team-race.html">
+
+  <!-- გაზიარების ბარათი (Facebook, Messenger, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Edubba">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:title" content="დროსთან რბოლა გუნდებით - Edubba">
+  <meta property="og:description" content="„დროსთან რბოლა“ - გუნდური საკლასო თამაში: ვინ უპასუხებს მეტ კითხვას, სანამ დრო ამოიწურება.">
+  <meta property="og:url" content="https://maggieberikishvili-ui.github.io/istoriis-samyaro/team-race.html">
+  <meta property="og:image" content="https://maggieberikishvili-ui.github.io/istoriis-samyaro/icons/icon-512.png">
+  <meta property="og:image:alt" content="Edubba-ს ლოგო">
+  <meta name="twitter:card" content="summary">
+
+  <!-- საერთო საცავი: მხოლოდ თემა (ავტორიზაცია არ სჭირდება) -->
+  <script src="js/storage.js"></script>
+  <!-- მასწავლებლის კაბინეტის მენიუ (მხოლოდ შესულ მასწავლებელს) -->
+  <script src="js/teacher-frame.js"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/team-race.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/activities.js" defer></script>
+  <script src="js/lesson-picker.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/quiz-engine.js" defer></script>
+  <script src="js/team-game.js" defer></script>
+  <script src="js/team-race.js" defer></script>
+</head>
+<body class="tc-game">
+  <nav class="ex-nav" id="tcNav" data-active="activities" aria-label="მენიუ"></nav>
+  <div class="teacher-app">
+
+    <!-- ============ პარამეტრები ============ -->
+    <section class="t-setup" id="setup" aria-labelledby="setupTitle">
+      <header class="t-top">
+        <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
+        <div class="t-top__text">
+          <p class="t-top__eyebrow">საკლასო აქტივობა</p>
+          <h1 class="t-top__title" id="setupTitle">დროსთან რბოლა</h1>
+        </div>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </header>
+
+      <nav class="t-activities" aria-label="აქტივობა" data-activities="race"></nav>
+
+      <p class="t-intro">
+        გუნდები რიგრიგობით თამაშობენ. გუნდი პასუხს ხმამაღლა ამბობს, შენ (ან გუნდის ერთი წევრი) ეკრანზე აჭერ
+        და მაშინვე შემდეგი კითხვა ჩნდება. ზედიზედ სწორი პასუხები ქულას ამრავლებს: მეოთხედან ×2, მეშვიდიდან ×3.
+      </p>
+
+      <form class="t-form" id="setupForm" novalidate>
+        <fieldset class="card t-block">
+          <legend class="t-block__title">1. კლასი</legend>
+          <div class="t-chips" id="courseChips" role="radiogroup" aria-label="კლასი"></div>
+        </fieldset>
+
+        <fieldset class="card t-block">
+          <legend class="t-block__title">2. მასალა</legend>
+          <p class="t-block__hint">აირჩიე თავები ან ცალკეული გაკვეთილები.</p>
+          <div class="t-chapters" id="chapterList"></div>
+          <p class="t-pool" id="poolInfo" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset class="card t-block">
+          <legend class="t-block__title">3. გუნდები</legend>
+          <div class="t-chips" id="teamCountChips" role="radiogroup" aria-label="გუნდების რაოდენობა"></div>
+          <div class="t-teams" id="teamNames"></div>
+        </fieldset>
+
+        <fieldset class="card t-block">
+          <legend class="t-block__title">4. თამაში</legend>
+          <p class="t-block__label" id="timeLabel">დრო ერთი გუნდისთვის</p>
+          <div class="t-chips" id="timeChips" role="radiogroup" aria-labelledby="timeLabel"></div>
+          <p class="t-block__label" id="roundLabel">რამდენჯერ ითამაშებს თითო გუნდი</p>
+          <div class="t-chips" id="roundChips" role="radiogroup" aria-labelledby="roundLabel"></div>
+        </fieldset>
+
+        <div class="alert alert--error" id="setupError" role="alert" hidden></div>
+        <button type="submit" class="btn btn--block t-start">▶ თამაშის დაწყება</button>
+      </form>
+    </section>
+
+    <!-- ============ თამაში (პროექტორი) ============ -->
+    <section class="t-play r-play" id="play" hidden aria-label="დროსთან რბოლა">
+      <header class="t-play__bar">
+        <span class="t-play__counter t-turn" id="turnTeam"></span>
+        <span class="t-play__source" id="turnInfo"></span>
+        <span class="r-combo" id="combo" hidden></span>
+        <span class="t-timer" id="timer" hidden></span>
+        <button type="button" class="rd" id="fullscreenBtn" aria-label="მთელ ეკრანზე"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-full"></use></svg></button>
+        <button type="button" class="rd" id="exitBtn" aria-label="თამაშის დასრულება"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
+      </header>
+      <progress class="t-timebar" id="timebar" max="100" value="100" hidden aria-label="დარჩენილი დრო"></progress>
+
+      <!-- გუნდის რიგი -->
+      <div class="r-ready" id="ready">
+        <p class="r-ready__last" id="readyLast" hidden></p>
+        <p class="r-ready__label">ახლა თამაშობს</p>
+        <h2 class="r-ready__team" id="readyTeam"></h2>
+        <p class="r-ready__hint" id="readyHint"></p>
+        <button type="button" class="btn t-start r-ready__go" id="goBtn">▶ დრო დაიწყოს</button>
+      </div>
+
+      <!-- კითხვა -->
+      <div class="r-run" id="run" hidden>
+        <h2 class="t-question" id="qPrompt"></h2>
+        <div class="t-options" id="qOptions"></div>
+      </div>
+
+      <footer class="t-play__footer">
+        <ol class="t-score" id="scoreboard" aria-label="ქულები"></ol>
+      </footer>
+    </section>
+
+    <!-- ============ შედეგები ============ -->
+    <section class="t-results" id="results" hidden aria-labelledby="resultsTitle">
+      <h2 class="t-results__title" id="resultsTitle">🏆 შედეგები</h2>
+      <ol class="t-podium" id="podium"></ol>
+      <section class="r-review" id="review" hidden aria-labelledby="reviewTitle">
+        <h3 class="r-review__title" id="reviewTitle">გასამეორებელი კითხვები</h3>
+        <ol class="r-review__list" id="reviewList"></ol>
+      </section>
+      <div class="t-results__actions">
+        <button type="button" class="btn" id="againBtn">↻ კიდევ ერთხელ (ახალი კითხვები)</button>
+        <button type="button" class="rd-link" id="setupBtn"><span class="rd rd--primary" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-tune"></use></svg></span>პარამეტრები</button>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
