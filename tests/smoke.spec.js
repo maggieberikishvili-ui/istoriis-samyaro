@@ -355,6 +355,47 @@ test("მასწავლებელი: გაკვეთილი პა�
   expect(errors).toEqual([]);
 });
 
+test("მასწავლებელი: მოსწავლის ყველა თამაში იხსნება, თემა რჩება, არაფერი ინახება", async ({ page }) => {
+  const errors = watchErrors(page);
+  await registerAs(page, "teacher", "მასწავლებელი");
+  const saved = () => page.evaluate(() => {
+    const p = window.IMS_STORE.loadProfile();
+    return JSON.stringify([localStorage.getItem(window.IMS_STORE.KEYS.games), p.xp, p.completedLessons, p.beads]);
+  });
+  const before = await saved();
+  // მოსწავლის მენიუს ნაცვლად - „აქტივობები“
+  await page.goto("games.html");
+  await page.waitForURL(/teacher-activities\.html/);
+  await page.goto("teacher-activities.html?course=grade-8&lesson=g8-l12");
+  await expect(page.locator("#actCards .tc-game-card")).toHaveCount(5);
+  await expect(page.locator("#playCards .tc-game-card")).toHaveCount(7);
+  for (const id of ["race", "memory", "timeline", "who", "detective", "daily", "ur"]) {
+    await page.click("#playCards .tc-game-card--" + id + " .ex-btn");
+    await page.waitForURL(new RegExp("games\\.html.*play=" + id));
+    if (id === "ur") await page.click("#urHowtoGo");
+    else await page.click(".confirm-dialog button >> text=დავიწყოთ");
+    await expect(page.locator("#" + id)).toBeVisible();
+    await expect(page.locator("#hub")).toBeHidden();
+    await page.click("#" + id + " .games-exit");
+    await page.click(".confirm-dialog button >> text=დიახ, შევწყვიტოთ");
+    await page.waitForURL(/teacher-activities\.html/);
+    await expect(page.locator("#actLesson")).toHaveValue("g8-l12");
+  }
+  // „ვინ ვარ მე?“ ბოლომდე: შედეგში XP არ არის, ღილაკი „აქტივობებში“ აბრუნებს
+  await page.click("#playCards .tc-game-card--who .ex-btn");
+  await page.click(".confirm-dialog button >> text=დავიწყოთ");
+  for (let round = 0; round < 5; round++) {
+    while (await page.locator("#whoNext").isDisabled()) await page.locator("#whoOptions .option:not([disabled])").first().click();
+    await page.click("#whoNext");
+  }
+  await expect(page.locator("#result")).toBeVisible();
+  await expect(page.locator("#result .result-stat--xp")).toHaveCount(0);
+  await page.click("#resultMenu");
+  await page.waitForURL(/teacher-activities\.html/);
+  expect(await saved()).toBe(before);
+  expect(errors).toEqual([]);
+});
+
 test("ტესტის შედგენა: ორი ვარიანტი, პასუხების ფურცელი ემთხვევა, ბეჭდვა და შენახვა", async ({ page }) => {
   const errors = watchErrors(page);
   await page.addInitScript(() => { window.print = () => { window.printed = true; }; });

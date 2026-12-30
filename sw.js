@@ -103,6 +103,7 @@ const CORE_FILES = [
   "./js/dashboard.js",
   "./js/lesson.js",
   "./js/games.js",
+  "./js/game-pool.js",
   "./js/quiz-engine.js",
   "./js/quiz.js",
   "./js/teacher-frame.js",

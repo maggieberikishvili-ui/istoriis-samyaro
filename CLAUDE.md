@@ -96,6 +96,9 @@
     მასწავლებელს მოსწავლის მხოლოდ სახელი და პროგრესი უჩანს, ელფოსტა - არასოდეს. „სანიმუშო კლასი“ - `createDemo` (გამოგონილი მოსწავლეები).
   - **მოსწავლის მხარე** (`js/class-join.js`, `css/class-join.css`): პროფილის მენიუ → „ჩემი კლასი“ (6-ნიშნა კოდი), დაფასა და კაბინეტში -
     „დავალებები“ ბარათი (`#tasksCard`). დავალებული გაკვეთილი/გამოცდა ჩაკეტილიც იხსნება (`isAssigned`).
+  - **აქტივობები** (`js/teacher-activities.js`): ორი ბლოკი - „მთელი კლასისთვის“ (`ACTIVITIES`) და „მოსწავლის თამაშები“ (`STUDENT_GAMES`,
+    ორივე `js/activities.js`-ში). მოსწავლის თამაში იხსნება `games.html?course=…&chapterOf=…&play=<id>`: მენიუ დამალულია, მთელი მასალა ღიაა,
+    რეკორდი, XP და მძივი არ ინახება (`isTeacher` `games.js`-ში, `host.isTeacher` პლაგინებში). რამდენი მასალაა საჭირო - `js/game-pool.js`.
 - მასწავლებლის აქტივობების სია: `js/activities.js` (ბარათებიც აქედან იწყობა).
 - მონაცემები: `js/data.js` (კურსების სია + ჩამტვირთავი), `js/data/<კურსის id>.js`
   (თითო კლასის თავები და გაკვეთილები - გვერდი ტვირთავს მხოლოდ საჭიროს), `js/timeline-data.js`,
@@ -200,7 +203,8 @@
   `init` აბრუნებს `{ renderCard(), start() }`. `host` იძლევა `course`, `scopeLessons`,
   `getRecord`, `saveRecord`, `awardXp`, `setCardState` (რეკორდი - ტექსტი ან `null`), `playWithRules`, `statBox`, `showResult`,
   `goHub`, `open(id)`. HTML-ში - ბარათი (`pg-game`, ხატულა `icons.js`-დან, ფერი `pg-game--…`) + `<section data-game-screen="<id>">`;
-  სკრიპტი ჩაერთოს `games.js`-მდე. ნიმუში - `js/detective-game.js`.
+  სკრიპტი ჩაერთოს `games.js`-მდე. ნიმუში - `js/detective-game.js`. იგივე თამაში მასწავლებელსაც უნდა გაეხსნას: ჩანაწერი `STUDENT_GAMES`-ში
+  (`js/activities.js`), id - `games.js`-ის `askedGame` სიაში, მინიმუმი და მასალა - `js/game-pool.js`-ში.
 - **საგანძური** (`treasury.html` + `js/treasury.js` + `css/treasury.css`, ჩარჩო - `pg-*`: შუაში თარო, ლითონების ახსნა და ყელსაბამი,
   კომპიუტერზე მარჯვნივ - ქვები და გახსნები `#progressCard`; საერთო ლოგიკა და ნახატები -
   `js/treasure.js` + `css/treasure.css`, ფერები `--tr-*`): ერთი გაკვეთილი = ერთი ქვა, ერთი ბლოკი = ერთი

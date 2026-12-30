@@ -6,6 +6,8 @@
      <nav class="t-activities" data-activities="<მიმდინარე id>"></nav>
    ბარათები - teacher-activities.html (js/teacher-activities.js).
    ახალი აქტივობა = ერთი ჩანაწერი ACTIVITIES-ში (+ მისი გვერდი).
+   მოსწავლის თამაშები (games.html) - STUDENT_GAMES: მასწავლებელს იგივე თამაშები ეხსნება
+   ბარათებით, ჩანართებში არ ჩანს. მოსწავლის ახალი თამაში → ჩანაწერი აქაც.
    ჩატვირთვა: <script src="js/activities.js" defer></script>
    ========================================================== */
 
@@ -29,6 +31,24 @@
     { id: "detective", icon: "lens", title: "დროში მოგზაურის დეტექტივი", href: "detective.html",
       text: "დოკუმენტში ყალბი ფაქტები და ანაქრონიზმებია დამალული - კლასი მათ ერთად პოულობს.",
       facts: ["მთელი კლასი", "ყურადღებით კითხვა"], needs: "chapter" },
+  ];
+
+  // id - games.html-ის ?play=…; მასალა და მინიმუმები - js/game-pool.js (ურს მასალა არ სჭირდება)
+  const STUDENT_GAMES = [
+    { id: "race", icon: "timer", title: "დროსთან რბოლა", unit: "კითხვა",
+      text: "60 წამში რაც შეიძლება მეტი სწორი პასუხი.", facts: ["60 წამი", "ქულა მრავლდება"] },
+    { id: "memory", icon: "cards", title: "მეხსიერების ბარათები", unit: "წყვილი",
+      text: "ცნება და მისი განმარტება უნდა დააწყვილო.", facts: ["6 წყვილი", "ცნებების გამეორება"] },
+    { id: "timeline", icon: "bricks", title: "დროის ხაზის არქიტექტორი", unit: "მოვლენა",
+      text: "მოვლენები ძველიდან ახლისკენ უნდა დაალაგო.", facts: ["3 რაუნდი", "5 აგური თითოში"] },
+    { id: "who", icon: "mask", title: "ვინ ვარ მე?", unit: "გმირი",
+      text: "პიროვნება, ადგილი ან ნივთი მინიშნებებით უნდა გამოიცნო.", facts: ["5 გმირი", "4 მინიშნება თითოზე"] },
+    { id: "detective", icon: "doc", title: "დროში მოგზაურის დეტექტივი", unit: "საქმე",
+      text: "ძველ დოკუმენტში ყალბი დეტალები უნდა იპოვო.", facts: ["3 საქმე"] },
+    { id: "daily", icon: "star", title: "დღის გამოწვევა", unit: "კითხვა",
+      text: "დღეს ყველა მოსწავლეს, ვინც ამ თემაზეა, ერთი და იგივე 10 კითხვა აქვს.", facts: ["10 კითხვა", "ყოველდღე ახალი"] },
+    { id: "ur", icon: "ur", title: "ურის სამეფო თამაში",
+      text: "4500 წლის სამაგიდო თამაში შუმერიდან: კომპიუტერთან ან ორ მოთამაშედ.", facts: ["1-2 მოთამაშე", "თემა არ სჭირდება"] },
   ];
 
   const cabinet = window.IMS_TEACHER; // js/teacher-frame.js
@@ -60,5 +80,12 @@
     return activity.href + "?" + new URLSearchParams(params).toString();
   }
 
-  window.IMS_ACTIVITIES = Object.freeze({ list: ACTIVITIES, url: url });
+  /** ბმული მოსწავლის თამაშზე: მასალა - გაკვეთილის მთელი თავი, გაკვეთილის გარეშე - მთელი კლასი (js/games.js). */
+  function playUrl(game, courseId, lessonId) {
+    const params = { course: courseId, play: game.id };
+    if (lessonId) params.chapterOf = lessonId;
+    return "games.html?" + new URLSearchParams(params).toString();
+  }
+
+  window.IMS_ACTIVITIES = Object.freeze({ list: ACTIVITIES, student: STUDENT_GAMES, url: url, playUrl: playUrl });
 })();

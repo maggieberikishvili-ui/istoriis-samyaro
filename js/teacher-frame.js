@@ -5,6 +5,7 @@
    ჩატვირთვა <head>-ში storage.js-ის შემდეგ, defer-ის გარეშე (რომ განლაგება არ „გადახტეს“):
      <script src="js/teacher-frame.js" data-required></script>  - კაბინეტის გვერდი: მხოლოდ მასწავლებელს
      <script src="js/teacher-frame.js"></script>                - თამაში: ანგარიშის გარეშეც იხსნება, მენიუს გარეშე
+                                                                  (games.html-იც: მოსწავლის თამაში მასწავლებლისთვის)
    HTML: <nav class="ex-nav" id="tcNav" data-active="lessons" aria-label="მენიუ"></nav>
    <html data-cabinet> = შესულია მასწავლებელი. სტილი - css/exam.css (.ex-*) და css/cabinet.css (.tc-*).
    ახალი გვერდი → ერთი ჩანაწერი MENU-ში + ფერი .ex-link--t-<id> (css/cabinet.css).

@@ -12,7 +12,7 @@
   "use strict";
 
   const ROUNDS = 3;        // საქმე ერთ თამაშში (თუ ნაკლებია ღია - რამდენიც არის)
-  const MIN_CASES = 2;
+  const MIN_CASES = window.IMS_GAME_POOL.MIN.detective;
 
   window.IMS_GAME_PLUGINS = window.IMS_GAME_PLUGINS || [];
   window.IMS_GAME_PLUGINS.push({ id: "detective", init: init });
