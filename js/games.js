@@ -380,7 +380,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      ========================================================== */
 
   /* ---------- „რომელი თავით ითამაშებ?“: ღილაკი ჩამოშლის თავებს, თავი - ქვეთავებს ----------
-     state.scope - "all", თავის id ან ქვეთავის id. დახურულები, თუ ერთზე მეტია, ერთ ხაზადაა. */
+     state.scope - "all", თავის id ან ქვეთავის id. სია ყოველთვის ჩანს და ყველა თავი ირჩევა: გაუვლელ თავს
+     ბოქლომი აქვს, თამაშის ბარათზე კი წერია, რამდენი გაკვეთილის შემდეგ გაიხსნება. */
 
   const picker = { open: false, unfolded: "" };   // unfolded - თავი, რომლის ქვეთავებიც ჩანს
 
@@ -403,14 +404,12 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   function renderScope() {
     const unlocked = unlockedLessons();
     const done = new Set(store.loadProfile().completedLessons);
-    const isOpen = (item) => inScope(unlocked, item.id).length > 0;
     const count = (id) => {
       const lessons = inScope(course.lessons, id);
       const passed = lessons.filter((l) => done.has(l.id)).length;
-      if (isPreview) return lessons.length + " გაკვეთილი";
-      return id === "all" ? passed + " გაკვეთილი" : "გავლილია " + passed + " / " + lessons.length;
+      return isPreview ? lessons.length + " გაკვეთილი" : "გავლილია " + passed + " / " + lessons.length;
     };
-    const allName = isPreview ? "ყველა გაკვეთილი" : "ყველა გავლილი გაკვეთილი";
+    const allName = "ყველა თავი";
 
     const now = currentScope();
     const chapterLabel = now.chapter ? "თავი " + toRoman(now.chapter.number) : "";
@@ -419,45 +418,34 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.scopeMeta.textContent = (now.section ? chapterLabel + " · " : "") + count(state.scope);
 
     const rows = [];
-    const addRow = (box, num, sub, modifier) => {
-      const row = createEl("li", "pg-scope__row" + (sub ? " pg-scope__row--sub" : "") + modifier);
+    const addPick = (id, num, name, sub) => {
+      const locked = id !== "all" && !inScope(unlocked, id).length;
+      const row = createEl("li", "pg-scope__row" + (sub ? " pg-scope__row--sub" : "") + (id === state.scope ? " is-on" : locked ? " is-off" : ""));
       const badge = createEl("span", "pg-scope__num");
       badge.setAttribute("aria-hidden", "true");
-      badge.append(num);
-      box.prepend(badge);
-      row.append(box);
-      rows.push(row);
-      return row;
-    };
-    const addPick = (id, num, name, sub) => {
+      badge.append(locked ? window.IMS_ICONS.el("lock") : num);
       const btn = createEl("button", "pg-scope__pick");
       const text = createEl("span", "pg-body", name);
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(id === state.scope));
-      text.append(createEl("span", "pg-meta", count(id)));
-      btn.append(text);
+      text.append(createEl("span", "pg-meta", locked ? "ჯერ არ გაგივლია" : count(id)));
+      btn.append(badge, text);
       btn.addEventListener("click", () => {
         state.scope = id;
         setPickerOpen(false);
         renderHub();
         el.scopeBtn.focus();
       });
-      return addRow(btn, num, sub, id === state.scope ? " is-on" : "");
+      row.append(btn);
+      rows.push(row);
+      return row;
     };
-    const addLocked = (items, one, sub) => {
-      const locked = items.filter((item) => !isOpen(item));
-      if (!locked.length) return;
-      const line = createEl("div", "pg-scope__pick");
-      const text = createEl("span", "pg-body", locked.length === 1 ? locked[0].title : "კიდევ " + locked.length + " " + one);
-      text.append(createEl("span", "pg-meta", "ჯერ არ გაგივლია"));
-      line.append(text);
-      addRow(line, window.IMS_ICONS.el("lock"), sub, " is-off");
-    };
+    const hasLessons = (item) => inScope(course.lessons, item.id).length > 0;
 
     addPick("all", window.IMS_ICONS.el("course"), allName, false);
-    course.chapters.filter(isOpen).forEach((ch) => {
+    course.chapters.filter(hasLessons).forEach((ch) => {
       const row = addPick(ch.id, toRoman(ch.number), ch.title, false);
-      const sections = ch.sections || [];
+      const sections = (ch.sections || []).filter(hasLessons);
       if (!sections.length) return;
       const unfolded = picker.unfolded === ch.id;
       const more = createEl("button", "pg-scope__more", unfolded ? "დაკეცვა" : "ქვეთავები");
@@ -472,10 +460,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       more.dataset.more = ch.id;
       row.append(more);
       if (!unfolded) return;
-      sections.filter(isOpen).forEach((sec) => addPick(sec.id, sec.number, sec.title, true));
-      addLocked(sections, "ქვეთავი", true);
+      sections.forEach((sec) => addPick(sec.id, sec.number, sec.title, true));
     });
-    addLocked(course.chapters, "თავი", false);
     el.scopeList.replaceChildren(...rows);
   }
 
@@ -488,7 +474,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /* ---------- როდის გაიხსნება თამაში ---------- */
 
-  /** რამდენი გაკვეთილი აკლია პირობას ready(გაკვეთილები, პროფილი); 0 - კლასს ამდენი მასალა ჯერ არ აქვს. */
+  /** რამდენი გაკვეთილი აკლია პირობას ready(გაკვეთილები, პროფილი) არჩეულ თავში; 0 - ამდენი მასალა იქ არ არის. */
   function lessonsUntil(ready) {
     const profile = store.loadProfile();
     const done = profile.completedLessons.slice();
@@ -496,7 +482,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     for (let i = 0; i < left.length; i += 1) {
       done.push(left[i].id);
       const later = Object.assign({}, profile, { completedLessons: done });
-      if (ready(unlockedLessons(later), later)) return i + 1;
+      if (ready(inScope(unlockedLessons(later), state.scope), later)) return i + 1;
     }
     return 0;
   }
@@ -510,25 +496,24 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   function setCardState(card, button, recordEl, ready, record) {
     const profile = store.loadProfile();
     const enabled = ready(scopeLessons(), profile);
-    const needsAll = !enabled && ready(unlockedLessons(), profile); // სხვა თავებთან ერთად ეყოფა
-    const wait = enabled || needsAll ? 0 : lessonsUntil(ready);
+    const wait = enabled ? 0 : lessonsUntil(ready);
+    const now = currentScope();
     card.classList.toggle("is-locked", !enabled);
     card.dataset.wait = String(wait);
     button.disabled = !enabled;
     recordEl.classList.toggle("is-none", !enabled || !record);
     if (!enabled) {
       recordEl.replaceChildren(window.IMS_ICONS.el("lock"),
-        needsAll ? "ამ " + (currentScope().section ? "ქვეთავში" : "თავში") + " მასალა ცოტაა" : opensAfter(wait));
+        !wait && now.chapter ? "ამ " + (now.section ? "ქვეთავში" : "თავში") + " მასალა ცოტაა" : opensAfter(wait));
     } else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("trophy"), ...[].concat(record));
     else recordEl.textContent = "ჯერ არ გითამაშია";
   }
 
-  /** ჯერ არც ერთი გაკვეთილი: არჩევანის ნაცვლად - ახსნა და ბმული პირველ გაკვეთილზე. */
+  /** ჯერ არც ერთი გაკვეთილი: თავების სიის ქვემოთ - ახსნა და ბმული პირველ გაკვეთილზე. */
   function renderFirst() {
     const done = store.loadProfile().completedLessons;
     const first = !isPreview && !course.lessons.some((l) => done.includes(l.id));
     $("firstCard").hidden = !first;
-    $("scopePick").hidden = first;
     if (!first) return;
     const next = Array.from(document.querySelectorAll('.pg-game[data-wait="1"] .pg-name'), (n) => "„" + n.textContent + "“");
     $("firstNote").textContent = next.length
@@ -1572,4 +1557,5 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   window.IMS_SIDE.linkNextLesson($("firstLink")); // მისამართი და „სიცოცხლე არ გაქვს“ ფანჯარა
   renderHub();
   show("hub");
+  window.IMS_SIDE.ready();
 }, window.IMS_DATA.showLoadError);

@@ -384,6 +384,11 @@ html[data-frame] .pg-head {
 /* ----------------------------------------------------------
    მარჯვენა სვეტის ბარათები
    ---------------------------------------------------------- */
+/* სანამ გვერდი შეივსება, ბარათები არ ჩანს - თორემ ჯერ შუაში გაიელვებს და შემდეგ გადახტება (js/side.js → ready) */
+html[data-wait] .pg > :not(.pg-top, .pg-head) {
+  visibility: hidden;
+}
+
 [data-side-slot]:empty {
   display: none;
 }
@@ -520,7 +525,7 @@ html[data-frame] .pg-head {
   margin-inline-start: calc(var(--page-chip-size) + var(--space-3));
 }
 
-.pg-scope__row:not(.is-off):hover {
+.pg-scope__row:not(.is-on):hover {
   background-color: color-mix(in srgb, var(--pc) 6%, transparent);
 }
 
@@ -607,6 +612,7 @@ button.pg-scope__pick {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
+  margin-top: var(--space-3);
   padding: var(--space-4);
 }
 

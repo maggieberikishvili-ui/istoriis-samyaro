@@ -817,7 +817,14 @@ test("თამაშები: ახალ მოსწავლეს უხ�
   await registerAs(page, "student", "ლუკა", "grade-8");
   await page.goto("games.html");
   await expect(page.locator("#firstNote")).toContainText("დროსთან რბოლა");
-  await expect(page.locator("#scopePick")).toBeHidden();
+  // თავების სია ახალ მოსწავლესაც უჩანს და ირჩევა
+  await page.click("#scopeBtn");
+  await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(3);
+  await page.locator("#scopeList .is-off button").first().click();
+  await expect(page.locator("#scopeName")).toContainText("თავი II");
+  await expect(page.locator("#raceRecord")).toContainText("გაკვეთილის შემდეგ");
+  await page.click("#scopeBtn");
+  await page.locator("#scopeList button.pg-scope__pick").first().click();
   const wait = Number(await page.locator("#memoryCard").getAttribute("data-wait"));
   await expect(page.locator("#memoryRecord")).toContainText("გაიხსნება " + wait + " გაკვეთილის შემდეგ");
   const pass = (n) => page.evaluate(async (k) => {
@@ -837,7 +844,7 @@ test("თამაშები: ახალ მოსწავლეს უხ�
   await expect(page.locator("#firstCard")).toBeHidden();
   await expect(page.locator("#scopeList")).toBeHidden();
   await page.click("#scopeBtn");
-  await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(2); // ყველა და I თავი
+  await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(3); // ყველა, I და II თავი
   await expect(page.locator("#scopeList .is-off")).toHaveCount(1);
   await page.click(".pg-scope__more");
   await page.locator(".pg-scope__row--sub button").first().click();

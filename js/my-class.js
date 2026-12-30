@@ -324,6 +324,7 @@
       $("tasksNone").hidden = !classes.length || tasks.length > 0;
       $("tasksDone").hidden = !tasks.length || groups.now.length + groups.overdue.length > 0;
       side.update({ profile: store.loadProfile() }); // მენიუს რიცხვი
+      window.IMS_SIDE.ready();
       if (focusTask && editing.has(focusTask)) document.querySelector('[data-task="' + focusTask + '"] .mc-area').focus();
       if (first && wanted) {
         const node = document.querySelector('[data-task="' + CSS.escape(wanted) + '"]');

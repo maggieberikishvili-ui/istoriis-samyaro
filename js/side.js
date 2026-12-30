@@ -31,6 +31,14 @@
   }
   setFrame();
 
+  /* შუა სვეტის ბარათები დამალულია (<html data-wait>, css/pages.css), სანამ გვერდი არ შეივსება და მარჯვენა სვეტის
+     ბარათები თავის ადგილზე არ გადავა. გვერდი პირველი ხატვის ბოლოს იძახებს ready()-ს; 3 წამში თავისით იხსნება. */
+  const ready = () => root.removeAttribute("data-wait");
+  if (optional) {
+    root.setAttribute("data-wait", "");
+    setTimeout(ready, 3000);
+  }
+
   const MENU = [
     { icon: "path", text: "ბილიკი", href: store.URLS.dashboard },
     { icon: "games", text: "თამაშები", href: store.URLS.games, id: "gamesLink" },
@@ -572,5 +580,5 @@
     };
   }
 
-  window.IMS_SIDE = Object.freeze({ mount, lessonUrl, modeUrl, linkNextLesson });
+  window.IMS_SIDE = Object.freeze({ mount, ready, lessonUrl, modeUrl, linkNextLesson });
 })();

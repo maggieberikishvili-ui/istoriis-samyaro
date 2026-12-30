@@ -235,4 +235,5 @@
   $("notesSearch").addEventListener("input", render);
   window.IMS_SIDE.linkNextLesson($("notesEmptyLink"));
   render();
+  window.IMS_SIDE.ready();
 })();

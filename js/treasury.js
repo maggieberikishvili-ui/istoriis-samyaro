@@ -406,6 +406,7 @@
 
   // „ახალი მძივი“ შედეგის ეკრანიდან (treasury.html#beads): თარო ყელსაბამს ქვემოთ სწევს - ჩვენებაც მის შემდეგ
   select(courseId).then(() => {
+    window.IMS_SIDE.ready();
     if (window.location.hash === "#beads") $("beads").scrollIntoView();
   });
 })();
