@@ -193,7 +193,11 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      მასალა: გავლილი + მიმდინარე გაკვეთილები
      ========================================================== */
 
+  // ავტორის რეჟიმი: მთელი კურსი ღიაა (როგორც გაკვეთილებში), შედეგი, XP და მძივი არ ინახება
+  const isPreview = store.isAuthor();
+
   function unlockedLessons() {
+    if (isPreview) return course.lessons.slice();
     const profile = store.loadProfile();
     const done = new Set(profile ? profile.completedLessons : []);
     const currentIndex = course.lessons.findIndex((l) => !done.has(l.id));
@@ -274,6 +278,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /** ინახავს რეკორდს, თუ შედეგი უკეთესია. აბრუნებს true-ს ახალ რეკორდზე. */
   function saveRecord(game, result, isBetter) {
+    if (isPreview) return false;
     const mine = userGames();
     mine.records = mine.records || {};
     const prev = mine.records[recordKey(game)] || null;
@@ -293,6 +298,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /** დაამატებს XP-ს დღიური ლიმიტის ფარგლებში; აბრუნებს რეალურად დამატებულს. */
   function awardXp(amount) {
+    if (isPreview) return 0;
     const left = Math.max(0, GAMES_XP_DAILY_CAP - xpEarnedToday());
     const gain = Math.min(left, Math.max(0, Math.floor(amount)));
     if (gain <= 0) return 0;
@@ -540,7 +546,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.resultShare.hidden = !opts.share;
     el.resultShareNote.hidden = true;
     el.resultStats.replaceChildren(...opts.stats);
-    window.IMS_BEADS.showNew(el.resultBeads);
+    if (!isPreview) window.IMS_BEADS.showNew(el.resultBeads);
 
     el.resultMistakes.replaceChildren();
     const mistakes = opts.mistakes || [];
@@ -1294,7 +1300,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       mistakes: [],
       startedAt: Date.now(),
       locked: false,
-      practice: Boolean(dailyRecord()),
+      practice: isPreview || Boolean(dailyRecord()),
     });
     show("daily");
     renderDailyQuestion();
@@ -1369,7 +1375,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     showResult({
       emblem: perfect ? "🏆" : daily.correct >= 7 ? "🎯" : "📅",
       title: daily.practice ? "ვარჯიში დასრულდა" : perfect ? "იდეალური შედეგი!" : "დღის გამოწვევა შესრულდა!",
-      subtitle: daily.practice
+      subtitle: isPreview ? "ავტორის რეჟიმი: შედეგი არ შეინახა." : daily.practice
         ? "დღევანდელი ქულა უკვე შენახულია - ეს ვარჯიში იყო. ახალი გამოწვევა ხვალ გელოდება!"
         : "შეადარე შედეგი კლასელებს - დღეს მათაც იგივე კითხვები აქვთ.",
       newRecord: false,
@@ -1443,6 +1449,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   const host = Object.freeze({
     course: course,
+    isPreview: isPreview,
     scopeLessons: scopeLessons,
     getRecord: getRecord,
     saveRecord: saveRecord,

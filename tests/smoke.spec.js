@@ -807,6 +807,33 @@ test("თამაშები, საგანძური, რვეული,
   expect(errors).toEqual([]);
 });
 
+test("თამაშები ავტორის რეჟიმში: ახალ ანგარიშსაც ყველა ეხსნება, შედეგი არ ინახება", async ({ page }) => {
+  const errors = watchErrors(page);
+  // პაუზები პასუხებს შორის - მოკლედ, თორემ ათი კითხვა დიდხანს გრძელდება
+  await page.addInitScript(() => { const wait = window.setTimeout; window.setTimeout = (fn, ms, ...rest) => wait(fn, Math.min(ms || 0, 60), ...rest); });
+  await register(page);
+  await page.goto("games.html");
+  await expect(page.locator("#memoryCard")).toHaveClass(/is-locked/); // ჩვეულებრივ მოსწავლეს ჯერ დახურული
+  const before = await page.evaluate(() => window.IMS_STORE.loadProfile());
+  await page.goto("games.html?author=1");
+  await expect(page.locator(".pg-game")).toHaveCount(6);
+  await expect(page.locator(".pg-game.is-locked")).toHaveCount(0);
+  // დღის გამოწვევა ბოლომდე: XP და რეკორდი არ ემატება
+  await page.evaluate(() => document.querySelector("#dailyStart").click());
+  await page.click(".confirm-dialog .btn >> nth=1");
+  for (let i = 1; i <= 10; i += 1) {
+    await expect(page.locator("#dailyCounter")).toHaveText(i + " / 10");
+    await page.locator("#dailyStage .option:enabled").first().click();
+  }
+  await expect(page.locator("#resultSubtitle")).toContainText("არ შეინახა");
+  const after = await page.evaluate(() => window.IMS_STORE.loadProfile());
+  expect(after.xp).toBe(before.xp);
+  const saved = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem(window.IMS_STORE.KEYS.games) || "{}"))[0] || {});
+  expect(saved.daily).toBeUndefined();
+  expect(saved.records).toBeUndefined();
+  expect(errors).toEqual([]);
+});
+
 test("თამაშები: მთელი ბარათი იხსნება, წესი - მხოლოდ პირველად, გასვლა მენიუში", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1300, height: 900 });
