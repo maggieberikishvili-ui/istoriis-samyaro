@@ -891,6 +891,28 @@ test("თამაშები ავტორის რეჟიმში: ა�
   expect(errors).toEqual([]);
 });
 
+test("თამაშები, როცა ბრაუზერში კლასი არსებობს: თავების სია იშლება და კლასი თამაშების გვერდიდანაც იცვლება", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await page.goto("my-class.html");
+  await page.evaluate(() => {
+    const room = window.IMS_CLASSROOM;
+    const cls = room.create({ name: "8ბ", course: "grade-8", teacher: "t@example.com", teacherName: "მასწავლებელი" });
+    room.join(cls.code, window.IMS_STORE.loadProfile().email);
+  });
+  await page.goto("games.html");
+  await expect(page.locator("#raceRecord")).toContainText("გაკვეთილის შემდეგ");
+  await page.click("#scopeBtn");
+  await expect(page.locator("#scopeList button.pg-scope__pick").first()).toBeVisible();
+  await page.click("[data-profile-btn]:visible");
+  await page.click("#gradeBtn");
+  await page.click('.grade-pick__item[data-course="grade-9"]');
+  await page.waitForURL(/dashboard\.html/);
+  expect(await cardIds(page)).toEqual(["grade-9"]);
+  expect(errors).toEqual([]);
+});
+
 test("თამაშები: მთელი ბარათი იხსნება, წესი - მხოლოდ პირველად, გასვლა მენიუში", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1300, height: 900 });

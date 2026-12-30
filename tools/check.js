@@ -327,7 +327,25 @@
       else if (/\.(js|css)$/.test(f) && !core.has(f) && !isLazy(f)) err(page + ": " + f + " sw.js CORE_FILES-ში არ არის");
       else if (isLazy(f) && core.has(f)) warn(f + ": მონაცემთა ფაილია - CORE_FILES-ში არ სჭირდება (წინასწარ ტვირთავს)");
     });
+    checkScriptOrder(page, html);
   });
+
+  // სკრიპტების რიგი: ფაილი, რომელიც გახსნისთანავე იღებს window.IMS_X-ს (const data = window.IMS_DATA), იმ ფაილის შემდეგ უნდა იყოს,
+  // რომელიც IMS_X-ს ქმნის - თორემ undefined შერჩება და გვერდი ან ღილაკი ჩუმად გაჩერდება. defer-იანი ფაილები ბოლოს ეშვება.
+  function checkScriptOrder(page, html) {
+    const tags = (html.match(/<script[^>]+src="js\/[^"]+"[^>]*>/g) || []);
+    const files = tags.filter((t) => !/\sdefer/.test(t)).concat(tags.filter((t) => /\sdefer/.test(t)))
+      .map((t) => t.match(/src="([^"?]+)/)[1]).filter(exists);
+    const madeAt = {};
+    files.forEach((f, i) => (readText(f).match(/window\.IMS_[A-Z_]+ = /g) || []).forEach((m) => {
+      const name = m.slice(7, -3);
+      if (!(name in madeAt)) madeAt[name] = i;
+    }));
+    files.forEach((f, i) => (readText(f).match(/^ {2}const [^=\n]+= window\.IMS_[A-Z_]+/gm) || []).forEach((m) => {
+      const name = m.slice(m.lastIndexOf("window.") + 7);
+      if (madeAt[name] > i) err(page + ": " + f + " უნდა იყოს " + files[madeAt[name]] + "-ის შემდეგ (სჭირდება " + name + ")");
+    }));
+  }
 
   /* ---------- 6. უსაფრთხოება JS-ში (XSS) ---------- */
 
