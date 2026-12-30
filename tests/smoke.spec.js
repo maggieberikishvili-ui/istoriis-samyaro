@@ -619,3 +619,43 @@ async function checkSectionPin({ page }) {
 
 test("დაფა: სქროლვისას გახსნილი ქვეთავის თხელი ზოლი ზემოთ რჩება", checkSectionPin);
 test("ტელეფონი: ჩარჩენილი ქვეთავის ზოლი @phone", checkSectionPin);
+
+test("ახალი ვერსია მზადაა: შეტყობინება ჩანს დაფაზე და თამაშების სიაში, თამაშსა და გაკვეთილში - არა", async ({ page }) => {
+  const errors = watchErrors(page);
+  await register(page);
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  // ახალი sw.js-ის გააქტიურება: ბრაუზერი გვერდს ზუსტად ამ მოვლენას უგზავნის
+  const release = () => page.evaluate(() => navigator.serviceWorker.dispatchEvent(new Event("controllerchange")));
+  const note = page.locator(".update-note");
+
+  await page.goto("games.html");
+  await page.mouse.click(5, 5); // უკვე შეეხო → თავისით აღარ ახლდება
+  await release();
+  await release();
+  await expect(note).toHaveCount(1);
+  await expect(note).toBeVisible();
+  await page.evaluate(() => document.documentElement.setAttribute("data-playing", "")); // games.js → show()
+  await expect(note).toBeHidden();
+  await page.evaluate(() => document.documentElement.removeAttribute("data-playing"));
+  await note.getByRole("button", { name: "დახურვა" }).click();
+  await expect(note).toHaveCount(0);
+
+  await page.goto("dashboard.html");
+  await page.mouse.click(5, 5);
+  await release();
+  await Promise.all([page.waitForEvent("load"), note.getByRole("button", { name: "განაახლე" }).click()]);
+  await expect(note).toHaveCount(0);
+
+  const first = await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    const id = data.myCourseId();
+    await data.load([id]);
+    return "lesson.html?" + new URLSearchParams({ course: id, lesson: data.getCourse(id).lessons[0].id });
+  });
+  await page.goto(first);
+  await page.waitForSelector("#primaryBtn");
+  await page.mouse.click(5, 5);
+  await release();
+  await expect(note).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

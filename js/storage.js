@@ -646,13 +646,37 @@
      PWA: Service Worker + აპლიკაციის დაყენება
      ========================================================== */
 
+  // სად ჩანს „ახალი ვერსია მზადაა“: გვერდები, რომელთა განახლებით არაფერი იკარგება. გაკვეთილი,
+  // მასწავლებლის აქტივობები და შესვლის ფორმა აქ განზრახ არ არის (თამაშისას მალავს css/global.css).
+  const UPDATE_NOTE_PAGES = ["dashboard.html", "exam.html", "games.html", "notebook.html",
+    "progress.html", "treasury.html", "kings.html", "exam-guide.html"];
+
+  /** „ახალი ვერსია მზადაა“ + „განაახლე“ ეკრანის ქვედა ნაწილში; ✕ - მოგვიანებით (შემდეგი გვერდი ისედაც ახალია). */
+  function showUpdateNote() {
+    const page = window.location.pathname.split("/").pop();
+    if (!UPDATE_NOTE_PAGES.includes(page) || document.querySelector(".update-note")) return;
+    const { createEl, iconEl } = window.IMS_UTILS;
+    const note = createEl("div", "update-note");
+    note.setAttribute("role", "status");
+    const reload = createEl("button", "btn update-note__btn", "განაახლე");
+    reload.type = "button";
+    reload.addEventListener("click", () => window.location.reload());
+    const close = createEl("button", "rd update-note__close");
+    close.type = "button";
+    close.setAttribute("aria-label", "დახურვა");
+    close.append(window.IMS_ICONS.el("close"));
+    close.addEventListener("click", () => note.remove());
+    note.append(iconEl("update-note__icon", "redo"), createEl("span", "update-note__text", "ახალი ვერსია მზადაა"), reload, close);
+    document.body.append(note);
+  }
+
   function registerServiceWorker() {
     // SW მუშაობს მხოლოდ უსაფრთხო კონტექსტში (HTTPS ან localhost), file://-ზე - არა
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
 
     // ახალი ვერსია → გვერდი თავად განახლდეს, მაგრამ მხოლოდ თუ მოსწავლეს ჯერ არაფრისთვის
     // შეუხებია (გაკვეთილი ან თამაში შუაში არ გაწყდეს). თუ უკვე მუშაობს - არ ვაწყვეტინებთ:
-    // შემდეგი გვერდი ისედაც ახალი ვერსიიდან გაიხსნება.
+    // ვაჩვენებთ „ახალი ვერსია მზადაა“-ს, შემდეგი გვერდი კი ისედაც ახალი ვერსიიდან გაიხსნება.
     const hadController = Boolean(navigator.serviceWorker.controller); // პირველ ვიზიტზე - არა
     let touched = false;
     let reloading = false;
@@ -661,15 +685,24 @@
       window.addEventListener(type, markTouched, { capture: true, once: true, passive: true })
     );
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!hadController || touched || reloading) return;
+      if (!hadController || reloading) return;
+      if (touched) {
+        // შეეხო, სანამ სკრიპტები (utils.js, icons.js) ჩაიტვირთებოდა → ველოდებით
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showUpdateNote);
+        else showUpdateNote();
+        return;
+      }
       reloading = true;
       window.location.reload();
     });
 
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
-        /* რეგისტრაცია ვერ მოხერხდა - საიტი ჩვეულებრივად მუშაობს ქეშის გარეშე */
-      });
+      navigator.serviceWorker.register("./sw.js")
+        // ახალ ვერსიას გახსნისთანავე ვამოწმებთ (თვითონ ბრაუზერი ამას აგვიანებს, სანამ მოსწავლე გვერდებზე გადადის)
+        .then((reg) => (hadController ? reg.update() : undefined))
+        .catch(() => {
+          /* რეგისტრაცია ან შემოწმება ვერ მოხერხდა (მაგ. ოფლაინში) - საიტი ჩვეულებრივად მუშაობს */
+        });
     });
   }
 

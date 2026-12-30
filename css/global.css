@@ -535,3 +535,70 @@ a {
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
+
+/* ----------------------------------------------------------
+   „ახალი ვერსია მზადაა“ (storage.js → showUpdateNote)
+   ---------------------------------------------------------- */
+.update-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--author-badge-bottom) + var(--space-2));   /* ტელეფონზე - ქვედა ჩანართების ზემოთ */
+  transform: translateX(-50%);
+  z-index: 49;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-3));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 var(--space-2) var(--space-5) var(--sheet-shadow);
+  animation: update-note-in 200ms ease;
+}
+
+.update-note__icon {
+  --icon-size: 22px;
+  display: grid;
+  flex: none;
+  color: var(--color-secondary);
+}
+
+.update-note__btn {
+  flex: none;
+  min-height: var(--rd-size);
+  padding: var(--space-2) var(--space-4);
+}
+
+/* თამაშის დროს და რვეულში წერისას არ ჩანს - განახლება მათ გააწყვეტინებდა */
+[data-playing] .update-note,
+body:has(.pg-note__input) .update-note {
+  display: none;
+}
+
+/* ავტორის ნიშანი და მოკლე შეტყობინება (toast) ერთმანეთს არ ფარავს */
+.author-badge ~ .update-note {
+  bottom: calc(var(--author-badge-bottom) + var(--update-note-step));
+}
+
+body:has(.update-note) .toast {
+  bottom: calc(var(--author-badge-bottom) + var(--update-note-step) + var(--space-6));
+}
+
+@media (max-width: 480px) {
+  .update-note { gap: var(--space-2); font-size: var(--fs-sm); line-height: 1.3; }
+  .update-note__icon { display: none; }
+  .update-note__btn { padding: var(--space-2) var(--space-3); font-size: var(--fs-xs); }
+}
+
+@keyframes update-note-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-note { animation: none; }
+}
