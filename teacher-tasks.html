@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="დავალების მიცემა კლასისთვის: გაკვეთილები ან თავის გამოცდა ვადით.">
+  <meta name="description" content="დავალების მიცემა კლასისთვის: თეორია, პირობა და ვადა; პასუხების შემოწმება.">
   <title>დავალებები - Edubba</title>
   <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
   <meta name="robots" content="noindex">
@@ -51,7 +51,7 @@
       <header class="tc-head">
         <div class="tc-head__text">
           <h1 class="tc-head__title">დავალებები</h1>
-          <p class="tc-head__sub">მიეცი კლასს გაკვეთილები ან თავის გამოცდა. მოსწავლე დავალებას თავის დაფაზე დაინახავს.</p>
+          <p class="tc-head__sub">მონიშნე თეორია, დაწერე პირობა და აირჩიე ვადა. მოსწავლე დავალებას თავის დაფაზე და „ჩემი კლასის“ გვერდზე დაინახავს.</p>
         </div>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
           <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
@@ -68,18 +68,26 @@
           <div class="ex-panel__head"><h2 class="ex-panel__title" id="newTaskTitle">ახალი დავალება</h2></div>
           <form class="tc-body tc-task-form" id="taskForm" novalidate>
             <label class="tc-field"><span class="tc-field__label">კლასი</span><select class="tc-select" id="taskClass"></select></label>
-            <div class="tc-field">
-              <span class="tc-field__label" id="kindLabel">რა უნდა გააკეთოს</span>
-              <div class="tc-seg" role="group" aria-labelledby="kindLabel">
+            <section class="tc-step" aria-labelledby="stepTheory">
+              <h3 class="tc-step__title" id="stepTheory"><span class="tc-step__num" aria-hidden="true">1</span>თეორია</h3>
+              <div class="tc-seg" role="group" aria-labelledby="stepTheory">
                 <button type="button" class="tc-seg__btn" id="kindLessons" aria-pressed="true">გაკვეთილები</button>
                 <button type="button" class="tc-seg__btn" id="kindTest" aria-pressed="false">თავის გამოცდა</button>
               </div>
-            </div>
-            <div class="t-chapters" id="taskLessonsBox"><div class="t-chapters" id="taskLessons"></div></div>
-            <label class="tc-field" id="taskChapterBox" hidden><span class="tc-field__label">თავი</span><select class="tc-select" id="taskChapter"></select></label>
-            <p class="tc-muted" id="taskPicked" role="status"></p>
-            <label class="tc-field"><span class="tc-field__label">ვადა</span><input class="tc-input" id="taskDue" type="date" required></label>
-            <p class="tc-error" id="taskError" role="alert" hidden>მიუთითე დღევანდელი ან მომავალი თარიღი.</p>
+              <div class="t-chapters" id="taskLessonsBox"><div class="t-chapters" id="taskLessons"></div></div>
+              <label class="tc-field" id="taskChapterBox" hidden><span class="tc-field__label">თავი</span><select class="tc-select" id="taskChapter"></select></label>
+              <p class="tc-muted" id="taskPicked" role="status"></p>
+            </section>
+            <section class="tc-step" aria-labelledby="stepText">
+              <h3 class="tc-step__title" id="stepText"><span class="tc-step__num" aria-hidden="true">2</span>პირობა</h3>
+              <textarea class="tc-input tc-area" id="taskText" rows="4" aria-labelledby="stepText" aria-describedby="taskTextNote" placeholder="მაგალითად: შეადარე დავით IV-ისა და თამარის საგარეო პოლიტიკა, 5-6 წინადადებით."></textarea>
+              <p class="tc-muted" id="taskTextNote">მოსწავლე პასუხს აპში დაწერს და შენ შეამოწმებ. თუ მხოლოდ თეორიის გავლა გინდა, ცარიელი დატოვე.</p>
+            </section>
+            <section class="tc-step" aria-labelledby="stepDue">
+              <h3 class="tc-step__title" id="stepDue"><span class="tc-step__num" aria-hidden="true">3</span>ვადა</h3>
+              <input class="tc-input" id="taskDue" type="date" aria-labelledby="stepDue" required>
+              <p class="tc-error" id="taskError" role="alert" hidden>მიუთითე დღევანდელი ან მომავალი თარიღი.</p>
+            </section>
             <button type="submit" class="ex-btn" id="taskAdd">დავალების მიცემა</button>
           </form>
         </section>

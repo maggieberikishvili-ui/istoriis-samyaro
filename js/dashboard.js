@@ -171,7 +171,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.mistakesLink.hidden = count === 0;
     el.mistakesLink.href = window.IMS_SIDE.modeUrl("mistakes", state.courseId);
     el.mistakesText.textContent = count + " კითხვა · სიცოცხლე არ აკლდება";
-    el.meDot.hidden = count === 0; // ტელეფონის „მენიუ“ ჩანართი - წერტილით
+    // ტელეფონის „მენიუ“ ჩანართი - წერტილით, თუ მენიუში შეცდომები ან დავალებებია
+    el.meDot.hidden = count === 0 && !window.IMS_CLASSROOM.tasksFor(state.profile.email).length;
   }
 
   /* ---------- რვეული: ბოლო ჩანაწერი (js/notebook.js) ---------- */
@@ -985,10 +986,9 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     });
   }
 
-  /* ---------- მასწავლებლის დავალებები (js/class-join.js) ---------- */
+  /* ---------- მასწავლებლის დავალებები (js/tasks-card.js) ---------- */
 
-  const renderTasks = () => window.IMS_CLASS_JOIN.card(document.getElementById("tasksCard"));
-  document.addEventListener("ims:classes", renderTasks); // კლასში შესვლა ან გასვლა
+  const renderTasks = () => window.IMS_TASKS_CARD.render(document.getElementById("tasksCard"));
 
   /* ---------- სხვა ჩანართში ცვლილება (გასვლა / გაკვეთილის დასრულება) ---------- */
 

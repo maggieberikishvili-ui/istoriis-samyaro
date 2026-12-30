@@ -139,7 +139,7 @@
     $("deleteClass").onclick = () => {
       confirmAction({
         title: "წავშალოთ „" + cls.name + "“?",
-        text: "წაიშლება კლასი და მისი დავალებები. მოსწავლეების ანგარიშები და პროგრესი უცვლელი რჩება.",
+        text: "წაიშლება კლასი, მისი დავალებები და გაგზავნილი პასუხები. მოსწავლეების ანგარიშები და პროგრესი უცვლელი რჩება.",
         ok: "დიახ, წავშალოთ",
         cancel: "არა",
       }).then((ok) => {
@@ -152,7 +152,8 @@
 
   /* ---------- მოსწავლის ფანჯარა ---------- */
 
-  function openStudent(cls, course, student) {
+  function openStudent(shown, course, student) {
+    const cls = room.get(shown.code, me); // პასუხის შეფასება სიის გახსნის შემდეგაც შეიძლებოდა
     const p = student.profile;
     const sum = room.summary(p, course);
     const dialog = createEl("dialog", "tc-dialog");
@@ -204,9 +205,10 @@
       return item;
     }));
 
-    if (cls.tasks.length) {
+    const tasks = cls.tasks.filter((t) => room.applies(student, t));
+    if (tasks.length) {
       section("დავალებები");
-      list(cls.tasks.map((t) => row(room.taskTitle(cls, t), view.statusPill(room.statusOf(t, student.id)))));
+      list(tasks.map((t) => row(room.taskTitle(cls, t), view.statusPill(room.statusOf(t, student.id)))));
     }
 
     section("ბოლო შეცდომები");
@@ -229,7 +231,7 @@
         close();
         confirmAction({
           title: "ამოვშალოთ " + student.name + "?",
-          text: "მოსწავლე ამ კლასში აღარ იქნება. მისი ანგარიში და პროგრესი უცვლელი რჩება.",
+          text: "მოსწავლე ამ კლასში აღარ იქნება და მისი გაგზავნილი პასუხები წაიშლება. ანგარიში და პროგრესი უცვლელი რჩება.",
           ok: "დიახ, ამოვშალოთ",
           cancel: "არა",
         }).then((ok) => {

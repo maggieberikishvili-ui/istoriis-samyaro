@@ -191,6 +191,7 @@
 .side-link--games  { --mc: var(--color-purple); }
 .side-link--jar    { --mc: var(--color-accent-dark); }
 .side-link--redo   { --mc: var(--color-danger); }
+.side-link--class  { --mc: color-mix(in srgb, var(--color-slate) 78%, var(--color-text)); }
 .side-link--scroll { --mc: var(--color-hearts); }   /* ლაჟვარდი; ბნელში თავისით ღიდება */
 .side-link--crown  { --mc: var(--color-secondary); }
 .side-link--chart  { --mc: var(--color-teal); }
@@ -242,6 +243,11 @@
   color: var(--color-text-inverse);
   background-color: var(--color-secondary);
   border-radius: var(--radius-pill);
+}
+
+.side-link__count--tasks {
+  color: var(--color-text-inverse);
+  background-color: var(--color-danger);
 }
 
 .side-link__count--notes {

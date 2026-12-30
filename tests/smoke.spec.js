@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "quiz", "team-race", "team-memory", "decide", "whoami", "architect",
-  "detective", "treasury", "progress", "notebook", "kings", "exam-guide", "exam"];
+  "detective", "treasury", "progress", "notebook", "my-class", "kings", "exam-guide", "exam"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {
@@ -452,8 +452,17 @@ test("ტესტის შედგენა: ორი ვარიანტ�
   expect(errors).toEqual([]);
 });
 
-test("კლასი და დავალება: კოდი → მოსწავლე შედის → ასრულებს → მასწავლებელი ხედავს (ელფოსტის გარეშე)", async ({ page }) => {
+test("კლასი და დავალება: კოდი → თეორია და პასუხი → მასწავლებელი აფასებს → მოსწავლე ხედავს", async ({ page }) => {
   const errors = watchErrors(page);
+  const login = async (email, url) => {
+    await page.evaluate(() => window.IMS_STORE.logout());
+    await page.waitForURL(/index\.html/);
+    await page.click("#tabLogin");
+    await page.fill("#email", email);
+    await page.fill("#password", "test-password-123");
+    await page.click("#submitBtn");
+    await page.waitForURL(url);
+  };
   const teacher = await registerAs(page, "teacher", "მასწავლებელი");
   await page.goto("teacher-classes.html");
   await page.fill("#newName", "8ბ");
@@ -461,48 +470,81 @@ test("კლასი და დავალება: კოდი → მო�
   await page.click("#newClass button");
   await page.waitForURL(/class=\d{6}/);
   const code = new URL(page.url()).searchParams.get("class");
-  // დავალება - მე-3 გაკვეთილი (ბილიკზე ჯერ ჩაკეტილია)
+  // დავალება - მე-3 გაკვეთილი (ბილიკზე ჯერ ჩაკეტილია) + პირობა
+  const condition = "დაწერე ორი წინადადება: <b>რატომ</b>?"; // ტეგი ტექსტად უნდა დარჩეს
   await page.goto("teacher-tasks.html?class=" + code);
   await page.locator("#taskLessons details summary").first().click();
   await page.locator("#taskLessons .t-chapter__list").first().locator("input").nth(2).check();
+  await page.fill("#taskText", condition);
   await page.click("#taskAdd");
   await expect(page.locator("#activeTasks .tc-item")).toHaveCount(1);
+  await expect(page.locator("#activeTasks .tc-cond")).toHaveText(condition);
   const id = await page.evaluate(() => window.IMS_DATA.getCourse("grade-8").lessons[2].id);
   await page.evaluate(() => window.IMS_STORE.logout());
   await page.waitForURL(/index\.html/);
 
+  // მოსწავლე: მენიუ → „ჩემი კლასი“ → კოდი
   const student = await registerAs(page, "student", "ლუკა", "grade-8");
   await expect(page.locator("#tasksCard")).toBeHidden();
   await page.locator("[data-profile-btn]:visible").first().click();
   await page.click("#classBtn");
-  await page.fill(".class-join__input", "000000");
-  await page.click(".class-join__form button");
-  await expect(page.locator(".class-join__note")).toHaveClass(/is-error/);
-  await page.fill(".class-join__input", code);
-  await page.click(".class-join__form button");
-  await expect(page.locator(".class-join__note")).toContainText("8ბ");
-  await page.click(".class-join .confirm-dialog__actions button");
-  await page.click("#tasksCard a");
+  await page.waitForURL(/my-class\.html/);
+  await page.fill("#classJoin input", "000000");
+  await page.click("#classJoin button");
+  await expect(page.locator("#classJoin .is-error")).toBeVisible();
+  await page.fill("#classJoin input", code);
+  await page.click("#classJoin button");
+  await expect(page.locator("#classSub")).toHaveText("8ბ");
+  await expect(page.locator("#nowList .mc-cond")).toHaveText(condition);
+
+  // დაწყებული პასუხი გაკვეთილზე გადასვლისას ინახება
+  await page.fill(".mc-area", "ჩემი პასუხი");
+  await page.click("#nowList .mc-theory");
   await page.waitForURL(new RegExp("lesson=" + id));
   await page.waitForSelector("#primaryBtn");
   const result = await page.evaluate(solveLesson, { course: "grade-8", lesson: id });
   expect(result.error, JSON.stringify(result)).toBeUndefined();
   await page.goto("dashboard.html");
-  await page.waitForSelector(".chapter-list > *");
-  await expect(page.locator("#tasksCard")).toBeHidden();
+  await expect(page.locator("#tasksCard")).toContainText("დარჩა პასუხი");
+  await page.click("#tasksCard .tasks-card__item");
+  await page.waitForURL(/my-class\.html\?task=/);
+  await expect(page.locator(".mc-area")).toHaveValue("ჩემი პასუხი");
+  await page.click(".mc-answer .btn");
+  await expect(page.locator("#doneList .mc-badge")).toHaveText("მასწავლებელი ამოწმებს");
 
-  await page.evaluate(() => window.IMS_STORE.logout());
-  await page.waitForURL(/index\.html/);
-  await page.click("#tabLogin");
-  await page.fill("#email", teacher);
-  await page.fill("#password", "test-password-123");
-  await page.click("#submitBtn");
-  await page.waitForURL(/teacher\.html/);
+  // მასწავლებელი აბრუნებს (კომენტარის გარეშე არ შეიძლება)
+  await login(teacher, /teacher\.html/);
+  await expect(page.locator("#homeTasks")).toContainText("შესამოწმებელია 1 პასუხი");
   await page.goto("teacher-classes.html?class=" + code);
   await expect(page.locator("#studentsBody tr")).toContainText("ლუკა");
-  await page.click("#classTasks summary");
-  await expect(page.locator("#classTasks")).toContainText("ლუკა - შეასრულა");
+  await page.click("#classTasks .tc-item__more > summary");
+  await expect(page.locator(".tc-answer__text")).toHaveText("ჩემი პასუხი");
   expect(await page.content()).not.toContain(student);
+  const redo = page.locator(".tc-answer button", { hasText: "გადასაკეთებელია" });
+  await redo.click();
+  await expect(page.locator(".tc-answer .tc-error")).toBeVisible();
+  await page.fill(".tc-answer textarea", "დაამატე მიზეზი");
+  await redo.click();
+  await expect(page.locator(".tc-answer .ex-pill")).toHaveText("გადასაკეთებელია");
+
+  await login(student, /dashboard\.html/);
+  await page.goto("my-class.html");
+  await expect(page.locator("#nowList .mc-comment")).toContainText("დაამატე მიზეზი");
+  await page.fill(".mc-area", "ჩემი პასუხი და მიზეზი");
+  await page.click(".mc-answer .btn");
+  await expect(page.locator("#doneList .mc-task")).toHaveCount(1);
+
+  await login(teacher, /teacher\.html/);
+  await page.goto("teacher-tasks.html");
+  await page.click("#activeTasks .tc-item__more > summary");
+  await page.locator(".tc-answer button", { hasText: "მიღებულია" }).click();
+  await expect(page.locator(".tc-answer .ex-pill")).toHaveText("შეასრულა");
+  await expect(page.locator(".tc-tocheck")).toHaveCount(0);
+  await login(student, /dashboard\.html/);
+  await page.waitForSelector(".chapter-list > *");
+  await expect(page.locator("#tasksCard")).toBeHidden();
+  await page.goto("my-class.html");
+  await expect(page.locator("#doneList .mc-badge")).toHaveText("მიღებულია");
   expect(errors).toEqual([]);
 });
 

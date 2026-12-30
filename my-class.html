@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ჩემი კლასი: მასწავლებლის კოდით შესვლა, დავალებები და წერილობითი პასუხები.">
+  <title>ჩემი კლასი - Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+  <!-- კომპიუტერზე - ბილიკის ჩარჩო (სამი სვეტი); defer-ის გარეშე, რომ განლაგება არ „გადახტეს“ -->
+  <script src="js/side.js" data-frame></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/side.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/gems.css">
+  <link rel="stylesheet" href="css/my-class.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/gems.js" defer></script>
+  <script src="js/notebook.js" defer></script>
+  <script src="js/treasure.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/tasks-card.js" defer></script>
+  <script src="js/my-class.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- მარცხენა სვეტი: კურსები და მენიუ (js/side.js; მხოლოდ კომპიუტერზე) -->
+    <aside class="side side--left" id="sideMenu" aria-label="მენიუ"></aside>
+
+    <main class="dashboard pg pg--class">
+      <div class="pg-top pg-narrow">
+        <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </div>
+      <header class="pg-head">
+        <span class="pg-ico pg-ico--lg" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-class"></use></svg></span>
+        <div class="pg-head__body">
+          <h1 class="pg-head__title">ჩემი კლასი</h1>
+          <p class="pg-head__sub"><span id="classSub"></span></p>
+        </div>
+      </header>
+      <p class="mc-status" id="classNote" role="status" hidden></p>
+
+      <!-- კლასის გარეშე: კოდის ველი (js/my-class.js) -->
+      <section class="pg-tile pg-empty" id="classJoin" aria-labelledby="joinTitle" hidden>
+        <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-class"></use></svg></span>
+        <h2 class="pg-name pg-name--lg" id="joinTitle">შედი შენს კლასში</h2>
+        <p>ჩაწერე 6-ნიშნა კოდი, რომელიც მასწავლებელმა მოგცა.</p>
+        <div id="classJoinForm"></div>
+        <p class="pg-meta">მასწავლებელი დაინახავს შენს სახელს, პროგრესსა და გაგზავნილ პასუხებს, ელფოსტას - არა.</p>
+      </section>
+      <section class="pg-tile pg-empty" id="classGuest" hidden>
+        <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-class"></use></svg></span>
+        <h2 class="pg-name pg-name--lg">კლასში შესასვლელად ანგარიშია საჭირო</h2>
+        <p>სტუმრის პროგრესს მასწავლებელი ვერ ხედავს. შექმენი ანგარიში და მასწავლებლის კოდი აქ ჩაწერე.</p>
+      </section>
+
+      <!-- დავალებები (js/my-class.js) -->
+      <section class="pg-tile pg-empty" id="tasksNone" hidden>
+        <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-days"></use></svg></span>
+        <h2 class="pg-name pg-name--lg">დავალება ჯერ არ არის</h2>
+        <p>როცა მასწავლებელი დავალებას მოგცემს, აქ გამოჩნდება.</p>
+      </section>
+      <p class="mc-status" id="tasksDone" hidden>ყველა დავალება შესრულებული გაქვს.</p>
+      <section class="pg-sec" id="nowSec" aria-labelledby="nowTitle" hidden>
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="nowTitle">მიმდინარე</h2><span class="pg-sec__note" id="nowNote"></span></div>
+        <div class="mc-tasks" id="nowList"></div>
+      </section>
+      <section class="pg-sec" id="overdueSec" aria-labelledby="overdueTitle" hidden>
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="overdueTitle">ვადაგასული</h2><span class="pg-sec__note" id="overdueNote"></span></div>
+        <div class="mc-tasks" id="overdueList"></div>
+      </section>
+      <section class="pg-sec" id="doneSec" aria-labelledby="doneTitle" hidden>
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="doneTitle">შესრულებული</h2><span class="pg-sec__note" id="doneNote"></span></div>
+        <div class="mc-tasks" id="doneList"></div>
+      </section>
+
+      <!-- კლასი და სხვა კოდი: კომპიუტერზე - მარჯვნივ -->
+      <section class="pg-tile pg-rc mc-side" id="classCard" aria-labelledby="classCardTitle" hidden>
+        <div class="pg-rc__head">
+          <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-class"></use></svg></span>
+          <h2 class="pg-name" id="classCardTitle">კლასი და მასწავლებელი</h2>
+        </div>
+        <ul class="mc-classes" id="classList"></ul>
+        <details class="mc-other" id="otherCode">
+          <summary>სხვა კლასის კოდი მაქვს</summary>
+          <div id="otherCodeForm"></div>
+        </details>
+      </section>
+    </main>
+
+    <aside class="side side--right" aria-label="დღეს">
+      <div data-side-part="today"></div>
+      <div data-side-slot="classCard"></div>
+      <div data-side-part="continue"></div>
+    </aside>
+  </div>
+</body>
+</html>

@@ -91,6 +91,7 @@
     '<circle class="ic-fleck" cx="21" cy="13" r=".8"/><circle class="ic-fleck" cx="22.5" cy="17.5" r=".6"/>' +
     "</g></symbol>" +
     // მენიუს ხაზოვანი ნიშნები
+    '<symbol id="ic-class" viewBox="0 0 32 32"><circle class="ic-line" cx="16" cy="10.5" r="4.2"/><path class="ic-line" d="M8 26.5c.8-5.4 4-8.2 8-8.2s7.2 2.8 8 8.2"/><path class="ic-line" d="M9 13.6a3.2 3.2 0 1 1 .4-6M2.5 22c.5-2.8 1.9-4.6 4-5.3M23 13.6a3.2 3.2 0 1 0-.4-6M29.5 22c-.5-2.8-1.9-4.6-4-5.3"/></symbol>' +
     '<symbol id="ic-user" viewBox="0 0 32 32"><circle class="ic-line" cx="16" cy="11" r="5.5"/><path class="ic-line" d="M5.5 28c1.5-6 5.5-9 10.5-9s9 3 10.5 9"/></symbol>' +
     '<symbol id="ic-chart" viewBox="0 0 32 32"><path class="ic-line" d="M5 27h22M9 27V17M16 27V8M23 27V13"/></symbol>' +
     '<symbol id="ic-logout" viewBox="0 0 32 32"><path class="ic-line" d="M18 27H8V9a5 5 0 0 1 10 0v4M5 27h15M14 19h14M24 15l4 4-4 4"/></symbol>' +

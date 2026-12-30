@@ -144,6 +144,7 @@ body.ex {
 }
 
 .ex-link--redo   { --mc: var(--ex-bad); }
+.ex-link--class  { --mc: color-mix(in srgb, var(--color-slate) 78%, var(--color-text)); }
 .ex-link--scroll { --mc: var(--color-secondary); }
 .ex-link--guide  { --mc: var(--color-teal); }
 .ex-link--chart  { --mc: var(--color-primary); }

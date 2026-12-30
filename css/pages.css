@@ -10,6 +10,7 @@
 
 .pg--games { --pc: var(--page-purple); --pc-solid: var(--color-purple); }
 .pg--treasure, .tsy-prog { --pc: var(--color-accent-dark); }
+.pg--class, .mc-side { --pc: color-mix(in srgb, var(--color-slate) 78%, var(--color-text)); }
 .pg--notes { --pc: var(--color-hearts); }
 .pg--stats { --pc: var(--color-teal); }
 

@@ -1,8 +1,9 @@
 /* ==========================================================
    Edubba - „დავალებები“ (teacher-tasks.html)
    ----------------------------------------------------------
-   ახალი დავალება: კლასი + გაკვეთილები ან თავის გამოცდა + ვადა. სია: მიმდინარე და დასრულებული,
-   ვინ შეასრულა. მოსწავლე დავალებას თავის დაფაზე ხედავს (js/class-join.js).
+   ახალი დავალება სამ ნაბიჯად: თეორია (გაკვეთილები ან თავის გამოცდა), პირობა საკუთარი სიტყვებით
+   (არასავალდებულო), ვადა. სია: მიმდინარე და ვადაგასული, პასუხების შემოწმება (js/class-view.js).
+   მოსწავლე დავალებას დაფაზე და my-class.html-ზე ხედავს.
    მისამართი: ?course=…&lesson=… (თემა უკვე არჩეულია) ან ?class=<კოდი>.
    ========================================================== */
 (function () {
@@ -67,10 +68,12 @@
     $("taskError").hidden = valid;
     if (!valid) { $("taskDue").focus(); return; }
     const order = data.getCourse(cls.course).lessons.map((l) => l.id).filter((id) => lessonIds.has(id));
+    const text = $("taskText").value;
     room.addTask(cls.code, kind === "test"
-      ? { kind: "test", chapter: $("taskChapter").value, due: due }
-      : { kind: "lessons", lessons: order, due: due });
+      ? { kind: "test", chapter: $("taskChapter").value, text: text, due: due }
+      : { kind: "lessons", lessons: order, text: text, due: due });
     lessonIds = new Set();
+    $("taskText").value = "";
     renderKind();
     renderTasks();
     $("activeTitle").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -104,6 +107,7 @@
   due.setDate(due.getDate() + DEFAULT_DAYS);
   $("taskDue").value = store.toDateKey(due);
   $("taskDue").min = store.todayKey();
+  $("taskText").maxLength = room.TEXT_MAX;
 
   data.load(Array.from(new Set(classes.map((c) => c.course)))).then(() => pickClass(start.code)).then(renderTasks, data.showLoadError);
 })();

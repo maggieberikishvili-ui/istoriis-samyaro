@@ -22,7 +22,7 @@
     { css: "lesson", icon: "course", title: "გაკვეთილის ნახვა", text: "მასალა, რუკები, კითხვები პასუხებით", page: "teacher-lessons.html" },
     { css: "game", icon: "games", title: "აქტივობა კლასში", text: "შვიდი თამაში ეკრანისთვის", page: "teacher-activities.html" },
     { css: "test", icon: "doc", title: "ტესტის შედგენა", text: "ორი ვარიანტი დასაბეჭდად", page: "teacher-tests.html" },
-    { css: "task", icon: "days", title: "დავალების მიცემა", text: "ვადითა და შესრულების სიით", page: "teacher-tasks.html" },
+    { css: "task", icon: "days", title: "დავალების მიცემა", text: "თეორია, პირობა და ვადა", page: "teacher-tasks.html" },
   ];
 
   const now = new Date();
@@ -113,7 +113,7 @@
   data.load(Array.from(new Set(classes.map((c) => c.course)))).then(() => {
     room.sync();
     const active = [];
-    room.list(tc.profile.email).forEach((c) => c.tasks.filter(room.isActive).forEach((t) => active.push({ c: c, t: t })));
+    room.list(tc.profile.email).forEach((c) => c.tasks.filter((t) => room.isActive(t) || room.taskProgress(c, t).toCheck).forEach((t) => active.push({ c: c, t: t })));
     active.sort((a, b) => (a.t.due < b.t.due ? -1 : 1));
     if (!active.length) empty($("homeTasks"), "მიმდინარე დავალება არ არის.", "დავალების მიცემა", "teacher-tasks.html");
     else fill($("homeTasks"), active.map((x) => view.taskItem(x.c, x.t)));

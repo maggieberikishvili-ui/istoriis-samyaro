@@ -2,9 +2,9 @@
    Edubba - გვერდის ჩარჩო (window.IMS_SIDE, სტილი - css/side.css)
    ----------------------------------------------------------
    მარცხენა სვეტი (კურსები + მენიუ), „დღეს“-ის თავი (დღე/ღამე, პროფილი, სტატისტიკა),
-   „გააგრძელე“ ბარათი და პროფილის მენიუ - ერთ ადგილას ხუთი გვერდისთვის:
+   „გააგრძელე“ ბარათი და პროფილის მენიუ - ერთ ადგილას ექვსი გვერდისთვის:
      dashboard.html                              - ჩარჩო ყოველთვის (<script … defer>)
-     games.html, treasury.html, notebook.html, progress.html - მხოლოდ კომპიუტერზე (≥ 1100px) და მხოლოდ
+     games.html, treasury.html, my-class.html, notebook.html, progress.html - მხოლოდ კომპიუტერზე (≥ 1100px) და მხოლოდ
         მათთვის, ვისი „სახლიც“ ბილიკია: <script src="js/side.js" data-frame></script> <head>-ში,
         defer-ის გარეშე → <html data-frame>; ვიწრო ეკრანზე და აბიტურიენტთან - ერთი სვეტი.
    მენიუს ახალი პუნქტი → ერთი ჩანაწერი MENU-ში (+ ფერი .side-link--<ხატულა> css/side.css-ში).
@@ -36,6 +36,7 @@
     { icon: "games", text: "თამაშები", href: store.URLS.games, id: "gamesLink" },
     { icon: "jar", text: "საგანძური", href: store.URLS.treasury, id: "treasureNav", count: { id: "treasureNew", mod: "new", text: "ახალი" } },
     { icon: "redo", text: "შეცდომები", href: store.URLS.lesson + "?mode=mistakes", id: "mistakesNav", hidden: true, count: { id: "mistakesCount" } },
+    { icon: "class", text: "ჩემი კლასი", href: "my-class.html", count: { id: "classCount", mod: "tasks" } },
     { icon: "scroll", text: "ჩემი რვეული", href: "notebook.html", id: "notebookNav", count: { id: "notebookCount", mod: "notes" } },
     { icon: "crown", text: "მეფეების ხე", href: "kings.html" },
     { icon: "chart", text: "პროგრესი", href: "progress.html" },
@@ -265,8 +266,10 @@
     toggle.setAttribute("aria-labelledby", "themeMenuLabel");
     theme.append(label, toggle);
 
-    menu.append(head, mine, progress, item("button", "student", "კლასის შეცვლა", "gradeBtn"),
-      item("button", "teacher", "ჩემი კლასი", "classBtn"), theme,
+    const room = item("a", "class", "ჩემი კლასი", "classBtn");
+    room.href = "my-class.html";
+
+    menu.append(head, mine, progress, room, item("button", "student", "კლასის შეცვლა", "gradeBtn"), theme,
       createEl("hr", "profile-menu__sep"), item("button", "logout", "გასვლა", "logoutBtn", true));
     return menu;
   }
@@ -329,10 +332,6 @@
       window.IMS_GRADE_PICKER.change();
     });
     $("classBtn").hidden = getProfile().role === "teacher"; // მასწავლებელს კლასები კაბინეტში აქვს
-    $("classBtn").addEventListener("click", () => {
-      close(true);
-      window.IMS_CLASS_JOIN.open(); // js/class-join.js
-    });
     $("logoutBtn").addEventListener("click", () => {
       close(false);
       window.IMS_UTILS.confirmAction({
@@ -459,6 +458,10 @@
       const notes = window.IMS_NOTEBOOK ? window.IMS_NOTEBOOK.total(state.profile) : 0;
       $("notebookCount").hidden = notes === 0;
       $("notebookCount").textContent = String(notes);
+
+      const tasks = window.IMS_CLASSROOM.tasksFor(state.profile.email).length; // შეუსრულებელი დავალებები
+      $("classCount").hidden = tasks === 0;
+      $("classCount").textContent = String(tasks);
 
       const course = data.getCourse(id);
       if (!course || !course.loaded) return;

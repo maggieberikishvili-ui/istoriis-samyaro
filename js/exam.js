@@ -348,17 +348,12 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setMenu(false, true);
     window.IMS_GRADE_PICKER.change();
   });
-  $("exClass").addEventListener("click", () => {
-    setMenu(false, true);
-    window.IMS_CLASS_JOIN.open(); // js/class-join.js
-  });
   $("exLogout").addEventListener("click", askLogout);
   $("exMenuLogout").addEventListener("click", askLogout);
 
-  // მასწავლებლის დავალებები (კლასში შესვლის/გასვლის შემდეგ - თავიდან)
-  const renderTasks = () => window.IMS_CLASS_JOIN.card($("tasksCard"));
-  document.addEventListener("ims:classes", renderTasks);
-  renderTasks();
+  // მასწავლებლის დავალებები: ბარათი და რიცხვი მენიუში
+  window.IMS_TASKS_CARD.render($("tasksCard"));
+  $("exClassCount").textContent = String(window.IMS_CLASSROOM.tasksFor(profile.email).length || "");
 
   // სხვა ჩანართში ცვლილება (გაკვეთილის დასრულება / გასვლა)
   window.addEventListener("storage", (e) => {

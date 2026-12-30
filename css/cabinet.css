@@ -500,9 +500,62 @@ a.tc-item__title:hover { text-decoration: underline; }
 
 .tc-people { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 .tc-people .ex-pill { padding: 2px var(--space-3); }
+.tc-people + .tc-muted { margin-top: var(--space-3); }
 .tc-item details > summary { font-size: var(--fs-xs); font-weight: 600; color: var(--ex-accent-ink); cursor: pointer; }
 .tc-task-form { display: grid; gap: var(--space-4); }
 .tc-task-form .t-chapters { max-height: 300px; overflow-y: auto; }
+
+/* ახალი დავალების სამი ნაბიჯი */
+.tc-step { display: grid; gap: var(--space-3); min-width: 0; padding-top: var(--space-4); border-top: 1px solid var(--ex-border); }
+.tc-step__title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-md); font-weight: 700; }
+.tc-step__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--fs-sm);
+  color: var(--ex-on-accent);
+  background: var(--ex-accent);
+  border-radius: 50%;
+}
+.tc-step .tc-muted { margin: 0; }
+.tc-area { display: block; min-height: 110px; line-height: 1.55; resize: vertical; }
+.tc-area--sm { min-height: 64px; }
+
+/* პირობა და პასუხები (js/class-view.js) */
+.tc-cond {
+  display: -webkit-box;
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.tc-item:has(> .tc-item__more[open]) .tc-cond { display: block; }
+.tc-tocheck { margin-top: var(--space-2); }
+
+.tc-answers { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.tc-answers__rest { margin-top: var(--space-4); }
+.tc-item details.tc-answer { margin: 0; padding: 0 var(--space-4); background: var(--ex-surface-2); border-radius: var(--radius-md); }
+.tc-item .tc-answer > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  color: var(--ex-text);
+  list-style: none;
+}
+.tc-answer > summary::-webkit-details-marker { display: none; }
+.tc-answer__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tc-answer > .tc-row { padding-bottom: var(--space-4); }
+.tc-answer .tc-field, .tc-answer .tc-error { margin-bottom: var(--space-3); }
+.tc-answer .ex-pill:not(.ex-pill--ok, .ex-pill--mid, .ex-pill--bad) { background: var(--ex-surface); }
+.tc-answer__text { margin: var(--space-2) 0 var(--space-4); font-size: var(--fs-sm); line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* ---------- ტაბლეტი და ტელეფონი ---------- */
 
