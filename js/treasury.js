@@ -1,15 +1,16 @@
 /* ==========================================================
    Edubba - „ჩემი საგანძური“ (treasury.html)
    ----------------------------------------------------------
-   ზემოთ - კლასის პროგრესი და გახსნები, ქვემოთ - „თარო“: თითო ბლოკს
-   (ქვეთავს ან თავს) თითო განძი. ლოგიკა და ნახატები - js/treasure.js.
+   „თარო“: თითო ბლოკს (ქვეთავს ან თავს) თითო განძი, ქვემოთ - ყელსაბამი.
+   ლოგიკა და ნახატები - js/treasure.js. კომპიუტერზე - ბილიკის ჩარჩო (js/side.js):
+   მარცხნივ კურსზე დაჭერა თაროს ცვლის, ქვები და გახსნები მარჯვენა სვეტშია.
    ახალი ლითონი (ბრინჯაო/ვერცხლი/ოქრო) ერთხელ „გამოჩნდება“ ანიმაციით;
    ნანახი ლითონები ინახება profile.treasury-ში. ტექსტი - მხოლოდ textContent-ით.
    ========================================================== */
 (function () {
   "use strict";
 
-  const { createEl } = window.IMS_UTILS;
+  const { createEl, iconEl, fillSwitch } = window.IMS_UTILS;
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
   const T = window.IMS_TREASURE;
@@ -27,7 +28,7 @@
     pctText: $("pctText"),
     bar: $("bar"),
     unlocks: $("unlocks"),
-    shelfTitle: $("shelfTitle"),
+    shelfNote: $("shelfNote"),
     shelf: $("shelf"),
     reveal: $("reveal"),
     revealStage: $("revealStage"),
@@ -41,55 +42,33 @@
 
   store.bindThemeToggle($("themeToggle"));
 
-  // „მე-8 კლასი“ → „მე-8 კლასის“ (თაროს სათაურისთვის)
-  const genitive = (title) => (/კლასი$/.test(title) ? title.replace(/კლასი$/, "კლასის") : title);
-
-  /** კლასები ჩანართებად: რომელშიც რამე გავლილია + მიმდინარე. */
-  function courseIds() {
-    const current = data.myCourseId();
-    const done = profile.completedLessons;
-    return data.myCourses()
-      .filter((c) => c.id === current || done.some((id) => id.startsWith(c.lessonPrefix)))
-      .map((c) => c.id);
-  }
-
   let courseId = data.myCourseId();
+  const side = window.IMS_SIDE.mount({ active: "jar", courses: "toggle", selected: courseId, onCourse: openCourse });
 
-  /* ---------- ჩანართები ---------- */
+  /* ---------- საგნის გადამრთველი (ერთ სვეტად; კომპიუტერზე - მარცხენა სვეტი) ---------- */
+
+  /** მოსწავლეს - თავისი კლასის საგნები; ვინც ყველა კლასს ხედავს (მასწავლებელი, ავტორი) - სადაც რამე გავლილია + მიმდინარე. */
+  function tabCourses() {
+    const courses = data.myCourses();
+    if (!data.seesAllCourses()) return courses;
+    return courses.filter((c) => c.id === courseId || profile.completedLessons.some((id) => id.startsWith(c.lessonPrefix)));
+  }
 
   function renderTabs() {
-    const ids = courseIds();
-    el.tabs.hidden = ids.length < 2;
-    el.tabs.replaceChildren();
-    ids.forEach((id) => {
-      const c = data.getCourse(id);
-      const tab = createEl("button", "tsy-tab", c.title);
-      tab.type = "button";
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-selected", String(id === courseId));
-      tab.tabIndex = id === courseId ? 0 : -1;
-      tab.addEventListener("click", () => select(id));
-      el.tabs.append(tab);
-    });
+    const courses = tabCourses();
+    const brief = courses.length < 4 && courses.every((c) => c.short);
+    const focused = el.tabs.contains(document.activeElement);
+    el.tabs.hidden = courses.length < 2;
+    fillSwitch(el.tabs, courses.map((c) => ({ id: c.id, text: brief ? c.short[1] : c.title })), courseId, openCourse);
+    if (focused) el.tabs.querySelector(".is-on").focus();
   }
-
-  el.tabs.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const ids = courseIds();
-    const i = ids.indexOf(courseId);
-    const next = ids[(i + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
-    select(next).then(() => {
-      const tab = el.tabs.querySelector('[aria-selected="true"]');
-      if (tab) tab.focus();
-    });
-  });
 
   /* ---------- პროგრესი და გახსნები ---------- */
 
   function renderProgress(course) {
     const p = T.progress(course, profile);
     el.pct.textContent = p.pct + "%";
-    el.pctText.textContent = course.title + " · " + p.done + " / " + p.total + " ქვა შეგროვებულია";
+    el.pctText.textContent = p.done + " / " + p.total + " ქვა";
     el.bar.style.setProperty("--progress", p.pct + "%");
     el.bar.setAttribute("aria-valuenow", String(p.pct));
     el.bar.setAttribute("aria-label", "კლასის პროგრესი: " + p.pct + "%");
@@ -100,18 +79,18 @@
     const need = (pct) => Math.max(0, Math.ceil((p.total * pct) / 100) - p.done);
     const unit = course.chapters.some((ch) => (ch.sections || []).length) ? "ქვეთავი" : "თავი";
     const items = [
-      { icon: "🎲", title: "ურის სამეფო თამაში", on: T.firstBlockDone(course, profile), lockText: "პირველი დასრულებული " + unit, href: "games.html?course=" + course.id },
-      { icon: "◈", title: "ურის დაფაზე ლაჟვარდის ჩასმები", on: p.pct >= T.UNLOCK_INLAY, lockText: T.UNLOCK_INLAY + "% · კიდევ " + need(T.UNLOCK_INLAY) + " გაკვეთილი" },
-      { icon: "🎨", title: "ფრიზის ფერის არჩევა", on: T.friezeUnlocked(profile), lockText: T.UNLOCK_FRIEZE + "% · კიდევ " + need(T.UNLOCK_FRIEZE) + " გაკვეთილი", picker: true },
-      { icon: "✦", title: "ურის დაფა სრულად მოჭედილი", on: p.pct >= T.UNLOCK_FULL, lockText: T.UNLOCK_FULL + "% · კიდევ " + need(T.UNLOCK_FULL) + " გაკვეთილი" },
+      { icon: "ur", title: "ურის სამეფო თამაში", on: T.firstBlockDone(course, profile), lockText: "პირველი დასრულებული " + unit, href: "games.html?course=" + course.id },
+      { icon: "star", title: "ურის დაფაზე ლაჟვარდის ჩასმები", on: p.pct >= T.UNLOCK_INLAY, lockText: T.UNLOCK_INLAY + "% · კიდევ " + need(T.UNLOCK_INLAY) + " გაკვეთილი" },
+      { icon: "tune", title: "ფრიზის ფერის არჩევა", on: T.friezeUnlocked(profile), lockText: T.UNLOCK_FRIEZE + "% · კიდევ " + need(T.UNLOCK_FRIEZE) + " გაკვეთილი", picker: true },
+      { icon: "dingir", title: "ურის დაფა სრულად მოჭედილი", on: p.pct >= T.UNLOCK_FULL, lockText: T.UNLOCK_FULL + "% · კიდევ " + need(T.UNLOCK_FULL) + " გაკვეთილი" },
     ];
     el.unlocks.replaceChildren(...items.map((u) => {
       const li = createEl("li", "tsy-unlock" + (u.on ? " is-on" : "") + (u.picker && u.on ? " tsy-unlock--wide" : ""));
-      li.append(createEl("span", "tsy-unlock__icon", u.icon));
+      li.append(iconEl("pg-ico tsy-unlock__icon", u.on ? u.icon : "lock"));
       const body = createEl("span", "tsy-unlock__body");
-      const status = createEl("span", "tsy-unlock__state", u.on ? "✓ გახსნილია" : "🔒 " + u.lockText);
+      const status = createEl("span", "tsy-unlock__state", u.on ? "გახსნილია" : u.lockText);
       if (u.on && u.href) {
-        const link = createEl("a", "tsy-unlock__link", "თამაში →");
+        const link = createEl("a", "tsy-unlock__link", "თამაში");
         link.href = u.href;
         status.append(" · ", link);
       }
@@ -177,7 +156,7 @@
   function itemCard(course, block) {
     const st = T.blockState(block, profile);
     const metal = T.isMetal(st.tier);
-    const card = createEl("article", "tsy-item tsy-item--" + st.tier);
+    const card = createEl("article", "pg-tile tsy-item tsy-item--" + st.tier);
 
     const art = createEl("div", "tsy-item__art");
     art.append(T.art(block.item.id, st.tier, { locked: !metal, question: st.tier === "locked" }));
@@ -200,7 +179,8 @@
 
   function renderShelf(course) {
     const list = T.blocks(course);
-    el.shelfTitle.textContent = genitive(course.title) + " თარო · " + list.length + " განძი";
+    const got = list.filter((b) => T.isMetal(T.blockState(b, profile).tier)).length;
+    el.shelfNote.textContent = got + " / " + list.length + " განძი";
     el.shelf.replaceChildren(...list.map((b) => itemCard(course, b)));
   }
 
@@ -249,6 +229,7 @@
     profile = store.updateProfile((p) => {
       fresh.forEach((x) => { p.treasury[x.block.id] = x.state.tier; });
     }) || profile;
+    side.update({ profile: profile }); // მენიუში „ახალი“ ქრება
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -365,7 +346,9 @@
     states.forEach((st) => { byId[st.bead.id] = st; });
     $("beadGroups").replaceChildren(...B.GROUPS.map((G) => {
       const sec = createEl("section", "bead-grp");
-      sec.append(createEl("h3", "bead-grp__title", G.title), createEl("p", "bead-grp__lead", G.lead));
+      const title = createEl("h3", "bead-grp__title");
+      title.append(window.IMS_ICONS.el(G.icon), G.title);
+      sec.append(title, createEl("p", "bead-grp__lead", G.lead));
       G.beads.forEach((b) => {
         const st = byId[b.id];
         const row = createEl("div", "bead-row" + (beadSel === b.id ? " is-sel" : ""));
@@ -380,7 +363,7 @@
         }
         if (b.fact) text.append(createEl("p", "bead-row__fact", b.fact));
         const ready = st.need && !st.got && st.have >= st.need;
-        const status = st.got ? "✓ მიღებულია" : ready ? "შემდეგ გაკვეთილზე" : st.need ? st.have + " / " + st.need : "ჯერ არა";
+        const status = st.got ? "მიღებულია" : ready ? "შემდეგ გაკვეთილზე" : st.need ? st.have + " / " + st.need : "ჯერ არა";
         row.append(B.svg(b, !st.got, "bead-row__art"), text,
           createEl("span", "bead-status " + (st.got ? "bead-status--got" : "bead-status--no"), status));
         sec.append(row);
@@ -408,6 +391,14 @@
 
   /* ---------- სტარტი ---------- */
 
+  /** საგნის შეცვლა (მარცხენა სვეტიდან ან გადამრთველიდან): თარო ადგილზე იცვლება, მისამართიც მიჰყვება. */
+  function openCourse(id) {
+    if (id === courseId) return;
+    data.selectCourse(id);
+    window.history.replaceState(null, "", store.URLS.treasury + "?" + new URLSearchParams({ course: id }).toString());
+    select(id);
+  }
+
   function select(id) {
     courseId = id;
     renderTabs();
@@ -415,9 +406,13 @@
       if (courseId !== id) return;
       renderProgress(course);
       renderShelf(course);
+      side.update({ profile: profile, courseId: id });
       maybeReveal(course);
     }, data.showLoadError);
   }
 
-  select(courseId);
+  // „ახალი მძივი“ შედეგის ეკრანიდან (treasury.html#beads): თარო ყელსაბამს ქვემოთ სწევს - ჩვენებაც მის შემდეგ
+  select(courseId).then(() => {
+    if (window.location.hash === "#beads") $("beads").scrollIntoView();
+  });
 })();

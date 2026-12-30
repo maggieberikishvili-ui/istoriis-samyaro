@@ -97,35 +97,17 @@
 }
 
 /* ---------- ყელსაბამი (საგანძური) ---------- */
+.bead-anchor {
+  scroll-margin-top: var(--space-4);
+}
+
 .bead-neck {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  scroll-margin-top: var(--space-4);
+  padding: var(--space-4);
 }
 
-.bead-neck__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  margin: 0;
-}
-
-.bead-neck__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
-}
-
-.bead-neck__count {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-heavy);
-  font-variant-numeric: tabular-nums;
-}
-
-.bead-neck__hint,
 .bead-neck__lead {
   margin: 0;
   font-size: var(--fs-xs);
@@ -162,19 +144,24 @@
 
 /* ---------- სია ჯგუფებად ---------- */
 .bead-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: var(--space-3);
+  columns: 2 250px;                  /* ჯგუფები ორ სვეტად ნაწილდება ისე, რომ ცარიელი ადგილი არ დარჩეს */
+  column-gap: var(--space-5);
 }
 
 .bead-grp {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
+  margin-bottom: var(--space-5);
+  break-inside: avoid;
 }
 
 .bead-grp__title {
+  --icon-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-md);
@@ -220,6 +207,7 @@
 }
 
 .bead-row__cond {
+  display: block;
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
   line-height: 1.35;
@@ -272,7 +260,7 @@
 /* ---------- წესები ---------- */
 .bead-rules {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -294,11 +282,9 @@
   color: var(--color-text);
 }
 
-/* ვიწრო ეკრანზე სტატუსი ტექსტის ქვეშ - სახელს მეტი ადგილი რჩება */
-@media (max-width: 479px) {
-  .bead-row__art { grid-row: span 2; }
-  .bead-status { grid-column: 2; justify-self: start; }
-}
+/* სტატუსი ტექსტის ქვეშ - ორ სვეტადაც და ტელეფონზეც სახელს მეტი ადგილი რჩება */
+.bead-row__art { grid-row: span 2; }
+.bead-status { grid-column: 2; justify-self: start; }
 
 @media (prefers-reduced-motion: reduce) {
   .bead-toast__art { animation: none; }

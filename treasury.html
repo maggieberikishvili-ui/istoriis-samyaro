@@ -11,6 +11,8 @@
 
   <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
   <script src="js/storage.js" data-auth="required"></script>
+  <!-- კომპიუტერზე - ბილიკის ჩარჩო (სამი სვეტი); defer-ის გარეშე, რომ განლაგება არ „გადახტეს“ -->
+  <script src="js/side.js" data-frame></script>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -28,6 +30,8 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/side.css">
+  <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/gems.css">
   <link rel="stylesheet" href="css/treasure.css">
   <link rel="stylesheet" href="css/treasury.css">
@@ -37,71 +41,88 @@
   <script src="js/utils.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/gems.js" defer></script>
+  <script src="js/notebook.js" defer></script>
   <script src="js/treasure.js" defer></script>
   <script src="js/beads.js" defer></script>
+  <script src="js/grade-picker.js" defer></script>
   <script src="js/treasury.js" defer></script>
 </head>
 <body>
-  <header class="tsy-top">
-    <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
-    <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
-      <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
-      <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
-    </button>
-  </header>
+  <div class="layout">
+    <!-- მარცხენა სვეტი: კურსები და მენიუ (js/side.js; მხოლოდ კომპიუტერზე) -->
+    <aside class="side side--left" id="sideMenu" aria-label="მენიუ"></aside>
 
-  <main class="tsy-page">
-    <header class="tsy-head">
-      <h1 class="tsy-head__title">ჩემი საგანძური</h1>
-      <p class="tsy-head__lead">თითო დასრულებულ ბლოკზე - ერთი განძი, კარგ ჩვევაზე - ერთი იშვიათი მძივი.</p>
-    </header>
-
-    <!-- ყელსაბამი: ერთი მთელ ანგარიშზე (js/beads.js) -->
-    <section class="tsy-card bead-neck" id="beads" aria-labelledby="neckTitle">
-      <div class="bead-neck__top">
-        <h2 class="bead-neck__title" id="neckTitle">ჩემი ყელსაბამი</h2>
-        <b class="bead-neck__count" id="neckCount"></b>
-        <span class="bead-neck__hint">დააჭირე მძივს ან ცარიელ ადგილს</span>
+    <main class="dashboard pg pg--treasure">
+      <div class="pg-top pg-narrow">
+        <a class="rd-link" href="dashboard.html" data-home><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span><span data-home-label>დაფაზე</span></a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
       </div>
-      <p class="bead-neck__lead">მძივი კარგი ჩვევისთვის მოდის - სერია, შეცდომების გასწორება, რეკორდები. ყელსაბამი ერთია ყველა კლასისთვის.</p>
-      <svg class="bead-neck__svg" id="neck" viewBox="0 -10 900 228" role="group" aria-label="ყელსაბამი მძივებით"></svg>
-      <p class="bead-tip" id="neckTip" aria-live="polite"></p>
-      <div class="bead-groups" id="beadGroups"></div>
-      <ul class="bead-rules">
-        <li><b>მძივი არ იკარგება</b>სერია თუ გაწყდა, მიღებული მძივი რჩება.</li>
-        <li><b>არ იყიდება</b>მძივი ვალუტა არ არის - ვერც მისით იყიდი რამეს და ვერც ფულით იყიდი მას.</li>
-        <li><b>საქმისთვის, არა შესვლისთვის</b>მძივი გაკვეთილის, ვარჯიშის ან თამაშის დასრულებისას ემატება.</li>
-      </ul>
-    </section>
+      <header class="pg-head">
+        <span class="pg-ico pg-ico--lg" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-jar"></use></svg></span>
+        <div class="pg-head__body">
+          <h1 class="pg-head__title">ჩემი საგანძური</h1>
+          <p class="pg-head__sub">თითო დასრულებულ ბლოკზე - ერთი განძი, კარგ ჩვევაზე - ერთი იშვიათი მძივი.</p>
+        </div>
+      </header>
 
-    <div class="tsy-tabs" id="courseTabs" role="tablist" aria-label="კლასი" hidden></div>
+      <!-- საგნის გადამრთველი: კომპიუტერზე ამ საქმეს მარცხენა სვეტი აკეთებს -->
+      <div class="pg-narrow"><div id="courseTabs" role="group" aria-label="საგანი" hidden></div></div>
 
-    <!-- კლასის პროგრესი და გახსნები -->
-    <section class="tsy-card tsy-prog" aria-labelledby="pct">
-      <p class="tsy-prog__top"><b class="tsy-prog__pct" id="pct"></b><span id="pctText"></span></p>
-      <div class="tsy-bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
-        <span class="tsy-bar__fill" id="barFill"></span>
-        <span class="tsy-bar__mark tsy-bar__mark--25" data-pct="25"></span>
-        <span class="tsy-bar__mark tsy-bar__mark--50" data-pct="50"></span>
-        <span class="tsy-bar__mark tsy-bar__mark--100" data-pct="100"></span>
-      </div>
-      <ul class="tsy-unlocks" id="unlocks"></ul>
-    </section>
+      <!-- ქვები და გახსნები - კომპიუტერზე მარჯვენა სვეტში -->
+      <section class="pg-tile tsy-prog" id="progressCard" aria-labelledby="progTitle">
+        <h2 class="pg-kicker tsy-prog__title" id="progTitle">შეგროვებული ქვები</h2>
+        <p class="tsy-prog__top"><b class="tsy-prog__pct" id="pct"></b><span id="pctText"></span></p>
+        <div class="tsy-bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <span class="tsy-bar__fill" id="barFill"></span>
+          <span class="tsy-bar__mark tsy-bar__mark--25" data-pct="25"></span>
+          <span class="tsy-bar__mark tsy-bar__mark--50" data-pct="50"></span>
+          <span class="tsy-bar__mark tsy-bar__mark--100" data-pct="100"></span>
+        </div>
+        <ul class="tsy-unlocks" id="unlocks"></ul>
+      </section>
 
-    <!-- თარო: თითო ბლოკს თითო განძი -->
-    <section aria-labelledby="shelfTitle">
-      <h2 class="tsy-shelf-title" id="shelfTitle"></h2>
-      <div class="tsy-shelf" id="shelf"></div>
-    </section>
+      <!-- თარო: თითო ბლოკს თითო განძი -->
+      <section class="pg-sec tsy-shelf-sec" aria-labelledby="shelfTitle">
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="shelfTitle">განძის თარო</h2><span class="pg-sec__note" id="shelfNote"></span></div>
+        <div class="tsy-shelf" id="shelf"></div>
+      </section>
 
-    <!-- როგორ ბრწყინდება განძი -->
-    <section class="tsy-card tsy-legend" aria-labelledby="legendTitle">
-      <h2 class="tsy-legend__title" id="legendTitle">როგორ ბრწყინდება განძი</h2>
-      <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendBronze"></span><p><b>ბრინჯაო</b>ბლოკის ყველა გაკვეთილი დასრულებულია.</p></div>
-      <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendSilver"></span><p><b>ვერცხლი</b>ყველა ქვა გაპრიალებულია - შეცდომები გასწორებულია.</p></div>
-      <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendGold"></span><p><b>ოქრო</b>თითო გაკვეთილი ერთხელ მაინც გაიმეორე (ხელახლა გაიარე ან მტვერი გაწმინდე). განძი უკან აღარ ჩამოდის.</p></div>
-    </section>
-  </main>
+      <!-- როგორ ბრწყინდება განძი -->
+      <section class="pg-sec" aria-labelledby="legendTitle">
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="legendTitle">როგორ ბრწყინდება განძი</h2></div>
+        <div class="pg-tile tsy-legend">
+          <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendBronze"></span><p><b>ბრინჯაო</b>ბლოკის ყველა გაკვეთილი დასრულებულია.</p></div>
+          <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendSilver"></span><p><b>ვერცხლი</b>ყველა ქვა გაპრიალებულია - შეცდომები გასწორებულია.</p></div>
+          <div class="tsy-legend__row"><span class="tsy-legend__art" id="legendGold"></span><p><b>ოქრო</b>თითო გაკვეთილი ერთხელ მაინც გაიმეორე (ხელახლა გაიარე ან მტვერი გაწმინდე). განძი უკან აღარ ჩამოდის.</p></div>
+        </div>
+      </section>
+
+      <!-- ყელსაბამი: ერთი მთელ ანგარიშზე (js/beads.js) -->
+      <section class="pg-sec bead-anchor" id="beads" aria-labelledby="neckTitle">
+        <div class="pg-sec__head"><h2 class="pg-sec__title" id="neckTitle">ჩემი ყელსაბამი</h2><span class="pg-sec__note" id="neckCount"></span></div>
+        <div class="pg-tile bead-neck">
+          <p class="bead-neck__lead">მძივი კარგი ჩვევისთვის მოდის - სერია, შეცდომების გასწორება, რეკორდები. ყელსაბამი ერთია ყველა კლასისთვის.</p>
+          <svg class="bead-neck__svg" id="neck" viewBox="0 -10 900 228" role="group" aria-label="ყელსაბამი მძივებით"></svg>
+          <p class="bead-tip" id="neckTip" aria-live="polite"></p>
+          <div class="bead-groups" id="beadGroups"></div>
+          <ul class="bead-rules">
+            <li><b>მძივი არ იკარგება</b>სერია თუ გაწყდა, მიღებული მძივი რჩება.</li>
+            <li><b>არ იყიდება</b>მძივი ვალუტა არ არის - ვერც მისით იყიდი რამეს და ვერც ფულით იყიდი მას.</li>
+            <li><b>საქმისთვის, არა შესვლისთვის</b>მძივი გაკვეთილის, ვარჯიშის ან თამაშის დასრულებისას ემატება.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side side--right" aria-label="დღეს">
+      <div data-side-part="today"></div>
+      <div data-side-slot="progressCard"></div>
+      <div data-side-part="continue"></div>
+    </aside>
+  </div>
 
   <!-- ახალი განძის გამოჩენა -->
   <div class="tsy-modal" id="reveal" hidden>

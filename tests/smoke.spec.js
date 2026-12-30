@@ -480,17 +480,22 @@ test("რვეული: ჩანაწერი ბარათზე, ორ
   expect(errors).toEqual([]);
 });
 
-test("თამაშები, რვეული, პროგრესი: კომპიუტერზე ბილიკის ჩარჩო, ვიწროზე და აბიტურიენტთან - ერთი სვეტი", async ({ page }) => {
+test("თამაშები, საგანძური, რვეული, პროგრესი: კომპიუტერზე ბილიკის ჩარჩო, ვიწროზე და აბიტურიენტთან - ერთი სვეტი", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1300, height: 900 });
   await register(page);
-  for (const [name, icon] of [["games", "games"], ["notebook", "scroll"], ["progress", "chart"]]) {
+  for (const [name, icon] of [["games", "games"], ["notebook", "scroll"], ["progress", "chart"], ["treasury", "jar"]]) {
     await page.goto(name + ".html");
     await expect(page.locator("#continueCard")).toBeVisible();
     await expect(page.locator(".side--left .side-link.is-active")).toHaveClass(new RegExp("side-link--" + icon));
     await expect(page.locator("#courseList .course-card")).toHaveCount(2); // მხოლოდ თავისი კლასი
     await expect(page.locator("a[data-home]")).toBeHidden();
   }
+  // საგანძური: საგანი მარცხენა სვეტიდან გვერდის გადატვირთვის გარეშე იცვლება
+  await expect(page.locator(".side--right #progressCard")).toBeVisible();
+  await page.click("#courseList .course-card >> nth=1");
+  await expect(page).toHaveURL(/course=grade-\d+-world/);
+  await expect(page.locator("#pctText")).toHaveText(/^0 \/ \d+ ქვა$/);
   // მარჯვენა სვეტის ბარათი ვიწრო ეკრანზე შუა სვეტში ბრუნდება
   await page.goto("games.html");
   await expect(page.locator(".side--right #dailyCard")).toBeVisible();

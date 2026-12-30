@@ -25,25 +25,25 @@
   const store = window.IMS_STORE;
 
   const GROUPS = [
-    { id: "streak", title: "🔥 სერია", lead: "სერიის მძივს გაკვეთილის ან ვარჯიშის დასრულება მოგცემს - მხოლოდ აპის გახსნა არა.", beads: [
+    { id: "streak", icon: "streak", title: "სერია", lead: "სერიის მძივს გაკვეთილის ან ვარჯიშის დასრულება მოგცემს - მხოლოდ აპის გახსნა არა.", beads: [
       { id: "s7", name: "სარდიონის ბურთულა", shape: "sphere", kind: "carnelian", cond: "7 დღე ზედიზედ", need: 7, count: "streak" },
       { id: "s30", name: "ლაჟვარდის ორკონუსა მძივი", shape: "bicone", kind: "lapis", cond: "30 დღე ზედიზედ", need: 30, count: "streak" },
       { id: "s100", name: "ოქროს ღარიანი მძივი", shape: "melon", kind: "gold", cond: "100 დღე ზედიზედ", need: 100, count: "streak" },
     ] },
-    { id: "fix", title: "🔁 შეცდომების გასწორება", lead: "ითვლება სწორი პასუხი კითხვაზე, რომელიც „ჩემს შეცდომებში“ იყო.", beads: [
+    { id: "fix", icon: "redo", title: "შეცდომების გასწორება", lead: "ითვლება სწორი პასუხი კითხვაზე, რომელიც „ჩემს შეცდომებში“ იყო.", beads: [
       { id: "f10", name: "ნიჟარის დისკო", shape: "disc", kind: "shell", cond: "10 გასწორებული შეცდომა", need: 10, count: "fixedCount" },
       { id: "f50", name: "ვერცხლის კასრისებრი მძივი", shape: "barrel", kind: "silver", cond: "50 გასწორებული შეცდომა", need: 50, count: "fixedCount" },
       { id: "f100", name: "მოხატული სარდიონი", shape: "etched", kind: "carnelian", cond: "100 გასწორებული შეცდომა", need: 100, count: "fixedCount",
         fact: "ასეთი თეთრად მოხატული სარდიონის მძივები ურის სამეფო სამარხებშია ნაპოვნი. მათი მოხატვის ტექნიკა ინდის ველზე გამოიგონეს." },
     ] },
-    { id: "rec", title: "🏆 რეკორდები", lead: "თითო თამაშზე ერთი მძივი: დაამყარე რეკორდი და მერე ერთხელ მაინც გააუმჯობესე.", beads: [
+    { id: "rec", icon: "crown", title: "რეკორდები", lead: "თითო თამაშზე ერთი მძივი: დაამყარე რეკორდი და შემდეგ ერთხელ მაინც გააუმჯობესე.", beads: [
       { id: "r1", name: "აქატი · დროსთან რბოლა", shape: "banded", kind: "agate", cond: "გააუმჯობესე რბოლის რეკორდი", game: "race" },
       { id: "r2", name: "აქატი · მეხსიერების ბარათები", shape: "banded", kind: "agate", cond: "გააუმჯობესე მეხსიერების რეკორდი", game: "memory" },
       { id: "r3", name: "აქატი · დროის ხაზის არქიტექტორი", shape: "banded", kind: "agate", cond: "გააუმჯობესე არქიტექტორის რეკორდი", game: "timeline" },
       { id: "r4", name: "აქატი · ვინ ვარ მე?", shape: "banded", kind: "agate", cond: "გააუმჯობესე „ვინ ვარ მე?“-ს რეკორდი", game: "who" },
       { id: "r5", name: "აქატი · დეტექტივი", shape: "banded", kind: "agate", cond: "გააუმჯობესე დეტექტივის რეკორდი", game: "detective" },
     ] },
-    { id: "ur", title: "🎲 ურის სამეფო თამაში", lead: "ყველაზე ძველ სამაგიდო თამაშში გამარჯვება.", beads: [
+    { id: "ur", icon: "ur", title: "ურის სამეფო თამაში", lead: "ყველაზე ძველ სამაგიდო თამაშში გამარჯვება.", beads: [
       { id: "u1", name: "ლაჟვარდი ოქროს თავსახურებით", shape: "capped", kind: "lapis", cond: "პირველი მოგება კომპიუტერთან" },
     ] },
   ];
