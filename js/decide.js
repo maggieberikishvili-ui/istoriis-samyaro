@@ -94,7 +94,10 @@
   /* ---------- მდგომარეობა ---------- */
 
   const courses = data.courses.filter((c) => /^grade-/.test(c.id));
-  let courseId = (courses.find((c) => decide.forCourse(c.id).length) || courses[0]).id;
+  // კაბინეტიდან: ?course=… (მხოლოდ თუ ამ კლასს სცენარი აქვს)
+  const askedCourse = new URLSearchParams(window.location.search).get("course");
+  const withScenario = courses.filter((c) => decide.forCourse(c.id).length);
+  let courseId = (withScenario.find((c) => c.id === askedCourse) || withScenario[0] || courses[0]).id;
 
   let game = null;
   // game = { scenario, index, card, values, flags, phase, shown, matches, judged }

@@ -9,7 +9,8 @@
 - სუფთა HTML / CSS / JavaScript, build-ის გარეშე; PWA (`sw.js`, `manifest.json`).
   ქვეყნდება GitHub Pages-ზე - ყველა ბმული ფარდობითია (`./`).
 - გვერდები: `index.html` (შესვლა), `dashboard.html`, `lesson.html`, `games.html`;
-  მასწავლებელი: `teacher.html` (გუნდური ვიქტორინა), `decide.html` („ისტორიული არჩევანი“),
+  მასწავლებლის კაბინეტი: `teacher.html` (მთავარი), `teacher-lessons.html`, `teacher-activities.html`, `teacher-tests.html`,
+  `teacher-classes.html`, `teacher-tasks.html`; საკლასო თამაშები: `quiz.html` (გუნდური ვიქტორინა), `decide.html` („ისტორიული არჩევანი“),
   `whoami.html` („ვინ ვარ მე?“), `architect.html` („დროის ხაზის არქიტექტორი“),
   `detective.html` („დროში მოგზაურის დეტექტივი“).
 - სტილები: `css/variables.css` (დიზაინის ცვლადები) + თითო გვერდის CSS.
@@ -81,7 +82,21 @@
   აქტივობებსა და ისტორიაში (პროგრესი, რვეული). ყველა კურსს ხედავს მასწავლებელი და ავტორის რეჟიმი (`seesAllCourses`).
   `currentCourseId()` - მხოლოდ `lesson.js`-ს (ძველი კლასის გაკვეთილიც იხსნება ჩანაწერიდან). კლასის შეცვლა - პროფილის
   მენიუ → `js/grade-picker.js` → `setGrade`; პროგრესი ყველა კლასში რჩება.
-- მასწავლებლის აქტივობების სია: `js/activities.js`.
+- **მასწავლებლის კაბინეტი** (`css/cabinet.css`, კლასები `tc-*`, საფუძველი - აბიტურიენტის კაბინეტის `ex-*` და ფერები `--ex-*`):
+  - **ჩარჩო** - `js/teacher-frame.js` (`window.IMS_TEACHER`), `<head>`-ში defer-ის გარეშე. `data-required` - გვერდი მხოლოდ მასწავლებლისაა
+    (სხვას თავის დაფაზე აბრუნებს); თამაშებზე ატრიბუტის გარეშე - მენიუ მხოლოდ მასწავლებელს და მხოლოდ პარამეტრების ეკრანზე (`tc-game`).
+    ახალი პუნქტი → `MENU` სია იქვე; გვერდზე - `<nav id="tcNav" data-active="…">`.
+  - **არჩეული კლასი და თემა** ერთია ყველა გვერდზე: `load().scope`, ბმულებში `?course=…&lesson=…` (`IMS_TEACHER.url`, `IMS_LESSON_PICKER.fromUrl`).
+  - **გაკვეთილები** (`js/teacher-lessons.js`, `js/lesson-view.js`): მასალა და კითხვები პასუხებით; „მოსწავლის ხედი“ - `lesson.html`,
+    მასწავლებელს არაფერი ეწერება (`isPreview`). სურათი/რუკა ორივეგან ერთი ფუნქციით - `js/figure.js`.
+  - **ტესტის შედგენა** (`js/teacher-tests.js`, `js/test-paper.js`): კითხვები გაკვეთილებიდან, ორი ვარიანტი და პასუხების ფურცელი, ბეჭდვა -
+    `window.print()` + `@media print`. არ შედის კითხვა, რომელიც დოკუმენტს ეყრდნობა (`ref`, „37.2. …“). ახალი ტიპის კითხვა → `TYPES`.
+  - **კლასები და დავალებები** (`js/classroom.js`, `window.IMS_CLASSROOM`): მონაცემების ერთადერთი შრე - სერვერის ეტაპზე მხოლოდ ეს
+    ფაილი შეიცვლება. ახლა `localStorage` (`ims_classes`), ანუ კლასი მხოლოდ იმავე ბრაუზერის ანგარიშებს ხედავს.
+    მასწავლებელს მოსწავლის მხოლოდ სახელი და პროგრესი უჩანს, ელფოსტა - არასოდეს. „სანიმუშო კლასი“ - `createDemo` (გამოგონილი მოსწავლეები).
+  - **მოსწავლის მხარე** (`js/class-join.js`, `css/class-join.css`): პროფილის მენიუ → „ჩემი კლასი“ (6-ნიშნა კოდი), დაფასა და კაბინეტში -
+    „დავალებები“ ბარათი (`#tasksCard`). დავალებული გაკვეთილი/გამოცდა ჩაკეტილიც იხსნება (`isAssigned`).
+- მასწავლებლის აქტივობების სია: `js/activities.js` (ბარათებიც აქედან იწყობა).
 - მონაცემები: `js/data.js` (კურსების სია + ჩამტვირთავი), `js/data/<კურსის id>.js`
   (თითო კლასის თავები და გაკვეთილები - გვერდი ტვირთავს მხოლოდ საჭიროს), `js/timeline-data.js`,
   `js/whoami-data.js`, `js/detective-data.js` (თამაშები), `js/decide-data.js` („ისტორიული არჩევანის“ სცენარები). ლოგიკა: `js/lesson.js`, `js/games.js`,
@@ -129,7 +144,7 @@
 - **შესვლა / რეგისტრაცია** (`index.html`, `js/auth.js`, `css/auth.css`; ფერები `--ex-*`; დრაფტი `brand/ui-drafts/auth-look.html`, A):
   მარცხნივ ლაჟვარდის პანელი ფრიზით, მარჯვნივ ფორმა. რეგისტრაცია ორ ნაბიჯად: „ვინ ხარ?“ (მოსწავლე + კლასი / აბიტურიენტი /
   მასწავლებელი) და ანგარიში; არჩევანი → `IMS_DATA.selectCourse` → პირდაპირ დაფაზე ან კაბინეტში. მასწავლებელიც ანგარიშს ქმნის:
-  `profile.role = "teacher"`, „სახლი“ - `teacher.html` (`store.setTeacherHome`); იქ „მთავარის“ ნაცვლად „გასვლა“.
+  `profile.role = "teacher"`, „სახლი“ - კაბინეტი `teacher.html` (`store.setTeacherHome`; მოსწავლის დაფიდანაც იქ ბრუნდება - `sendTeacherHome`).
   ემოჯის ნაცვლად ხაზოვანი ხატულები (`ic-student`, `ic-exam`, `ic-teacher`, `ic-mail`, `ic-lock`, `ic-eye(-off)`, `ic-guest`,
   `ic-install`, `ic-course`, `ic-source`, `ic-map`, `ic-dingir` - `icons.js`, კლასი `ic-line--thin`, სავსე ნაწილი `ic-fill`).
 - **„სახლი“ - ერთი წესი:** დაბრუნების ყველა ბმული `<a href="dashboard.html" data-home>…<span data-home-label>დაფაზე</span></a>` -

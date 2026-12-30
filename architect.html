@@ -21,6 +21,8 @@
 
   <!-- საერთო საცავი: მხოლოდ თემა (ავტორიზაცია არ სჭირდება) -->
   <script src="js/storage.js"></script>
+  <!-- მასწავლებლის კაბინეტის მენიუ (მხოლოდ შესულ მასწავლებელს) -->
+  <script src="js/teacher-frame.js"></script>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -41,6 +43,8 @@
   <link rel="stylesheet" href="css/teacher.css">
   <link rel="stylesheet" href="css/timeline-board.css">
   <link rel="stylesheet" href="css/architect.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/utils.js" defer></script>
@@ -51,7 +55,8 @@
   <script src="js/timeline-board.js" defer></script>
   <script src="js/architect.js" defer></script>
 </head>
-<body>
+<body class="tc-game">
+  <nav class="ex-nav" id="tcNav" data-active="activities" aria-label="მენიუ"></nav>
   <div class="teacher-app">
 
     <!-- ============ პარამეტრები ============ -->
@@ -59,7 +64,7 @@
       <header class="t-top">
         <a class="t-top__back rd-link" href="index.html"><span class="rd" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>მთავარი</a>
         <div class="t-top__text">
-          <p class="t-top__eyebrow">👩‍🏫 მასწავლებლის რეჟიმი</p>
+          <p class="t-top__eyebrow">საკლასო აქტივობა</p>
           <h1 class="t-top__title" id="setupTitle">დროის ხაზის არქიტექტორი</h1>
         </div>
         <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">

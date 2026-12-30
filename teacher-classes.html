@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="კლასები, მოსწავლეების პროგრესი და კითხვები, რომლებზეც კლასი ცდება.">
+  <title>ჩემი კლასები - Edubba</title>
+  <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა; შემდეგ კაბინეტის ჩარჩო -->
+  <script src="js/storage.js" data-auth="required"></script>
+  <script src="js/teacher-frame.js" data-required></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3170">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/class-view.js" defer></script>
+  <script src="js/figure.js" defer></script>
+  <script src="js/lesson-view.js" defer></script>
+  <script src="js/teacher-classes.js" defer></script>
+</head>
+<body class="ex tc">
+  <div class="ex-app">
+    <!-- მენიუ (js/teacher-frame.js) -->
+    <nav class="ex-nav" id="tcNav" data-active="classes" aria-label="მენიუ"></nav>
+
+    <main class="ex-main">
+      <div id="listView" hidden>
+      <header class="tc-head">
+        <div class="tc-head__text">
+          <h1 class="tc-head__title">ჩემი კლასები</h1>
+          <p class="tc-head__sub">შექმენი კლასი და მოსწავლეებს კოდი მიეცი. დაინახავ მათ სახელსა და პროგრესს, ელფოსტას - არა.</p>
+        </div>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </header>
+
+        <div class="tc-stack">
+          <div id="classesHave" hidden><div class="tc-classes__cards" id="classCards"></div></div>
+          <section class="ex-panel" aria-labelledby="newTitle">
+            <div class="ex-panel__head"><h2 class="ex-panel__title" id="newTitle">ახალი კლასი</h2></div>
+            <form class="tc-body tc-newclass" id="newClass" novalidate>
+              <label class="tc-field"><span class="tc-field__label">სახელი</span><input class="tc-input" id="newName" type="text" maxlength="40" placeholder="მაგალითად, 8ბ" autocomplete="off"></label>
+              <label class="tc-field"><span class="tc-field__label">რომელი კურსი</span><select class="tc-select" id="newCourse"></select></label>
+              <button type="submit" class="ex-btn">კლასის შექმნა</button>
+              <p class="tc-error" id="newError" role="alert" hidden>ჩაწერე კლასის სახელი.</p>
+            </form>
+          </section>
+          <section class="ex-panel tc-empty" id="demoBox">
+            <p><span id="classesEmpty">კლასი ჯერ არ გაქვს. </span>თუ გინდა ნახო, როგორ გამოიყურება შევსებული კლასი, გახსენი სანიმუშო - ათი გამოგონილი მოსწავლით.</p>
+            <button type="button" class="ex-btn ex-btn--ghost" id="demoBtn">სანიმუშო კლასის გახსნა</button>
+          </section>
+        </div>
+      </div>
+
+      <div id="classView" hidden>
+        <header class="tc-head">
+          <div class="tc-head__text">
+            <a class="tc-link" href="teacher-classes.html">ყველა კლასი</a>
+            <h1 class="tc-head__title" id="classTitle"></h1>
+            <p class="tc-head__sub"><span id="classSub"></span> <span class="ex-pill ex-pill--mid" id="classDemo" hidden>გამოგონილი მოსწავლეები</span></p>
+          </div>
+          <button type="button" class="theme-switch" id="themeToggleClass" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+            <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+            <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+          </button>
+        </header>
+        <div class="tc-stack">
+          <section class="ex-panel tc-code-panel" id="codePanel" aria-label="კლასის კოდი">
+            <div class="tc-code">
+              <span class="tc-code__digits" id="classCode"></span>
+              <button type="button" class="ex-btn ex-btn--ghost ex-btn--sm" id="copyCode">კოდის კოპირება</button>
+              <p class="tc-muted">მოსწავლე კოდს თავის პროფილის მენიუში წერს: „ჩემი კლასი“.</p>
+            </div>
+          </section>
+          <section class="ex-panel" aria-labelledby="studentsTitle">
+            <div class="ex-panel__head"><h2 class="ex-panel__title" id="studentsTitle">მოსწავლეები</h2></div>
+            <p class="ex-empty" id="studentsNone" hidden>ჯერ არავინ შემოსულა. მიეცი მოსწავლეებს კლასის კოდი.</p>
+            <div class="tc-table-wrap" id="studentsTable">
+              <table class="tc-table">
+                <thead><tr><th>სახელი</th><th>გავლილი გაკვეთილები</th><th>გამოცდები</th><th>სწორი პასუხები</th><th>ბოლოს შემოვიდა</th></tr></thead>
+                <tbody id="studentsBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="tc-cols">
+            <section class="ex-panel" aria-labelledby="weakTitle">
+              <div class="ex-panel__head"><h2 class="ex-panel__title" id="weakTitle">რაზე ცდება კლასი</h2></div>
+              <p class="ex-empty" id="weakNone" hidden>აქ გამოჩნდება კითხვები, რომლებზეც მოსწავლეები ყველაზე ხშირად ცდებიან.</p>
+              <ul class="tc-list" id="weakList"></ul>
+            </section>
+            <section class="ex-panel" aria-labelledby="classTasksTitle">
+              <div class="ex-panel__head"><h2 class="ex-panel__title" id="classTasksTitle">დავალებები</h2><a class="tc-link" id="classNewTask" href="teacher-tasks.html">ახალი დავალება</a></div>
+              <p class="ex-empty" id="tasksNone" hidden>ამ კლასს დავალება ჯერ არ აქვს.</p>
+              <ul class="tc-list" id="classTasks"></ul>
+            </section>
+          </div>
+          <div class="tc-row tc-manage">
+            <details class="tc-rename" id="renameBox">
+              <summary class="tc-link">სახელის შეცვლა</summary>
+              <form class="tc-row" id="renameForm">
+                <input class="tc-input" id="renameInput" type="text" maxlength="40" aria-label="კლასის ახალი სახელი" autocomplete="off">
+                <button type="submit" class="ex-btn ex-btn--sm">შენახვა</button>
+              </form>
+            </details>
+            <button type="button" class="tc-link tc-link--bad" id="deleteClass">კლასის წაშლა</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

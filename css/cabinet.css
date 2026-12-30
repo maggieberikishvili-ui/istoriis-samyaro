@@ -1,0 +1,549 @@
+/* ==========================================================
+   Edubba - მასწავლებლის კაბინეტი (teacher*.html + თამაშების გვერდები)
+   ----------------------------------------------------------
+   საფუძველი - css/exam.css (.ex-app, .ex-nav, .ex-panel, .ex-btn …), აქ - მხოლოდ დამატება (.tc-*).
+   <html data-cabinet> სვამს js/teacher-frame.js, როცა მასწავლებელია შესული.
+   ფერები - --ex-* და --tc-* (variables.css). ქაღალდი (ტესტი) ორივე რეჟიმში თეთრია.
+   ========================================================== */
+
+:root[data-cabinet] {
+  --color-bg: var(--ex-bg);
+  --color-bg-soft: var(--ex-surface-2);
+  --color-surface: var(--ex-surface);
+  --color-border: var(--ex-border);
+  --color-text: var(--ex-text);
+  --color-text-muted: var(--ex-muted);
+  --page-lamp: none;
+}
+
+:root[data-cabinet] body { background: var(--ex-bg); }
+
+/* მწვანე ღილაკების ნაცვლად - კაბინეტის ლურჯი (თამაშში გუნდების ფერები უცვლელია) */
+body.tc {
+  --color-primary: var(--ex-accent);
+  --color-primary-dark: var(--ex-accent-ink);
+  --color-primary-light: var(--ex-accent-soft);
+}
+
+/* ---------- მენიუ ---------- */
+
+.ex-link--t-home       { --mc: var(--ex-accent); }
+.ex-link--t-lessons    { --mc: var(--color-teal); }
+.ex-link--t-activities { --mc: var(--color-accent-dark); }
+.ex-link--t-tests      { --mc: var(--color-secondary); }
+.ex-link--t-classes    { --mc: var(--ex-ok); }
+.ex-link--t-tasks      { --mc: var(--ex-bad); }
+
+.tc-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 var(--space-2) var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+.tc-who__text { display: flex; flex-direction: column; min-width: 0; }
+.tc-who__text b { overflow: hidden; font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
+.tc-who__text small { font-size: var(--fs-xs); color: var(--ex-muted); }
+
+/* ---------- საკლასო თამაშის გვერდი: მენიუ მხოლოდ პარამეტრებზე, თამაშისას - სრული ეკრანი ---------- */
+
+body.tc-game .ex-nav { display: none; }
+
+@media (min-width: 860px) {
+  :root[data-cabinet] body.tc-game:has(#setup:not([hidden])) {
+    display: grid;
+    grid-template-columns: var(--ex-nav-w) minmax(0, 1fr);
+  }
+  :root[data-cabinet] body.tc-game:has(#setup:not([hidden])) .ex-nav { display: block; }
+}
+
+@media (max-width: 859px) {
+  :root[data-cabinet] body.tc-game:has(#setup:not([hidden])) .ex-nav { display: block; }
+}
+
+:root[data-cabinet] .teacher-app { width: 100%; }
+:root[data-cabinet] .t-setup .t-chip[aria-checked="true"],
+:root[data-cabinet] .t-setup .t-activity[aria-current="page"] {
+  color: var(--ex-on-accent);
+  background-color: var(--ex-accent);
+  border-color: var(--ex-accent);
+}
+
+/* ---------- საერთო ნაწილები ---------- */
+
+.tc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.tc-head__text { flex: 1; min-width: 0; }
+.tc-head__title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.25; }
+.tc-head__sub { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--ex-muted); }
+
+button.ex-btn { font-family: inherit; cursor: pointer; }
+.ex-btn { gap: var(--space-2); min-height: 40px; }
+.ex-btn:disabled { cursor: default; opacity: 0.5; filter: none; }
+.ex-btn--danger { color: var(--ex-bad); background: none; border-color: var(--ex-border); }
+.ex-btn--danger:hover { background: var(--ex-bad-soft); filter: none; }
+.ex-btn--sm { min-height: 34px; padding: var(--space-1) var(--space-3); font-size: var(--fs-xs); }
+
+.tc-body { padding: var(--space-4) var(--space-5) var(--space-5); }
+.tc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; min-width: 0; }
+.tc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.tc-muted { margin: 0; font-size: var(--fs-sm); color: var(--ex-muted); }
+
+.tc-link {
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ex-accent-ink);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tc-link:hover { text-decoration: underline; }
+.tc-link--bad { color: var(--ex-bad); }
+
+/* ველი: წარწერა + საკონტროლო */
+.tc-field { display: grid; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.tc-field__label { padding: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--ex-muted); }
+legend.tc-field__label { margin-bottom: var(--space-2); }
+
+.tc-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; font-size: var(--fs-sm); cursor: pointer; }
+.tc-check[hidden] { display: none; }
+.tc-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--ex-accent); }
+
+.tc-input,
+.tc-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ex-text);
+  background-color: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-md);
+}
+
+/* ბრაუზერის ისრის ნაცვლად - საკუთარი */
+.tc-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: var(--space-7);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ex-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--ex-muted) 50%);
+  background-repeat: no-repeat;
+  background-position: right 21px center, right 16px center;
+  background-size: 5px 5px;
+  cursor: pointer;
+}
+.tc-input::placeholder { color: var(--ex-faint); }
+
+.tc-input:focus-visible,
+.tc-select:focus-visible {
+  outline: 0;
+  border-color: var(--ex-accent);
+  box-shadow: 0 0 0 3px var(--ex-accent-soft);
+}
+
+.tc-error { margin: 0; font-size: var(--fs-sm); color: var(--ex-bad); }
+
+/* გადამრთველი: მასალა / კითხვები, I ვარიანტი / II ვარიანტი / პასუხები */
+.tc-seg {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  background: var(--ex-surface-2);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-pill);
+}
+
+.tc-seg__btn {
+  min-height: 34px;
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ex-muted);
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.tc-seg__btn:disabled { cursor: default; opacity: 0.5; }
+.tc-seg__btn[aria-pressed="true"] { font-weight: 600; color: var(--ex-on-accent); background: var(--ex-accent); }
+
+/* ცარიელი ადგილი: რა არის აქ და რა უნდა გააკეთო */
+.tc-empty { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-4) var(--space-5) var(--space-5); }
+.tc-empty p { margin: 0; font-size: var(--fs-sm); color: var(--ex-muted); }
+
+/* ---------- მთავარი ---------- */
+
+.tc-scope { margin-bottom: var(--space-5); }
+
+.tc-scope__fields {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+}
+
+.tc-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.tc-action {
+  --mc: var(--ex-accent);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  color: var(--ex-text);
+  text-decoration: none;
+  background: var(--ex-surface-2);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.tc-action:hover { background: var(--ex-surface); border-color: var(--mc); }
+.tc-action b { font-size: var(--fs-sm); }
+.tc-action small { font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-action--lesson { --mc: var(--color-teal); }
+.tc-action--game   { --mc: var(--color-accent-dark); }
+.tc-action--test   { --mc: var(--color-secondary); }
+.tc-action--task   { --mc: var(--ex-bad); }
+
+.tc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+
+/* სია პანელში: კლასი, დავალება, ტესტი */
+.tc-list { margin: 0; padding: 0; list-style: none; }
+.tc-item { padding: var(--space-3) var(--space-5); }
+.tc-item + .tc-item { border-top: 1px solid var(--ex-border); }
+
+.tc-item__row { display: flex; align-items: center; gap: var(--space-3); }
+.tc-item__text { flex: 1; min-width: 0; }
+.tc-item__title { display: block; font-weight: 600; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+a.tc-item__title:hover { text-decoration: underline; }
+.tc-item__meta { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-item__side { flex: none; text-align: right; }
+.tc-item .ex-bar { margin-top: var(--space-2); }
+.tc-item details { margin-top: var(--space-2); }
+
+.ex-pill--bad { color: var(--ex-bad); background: var(--ex-bad-soft); }
+
+/* ---------- გაკვეთილები ---------- */
+
+.tc-reader { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+
+.tc-toc {
+  position: sticky;
+  top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2 * var(--space-4));
+}
+
+.tc-toc__top { display: grid; gap: var(--space-3); padding: var(--space-4); border-bottom: 1px solid var(--ex-border); }
+.tc-toc__list { flex: 1; overflow-y: auto; }
+
+.tc-toc__chapter + .tc-toc__chapter { border-top: 1px solid var(--ex-border); }
+
+.tc-toc__chapter > summary {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tc-toc__chapter > summary::-webkit-details-marker { display: none; }
+.tc-toc__chapter > summary:hover { background: var(--ex-surface-2); }
+.tc-toc__num { flex: none; min-width: 1.6em; font-family: var(--font-serif); color: var(--ex-faint); }
+.tc-toc__section { margin: 0; padding: var(--space-2) var(--space-4) var(--space-1); font-size: var(--fs-xs); font-weight: 600; color: var(--ex-muted); }
+
+.tc-toc__lesson {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ex-text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tc-toc__lesson:hover { background: var(--ex-surface-2); }
+.tc-toc__lesson[aria-current="true"] { font-weight: 600; background: var(--ex-accent-soft); border-left-color: var(--ex-accent); }
+.tc-toc__none { padding: var(--space-4); }
+
+.tc-doc__head { padding: var(--space-5) var(--space-5) var(--space-4); border-bottom: 1px solid var(--ex-border); }
+.tc-doc__kicker { margin: 0; font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-doc__title { margin: var(--space-1) 0 var(--space-4); font-family: var(--font-serif); font-size: var(--fs-xl); line-height: 1.25; }
+.tc-doc__switch { padding: var(--space-4) var(--space-5) 0; }
+.tc-doc__body { padding: var(--space-5); }
+.tc-doc__back { display: none; }
+.tc-doc__foot { justify-content: space-between; padding: var(--space-4) var(--space-5); border-top: 1px solid var(--ex-border); }
+
+.tc-card { max-width: 760px; }
+.tc-card + .tc-card { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--ex-border); }
+.tc-card__title { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: var(--fs-lg); }
+.tc-card__text { margin: 0 0 var(--space-3); line-height: 1.65; white-space: pre-line; }
+.tc-card .lesson-figure { margin: 0 0 var(--space-4); }
+
+.tc-card__fact {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  background: var(--ex-mid-soft);
+  border-left: 3px solid var(--ex-mid);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.tc-card__quote {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.65;
+  white-space: pre-line;
+  background: var(--ex-surface-2);
+  border-radius: var(--radius-md);
+}
+
+/* კითხვა პასუხით (გაკვეთილები, კლასის სუსტი კითხვები) */
+.tc-q { max-width: 760px; }
+.tc-q + .tc-q { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--ex-border); }
+.tc-q__kind { margin: 0; font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-q__text { margin: var(--space-1) 0 var(--space-3); font-weight: 600; white-space: pre-line; }
+.tc-q__options { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
+.tc-q__option { display: flex; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); }
+.tc-q__letter { flex: none; width: 1.4em; color: var(--ex-faint); }
+.tc-q__option--right { font-weight: 600; color: var(--ex-ok); background: var(--ex-ok-soft); }
+.tc-q__option--right .tc-q__letter { color: inherit; }
+.tc-q__note { margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--ex-muted); white-space: pre-line; }
+.tc-q__pairs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--fs-sm); }
+.tc-q__pairs dt { font-weight: 600; }
+.tc-q__pairs dd { margin: 0; }
+
+/* კლასის სუსტი კითხვა: ჯერ მხოლოდ კითხვა და რამდენი შეცდა, დაჭერით - პასუხი */
+.tc-weak > summary { display: flex; gap: var(--space-3); list-style: none; cursor: pointer; }
+.tc-weak > summary::-webkit-details-marker { display: none; }
+.tc-weak > summary:hover .tc-item__title { text-decoration: underline; }
+.tc-item details.tc-weak { margin-top: 0; }
+.tc-item .tc-weak > summary { font-size: inherit; font-weight: inherit; color: inherit; }
+.tc-weak .tc-q { margin-top: var(--space-3); }
+
+/* პასუხები დამალულია, სანამ მასწავლებელი არ გახსნის (ეკრანზე ჩვენებისთვის) */
+.is-answers-off .tc-q__note,
+.is-answers-off .tc-q__pairs dd { visibility: hidden; }
+.is-answers-off .tc-q__option--right { font-weight: inherit; color: inherit; background: none; }
+.is-answers-off .tc-q__option--right .tc-q__letter { color: var(--ex-faint); }
+
+/* ---------- აქტივობები ---------- */
+
+.tc-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-4); }
+
+.tc-game-card { --mc: var(--ex-accent); display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); }
+.tc-game-card--decide    { --mc: var(--color-secondary); }
+.tc-game-card--whoami    { --mc: var(--color-purple); }
+.tc-game-card--architect { --mc: var(--color-accent-dark); }
+.tc-game-card--detective { --mc: var(--color-teal); }
+
+.tc-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--mc);
+  background: color-mix(in srgb, var(--mc) 13%, var(--ex-surface));
+  border-radius: 50%;
+}
+
+.tc-game-card__title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-md); }
+.tc-game-card__text { flex: 1; margin: 0; font-size: var(--fs-sm); color: var(--ex-muted); }
+.tc-game-card__facts { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.tc-game-card__have { margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.tc-game-card__have.is-none { font-weight: 400; color: var(--ex-mid); }
+
+/* ---------- ტესტის შედგენა ---------- */
+
+.tc-builder { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.tc-builder .t-chapters { max-height: 340px; overflow-y: auto; }
+
+.tc-counts { display: grid; gap: var(--space-2); }
+.tc-count { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); }
+.tc-count small { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-count .tc-input { width: 76px; text-align: center; }
+
+.tc-sheet-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+
+/* ფურცელი - ქაღალდი: ორივე რეჟიმში თეთრი, როგორც დაიბეჭდება */
+.tc-sheet {
+  padding: var(--space-6);
+  color: var(--tc-ink);
+  background: var(--tc-paper);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ex-shadow);
+}
+
+.tc-sheet__top { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--fs-sm); }
+.tc-sheet__title { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-serif); font-size: var(--fs-lg); text-align: center; }
+.tc-sheet__sub { margin: 0 0 var(--space-4); font-size: var(--fs-sm); text-align: center; }
+.tc-sheet__line { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-5); font-size: var(--fs-sm); }
+.tc-sheet__blank { display: inline-flex; flex: 1; align-items: baseline; gap: var(--space-2); min-width: 150px; }
+.tc-sheet__blank::after { content: ""; flex: 1; border-bottom: 1px solid var(--tc-ink); }
+
+.tc-sheet__group { margin: var(--space-5) 0 var(--space-1); padding-bottom: var(--space-1); font-size: var(--fs-sm); font-weight: 700; border-bottom: 1px solid var(--tc-ink); break-after: avoid; }
+.tc-sheet__note { margin: 0 0 var(--space-2); font-size: var(--fs-sm); white-space: pre-line; }
+.tc-sheet__list { margin: 0; padding: 0; list-style: none; }
+.tc-task { position: relative; padding: var(--space-2) 0 var(--space-3); break-inside: avoid; }
+.tc-task__head { display: flex; gap: var(--space-2); margin: 0 0 var(--space-1); font-weight: 600; }
+.tc-task__num { flex: none; }
+.tc-task__points { flex: none; margin-left: auto; font-size: var(--fs-xs); font-weight: 400; color: var(--tc-ink-soft); }
+.tc-task__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-4); margin: 0; padding: 0 0 0 var(--space-5); list-style: none; font-size: var(--fs-sm); }
+.tc-task__options--long { grid-template-columns: minmax(0, 1fr); }
+.tc-task__pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-5); padding-left: var(--space-5); font-size: var(--fs-sm); }
+.tc-task__pairs p { margin: 0; }
+.tc-task__cells { display: flex; gap: var(--space-2); margin: var(--space-2) 0 0; padding-left: var(--space-5); font-size: var(--fs-sm); }
+.tc-task__cell { min-width: 52px; padding: 2px var(--space-2); border: 1px solid var(--tc-ink); }
+.tc-task__lines { padding-left: var(--space-5); }
+.tc-task__lines i { display: block; height: 1.9em; border-bottom: 1px solid var(--tc-ink-soft); }
+
+.tc-task__tools { display: flex; gap: var(--space-3); padding: var(--space-2) 0 0 var(--space-5); }
+.tc-task__tools .tc-link { color: var(--tc-link); }
+.tc-task__tools .tc-link--bad { color: var(--tc-link-bad); }
+
+.tc-key { width: 100%; font-size: var(--fs-sm); border-collapse: collapse; }
+.tc-key th, .tc-key td { padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; border: 1px solid var(--tc-ink-soft); }
+
+/* ---------- ჩემი კლასები ---------- */
+
+.tc-newclass { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-4); align-items: end; }
+.tc-newclass .tc-error { grid-column: 1 / -1; }
+.tc-rename > summary { list-style: none; }
+.tc-rename > summary::-webkit-details-marker { display: none; }
+.tc-rename form { margin-top: var(--space-2); }
+.tc-manage { gap: var(--space-5); align-items: flex-start; }
+.tc-rename .tc-input { width: 220px; }
+
+.tc-classes__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+
+.tc-class { display: grid; gap: var(--space-3); padding: var(--space-5); color: inherit; text-decoration: none; }
+.tc-class:hover { border-color: var(--ex-accent); }
+.tc-class__name { font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 700; }
+.tc-class__meta { font-size: var(--fs-xs); color: var(--ex-muted); }
+
+.tc-code-panel { padding: var(--space-4) var(--space-5); }
+.tc-code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.tc-code__digits { font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
+
+.tc-table-wrap { overflow-x: auto; }
+.tc-table { width: 100%; font-size: var(--fs-sm); border-collapse: collapse; }
+.tc-table th { padding: var(--space-2) var(--space-3); font-size: var(--fs-xs); font-weight: 600; color: var(--ex-muted); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--ex-border); }
+.tc-table td { padding: var(--space-3); border-bottom: 1px solid var(--ex-border); }
+.tc-table tr:last-child td { border-bottom: 0; }
+.tc-table th:first-child, .tc-table td:first-child { padding-left: var(--space-5); }
+.tc-table th:last-child, .tc-table td:last-child { padding-right: var(--space-5); }
+.tc-table__num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tc-table .tc-item__title { white-space: nowrap; }
+.tc-table__bar { min-width: 130px; }
+.tc-table .tc-item__title { padding: 0; font: inherit; font-weight: 600; color: var(--ex-text); text-align: left; background: none; border: 0; cursor: pointer; }
+.tc-table .tc-item__title:hover { text-decoration: underline; }
+
+/* მოსწავლის ფანჯარა */
+.tc-dialog {
+  width: min(720px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100vh - 2 * var(--space-5));
+  padding: 0;
+  color: var(--ex-text);
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+}
+
+.tc-dialog::backdrop { background: var(--tc-backdrop); }
+.tc-dialog__head { position: sticky; top: 0; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--ex-surface); border-bottom: 1px solid var(--ex-border); }
+.tc-dialog__head h2 { flex: 1; margin: 0; font-family: var(--font-serif); font-size: var(--fs-lg); }
+.tc-dialog__title { margin: var(--space-5) 0 var(--space-2); font-size: var(--fs-sm); font-weight: 700; }
+
+.tc-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.tc-facts div { padding: var(--space-3); background: var(--ex-surface-2); border-radius: var(--radius-md); }
+.tc-facts dt { font-size: var(--fs-xs); color: var(--ex-muted); }
+.tc-facts dd { margin: 0; font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- დავალებები ---------- */
+
+.tc-people { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.tc-people .ex-pill { padding: 2px var(--space-3); }
+.tc-item details > summary { font-size: var(--fs-xs); font-weight: 600; color: var(--ex-accent-ink); cursor: pointer; }
+.tc-task-form { display: grid; gap: var(--space-4); }
+.tc-task-form .t-chapters { max-height: 300px; overflow-y: auto; }
+
+/* ---------- ტაბლეტი და ტელეფონი ---------- */
+
+@media (max-width: 1099px) {
+  .tc-reader, .tc-builder { grid-template-columns: minmax(0, 1fr); }
+  .tc-toc { position: static; max-height: none; }
+  .tc-toc__list { overflow: visible; }
+  /* ვიწროზე - ჯერ სია, არჩევის შემდეგ მხოლოდ გაკვეთილი */
+  .tc-reader.is-open .tc-toc, .tc-reader:not(.is-open) .tc-doc { display: none; }
+  .tc-doc__back { display: inline-flex; margin-bottom: var(--space-3); }
+  .tc-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 859px) {
+  .tc-who { display: none; }
+  .tc-cols, .tc-scope__fields, .tc-newclass { grid-template-columns: minmax(0, 1fr); }
+  .tc-body, .tc-doc__body { padding: var(--space-4); }
+  .tc-doc__head, .tc-doc__switch, .tc-item, .tc-empty, .tc .ex-panel__head, .tc .ex-empty { padding-inline: var(--space-4); }
+  /* თამაშის სათაური ვიწრო ეკრანზე: უკან და გადამრთველი ზემოთ, სათაური მათ ქვეშ */
+  :root[data-cabinet] .t-top { flex-wrap: wrap; justify-content: space-between; }
+  :root[data-cabinet] .t-top__back { border-right: 0; }
+  :root[data-cabinet] .t-top__text { flex: 1 0 100%; order: 3; }
+  .tc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-sheet { padding: var(--space-4); }
+  .tc-task__options { grid-template-columns: minmax(0, 1fr); }
+  .tc-q__pairs { grid-template-columns: minmax(0, 1fr); }
+  .tc-q__pairs dd { margin-bottom: var(--space-2); }
+  .tc-table th:first-child, .tc-table td:first-child { padding-left: var(--space-4); }
+}
+
+/* ---------- ბეჭდვა: მხოლოდ ფურცლები, თითო ვარიანტი ახალ გვერდზე ---------- */
+
+.tc-print { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  /* ქაღალდი ღამის რეჟიმშიც თეთრია */
+  :root[data-cabinet], :root[data-cabinet] body.tc { background: var(--tc-paper); color-scheme: light; }
+  body.tc > :not(.tc-print) { display: none; }
+  .tc-print { display: block; }
+  .tc-print .tc-sheet { padding: 0; border: 0; box-shadow: none; }
+  .tc-print .tc-sheet + .tc-sheet { break-before: page; }
+  .tc-sheet, .tc-task__head { font-size: 11pt; }
+  .tc-task__options, .tc-task__pairs, .tc-key, .tc-sheet__line { font-size: 10.5pt; }
+  .tc-task__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-task__options--long { grid-template-columns: minmax(0, 1fr); }
+  .tc-task__pairs { grid-template-columns: 1fr 1fr; padding-left: var(--space-5); }
+  .tc-print .tc-sheet { border-radius: 0; }
+}

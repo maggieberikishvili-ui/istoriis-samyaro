@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ყველა კლასის მასალა მასწავლებლისთვის: ბარათები, რუკები, კითხვები პასუხებით.">
+  <title>გაკვეთილები - Edubba</title>
+  <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა; შემდეგ კაბინეტის ჩარჩო -->
+  <script src="js/storage.js" data-auth="required"></script>
+  <script src="js/teacher-frame.js" data-required></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3170">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/lesson.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/figure.js" defer></script>
+  <script src="js/lesson-view.js" defer></script>
+  <script src="js/teacher-lessons.js" defer></script>
+</head>
+<body class="ex tc">
+  <div class="ex-app">
+    <!-- მენიუ (js/teacher-frame.js) -->
+    <nav class="ex-nav" id="tcNav" data-active="lessons" aria-label="მენიუ"></nav>
+
+    <main class="ex-main">
+      <header class="tc-head">
+        <div class="tc-head__text">
+          <h1 class="tc-head__title">გაკვეთილები</h1>
+          <p class="tc-head__sub">ყველა კლასის მასალა, რუკები და კითხვები პასუხებით. აქ არაფერია ჩაკეტილი.</p>
+        </div>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </header>
+
+      <div class="tc-reader" id="reader">
+        <aside class="ex-panel tc-toc" aria-label="გაკვეთილების სია">
+          <div class="tc-toc__top">
+            <label class="tc-field"><span class="tc-field__label">კლასი</span><select class="tc-select" id="courseSelect"></select></label>
+            <input class="tc-input" id="lessonSearch" type="search" placeholder="მოძებნე თემა" aria-label="თემის ძებნა" autocomplete="off">
+          </div>
+          <div class="tc-toc__list" id="lessonList"></div>
+        </aside>
+
+        <article class="ex-panel tc-doc">
+          <header class="tc-doc__head">
+            <button type="button" class="ex-btn ex-btn--ghost ex-btn--sm tc-doc__back" id="backToList"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg>გაკვეთილების სია</button>
+            <p class="tc-doc__kicker" id="lessonKicker"></p>
+            <h2 class="tc-doc__title" id="lessonTitle"></h2>
+            <div class="tc-row">
+              <a class="ex-btn" id="goGame" href="teacher-activities.html">აქტივობა</a>
+              <a class="ex-btn ex-btn--ghost" id="goTest" href="teacher-tests.html">ტესტის შედგენა</a>
+              <a class="ex-btn ex-btn--ghost" id="goTask" href="teacher-tasks.html">დავალების მიცემა</a>
+              <a class="ex-btn ex-btn--ghost" id="goStudent" href="lesson.html">მოსწავლის ხედი</a>
+            </div>
+          </header>
+          <div class="tc-doc__switch tc-row">
+            <div class="tc-seg" role="group" aria-label="რა ჩანს">
+              <button type="button" class="tc-seg__btn" id="tabMaterial" aria-pressed="true"></button>
+              <button type="button" class="tc-seg__btn" id="tabQuestions" aria-pressed="false"></button>
+            </div>
+            <label class="tc-check" id="answersBox" hidden><input type="checkbox" id="answersToggle" checked> პასუხები ჩანს</label>
+          </div>
+          <div class="tc-doc__body" id="lessonBody"></div>
+          <footer class="tc-doc__foot tc-row">
+            <button type="button" class="ex-btn ex-btn--ghost ex-btn--sm" id="prevLesson"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg>წინა გაკვეთილი</button>
+            <button type="button" class="ex-btn ex-btn--ghost ex-btn--sm" id="nextLesson">შემდეგი გაკვეთილი<svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></button>
+          </footer>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

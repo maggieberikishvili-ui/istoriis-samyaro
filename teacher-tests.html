@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ტესტის შედგენა გაკვეთილების კითხვებიდან: ორი ვარიანტი და პასუხების ფურცელი დასაბეჭდად.">
+  <title>ტესტის შედგენა - Edubba</title>
+  <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა; შემდეგ კაბინეტის ჩარჩო -->
+  <script src="js/storage.js" data-auth="required"></script>
+  <script src="js/teacher-frame.js" data-required></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3170">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/lesson-picker.js" defer></script>
+  <script src="js/lesson-view.js" defer></script>
+  <script src="js/test-paper.js" defer></script>
+  <script src="js/teacher-tests.js" defer></script>
+</head>
+<body class="ex tc">
+  <div class="ex-app">
+    <!-- მენიუ (js/teacher-frame.js) -->
+    <nav class="ex-nav" id="tcNav" data-active="tests" aria-label="მენიუ"></nav>
+
+    <main class="ex-main">
+      <header class="tc-head">
+        <div class="tc-head__text">
+          <h1 class="tc-head__title">ტესტის შედგენა</h1>
+          <p class="tc-head__sub">აირჩიე გაკვეთილები - კითხვები მათგან შეირჩევა. ვარიანტებში კითხვებისა და პასუხების რიგი განსხვავებულია.</p>
+        </div>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </header>
+
+      <div class="tc-builder">
+        <div class="tc-stack">
+          <form class="ex-panel" id="testForm" novalidate>
+            <div class="tc-body tc-stack">
+              <label class="tc-field"><span class="tc-field__label">კლასი</span><select class="tc-select" id="testCourse"></select></label>
+              <fieldset class="tc-field"><legend class="tc-field__label">გაკვეთილები</legend><div class="t-chapters" id="testLessons"></div></fieldset>
+              <fieldset class="tc-field"><legend class="tc-field__label">რამდენი კითხვა</legend><div class="tc-counts" id="testCounts"></div></fieldset>
+              <label class="tc-field"><span class="tc-field__label">სათაური ფურცელზე</span><input class="tc-input" id="testTitle" type="text" maxlength="80" placeholder="თემის სახელი" autocomplete="off"></label>
+              <label class="t-check"><input type="checkbox" id="testVariants" checked> ორი ვარიანტი</label>
+              <div class="tc-field">
+                <button type="submit" class="ex-btn" id="testBuild">ტესტის შედგენა</button>
+                <p class="tc-muted" id="testReady" role="status"></p>
+              </div>
+            </div>
+          </form>
+          <section class="ex-panel" id="savedPanel" aria-labelledby="savedTitle" hidden>
+            <div class="ex-panel__head"><h2 class="ex-panel__title" id="savedTitle">შენახული ტესტები</h2></div>
+            <ul class="tc-list" id="savedList"></ul>
+          </section>
+        </div>
+
+        <div>
+          <div class="ex-panel tc-empty" id="testEmpty"><p>აქ გამოჩნდება ფურცელი ისე, როგორც დაიბეჭდება. ნებისმიერ კითხვას შეცვლი ან ამოიღებ.</p></div>
+          <div id="testPreview" hidden>
+            <div class="tc-sheet-bar">
+              <div class="tc-seg" role="group" aria-label="რომელი ფურცელი">
+                <button type="button" class="tc-seg__btn" id="sheetA" aria-pressed="true"></button>
+                <button type="button" class="tc-seg__btn" id="sheetB" aria-pressed="false">II ვარიანტი</button>
+                <button type="button" class="tc-seg__btn" id="sheetKey" aria-pressed="false">პასუხები</button>
+              </div>
+              <div class="tc-row">
+                <button type="button" class="ex-btn ex-btn--ghost" id="testSave">შენახვა</button>
+                <button type="button" class="ex-btn" id="testPrintBtn">ბეჭდვა ან PDF</button>
+              </div>
+            </div>
+            <div id="testSheet"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- ბეჭდვისას მხოლოდ ეს ნაწილი ჩანს (css/cabinet.css, @media print) -->
+  <div class="tc-print" id="testPrint"></div>
+</body>
+</html>

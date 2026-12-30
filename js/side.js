@@ -265,7 +265,8 @@
     toggle.setAttribute("aria-labelledby", "themeMenuLabel");
     theme.append(label, toggle);
 
-    menu.append(head, mine, progress, item("button", "student", "კლასის შეცვლა", "gradeBtn"), theme,
+    menu.append(head, mine, progress, item("button", "student", "კლასის შეცვლა", "gradeBtn"),
+      item("button", "teacher", "ჩემი კლასი", "classBtn"), theme,
       createEl("hr", "profile-menu__sep"), item("button", "logout", "გასვლა", "logoutBtn", true));
     return menu;
   }
@@ -326,6 +327,11 @@
     $("gradeBtn").addEventListener("click", () => {
       close(true);
       window.IMS_GRADE_PICKER.change();
+    });
+    $("classBtn").hidden = getProfile().role === "teacher"; // მასწავლებელს კლასები კაბინეტში აქვს
+    $("classBtn").addEventListener("click", () => {
+      close(true);
+      window.IMS_CLASS_JOIN.open(); // js/class-join.js
     });
     $("logoutBtn").addEventListener("click", () => {
       close(false);

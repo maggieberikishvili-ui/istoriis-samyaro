@@ -21,7 +21,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   // ილუსტრაცია ყოველი მეორე გაკვეთილის შემდეგ
   const DECOR_EVERY = 2;
 
-  if (!store.requireAuth()) return;
+  if (!store.requireAuth() || store.sendTeacherHome()) return;
 
   const state = {
     profile: store.loadProfile(),
@@ -985,6 +985,11 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     });
   }
 
+  /* ---------- მასწავლებლის დავალებები (js/class-join.js) ---------- */
+
+  const renderTasks = () => window.IMS_CLASS_JOIN.card(document.getElementById("tasksCard"));
+  document.addEventListener("ims:classes", renderTasks); // კლასში შესვლა ან გასვლა
+
   /* ---------- სხვა ჩანართში ცვლილება (გასვლა / გაკვეთილის დასრულება) ---------- */
 
   window.addEventListener("storage", (e) => {
@@ -1000,12 +1005,14 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     renderMistakes();
     renderNotebook();
     renderTreasure();
+    renderTasks();
   });
 
   /* ---------- ინიციალიზაცია ---------- */
 
   runDailyCheck();
   renderStats();
+  renderTasks();
   store.renderAuthorBadge();
   data.rememberGrade();
   selectCourse(data.myCourseId());

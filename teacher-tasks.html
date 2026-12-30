@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="დავალების მიცემა კლასისთვის: გაკვეთილები ან თავის გამოცდა ვადით.">
+  <title>დავალებები - Edubba</title>
+  <!-- პირადი გვერდი (მასწავლებლის ანგარიშით) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა; შემდეგ კაბინეტის ჩარჩო -->
+  <script src="js/storage.js" data-auth="required"></script>
+  <script src="js/teacher-frame.js" data-required></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3170">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <link rel="stylesheet" href="css/cabinet.css">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/class-view.js" defer></script>
+  <script src="js/lesson-picker.js" defer></script>
+  <script src="js/teacher-tasks.js" defer></script>
+</head>
+<body class="ex tc">
+  <div class="ex-app">
+    <!-- მენიუ (js/teacher-frame.js) -->
+    <nav class="ex-nav" id="tcNav" data-active="tasks" aria-label="მენიუ"></nav>
+
+    <main class="ex-main">
+      <header class="tc-head">
+        <div class="tc-head__text">
+          <h1 class="tc-head__title">დავალებები</h1>
+          <p class="tc-head__sub">მიეცი კლასს გაკვეთილები ან თავის გამოცდა. მოსწავლე დავალებას თავის დაფაზე დაინახავს.</p>
+        </div>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი">
+          <svg class="ims-icon theme-switch__day" aria-hidden="true" focusable="false"><use href="#ic-day"></use></svg>
+          <svg class="ims-icon theme-switch__night" aria-hidden="true" focusable="false"><use href="#ic-night"></use></svg>
+        </button>
+      </header>
+
+      <div class="ex-panel tc-empty" id="noClasses" hidden>
+        <p>დავალებას კლასს აძლევ, კლასი კი ჯერ არ გაქვს.</p>
+        <a class="ex-btn" href="teacher-classes.html">კლასის შექმნა</a>
+      </div>
+      <div class="tc-builder" id="tasksView" hidden>
+        <section class="ex-panel" aria-labelledby="newTaskTitle">
+          <div class="ex-panel__head"><h2 class="ex-panel__title" id="newTaskTitle">ახალი დავალება</h2></div>
+          <form class="tc-body tc-task-form" id="taskForm" novalidate>
+            <label class="tc-field"><span class="tc-field__label">კლასი</span><select class="tc-select" id="taskClass"></select></label>
+            <div class="tc-field">
+              <span class="tc-field__label" id="kindLabel">რა უნდა გააკეთოს</span>
+              <div class="tc-seg" role="group" aria-labelledby="kindLabel">
+                <button type="button" class="tc-seg__btn" id="kindLessons" aria-pressed="true">გაკვეთილები</button>
+                <button type="button" class="tc-seg__btn" id="kindTest" aria-pressed="false">თავის გამოცდა</button>
+              </div>
+            </div>
+            <div class="t-chapters" id="taskLessonsBox"><div class="t-chapters" id="taskLessons"></div></div>
+            <label class="tc-field" id="taskChapterBox" hidden><span class="tc-field__label">თავი</span><select class="tc-select" id="taskChapter"></select></label>
+            <p class="tc-muted" id="taskPicked" role="status"></p>
+            <label class="tc-field"><span class="tc-field__label">ვადა</span><input class="tc-input" id="taskDue" type="date" required></label>
+            <p class="tc-error" id="taskError" role="alert" hidden>მიუთითე დღევანდელი ან მომავალი თარიღი.</p>
+            <button type="submit" class="ex-btn" id="taskAdd">დავალების მიცემა</button>
+          </form>
+        </section>
+        <div class="tc-stack">
+          <section class="ex-panel" aria-labelledby="activeTitle">
+            <div class="ex-panel__head"><h2 class="ex-panel__title" id="activeTitle">მიმდინარე</h2></div>
+            <p class="ex-empty" id="activeNone" hidden>მიმდინარე დავალება არ არის.</p>
+            <ul class="tc-list" id="activeTasks"></ul>
+          </section>
+          <section class="ex-panel" id="pastPanel" aria-labelledby="pastTitle" hidden>
+            <div class="ex-panel__head"><h2 class="ex-panel__title" id="pastTitle">ვადაგასული</h2></div>
+            <ul class="tc-list" id="pastTasks"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

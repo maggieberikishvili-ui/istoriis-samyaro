@@ -2,14 +2,14 @@
    ისტორიის სამყარო - მასალის არჩევა (მასწავლებლის რეჟიმი)
    ----------------------------------------------------------
    თავები ჩამრთველებით + ცალკეული გაკვეთილები (<details>-ში).
-   საერთოა მასწავლებლის აქტივობებისთვის: ვიქტორინა (teacher.js),
+   საერთოა მასწავლებლის აქტივობებისთვის: ვიქტორინა (quiz.js),
    „ვინ ვარ მე?“ (whoami.js), „დროის ხაზის არქიტექტორი“ (architect.js).
 
    IMS_LESSON_PICKER.render(container, course, selected, onChange)
      course   - IMS_DATA.getCourse(...) (chapters[].lessons[])
      selected - Set გაკვეთილების id-ებით (პირდაპირ იცვლება)
      onChange - ეძახება ყოველი ცვლილების შემდეგ
-   სტილი: css/teacher.css (.t-chapter, .t-check).
+   იყენებს კაბინეტიც: ტესტის შედგენა, დავალებები. სტილი: css/teacher.css (.t-chapter, .t-check).
    ========================================================== */
 
 (function () {
@@ -70,5 +70,21 @@
     });
   }
 
-  window.IMS_LESSON_PICKER = Object.freeze({ render: render });
+  /**
+   * მასწავლებლის კაბინეტიდან გახსნილი თამაში: ?course=…&lesson=… (ერთი გაკვეთილი) ან &chapterOf=… (მისი მთელი თავი).
+   * აბრუნებს { courseId, lessonIds: Set } ან null; courses - კურსები, რომლებიც ამ გვერდზეა ნებადართული.
+   */
+  function fromUrl(courses) {
+    const params = new URLSearchParams(window.location.search);
+    const course = courses.find((c) => c.id === params.get("course"));
+    if (!course) return null;
+    const find = (key) => course.lessons.find((l) => l.id === params.get(key));
+    const one = find("lesson");
+    const inChapter = find("chapterOf");
+    const chapter = inChapter && course.chapters.find((ch) => ch.id === inChapter.chapterId);
+    const lessons = one ? [one] : chapter ? chapter.lessons : [];
+    return { courseId: course.id, lessonIds: new Set(lessons.map((l) => l.id)) };
+  }
+
+  window.IMS_LESSON_PICKER = Object.freeze({ render: render, fromUrl: fromUrl });
 })();

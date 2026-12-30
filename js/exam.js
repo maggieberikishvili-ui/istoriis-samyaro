@@ -19,7 +19,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   const EXAM_MONTH = new Date(2027, 6, 1);
   const WEAK_COUNT = 3;
 
-  if (!store.requireAuth()) return;
+  if (!store.requireAuth() || store.sendTeacherHome()) return;
   const daily = store.checkDaily(); // ახალი დღე → სერიის განახლება
   if (!daily) return;
   let profile = daily.profile;
@@ -348,8 +348,17 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setMenu(false, true);
     window.IMS_GRADE_PICKER.change();
   });
+  $("exClass").addEventListener("click", () => {
+    setMenu(false, true);
+    window.IMS_CLASS_JOIN.open(); // js/class-join.js
+  });
   $("exLogout").addEventListener("click", askLogout);
   $("exMenuLogout").addEventListener("click", askLogout);
+
+  // მასწავლებლის დავალებები (კლასში შესვლის/გასვლის შემდეგ - თავიდან)
+  const renderTasks = () => window.IMS_CLASS_JOIN.card($("tasksCard"));
+  document.addEventListener("ims:classes", renderTasks);
+  renderTasks();
 
   // სხვა ჩანართში ცვლილება (გაკვეთილის დასრულება / გასვლა)
   window.addEventListener("storage", (e) => {

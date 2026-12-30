@@ -1,5 +1,5 @@
 /* ==========================================================
-   ისტორიის სამყარო - მასწავლებლის რეჟიმი: გუნდური ვიქტორინა
+   ისტორიის სამყარო - გუნდური ვიქტორინა (quiz.html, მასწავლებლის აქტივობა)
    ----------------------------------------------------------
    ეკრანები: პარამეტრები → თამაში (პროექტორი) → შედეგები.
    თამაშის ლოგიკა - js/quiz-engine.js (IMS_QUIZ); აქ მხოლოდ
@@ -15,17 +15,6 @@ window.IMS_DATA.loadAll().then(function () {
   const data = window.IMS_DATA;
   const quiz = window.IMS_QUIZ;
   const store = window.IMS_STORE;
-
-  // მასწავლებლის ანგარიშით შესულს teacher.html „სახლია“: „მთავარი“ აქვე დააბრუნებდა - ამიტომ „გასვლა“
-  const backLink = document.querySelector(".t-top__back");
-  if (backLink && store.isLoggedIn() && store.homeUrl() === store.URLS.teacher) {
-    backLink.lastChild.textContent = "გასვლა";
-    backLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      confirmAction({ title: "ანგარიშიდან გასვლა", text: "ნამდვილად გსურს გასვლა?", ok: "გასვლა", cancel: "დარჩენა" })
-        .then((ok) => { if (ok) store.logout(); });
-    });
-  }
 
   const TEAM_COUNTS = [2, 3, 4];
   const QUESTION_COUNTS = [10, 15, 20, 30];
@@ -376,6 +365,9 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
+  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
+  if (asked) settings.courseId = asked.courseId;
   selectDefaultLessons();
+  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
   renderSetup();
 }, window.IMS_DATA.showLoadError);

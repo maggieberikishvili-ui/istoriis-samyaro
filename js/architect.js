@@ -53,7 +53,7 @@ window.IMS_DATA.loadAll().then(function () {
 
   /* ---------- პარამეტრები ---------- */
 
-  const courses = data.courses.filter((c) => /^grade-/.test(c.id));
+  const courses = data.courses.filter((c) => /^grade-/.test(c.id) || timeline.forCourse(c.id).length);
   const minSize = Math.min.apply(null, SIZES);
   const ready = (id) => board.maxDisjoint(timeline.forCourse(id)) >= minSize;
 
@@ -276,6 +276,9 @@ window.IMS_DATA.loadAll().then(function () {
 
   if (store && store.bindThemeToggle) store.bindThemeToggle($("themeToggle"));
 
+  const asked = window.IMS_LESSON_PICKER.fromUrl(courses); // კაბინეტიდან: ?course=…&lesson=…
+  if (asked) settings.courseId = asked.courseId;
   selectDefaultLessons();
+  if (asked && asked.lessonIds.size) settings.lessonIds = asked.lessonIds;
   renderSetup();
 }, window.IMS_DATA.showLoadError);

@@ -75,8 +75,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   let testSection = null;                         // ქვეთავის შეჯამება („ლომი“): &section=…
   // გამეორების რეჟიმი: სიცოცხლე არ აკლდება, არასწორი კითხვა ბოლოს მეორდება
   const isReview = isPractice || isMistakes || isClean;
-  // ავტორის რეჟიმი: ჩვეულებრივი გაკვეთილი ნებისმიერ დროს, პროფილში არაფერი ინახება
-  const isPreview = store.isAuthor() && !isReview;
+  // ავტორის რეჟიმი და მასწავლებელი: ჩვეულებრივი გაკვეთილი ნებისმიერ დროს, პროფილში არაფერი ინახება
+  const isTeacher = initialProfile.role === "teacher";
+  const seesAll = store.isAuthor() || isTeacher;
+  const isPreview = seesAll && !isReview;
+  const previewNote = isTeacher ? "მოსწავლის ხედი: შედეგი არ ინახება." : "ავტორის რეჟიმი: შედეგი არ შეინახა.";
+  // მასწავლებლის მიცემული გაკვეთილი ან გამოცდა ბილიკზე ჩაკეტილიც იხსნება (js/classroom.js)
+  const isAssigned = (id) => window.IMS_CLASSROOM.isAssigned(initialProfile.email, id);
   // გამოცდის რეჟიმის კურსი (აბიტურიენტები): ყველაფერი ღიაა, როგორც ავტორს - მაგრამ პროგრესი ინახება
   const isExamCourse = (c) => Boolean(c && c.mode === "exam");
 
@@ -148,14 +153,14 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (params.has("section")) {
       const found = exam.section.find(practiceCourse, params.get("section"));
       testSection = found && exam.section.has(found.chapter, found.section) ? found.section : null;
-      if (!testSection || exam.section.status(initialProfile, testSection, store.isAuthor() || isExamCourse(practiceCourse)) === "locked") {
+      if (!testSection || exam.section.status(initialProfile, testSection, seesAll || isExamCourse(practiceCourse)) === "locked") {
         store.redirect(DASHBOARD_URL);
         return;
       }
     } else {
       testChapter = practiceCourse ? practiceCourse.chapters.find((c) => c.id === params.get("chapter")) || null : null;
       if (!testChapter || !exam.hasTest(testChapter) ||
-          exam.status(initialProfile, testChapter, store.isAuthor() || isExamCourse(practiceCourse)) === "locked") {
+          exam.status(initialProfile, testChapter, seesAll || isAssigned(testChapter.id) || isExamCourse(practiceCourse)) === "locked") {
         store.redirect(DASHBOARD_URL);
         return;
       }
@@ -182,7 +187,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const doneSet = new Set(initialProfile.completedLessons);
     const lessonIndex = course.lessons.indexOf(lesson);
     const firstOpenIndex = course.lessons.findIndex((l) => !doneSet.has(l.id));
-    if (!isPreview && !isExamCourse(course) && !doneSet.has(lesson.id) && firstOpenIndex !== -1 && lessonIndex > firstOpenIndex) {
+    if (!isPreview && !isExamCourse(course) && !doneSet.has(lesson.id) && firstOpenIndex !== -1 &&
+        lessonIndex > firstOpenIndex && !isAssigned(lesson.id)) {
       store.redirect(DASHBOARD_URL);
       return;
     }
@@ -198,7 +204,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   if (isExamMode) document.documentElement.dataset.mode = "exam";
   // „სახლი“ - ამ გაკვეთილის კურსისა (შეიძლება არჩეულისგან განსხვავდებოდეს)
   if (lessonCourse || practiceCourse) {
-    DASHBOARD_URL = window.IMS_DATA.homeUrl((lessonCourse || practiceCourse).id);
+    DASHBOARD_URL = !isTeacher ? window.IMS_DATA.homeUrl((lessonCourse || practiceCourse).id)
+      : "teacher-lessons.html?" + new URLSearchParams({ course: (lessonCourse || practiceCourse).id, lesson: lesson ? lesson.id : "" }).toString();
     store.bindHomeLinks(DASHBOARD_URL);
   }
 
@@ -469,92 +476,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   /* ---------- სურათი / არტეფაქტი (არასავალდებულო) ---------- */
 
-  // მხოლოდ პროექტის assets/images/ საქაღალდიდან და მხოლოდ სურათის ფორმატები
-  const IMAGE_PATH = /^assets\/images\/(?!.*\.\.)[^\s"'<>\\?#]+\.(jpe?g|png|webp|gif|svg|avif)$/i;
-
-  /** მხოლოდ https:// ბმულები (ავტორობისა და ლიცენზიისთვის) */
-  function safeUrl(url) {
-    return typeof url === "string" && /^https:\/\/[^\s"'<>]+$/.test(url.trim()) ? url.trim() : "";
-  }
-
-  function externalLink(text, href) {
-    const a = createEl("a", "lesson-figure__link", text);
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    return a;
-  }
-
-  /** step.image: "assets/images/x.jpg" ან { src, caption, alt, credit, licenseName, licenseUrl, sourceUrl } */
-  function normalizeImage(image) {
-    if (!image) return null;
-    const data = typeof image === "string" ? { src: image } : image;
-    if (!data || typeof data.src !== "string" || !IMAGE_PATH.test(data.src.trim())) return null;
-    return {
-      src: data.src.trim(),
-      caption: typeof data.caption === "string" ? data.caption.trim() : "",
-      credit: typeof data.credit === "string" ? data.credit.trim() : "",
-      licenseName: typeof data.licenseName === "string" ? data.licenseName.trim() : "",
-      licenseUrl: safeUrl(data.licenseUrl),
-      sourceUrl: safeUrl(data.sourceUrl),
-      alt: typeof data.alt === "string" && data.alt.trim() ? data.alt.trim() : "",
-    };
-  }
-
-  /** <figure> სურათითა და წარწერით; ჩატვირთვის შეცდომისას იმალება. */
-  function buildFigure(image) {
-    const data = normalizeImage(image);
-    if (!data) return null;
-
-    // რუკა და სქემა (assets/images/map-… / scheme-….svg) - უფრო მაღალი; შეხებით სრული ზომით იხსნება
-    const isMap = /^assets\/images\/(?:map|scheme)-/.test(data.src);
-    const figure = createEl("figure", isMap ? "lesson-figure lesson-figure--map" : "lesson-figure");
-    const img = document.createElement("img");
-    img.className = "lesson-figure__img";
-    img.src = data.src;
-    img.alt = data.alt || data.caption || "ილუსტრაცია";
-    img.decoding = "async";
-    img.addEventListener("error", () => {
-      figure.hidden = true;
-    });
-    if (isMap) {
-      const zoom = createEl("a", "lesson-figure__zoom");
-      zoom.href = data.src;
-      zoom.target = "_blank";
-      zoom.rel = "noopener";
-      zoom.setAttribute("aria-label", /\/scheme-/.test(data.src) ? "სქემის გადიდება" : "რუკის გადიდება");
-      zoom.append(img);
-      figure.append(zoom);
-    } else {
-      figure.append(img);
-    }
-
-    if (data.caption || data.credit || data.licenseName) {
-      const caption = createEl("figcaption", "lesson-figure__caption");
-      if (data.caption) caption.append(createEl("span", "lesson-figure__text", data.caption));
-
-      // ავტორობა: „ფოტო: … · CC BY-SA 2.0 · წყარო“ (CC ლიცენზიების მოთხოვნა)
-      if (data.credit || data.licenseName) {
-        const credit = createEl("span", "lesson-figure__credit");
-        if (data.credit) credit.append(document.createTextNode(data.credit));
-        if (data.licenseName) {
-          if (credit.childNodes.length) credit.append(document.createTextNode(" · "));
-          credit.append(data.licenseUrl ? externalLink(data.licenseName, data.licenseUrl) : document.createTextNode(data.licenseName));
-        }
-        if (data.sourceUrl) {
-          credit.append(document.createTextNode(" · "), externalLink("წყარო", data.sourceUrl));
-        }
-        caption.append(credit);
-      }
-      figure.append(caption);
-    }
-    return figure;
-  }
+  const buildFigure = window.IMS_FIGURE.build; // js/figure.js
 
   /** გაკვეთილის ყველა სურათის წინასწარ ჩატვირთვა - სწრაფი ჩვენება და ოფლაინ ქეში. */
   function preloadImages() {
     steps.forEach((step) => {
-      const data = normalizeImage(step.image);
+      const data = window.IMS_FIGURE.normalize(step.image);
       if (data) {
         const img = new Image();
         img.src = data.src;
@@ -1277,7 +1204,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     hideLesson();
     el.victoryEmblem.textContent = "✎";
     el.victoryTitle.textContent = "გადახედვა დასრულდა";
-    el.victorySubtitle.textContent = "„" + lesson.title + "“ - ავტორის რეჟიმი: XP, ქვა და სიცოცხლე არ შეიცვალა.";
+    el.victorySubtitle.textContent = "„" + lesson.title + "“ - " + previewNote;
     el.victoryXp.textContent = "0";
     el.victoryAccuracy.textContent = accuracy + "%";
     el.victoryHeartsStat.hidden = true;
@@ -1323,7 +1250,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       : got ? "კარიბჭე გავლილია!" : "კარიბჭე ჯერ დაკეტილია";
     const chapterName = "თავი " + toRoman(testChapter.number) + " · " + testChapter.title;
     el.victorySubtitle.textContent = isPreview
-      ? chapterName + " - ავტორის რეჟიმი: შედეგი არ შეინახა."
+      ? chapterName + " - " + previewNote
       : got
         ? chapterName + (prevBest !== null && pct <= prevBest ? " - საუკეთესო შედეგი: " + prevBest + "%." : "")
         : chapterName + " - საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";
@@ -1365,7 +1292,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     el.victoryTitle.textContent = passed ? "შეჯამება გავლილია" + (isExamMode ? "" : "!") : "შეჯამება ჯერ არ ჩაითვალა";
     const name = "ქვეთავი " + testSection.number + " · " + testSection.title;
     el.victorySubtitle.textContent = isPreview
-      ? name + " - ავტორის რეჟიმი: შედეგი არ შეინახა."
+      ? name + " - " + previewNote
       : passed
         ? name
         : name + " - საჭიროა " + exam.PASS + "% მაინც. გაიმეორე გაკვეთილები და სცადე თავიდან!";

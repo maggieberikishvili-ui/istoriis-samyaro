@@ -33,6 +33,8 @@
     sectionFold: "ims_sectionFold", // თავებისა და ქვეთავების დაკეცვა დაფაზე: { chapterId/sectionId: true(გაშლილი)/false }
     guestProfile: "ims_guestProfile", // სტუმრის პროფილი გასვლის შემდეგ (ხელახლა შესვლისას აღდგება)
     home: "ims_home",               // „სახლი“: dashboard.html ან exam.html (კურსის არჩევისას წერს IMS_DATA.selectCourse)
+    teacher: "ims_teacher",         // მასწავლებლის კაბინეტი: ბოლო თემა და შენახული ტესტები (js/teacher-frame.js)
+    classes: "ims_classes",         // კლასები, მოსწავლეები, დავალებები (js/classroom.js) - სერვერამდე ამ ბრაუზერში
     author: "ims_author",           // „ავტორის რეჟიმი“: "1" - ყველა გაკვეთილი ღიაა, პროგრესი არ ინახება
   });
 
@@ -40,7 +42,7 @@
     login: "index.html",
     dashboard: "dashboard.html",
     exam: "exam.html",              // აბიტურიენტის „მოსამზადებელი კაბინეტი“
-    teacher: "teacher.html",        // მასწავლებლის აქტივობები (მასწავლებლის ანგარიშის „სახლი“)
+    teacher: "teacher.html",        // მასწავლებლის კაბინეტი (მასწავლებლის ანგარიშის „სახლი“)
     lesson: "lesson.html",
     games: "games.html",
     treasury: "treasury.html",
@@ -497,6 +499,12 @@
     return Object.prototype.hasOwnProperty.call(users, email) ? users[email] : null;
   }
 
+  /** ამ ბრაუზერის ანგარიშის პროფილი (კლასის დაფისთვის, js/classroom.js) ან null. */
+  function accountProfile(email) {
+    const account = findAccount(email);
+    return account ? normalizeProfile(account.profile) : null;
+  }
+
   function startSession(profile) {
     return writeJSON(KEYS.currentUser, profile);
   }
@@ -649,7 +657,8 @@
   // სად ჩანს „ახალი ვერსია მზადაა“: გვერდები, რომელთა განახლებით არაფერი იკარგება. გაკვეთილი,
   // მასწავლებლის აქტივობები და შესვლის ფორმა აქ განზრახ არ არის (თამაშისას მალავს css/global.css).
   const UPDATE_NOTE_PAGES = ["dashboard.html", "exam.html", "games.html", "notebook.html",
-    "progress.html", "treasury.html", "kings.html", "exam-guide.html"];
+    "progress.html", "treasury.html", "kings.html", "exam-guide.html",
+    "teacher.html", "teacher-lessons.html", "teacher-activities.html", "teacher-classes.html"];
 
   /** „ახალი ვერსია მზადაა“ + „განაახლე“ ეკრანის ქვედა ნაწილში; ✕ - მოგვიანებით (შემდეგი გვერდი ისედაც ახალია). */
   function showUpdateNote() {
@@ -827,8 +836,20 @@
      - გვერდის ჩატვირთვისას აქ იცვლება მისამართიც და წარწერაც.
      ========================================================== */
 
+  /** მოსწავლის დაფაზე მოხვედრილი მასწავლებელი თავის კაბინეტში ბრუნდება (ავტორის რეჟიმში - არა). */
+  function sendTeacherHome() {
+    const profile = loadProfile();
+    if (!profile || profile.role !== "teacher" || isAuthor()) return false;
+    redirect(URLS.teacher);
+    return true;
+  }
+
   function homeUrl() {
     const home = readString(KEYS.home);
+    const profile = loadProfile();
+    // შესულს სახლს როლი უწყვეტს: მასწავლებელს - ყოველთვის კაბინეტი, მოსწავლეს და სტუმარს - არასოდეს
+    if (profile && profile.role === "teacher") return URLS.teacher;
+    if (profile && home === URLS.teacher) return URLS.dashboard;
     return home === URLS.exam || home === URLS.teacher ? home : URLS.dashboard;
   }
 
@@ -840,7 +861,7 @@
 
   function homeLabelFor(url) {
     if (url === URLS.exam) return "კაბინეტში";
-    if (url === URLS.teacher) return "მთავარზე";
+    if (url.startsWith("teacher")) return "კაბინეტში";
     return "დაფაზე";
   }
 
@@ -888,10 +909,13 @@
     setTeacherHome: setTeacherHome,
     homeLabel: homeLabel,
     bindHomeLinks: bindHomeLinks,
+    sendTeacherHome: sendTeacherHome,
     MAX_HEARTS: MAX_HEARTS,
     ACTIVITY_DAYS: ACTIVITY_DAYS,
 
     // დაბალი დონე
+    readJSON: readJSON,
+    writeJSON: writeJSON,
     readString: readString,
     writeString: writeString,
     toCount: toCount,
@@ -921,6 +945,7 @@
     getUsers: getUsers,
     saveUsers: saveUsers,
     findAccount: findAccount,
+    accountProfile: accountProfile,
     startSession: startSession,
     isLoggedIn: isLoggedIn,
     requireAuth: requireAuth,

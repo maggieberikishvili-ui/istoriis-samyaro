@@ -4,7 +4,7 @@
 const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
-const PAGES = ["dashboard", "lesson", "games", "teacher", "decide", "whoami", "architect",
+const PAGES = ["dashboard", "lesson", "games", "quiz", "decide", "whoami", "architect",
   "detective", "treasury", "progress", "notebook", "kings", "exam-guide", "exam"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
@@ -266,16 +266,175 @@ test("რეგისტრაცია მასწავლებლად →
   await page.click("#submitBtn");
   await page.waitForURL(/teacher\.html/);
   expect((await page.evaluate(() => window.IMS_STORE.loadProfile())).role).toBe("teacher");
-  // „მთავარის“ ნაცვლად „გასვლა“ - „ნამდვილად გსურს?“ ფანჯრით
-  await expect(page.locator(".t-top__back")).toContainText("გასვლა");
-  await page.click(".t-top__back");
-  await Promise.all([page.waitForURL(/index\.html/), page.click(".confirm-dialog button >> text=გასვლა")]);
+  // კაბინეტის მენიუ → „გასვლა“ - „ნამდვილად გსურს?“ ფანჯრით
+  await expect(page.locator(".ex-link--on")).toHaveText("მთავარი");
+  await page.click("#tcLogout");
+  await Promise.all([page.waitForURL(/index\.html/), page.click(".confirm-dialog button >> text=დიახ, გავალ")]);
   // ხელახლა შესვლა → ისევ მასწავლებლის გვერდი
   await page.click("#tabLogin");
   await page.fill("#email", email);
   await page.fill("#password", "test-password-123");
   await page.click("#submitBtn");
   await page.waitForURL(/teacher\.html/);
+  expect(errors).toEqual([]);
+});
+
+/** ახალი ანგარიში როლით; კურსი მხოლოდ მოსწავლეს სჭირდება. აბრუნებს ელფოსტას. */
+async function registerAs(page, role, name, course) {
+  const email = role + Date.now() + "@example.com";
+  await page.goto("index.html");
+  await page.click("#tabRegister");
+  if (role === "teacher") await page.click("#roleTeacher");
+  else {
+    await page.click("#roleStudent"); // კლასების სია მხოლოდ ამის შემდეგ ჩანს
+    await page.click('#gradeBox [data-course="' + course + '"]');
+  }
+  await page.fill("#name", name);
+  await page.fill("#email", email);
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(role === "teacher" ? /teacher\.html/ : /dashboard\.html/);
+  return email;
+}
+
+const TEACHER_PAGES = ["teacher", "teacher-lessons", "teacher-activities", "teacher-tests", "teacher-classes", "teacher-tasks"];
+
+test("მასწავლებლის კაბინეტი: ყველა გვერდი, კომპიუტერი და ტელეფონი; მოსწავლეს არ ეხსნება", async ({ page }) => {
+  const errors = watchErrors(page);
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-classes.html");
+  await page.click("#demoBtn");
+  await expect(page.locator("#studentsBody tr")).toHaveCount(10);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const name of TEACHER_PAGES) {
+      await page.goto(name + ".html");
+      await expect(page.locator(".ex-link--on")).toHaveCount(1);
+      await page.waitForLoadState("networkidle");
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(extra, name + " - " + width + "px").toBeLessThanOrEqual(0);
+    }
+  }
+  // მოსწავლის დაფაზე მოხვედრილი მასწავლებელი კაბინეტში ბრუნდება
+  await page.goto("dashboard.html");
+  await page.waitForURL(/teacher\.html/);
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+  await registerAs(page, "student", "მოსწავლე", "grade-8");
+  for (const name of TEACHER_PAGES) {
+    await page.goto(name + ".html");
+    await page.waitForURL(/dashboard\.html/);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("მასწავლებელი: გაკვეთილი პასუხებით, თამაში იმავე თემით, მოსწავლის ხედი არაფერს ინახავს", async ({ page }) => {
+  const errors = watchErrors(page);
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-lessons.html?course=grade-8");
+  await page.waitForSelector(".tc-card");
+  await page.click('.tc-toc__lesson >> nth=5');
+  const id = new URL(page.url()).searchParams.get("lesson");
+  const lesson = await page.evaluate((l) => { const x = window.IMS_DATA.getLesson("grade-8", l); return { title: x.title, questions: x.steps.filter((s) => window.IMS_DATA.isQuestion(s)).length }; }, id);
+  await expect(page.locator("#lessonTitle")).toHaveText(lesson.title);
+  await page.click("#tabQuestions");
+  await expect(page.locator("#lessonBody .tc-q")).toHaveCount(lesson.questions);
+  // აქტივობები → ვიქტორინა მხოლოდ ამ გაკვეთილით
+  await page.click("#goGame");
+  await page.click(".tc-game-card--quiz .ex-btn");
+  await page.waitForURL(/quiz\.html/);
+  await expect(page.locator("#poolInfo, .t-pool").first()).toContainText("1 გაკვეთილი");
+  await expect(page.locator(".ex-nav .ex-link--on")).toHaveText("აქტივობები");
+  // მოსწავლის ხედი
+  await page.goto("lesson.html?course=grade-8&lesson=" + id);
+  await page.waitForSelector("#primaryBtn");
+  const result = await page.evaluate(solveLesson, { course: "grade-8", lesson: id });
+  expect(result.error, JSON.stringify(result)).toBeUndefined();
+  const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
+  expect([profile.xp, profile.completedLessons.length]).toEqual([0, 0]);
+  expect(errors).toEqual([]);
+});
+
+test("ტესტის შედგენა: ორი ვარიანტი, პასუხების ფურცელი ემთხვევა, ბეჭდვა და შენახვა", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-tests.html?course=grade-9");
+  await page.locator("#testLessons .t-check--chapter input").first().check();
+  await page.click("#testBuild");
+  await expect(page.locator("#testSheet .tc-task")).toHaveCount(12);
+  await page.locator(".tc-task__tools button >> text=ამოღება").first().click();
+  await expect(page.locator("#testSheet .tc-task")).toHaveCount(11);
+  await page.click("#testPrintBtn");
+  expect(await page.evaluate(() => window.printed)).toBe(true);
+  await expect(page.locator("#testPrint .tc-sheet")).toHaveCount(3);
+  await expect(page.locator("#savedList .tc-item")).toHaveCount(1);
+  // ორივე ვარიანტში ფურცლის ასო გაკვეთილის სწორ პასუხზე მიუთითებს
+  const wrong = await page.evaluate(() => {
+    const test = window.IMS_TEACHER.load().tests[0];
+    const letters = window.IMS_LESSON_VIEW.LETTERS;
+    return [0, 1].flatMap((k) => window.IMS_TEST_PAPER.layout(test, k)).flatMap((g) => g.tasks).filter(({ item, options, right }) => {
+      const s = item.step;
+      if (s.type === "truefalse") return (right === "ა") !== s.answer;
+      if (s.type === "match") return right.split(", ").some((r) => { const [i, l] = r.split("-"); return options[letters.indexOf(l)] !== s.pairs[i - 1][1]; });
+      return options[letters.indexOf(right)] !== s.options[s.answer];
+    }).length;
+  });
+  expect(wrong).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test("კლასი და დავალება: კოდი → მოსწავლე შედის → ასრულებს → მასწავლებელი ხედავს (ელფოსტის გარეშე)", async ({ page }) => {
+  const errors = watchErrors(page);
+  const teacher = await registerAs(page, "teacher", "მასწავლებელი");
+  await page.goto("teacher-classes.html");
+  await page.fill("#newName", "8ბ");
+  await page.selectOption("#newCourse", "grade-8");
+  await page.click("#newClass button");
+  await page.waitForURL(/class=\d{6}/);
+  const code = new URL(page.url()).searchParams.get("class");
+  // დავალება - მე-3 გაკვეთილი (ბილიკზე ჯერ ჩაკეტილია)
+  await page.goto("teacher-tasks.html?class=" + code);
+  await page.locator("#taskLessons details summary").first().click();
+  await page.locator("#taskLessons .t-chapter__list").first().locator("input").nth(2).check();
+  await page.click("#taskAdd");
+  await expect(page.locator("#activeTasks .tc-item")).toHaveCount(1);
+  const id = await page.evaluate(() => window.IMS_DATA.getCourse("grade-8").lessons[2].id);
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+
+  const student = await registerAs(page, "student", "ლუკა", "grade-8");
+  await expect(page.locator("#tasksCard")).toBeHidden();
+  await page.locator("[data-profile-btn]:visible").first().click();
+  await page.click("#classBtn");
+  await page.fill(".class-join__input", "000000");
+  await page.click(".class-join__form button");
+  await expect(page.locator(".class-join__note")).toHaveClass(/is-error/);
+  await page.fill(".class-join__input", code);
+  await page.click(".class-join__form button");
+  await expect(page.locator(".class-join__note")).toContainText("8ბ");
+  await page.click(".class-join .confirm-dialog__actions button");
+  await page.click("#tasksCard a");
+  await page.waitForURL(new RegExp("lesson=" + id));
+  await page.waitForSelector("#primaryBtn");
+  const result = await page.evaluate(solveLesson, { course: "grade-8", lesson: id });
+  expect(result.error, JSON.stringify(result)).toBeUndefined();
+  await page.goto("dashboard.html");
+  await page.waitForSelector(".chapter-list > *");
+  await expect(page.locator("#tasksCard")).toBeHidden();
+
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+  await page.click("#tabLogin");
+  await page.fill("#email", teacher);
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(/teacher\.html/);
+  await page.goto("teacher-classes.html?class=" + code);
+  await expect(page.locator("#studentsBody tr")).toContainText("ლუკა");
+  await page.click("#classTasks summary");
+  await expect(page.locator("#classTasks")).toContainText("ლუკა - შეასრულა");
+  expect(await page.content()).not.toContain(student);
   expect(errors).toEqual([]);
 });
 
