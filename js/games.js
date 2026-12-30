@@ -204,9 +204,13 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   // ავტორის რეჟიმი: მთელი კურსი ღიაა (როგორც გაკვეთილებში), შედეგი, XP და მძივი არ ინახება
   const isPreview = store.isAuthor();
 
+  const passedAny = (profile) => Boolean(profile) && course.lessons.some((l) => profile.completedLessons.includes(l.id));
+
+  /** თამაშების მასალა. პირველ გაკვეთილამდე ცარიელია: ყველა კლასში თამაშები მინიმუმ 1 გაკვეთილის შემდეგ იხსნება. */
   function unlockedLessons(profile = store.loadProfile()) {
     if (isPreview) return course.lessons.slice();
-    const done = new Set(profile ? profile.completedLessons : []);
+    if (!passedAny(profile)) return [];
+    const done = new Set(profile.completedLessons);
     const currentIndex = course.lessons.findIndex((l) => !done.has(l.id));
     return course.lessons.filter((l, i) => done.has(l.id) || i === currentIndex);
   }
@@ -422,10 +426,9 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const chapterLabel = now.chapter ? "თავი " + toRoman(now.chapter.number) : "";
     el.scopeName.textContent = now.section ? now.section.number + ". " + now.section.title
       : now.chapter ? chapterLabel + ". " + now.chapter.title : allName;
-    // ჯერ არაფერია გავლილი: რა სჭირდება თამაშებს (ზოგ კლასში რბოლას პირველი გაკვეთილის კითხვებიც ჰყოფნის და უკვე ღიაა)
-    const fresh = !isPreview && !course.lessons.some((l) => done.has(l.id)) && inScope(unlocked, state.scope).length > 0;
-    const raceOpen = fresh && questionPool(unlocked).length >= RACE_MIN_QUESTIONS;
-    el.scopeMeta.textContent = fresh ? (raceOpen ? "დანარჩენი თამაშების" : "თამაშების") + " ჩასართავად გაიარე მინიმუმ 1 გაკვეთილი"
+    // ჯერ არაფერია გავლილი: რა სჭირდება თამაშებს (შემდეგ თავებში ერთი გაკვეთილი არ ეყოფა - იქ მხოლოდ რიცხვია)
+    const fresh = !unlocked.length && inScope(course.lessons.slice(0, 1), state.scope).length > 0;
+    el.scopeMeta.textContent = fresh ? "თამაშების ჩასართავად გაიარე მინიმუმ 1 გაკვეთილი"
       : (now.section ? chapterLabel + " · " : "") + count(state.scope);
 
     const rows = [];
@@ -522,8 +525,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   /** ჯერ არც ერთი გაკვეთილი: თავების სიის ქვემოთ - ახსნა და ბმული პირველ გაკვეთილზე. */
   function renderFirst() {
-    const done = store.loadProfile().completedLessons;
-    const first = !isPreview && !course.lessons.some((l) => done.includes(l.id));
+    const first = !isPreview && !passedAny(store.loadProfile());
     $("firstCard").hidden = !first;
     if (!first) return;
     const next = Array.from(document.querySelectorAll('.pg-game[data-wait="1"] .pg-name'), (n) => "„" + n.textContent + "“");

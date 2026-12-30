@@ -75,6 +75,9 @@ test("მოსწავლე მხოლოდ თავის კლას�
   expect(await cardIds(page)).toEqual(["grade-7", "grade-7-world"]);
   // სხვა კლასის მისამართიც თავის კლასს ხსნის
   await page.goto("games.html?course=grade-9");
+  // ერთი წესი ყველა კლასში: პირველ გაკვეთილამდე ყველა თამაში დახურულია
+  await expect(page.locator("#raceRecord")).toContainText("გაიხსნება 1 გაკვეთილის შემდეგ");
+  await expect(page.locator(".pg-game:not(.is-locked)")).toHaveCount(0);
   await expect(page.locator("#courseChips button")).toHaveCount(2);
   await expect(page.locator("#hubCourse")).toContainText("მე-7 კლასი");
   await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.completedLessons.push("g7-l1"); }));
@@ -821,8 +824,9 @@ test("თამაშები: ახალ მოსწავლეს უხ�
   await expect(page.locator("#scopeMeta")).toHaveText("თამაშების ჩასართავად გაიარე მინიმუმ 1 გაკვეთილი");
   await page.click("#scopeBtn");
   await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(3);
-  await page.locator("#scopeList .is-off button").first().click();
+  await page.locator("#scopeList button.pg-scope__pick").last().click();
   await expect(page.locator("#scopeName")).toContainText("თავი II");
+  await expect(page.locator("#scopeMeta")).toContainText("გავლილია 0 / ");
   await expect(page.locator("#raceRecord")).toContainText("გაკვეთილის შემდეგ");
   await page.click("#scopeBtn");
   await page.locator("#scopeList button.pg-scope__pick").first().click();
