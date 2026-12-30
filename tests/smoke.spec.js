@@ -956,6 +956,51 @@ test("დაფა კაბინეტის იერით: ბანერ�
   expect(errors).toEqual([]);
 });
 
+test("ურის თამაში: ჯერი მხოლოდ მიზეზით რჩება ან გადადის, 0 და დამატებითი აგდება გასაგებად წერია", async ({ page }) => {
+  const errors = watchErrors(page);
+  // პაუზები 100-ჯერ აჩქარებულია - მთელი პარტია რამდენიმე წამში მთავრდება
+  await page.addInitScript(() => {
+    const real = window.setTimeout.bind(window);
+    window.setTimeout = (fn, ms, ...rest) => real(fn, (ms || 0) / 100, ...rest);
+  });
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await page.goto("games.html?author=1"); // ავტორს თამაში გაკვეთილების გარეშეც ეხსნება
+  await expect(page.locator("#urStart")).toBeEnabled();
+  const throws = await page.evaluate(async () => {
+    const $ = (id) => document.getElementById(id);
+    $("urStart").click();
+    $("urHowtoGo").click();
+    const list = [];
+    let now = null;
+    // ვხედავთ მხოლოდ იმას, რასაც მოთამაშე: ვისი ჯერია, რამდენი გამოვიდა და რა წერია
+    const look = () => {
+      const turn = $("urWhoMe").classList.contains("is-turn") ? "me" : $("urWhoAi").classList.contains("is-turn") ? "ai" : "";
+      if (!turn) return;
+      if (!$("urDsum").textContent) { now = null; return; }
+      if (!now) list.push(now = { turn, roll: Number($("urDsum").textContent.replace("=", "")), pop: "", hint: "" });
+      if ($("urPop").classList.contains("is-show")) now.pop += $("urPop").textContent + " ";
+      now.hint += $("urHintBig").textContent + " " + $("urHintSmall").textContent + " ";
+    };
+    new MutationObserver(look).observe($("ur"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+    while ($("result").hidden) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const stone = document.querySelector("#urBoard .is-can");
+      if (stone) stone.click();
+      else $("urRoll").click(); // კომპიუტერის ჯერზე ღილაკი გამორთულია - დაჭერა არაფერს ცვლის
+    }
+    return list;
+  });
+  expect(throws.length).toBeGreaterThan(20);
+  throws.slice(0, -1).forEach((t, i) => {
+    const next = throws[i + 1];
+    const again = t.pop.includes("ვარდული");
+    expect(next.turn === t.turn, JSON.stringify([t, next])).toBe(again);
+    if (again && next.turn === "ai") expect(next.hint).toContain("დამატებითი აგდებაა");
+    if (t.turn === "me" && t.roll === 0) expect(t.pop).toContain("ახლა კომპიუტერის ჯერია");
+  });
+  expect(errors).toEqual([]);
+});
+
 test("ბურგერი: სამივე პროფილს ერთნაირად აქვს და ფართო მენიუს პუნქტებს იმეორებს", async ({ page }) => {
   const errors = watchErrors(page);
   const texts = (selector) => page.locator(selector).evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));

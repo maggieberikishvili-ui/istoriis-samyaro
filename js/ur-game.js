@@ -26,6 +26,10 @@
   const ROSETTES = [4, 8, 14];          // ვარდულები შენი გზის ნომრებით
   const XP_WIN = 15;                    // მოგება კომპიუტერთან
   const XP_PLAY = 5;                    // დასრულებული თამაში (წაგებაც ითვლება)
+  // კომპიუტერის სიძლიერე: რამდენად შემთხვევით ირჩევს სვლას (ქულა + 0-დან ამ რიცხვამდე). კამათელს არ ეხება!
+  // სიმულაცია: ჩვეულებრივი - ყურადღებიანი დამწყები პარტიების ~50%-ს იგებს; ძლიერი - ~20%-ს, თანაბარი მოთამაშე ~50%-ს.
+  const LUCK_EASY = 70;
+  const LUCK_STRONG = 3;
   // ფირფიტების ორნამენტი (ზოლის გასწვრივ); null - სახლი/ფინიში
   const SIDE = ["rosette", "eyes", "circles", "eyes", null, null, "rosette", "diamond"];
   const MID = ["grid", "circles", "eyes", "rosette", "grid", "diamond", "eyes", "grid"];
@@ -145,6 +149,7 @@
       modePvp: $("urModePvp"),
       routeChip: $("urRouteChip"),
       slowChip: $("urSlowChip"),
+      strongChip: $("urStrongChip"),
       newChip: $("urNewChip"),
       howRose: $("urHowRose"),
       howDie: $("urHowDie"),
@@ -152,7 +157,8 @@
 
     const S = {
       me: [], ai: [], turn: "me", roll: null, dice: null, busy: false, over: false,
-      mode: "ai", route: true, slow: true, moving: null, aiPick: null, aiLast: null,
+      mode: "ai", route: true, slow: true, strong: false, moving: null, aiPick: null, aiLast: null,
+      again: false, // ვარდულით მიღებული დამატებითი აგდება
       token: 0, // იზრდება ყოველ ახალ თამაშზე/გასვლაზე - ძველი ანიმაციები ჩერდება
     };
     let horiz = true;
@@ -214,7 +220,7 @@
       S.token += 1;
       S.me = Array(PIECES).fill(0);
       S.ai = Array(PIECES).fill(0);
-      Object.assign(S, { turn: "me", roll: null, dice: null, busy: false, over: false, moving: null, aiPick: null, aiLast: null });
+      Object.assign(S, { turn: "me", roll: null, dice: null, busy: false, over: false, moving: null, aiPick: null, aiLast: null, again: false });
       el.pop.classList.remove("is-show");
       drawDice();
       hint();
@@ -239,6 +245,7 @@
       return out;
     }
 
+    const OF = (p) => (p === "me" ? "ლაჟვარდისფრის" : "ლალისფრის");
     const NAME = (p) => (p === "me" ? (vsAi() ? "შენ" : "ლაჟვარდისფერი") : (vsAi() ? "კომპიუტერი" : "ლალისფერი"));
 
     /* ---------- მინიშნება ---------- */
@@ -258,7 +265,8 @@
       } else if (!human(p)) {
         say("screen", "კომპიუტერის ჯერია…");
       } else if (S.roll === null) {
-        say("die", vsAi() ? "შენი ჯერია" : p === "me" ? "ლაჟვარდისფრის ჯერია" : "ლალისფრის ჯერია", "დააჭირე „აგდებას“.");
+        say("die", (S.again ? "ისევ " : "") + (vsAi() ? "შენი" : OF(p)) + " ჯერია",
+          S.again ? "ვარდული კიდევ ერთ აგდებას იძლევა - დააჭირე „აგდებას“." : "დააჭირე „აგდებას“.");
       } else {
         const n = S.roll;
         const moves = legalMoves(p, n);
@@ -314,8 +322,7 @@
     /* ---------- სვლა ---------- */
 
     async function onRoll() {
-      if (S.over) { reset(); return; }
-      if (S.busy || S.roll !== null || !human(S.turn)) return;
+      if (S.over || S.busy || S.roll !== null || !human(S.turn)) return;
       S.busy = true;
       S.aiLast = null;
       render();
@@ -324,9 +331,12 @@
       hint();
       render();
       if (!legalMoves(S.turn, S.roll).length) {
+        // ჯერი გადადის: დიდი შეტყობინება, როგორც კომპიუტერის 0-ზე - თორემ ჩანს, თითქოს კომპიუტერი „ისევ“ აგდებს
         S.busy = true;
         render();
-        await sleep(1600);
+        await sleep(500);
+        await pop("die", S.roll === 0 ? "0 გამოვიდა" : S.roll + " გამოვიდა - სვლა არ არის",
+          "ახლა " + (vsAi() ? "კომპიუტერის" : OF(other(S.turn))) + " ჯერია.", 1700);
         S.busy = false;
         endTurn(false);
       }
@@ -335,7 +345,7 @@
     async function move(p, mv) {
       S.busy = true;
       S.moving = { p: p, i: mv.i };
-      const stepMs = p === "ai" && vsAi() ? (S.slow ? 420 : 240) : 200;
+      const stepMs = p === "ai" && vsAi() ? (S.slow ? 300 : 200) : 200;
       for (let pos = mv.from + 1; pos <= mv.to; pos++) {
         S[p][mv.i] = pos;
         render();
@@ -375,7 +385,7 @@
         finish();
         return;
       }
-      if (p === "ai" && vsAi()) await aiWait(900);
+      if (p === "ai" && vsAi()) await aiWait(400);
       S.busy = false;
       endTurn(rosette);
     }
@@ -387,6 +397,7 @@
     function endTurn(again) {
       if (S.over) return;
       if (!again) S.turn = other(S.turn);
+      S.again = again;
       S.roll = null;
       S.dice = null;
       drawDice();
@@ -406,31 +417,32 @@
       if (shared(mv.from) && mv.from !== 8) s += 8;
       if (mv.from === 8) s -= 15;
       if (shared(mv.to) && mv.to !== 8 && opp.some((o) => o > 0 && o < mv.to && mv.to - o <= 4)) s -= 12;
-      return s + Math.random() * 3;
+      return s + Math.random() * (S.strong ? LUCK_STRONG : LUCK_EASY);
     }
 
     async function aiTurn() {
+      const why = S.again ? "ვარდულზე დადგა - ეს დამატებითი აგდებაა." : "";
       S.busy = true;
       S.aiLast = null;
       render();
-      say("screen", "კომპიუტერის ჯერია");
-      await aiWait(1000);
+      say("screen", S.again ? "კომპიუტერი ისევ აგდებს" : "კომპიუტერის ჯერია", why);
+      await aiWait(700);
       await throwDice();
       render();
       const moves = legalMoves("ai", S.roll);
-      say("screen", "კომპიუტერს გამოუვიდა " + S.roll);
+      say("screen", "კომპიუტერს გამოუვიდა " + S.roll, why);
       if (!moves.length) {
-        await aiWait(1800);
+        await aiWait(900);
         await pop("screen", S.roll === 0 ? "0 გამოუვიდა" : "სვლა ვერ გააკეთა", "ახლა შენი ჯერია!");
         S.busy = false;
         endTurn(false);
         return;
       }
-      await aiWait(1300);
-      const mv = moves.sort((a, b) => score(b) - score(a))[0];
+      await aiWait(900);
+      const mv = moves.map((m) => ({ m: m, s: score(m) })).sort((a, b) => b.s - a.s)[0].m; // ქულა თითო სვლას ერთხელ
       S.aiPick = { from: spot("ai", mv.from), to: spot("ai", mv.to) };
       render();
-      await aiWait(1700);
+      await aiWait(1000);
       S.aiPick = null;
       S.aiLast = { from: spot("ai", mv.from), to: mv.to === FINISH ? null : spot("ai", mv.to) };
       await move("ai", mv);
@@ -478,7 +490,7 @@
     }
 
     function render() {
-      const { createEl, iconEl, iconText } = window.IMS_UTILS;
+      const { createEl, iconEl } = window.IMS_UTILS;
       el.board.replaceChildren();
       const moves = S.roll && human(S.turn) && !S.busy ? legalMoves(S.turn, S.roll) : [];
       const at = (key, lane, idx) => moves.filter((m) => {
@@ -569,10 +581,9 @@
       el.nameAi.textContent = NAME("ai");
       el.nameMe.textContent = NAME("me");
 
-      const canRoll = S.over || (!S.busy && S.roll === null && human(S.turn));
+      const canRoll = !S.over && !S.busy && S.roll === null && human(S.turn);
       el.roll.disabled = !canRoll;
       el.roll.classList.toggle("is-pulse", canRoll);
-      iconText(el.roll, S.over ? "redo" : "die", S.over ? "ახალი თამაში" : "აგდება");
     }
 
     function drawRoute() {
@@ -656,6 +667,7 @@
     el.modeAi.addEventListener("click", () => { if (S.mode !== "ai") askRestart(() => setMode("ai")); });
     el.modePvp.addEventListener("click", () => { if (S.mode !== "pvp") askRestart(() => setMode("pvp")); });
     el.slowChip.addEventListener("click", () => { S.slow = !S.slow; setChip(el.slowChip, S.slow); });
+    el.strongChip.addEventListener("click", () => { S.strong = !S.strong; setChip(el.strongChip, S.strong); });
     el.routeChip.addEventListener("click", () => { S.route = !S.route; setChip(el.routeChip, S.route); render(); });
     // თამაშიდან გასვლა (✕) - კომპიუტერის დაწყებული სვლა ჩერდება
     el.screen.querySelector(".games-exit").addEventListener("games-exit-confirmed", () => { S.token += 1; });

@@ -600,6 +600,7 @@
   left: 50%;
   top: 38%;
   z-index: 8;
+  width: max-content;   /* left: 50% ტელეფონზე ტექსტს ვიწრო სვეტად ჭრიდა */
   max-width: 88vw;
   padding: var(--space-3) var(--space-5);
   font-size: var(--fs-lg);
