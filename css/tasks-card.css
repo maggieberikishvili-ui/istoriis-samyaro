@@ -12,6 +12,13 @@
 
 .tasks-card[hidden] { display: none; }
 
+/* ტელეფონის დაფა: მხოლოდ უახლოესი დავალება; ყველა - ბურგერში, „ჩემი კლასი“ */
+@media (max-width: 759px) {
+  .layout--home .tasks-card { padding: var(--space-3); border: 1px solid var(--color-border); }
+  .layout--home .tasks-card__title { margin-bottom: var(--space-1); padding-left: var(--space-1); font-family: inherit; font-size: var(--fs-xs); color: var(--color-text-muted); }
+  .layout--home :is(.tasks-card__list li + li, .tasks-card__all) { display: none; }
+}
+
 .tasks-card__title { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-size: var(--fs-md); }
 .tasks-card__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 

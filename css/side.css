@@ -74,10 +74,6 @@ body {
 }
 
 /* ---------- მარცხენა სვეტი ---------- */
-.side__sheet-head {
-  display: none;
-}
-
 .side__logo {
   display: inline-flex;
   align-items: center;
@@ -328,33 +324,7 @@ body {
 .today-stat--xp     { --sc: var(--color-accent); }
 .today-stat--hearts { --sc: var(--color-hearts); }
 
-.today__refill {
-  display: flex;
-}
-
-.today__refill .btn--refill {
-  width: 100%;
-}
-
-/* „+ სიცოცხლის აღდგენა“ ღილაკი - ტელეფონზე, როცა სიცოცხლე < 5 (უფრო ფართოზე ბმულია ბანერის ქვეშ, .home-kpi) */
-.btn--refill {
-  --btn-bg: var(--color-surface);
-  --btn-color: var(--ex-bad);
-  --btn-border: var(--color-border);
-  min-height: 40px;
-  padding: var(--space-1) var(--space-3);
-  white-space: nowrap;
-}
-
-@media (min-width: 760px) {
-  .today__refill { display: none; }
-}
-
-.btn--refill:hover {
-  text-decoration: none;
-}
-
-/* ბარათები: გააგრძელე / ბოლო ჩანაწერი / შეცდომები / საგანძური.
+/* ბარათები: გააგრძელე / ბოლო ჩანაწერი / საგანძური.
    ერთი ფორმა ყველასთვის: თეთრი, თხელი ხაზით, როგორც კაბინეტში;
    ფერი (--tc) მხოლოდ ხატულის წრეში, წარწერასა და ისარში. */
 .today-card {
@@ -376,11 +346,6 @@ body {
   display: none;
 }
 
-/* შეცდომები მარცხენა მენიუშია - ბარათი მხოლოდ ტელეფონზე, სადაც მარცხენა სვეტი არ ჩანს */
-@media (min-width: 760px) {
-  .today-card--mistakes { display: none; }
-}
-
 .today-card:hover {
   text-decoration: none;
   background-color: var(--color-bg-soft);
@@ -389,7 +354,6 @@ body {
 .today-card--continue { --tc: var(--color-text-muted); flex-wrap: wrap; row-gap: var(--space-3); padding: var(--space-4); }
 .today-card--notes    { --tc: var(--color-hearts); }
 .today-card--treasure { --tc: var(--gem-gold-mid); }
-.today-card--mistakes { --tc: var(--color-danger); }
 
 /* „გაგრძელება“ - ბარათის ღილაკი: დაფაზე სავსე, სხვა გვერდებზე ხაზით (იქ მთავარი ღილაკი სხვაა) */
 .today-card__go {
@@ -402,6 +366,8 @@ body {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
 }
+
+.today-card__go .ims-icon { display: none; }
 
 .layout--home .today-card__go {
   color: var(--ex-on-accent);
@@ -636,30 +602,8 @@ body {
   border-radius: var(--radius-pill);
 }
 
-/* გადამრთველი მენიუში მხოლოდ ტელეფონზე ჩანს (დიდ ეკრანზე ის კუთხეშია) */
-.profile-menu__theme {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-}
-
 .profile-menu__sep {
   margin: var(--space-1) var(--space-2);
   border: 0;
   border-top: 1px solid var(--color-border);
-}
-
-/* ტელეფონი: ზოლში მხოლოდ მრგვალი ნიშანი, გადამრთველი - მენიუში */
-@media (max-width: 759px) {
-  .profile-btn--bar {
-    padding: 2px;
-  }
-
-  .profile-menu__theme {
-    display: flex;
-  }
 }

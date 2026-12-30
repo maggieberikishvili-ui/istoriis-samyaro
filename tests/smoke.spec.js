@@ -305,6 +305,12 @@ async function registerAs(page, role, name, course) {
   return email;
 }
 
+/** ტელეფონის ბურგერ მენიუს გახსნა (js/drawer.js). */
+async function openDrawer(page) {
+  await page.click(".dr-top__burger");
+  await expect(page.locator(".dr")).toBeVisible();
+}
+
 const TEACHER_PAGES = ["teacher", "teacher-lessons", "teacher-activities", "teacher-tests", "teacher-classes", "teacher-tasks"];
 
 test("მასწავლებლის კაბინეტი: ყველა გვერდი, კომპიუტერი და ტელეფონი; მოსწავლეს არ ეხსნება", async ({ page }) => {
@@ -891,7 +897,7 @@ test("თამაშები ავტორის რეჟიმში: ა�
   expect(errors).toEqual([]);
 });
 
-test("დაფა: „შეცდომები“ კომპიუტერზე მხოლოდ მარცხენა მენიუშია, ტელეფონზე - ბარათად", async ({ page }) => {
+test("დაფა: „შეცდომები“ კომპიუტერზე მხოლოდ მარცხენა მენიუშია, ტელეფონზე - ბურგერში", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1366, height: 768 });
   await registerAs(page, "student", "ლუკა", "grade-8");
@@ -912,7 +918,9 @@ test("დაფა: „შეცდომები“ კომპიუტე�
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("dashboard.html");
-  await expect(page.locator("#mistakesLink")).toBeVisible();
+  await expect(links).toHaveCount(0); // დაფაზე ბარათი აღარ არის
+  await openDrawer(page);
+  await expect(page.locator(".dr a[href*='mode=mistakes'] .dr-link__count")).toHaveText("1");
   await page.goto("progress.html");
   await expect(page.locator("#fixCard")).toBeVisible();
   expect(errors).toEqual([]);
@@ -932,13 +940,89 @@ test("დაფა კაბინეტის იერით: ბანერ�
   await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.hearts = 2; }));
   await page.reload();
   await expect(page.locator("#homeHearts")).toHaveText("2 / 5");
-  await expect(page.locator("#refillItem")).toBeHidden(); // ღილაკი მხოლოდ ტელეფონზეა
+  await expect(page.locator(".dr-top")).toBeHidden(); // ბურგერი მხოლოდ ტელეფონზეა
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".home-top")).toBeHidden();
-  await expect(page.locator("#refillItem")).toBeVisible();
+  await expect(page.locator(".dr-top__hearts")).toHaveText("2");
+  // „გააგრძელე“ ბილიკის ზემოთაა
+  const [card, path] = await Promise.all(["#continueCard", "#chapterList"].map((id) => page.locator(id).boundingBox()));
+  expect(card.y).toBeLessThan(path.y);
+  await page.click(".dr-top__hearts");
+  await expect(page.locator(".dr__refill")).toHaveAttribute("href", /mode=practice/);
+  await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.locator("#homeHeartsNote a").click();
   await expect(page).toHaveURL(/mode=practice/);
+  expect(errors).toEqual([]);
+});
+
+test("ბურგერი: სამივე პროფილს ერთნაირად აქვს და ფართო მენიუს პუნქტებს იმეორებს", async ({ page }) => {
+  const errors = watchErrors(page);
+  const texts = (selector) => page.locator(selector).evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));
+  /** ფართო მენიუ კომპიუტერზე = ბურგერი ტელეფონზე, პროფილის ყველა გვერდზე. */
+  const same = async (home, wide, pages) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(home + ".html");
+    await expect(page.locator(".dr-top")).toBeHidden();
+    const expected = await texts(wide);
+    expect(expected.length).toBeGreaterThan(4);
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const name of pages) {
+      await page.goto(name + ".html");
+      await openDrawer(page);
+      expect(await texts(".dr-link__text"), name).toEqual(expected);
+      await expect(page.locator(".dr-link.is-on"), name).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), name).toBeLessThanOrEqual(0);
+    }
+  };
+
+  await registerAs(page, "student", "ლუკა", "grade-7");
+  await same("dashboard", "#sideMenu .side-link:not([hidden]) .side-link__text", ["dashboard", "games", "treasury", "my-class", "notebook", "progress", "kings"]);
+
+  // იხურება: ✕, Esc, ფონი; გახსნილი გვერდის პუნქტი იქვე ტოვებს
+  await page.goto("dashboard.html");
+  const panel = page.locator(".dr");
+  for (const close of [() => page.click(".dr__head .dr-btn"), () => page.keyboard.press("Escape"), () => page.mouse.click(380, 400), () => page.click(".dr-link.is-on")]) {
+    await openDrawer(page);
+    await close();
+    await expect(panel).toBeHidden();
+  }
+  await expect(page).toHaveURL(/dashboard\.html/);
+  // მეორე საგანი ბურგერიდან იცვლება - დაფაზეც და სხვა გვერდზეც
+  await openDrawer(page);
+  await page.locator(".dr-course").nth(1).click();
+  await expect(page.locator(".dr-top__title small")).toHaveText("მსოფლიო");
+  await openDrawer(page);
+  await page.click(".dr-link--games");
+  await page.waitForURL(/games\.html\?course=grade-7-world/);
+  // „კლასის შეცვლა“ და „გასვლა“ - მენიუ იხურება და ფანჯარა ჩნდება
+  await openDrawer(page);
+  await page.click(".dr__row--grade");
+  await expect(panel).toBeHidden();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await openDrawer(page);
+  await page.click(".dr__row--out");
+  await expect(panel).toBeHidden();
+  await Promise.all([page.waitForURL(/index\.html/), page.click(".confirm-dialog button >> text=დიახ, გავალ")]);
+
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await page.evaluate(() => window.IMS_DATA.setGrade("national-exams"));
+  // შეცდომები ახალ აბიტურიენტს ჯერ არ აქვს - ფართო მენიუში ბმული რჩება, ბურგერში რიცხვთან ერთად ჩნდება
+  await same("exam", ".ex-nav a.ex-link:not(#exMistakesNav)", ["exam", "my-class", "notebook", "progress", "exam-guide"]);
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+
+  await registerAs(page, "teacher", "მასწავლებელი");
+  await same("teacher", ".ex-nav a.ex-link", TEACHER_PAGES);
+  // საკლასო თამაში: ზოლიდან აქტივობებზე ვბრუნდებით, თამაშისას ზოლი არ ჩანს
+  await page.goto("quiz.html?course=grade-8&lesson=g8-l12");
+  await expect(page.locator(".dr-top")).toBeVisible();
+  await page.click(".gs-start");
+  await expect(page.locator(".dr-top")).toBeHidden();
+  await page.goto("quiz.html");
+  await page.click(".dr-top__title a");
+  await page.waitForURL(/teacher-activities\.html/);
   expect(errors).toEqual([]);
 });
 

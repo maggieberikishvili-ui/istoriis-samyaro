@@ -576,27 +576,8 @@ button.ex-avatar[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ex-accent-s
 @media (max-width: 859px) {
   .ex-app { grid-template-columns: minmax(0, 1fr); }
 
-  .ex-nav {
-    position: static;
-    height: auto;
-    padding: var(--space-3) var(--space-4) var(--space-2);
-    border-right: 0;
-    border-bottom: 1px solid var(--ex-border);
-  }
-
-  .ex-brand { margin-bottom: var(--space-3); }
-
-  .ex-links {
-    display: flex;
-    gap: var(--space-2);
-    overflow-x: auto;
-    padding-bottom: var(--space-2);
-  }
-
-  .ex-link { flex: none; width: auto; white-space: nowrap; }
-  .ex-link--logout { margin-top: 0; }
-
-  .ex-main { padding: var(--space-3) var(--space-4) var(--space-6); }
+  /* მენიუს ნაცვლად - ბურგერი (css/drawer.css) */
+  .ex-main { padding: var(--space-4) var(--space-4) var(--space-6); }
 
   .ex-banner { flex-direction: column; align-items: flex-start; }
   .ex-countdown { text-align: left; }

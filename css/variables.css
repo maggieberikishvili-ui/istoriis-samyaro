@@ -91,7 +91,7 @@
   --medal-d: 124px;  --medal-d-sm: 86px;      /* თავის ბარათის მედალიონი (ექსპონატი წრეში) */
   --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
   --medal-pad: 14px;  --medal-pad-sm: 10px;
-  --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (dashboard/lesson ცვლის) */
+  --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (lesson ცვლის) */
   --author-badge-top: 4.25rem;       /* იგივე გაკვეთილში: ზედა ზოლის ქვემოთ */
   --update-note-step: 3rem;          /* „ახალი ვერსია მზადაა“ - ავტორის ნიშნის ზემოთ */
 
@@ -242,8 +242,6 @@
   --kt-cap-size: 1.45em;                      /* ასომთავრული საწყისი ასო */
   --kt-info-w: 320px;                     /* ინფორმაციის პანელი (ფართო ეკრანი) */
   --topbar-height: 56px;
-  --tabbar-height: 62px;
-  --tabbar-icon-size: 24px;
   --sheet-shadow: rgba(43, 38, 35, 0.22); /* ქვემოდან ამომავალი ფანჯრის ჩრდილი */
   --scrim: rgba(28, 22, 16, 0.45);        /* ფანჯრის უკან ფონის ჩაბნელება */
 

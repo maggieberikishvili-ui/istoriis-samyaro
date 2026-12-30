@@ -34,27 +34,14 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   /* ---------- DOM ---------- */
 
   const el = {
-    refillItem: document.getElementById("refillItem"),
-    refillBtn: document.getElementById("refillBtn"),
     treasureCard: document.getElementById("treasureCard"),
     treasureArt: document.getElementById("treasureArt"),
     treasureKicker: document.getElementById("treasureKicker"),
     treasureTitle: document.getElementById("treasureTitle"),
     treasureMeta: document.getElementById("treasureMeta"),
-    gamesTab: document.getElementById("gamesTab"),
-    mistakesLink: document.getElementById("mistakesLink"),
     notebookCard: document.getElementById("notebookCard"),
     notebookText: document.getElementById("notebookText"),
     notebookMeta: document.getElementById("notebookMeta"),
-    mistakesText: document.getElementById("mistakesText"),
-    meDot: document.getElementById("meDot"),
-    courseBtn: document.getElementById("courseBtn"),
-    courseBtnText: document.getElementById("courseBtnText"),
-    courseBtnSubject: document.getElementById("courseBtnSubject"),
-    meTab: document.getElementById("meTab"),
-    menuClose: document.getElementById("menuClose"),
-    menuScrim: document.getElementById("menuScrim"),
-    courseList: document.getElementById("courseList"),
     pathSection: document.getElementById("pathSection"),
     chapterList: document.getElementById("chapterList"),
     toast: document.getElementById("toast"),
@@ -73,12 +60,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     }, 2800);
   }
 
-  /** ციფრები (js/side.js) და „+ სიცოცხლის აღდგენა“, როცა სიცოცხლე < 5 (Pro-ს არ სჭირდება). */
-  function renderStats() {
-    const p = state.profile;
-    side.update({ profile: p });
-    el.refillItem.hidden = store.hasUnlimitedHearts(p) || p.hearts >= store.MAX_HEARTS;
-  }
+  /** ციფრები - ბანერის ქვეშ და ბურგერში (js/side.js). */
+  const renderStats = () => side.update({ profile: state.profile });
 
   /* ---------- დღიური შემოწმება და სიცოცხლეები ---------- */
 
@@ -110,18 +93,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       return;
     }
     state.courseId = courseId;
-    // „+ ❤️ აღდგენა“ - სავარჯიშო მხოლოდ არჩეული კურსის კითხვებით
-    el.refillBtn.href = window.IMS_SIDE.modeUrl("practice", courseId);
-    // თამაშები - არჩეული კურსის მასალით
-    el.gamesTab.href = store.URLS.games + "?" + new URLSearchParams({ course: courseId }).toString();
-    // ტელეფონის ღილაკი: კლასი და მის ქვეშ საგანი; ეკრანის წამკითხველი სრულ სახელს კითხულობს
-    const course = data.getCourse(courseId);
-    const [grade, subject] = course.short || [course.title];
-    el.courseBtnText.textContent = grade;
-    el.courseBtnSubject.textContent = subject || "";
-    el.courseBtnSubject.hidden = !subject;
-    el.courseBtn.setAttribute("aria-label", "კურსი: " + course.title);
-    el.courseBtn.disabled = data.myCourses().length < 2; // ერთი კურსი - ღილაკი მხოლოდ წარწერაა
     side.update({ courseId: courseId });
     // არჩეული კლასის მასალა იტვირთება მხოლოდ საჭიროებისას (js/data/<id>.js)
     el.pathSection.setAttribute("aria-busy", "true");
@@ -130,7 +101,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       el.pathSection.removeAttribute("aria-busy");
       side.update();
       renderPath();
-      renderMistakes();
       renderNotebook();
       renderTreasure();
     }, data.showLoadError);
@@ -165,17 +135,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.treasureCard.classList.toggle("is-new", fresh.length > 0);
   }
 
-  /* ---------- ჩემი შეცდომები (არჩეული კურსი) ---------- */
-
-  function renderMistakes() {
-    const count = side.mistakeCount();
-    el.mistakesLink.hidden = count === 0;
-    el.mistakesLink.href = window.IMS_SIDE.modeUrl("mistakes", state.courseId);
-    el.mistakesText.textContent = count + " კითხვა · სიცოცხლე არ აკლდება";
-    // ტელეფონის „მენიუ“ ჩანართი - წერტილით, თუ მენიუში შეცდომები ან დავალებებია
-    el.meDot.hidden = count === 0 && !window.IMS_CLASSROOM.tasksFor(state.profile.email).length;
-  }
-
   /* ---------- რვეული: ბოლო ჩანაწერი (js/notebook.js) ---------- */
 
   function renderNotebook() {
@@ -188,33 +147,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.notebookMeta.textContent = last.title + " · " + count + " ჩანაწერი";
     el.notebookCard.setAttribute("aria-label", "ჩემი რვეული - ბოლო ჩანაწერი: " + last.item.text);
   }
-
-  /* ---------- ტელეფონი: მენიუ ქვემოდან (კლასის ღილაკი / „მე“) ---------- */
-
-  const sideMenu = document.getElementById("sideMenu");
-
-  /** where: "top" - კლასების სია (კლასის ღილაკი), "bottom" - მენიუ და პროფილი („მე“). */
-  function setMenu(open, where) {
-    document.body.classList.toggle("menu-open", open);
-    el.menuScrim.hidden = !open;
-    el.courseBtn.setAttribute("aria-expanded", String(open));
-    el.meTab.setAttribute("aria-expanded", String(open));
-    if (!open) return;
-    sideMenu.scrollTop = where === "bottom" ? sideMenu.scrollHeight : 0;
-    el.menuClose.focus({ preventScroll: true });
-  }
-
-  el.courseBtn.addEventListener("click", () => setMenu(true, "top"));
-  el.meTab.addEventListener("click", () => setMenu(true, "bottom"));
-  el.menuClose.addEventListener("click", () => setMenu(false));
-  el.menuScrim.addEventListener("click", () => setMenu(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false);
-  });
-  // კლასის არჩევის შემდეგ ფანჯარა იხურება
-  el.courseList.addEventListener("click", (e) => {
-    if (e.target.closest(".course-card") && document.body.classList.contains("menu-open")) setMenu(false);
-  });
 
   /* ---------- გაკვეთილების ბილიკი ---------- */
 
@@ -1002,7 +934,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     state.profile = profile;
     renderStats();
     renderPath();
-    renderMistakes();
     renderNotebook();
     renderTreasure();
     renderTasks();

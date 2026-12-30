@@ -310,6 +310,7 @@
   }
 
   store.bindThemeToggle($("themeToggle"));
+  window.IMS_SIDE.mountDrawer("crown"); // ტელეფონის ბურგერი
   $("infoClose").addEventListener("click", closeInfo);
   $("scrim").addEventListener("click", closeInfo);
   document.addEventListener("keydown", (e) => {

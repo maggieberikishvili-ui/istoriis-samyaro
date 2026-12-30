@@ -274,7 +274,22 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     $("exMistakesNavCount").textContent = mine.length ? String(mine.length) : "";
   }
 
+  /* ---------- ტელეფონის ბურგერი (js/drawer.js) ---------- */
+
+  function drawerView() {
+    const done = new Set(profile.completedLessons);
+    const mistakes = profile.mistakes.filter((m) => m.c === course.id && data.findStep(m.c, m.l, m.i, m.q)).length;
+    return {
+      title: "კაბინეტი",
+      meta: course.title + " · " + course.lessons.filter((l) => done.has(l.id)).length + " / " + course.lessons.length + " თემა",
+      menu: window.IMS_DRAWER.examMenu("path", course.id, { mistakes: mistakes, tasks: window.IMS_CLASSROOM.tasksFor(profile.email).length }),
+      onGrade: () => window.IMS_GRADE_PICKER.change(),
+    };
+  }
+  const drawer = window.IMS_DRAWER.mount(drawerView());
+
   function renderAll() {
+    drawer.update(drawerView());
     renderHead();
     renderChapters();
     renderContinue();
@@ -315,14 +330,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   function askLogout() {
     setMenu(false);
-    confirmAction({
-      title: "გახვალ ანგარიშიდან?",
-      text: profile.isGuest
-        ? "სტუმრის პროგრესი ამ ბრაუზერში დარჩება - დაბრუნდები „სტუმრად შესვლით“."
-        : "პროგრესი შენახულია - დაბრუნებისას ისევ შეხვალ შენი ელფოსტით.",
-      ok: "დიახ, გავალ",
-      cancel: "არა",
-    }).then((ok) => { if (ok) store.logout(); });
+    window.IMS_DRAWER.askLogout();
   }
 
   $("exGrade").addEventListener("click", () => {

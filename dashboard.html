@@ -11,6 +11,7 @@
 
   <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
   <script src="js/storage.js" data-auth="required"></script>
+  <script src="js/drawer.js" data-for="student exam" data-max="759"></script>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -29,6 +30,7 @@
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/icons.css">
   <link rel="stylesheet" href="css/side.css">
+  <link rel="stylesheet" href="css/drawer.css">
   <link rel="stylesheet" href="css/tasks-card.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/gems.css">
@@ -50,30 +52,11 @@
   <script src="js/dashboard.js" defer></script>
 </head>
 <body>
-  <!-- ტელეფონი (< 760px): ზედა ზოლი - ლოგო, კლასის ღილაკი, სტატისტიკა -->
-  <header class="topbar skin">
-    <a class="topbar__logo" href="dashboard.html" aria-label="Edubba - მთავარი">
-      <img src="icons/logo-mark.svg" alt="" width="64" height="64">
-    </a>
-    <button type="button" class="topbar__course" id="courseBtn" aria-controls="sideMenu" aria-expanded="false">
-      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span class="topbar__course-arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-caret"></use></svg></span>
-    </button>
-    <ul class="topbar__stats" aria-label="შენი სტატისტიკა">
-      <li class="mini-stat mini-stat--streak"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-streak"></use></svg><span data-stat="streak">0</span><span class="visually-hidden">უწყვეტი დღე</span></li>
-      <li class="mini-stat mini-stat--xp"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-xp"></use></svg><span data-stat="xp">0</span><span class="visually-hidden">XP</span></li>
-      <li class="mini-stat mini-stat--hearts"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg><span data-stat="hearts">0</span><span class="visually-hidden">სიცოცხლე</span></li>
-    </ul>
-    <button type="button" class="profile-btn profile-btn--bar" data-profile-btn aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="პროფილის მენიუ">
-      <span class="profile-avatar" data-avatar aria-hidden="true"></span>
-    </button>
-  </header>
-
   <div class="layout layout--home">
-    <!-- მარცხენა სვეტი: „სად ვარ“ - ლოგო, კურსები, მენიუ, პროფილი.
-         ტელეფონზე ეს სვეტი ქვემოდან ამომავალი ფანჯარაა (კლასის ღილაკი / „მე“). -->
+    <!-- მარცხენა სვეტი: ლოგო, კურსები, მენიუ (js/side.js). ტელეფონზე მის ნაცვლად ბურგერია (js/drawer.js) -->
     <aside class="side side--left skin" id="sideMenu" aria-label="მენიუ"></aside>
 
-    <!-- თავი: დღე/ღამე და პროფილი, ბანერი, ოთხი ციფრი (js/side.js → buildHome). ტელეფონზე არ ჩანს - ციფრები ზედა ზოლშია -->
+    <!-- თავი: დღე/ღამე და პროფილი, ბანერი, ოთხი ციფრი (js/side.js → buildHome). ტელეფონზე არ ჩანს - ციფრები ბურგერშია -->
     <section class="home-top skin" aria-label="შენი დღე"><div data-side-part="home"></div></section>
 
     <!-- შუა: „რას ვსწავლობ“ - მხოლოდ თავები, ქვეთავები და ბილიკი -->
@@ -85,16 +68,10 @@
       </section>
     </main>
 
-    <!-- მარჯვენა სვეტი: „დღეს“ - სტატისტიკა, გაგრძელება, დავალებები.
-         ტაბლეტსა და ტელეფონზე ეს ბარათები ბილიკის თავში ჩანს. -->
+    <!-- მარჯვენა სვეტი: „დღეს“ - გაგრძელება, დავალებები, რვეული, საგანძური. ტაბლეტზე ბარათები ბილიკის თავშია,
+         ტელეფონზე - მხოლოდ „გააგრძელე“ და უახლოესი დავალება (დანარჩენი ბურგერშია) -->
     <aside class="side side--right skin" aria-label="დღეს">
       <h1 class="visually-hidden">სასწავლო დაფა</h1>
-      <!-- აღდგენა - მხოლოდ ტელეფონზე; უფრო ფართოზე ბმული „სიცოცხლის“ ციფრთანაა -->
-      <div class="today__refill" id="refillItem" hidden>
-        <a class="btn btn--danger btn--refill" id="refillBtn" href="lesson.html?mode=practice"
-           title="გაიარე 3 კითხვა და აღიდგინე 1 სიცოცხლე">+ <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg> აღდგენა</a>
-      </div>
-
       <!-- „გააგრძელე“ - შემდეგი გაკვეთილი (js/side.js) -->
       <div data-side-part="continue"></div>
 
@@ -108,16 +85,6 @@
           <span class="today-card__kicker">ბოლო ჩანაწერი</span>
           <span class="today-card__title today-card__title--clamp" id="notebookText"></span>
           <span class="today-card__meta" id="notebookMeta"></span>
-        </span>
-        <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
-      </a>
-
-      <!-- ჩემი შეცდომები - მხოლოდ ტელეფონზე (კომპიუტერსა და ტაბლეტზე მარცხენა მენიუშია) -->
-      <a class="today-card today-card--mistakes" id="mistakesLink" href="lesson.html?mode=mistakes" hidden>
-        <span class="today-card__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>
-        <span class="today-card__body">
-          <span class="today-card__title">ჩემი შეცდომები</span>
-          <span class="today-card__meta" id="mistakesText"></span>
         </span>
         <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
       </a>
@@ -147,17 +114,6 @@
       </section>
     </aside>
   </div>
-
-  <!-- ტელეფონი: ქვედა ჩანართები -->
-  <nav class="tabbar skin" aria-label="ჩანართები">
-    <a class="tabbar__tab is-active" href="dashboard.html" aria-current="page"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-path"></use></svg></span>ბილიკი</a>
-    <a class="tabbar__tab" id="gamesTab" href="games.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-games"></use></svg></span>თამაშები</a>
-    <a class="tabbar__tab" href="progress.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>პროგრესი</a>
-    <button type="button" class="tabbar__tab" id="meTab" aria-controls="sideMenu" aria-expanded="false">
-      <span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-menu"></use></svg></span>მენიუ<span class="tabbar__dot" id="meDot" hidden></span>
-    </button>
-  </nav>
-  <div class="menu-scrim" id="menuScrim" hidden></div>
 
   <!-- შეტყობინება (toast) -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

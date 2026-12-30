@@ -186,12 +186,6 @@
 }
 
 /* ---------- ტელეფონის ზოლები (კომპიუტერზე დამალულია) ---------- */
-.topbar,
-.tabbar,
-.menu-scrim {
-  display: none;
-}
-
 /* ==========================================================
    ტაბლეტი: 760–1099px
    ========================================================== */
@@ -287,317 +281,68 @@
 }
 
 /* ==========================================================
-   ტელეფონი: < 760px
+   ტელეფონი: < 760px - ზედა ზოლი და ბურგერი (css/drawer.css), „გააგრძელე“, უახლოესი დავალება და ბილიკი.
+   რვეული, საგანძური, შეცდომები, ციფრები და აპის დაყენება - ბურგერში.
    ========================================================== */
 @media (max-width: 759px) {
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
+  .layout--home {
     display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--topbar-height);
-    padding: var(--space-2) var(--space-4);
-    padding-top: calc(var(--space-2) + env(safe-area-inset-top, 0px));
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    padding: var(--space-3) var(--space-4) 0;
   }
 
-  .topbar__logo {
-    flex: none;
-  }
-
-  .topbar__logo img {
-    display: block;
-    width: var(--logo-mark-sm);
-    height: var(--logo-mark-sm);
-  }
-
-  .topbar__course {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    min-height: 40px;
-    padding: var(--space-1) var(--space-3);
-    font-family: inherit;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-heavy);
-    color: var(--color-text);
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    white-space: nowrap;
-    min-width: 0; /* დიდი XP-ის დროს ღილაკი ვიწროვდება და არა გვერდი განზე იწევს */
-  }
-
-  /* მოსწავლეს ერთი კურსი აქვს - ღილაკი მხოლოდ წარწერაა */
-  .topbar__course:disabled {
-    cursor: default;
-  }
-
-  .topbar__course:disabled .topbar__course-arrow {
+  .layout--home .home-top,
+  .layout--home .install-banner,
+  .side--right .today-card:not(.today-card--continue) {
     display: none;
   }
 
-  .topbar__course-text {
+  .layout--home .side--right {
     display: grid;
-    min-width: 0;
-    line-height: 1.2;
-    text-align: left;
-  }
-
-  .topbar__course-text > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .topbar__course-subject {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: var(--color-text-muted);
-  }
-
-  .topbar__course-subject[hidden] {
-    display: none;
-  }
-
-  .topbar__stats {
-    display: flex;
-    gap: var(--space-2);
-    margin: 0 0 0 auto;
-    padding: 0;
-    list-style: none;
-  }
-
-  .mini-stat {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-heavy);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .mini-stat--streak { color: var(--color-streak); }
-  .mini-stat--xp     { color: var(--color-accent-dark); }
-  .mini-stat--hearts { color: var(--color-hearts); }
-
-  /* ავტორის ნიშანი - ქვედა ჩანართების ზემოთ */
-  body {
-    --author-badge-bottom: calc(var(--tabbar-height) + var(--space-3) + env(safe-area-inset-bottom, 0px));
-  }
-
-  .layout {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding-inline: var(--space-4);
-    padding-bottom: calc(var(--tabbar-height) + var(--space-6));
-  }
-
-  .home-top {
-    display: none;
-  }
-
-  /* „დღეს“ ბარათები - ბილიკის თავში, ერთმანეთის ქვეშ */
-  .side--right {
-    order: 1;
-    flex-direction: column;
+    order: -1;            /* ბილიკის ზემოთ */
+    align-self: stretch;
     gap: var(--space-3);
-    padding-top: var(--space-4);
+    padding: 0;
   }
 
-  .dashboard {
-    order: 2;
+  .layout--home .dashboard {
+    padding-top: var(--space-5);
   }
 
-  .today-card,
-  .install-banner {
-    flex: none;
-  }
-
-  /* მენიუ - ქვემოდან ამომავალი ფანჯარა */
-  .layout--home .side--left {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
-    z-index: 60;
-    align-items: stretch;
-    height: auto;
-    max-height: 85vh;
-    max-height: 85dvh;
-    padding: var(--space-2) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-    border-right: 0;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    box-shadow: 0 -10px 30px var(--sheet-shadow);
-    transform: translateY(105%);
-    visibility: hidden;
-    transition: transform var(--transition), visibility var(--transition);
-  }
-
-  body.menu-open .layout--home .side--left {
-    transform: none;
-    visibility: visible;
-  }
-
-  body.menu-open {
-    overflow: hidden;
-  }
-
-  .side__sheet-head {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    min-height: var(--rd-size);  /* მრგვალი ✕ (.rd) მთლიანად ეტევა */
-  }
-
-  .side__grab {
-    width: 44px;
-    height: 5px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-border-strong);
-  }
-
-  .side__close {
-    position: absolute;
-    right: 0;
-  }
-
-  .side__logo {
-    display: none;
-  }
-
-  /* ფანჯარაში ტექსტები ისევ ჩანს */
-  .side__label,
-  .side-link__text,
-  .course-card__title,
-  .course-card__meta {
-    display: revert;
-  }
-
-  .course-card__bar {
-    display: block;
-  }
-
-  .course-card {
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: stretch;
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .course-card__badge {
-    grid-row: span 3;
-  }
-
-  .side-link {
-    justify-content: flex-start;
-  }
-
-  .side-link__count {
-    position: static;
-  }
-
-  .side-link__count--new {
-    min-width: 24px;
-    height: auto;
-    padding: 0 var(--space-2);
-    font-size: var(--fs-xs);
-  }
-
-  .menu-scrim:not([hidden]) {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 55;
-    background-color: var(--scrim);
-  }
-
-  /* ქვედა ჩანართები */
-  .tabbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    min-height: var(--tabbar-height);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background-color: var(--color-surface);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .tabbar__tab {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: var(--space-1);
-    font-family: inherit;
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: var(--color-text-muted);
-    text-decoration: none;
-    background: none;
+  /* „გააგრძელე“ - ლურჯი ზოლი, როგორც კომპიუტერის ბანერი (ფერი საგანძურიდან აქაც მოქმედებს) */
+  .side--right .today-card--continue {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--space-4);
+    color: var(--ex-banner-ink);
+    background-color: var(--home-banner);
     border: 0;
-    cursor: pointer;
   }
 
-  .tabbar__icon {
-    --icon-size: var(--tabbar-icon-size);
+  .today-card--continue .today-card__icon { display: none; }
+  .today-card--continue .today-card__kicker { color: var(--ex-banner-muted); }
+  .today-card--continue .today-card__meta { color: var(--ex-banner-muted); }
+
+  .today-card--continue .today-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .today-card--continue .today-card__go {
     display: grid;
-  }
-
-  .tabbar__tab:hover {
-    text-decoration: none;
-  }
-
-  .tabbar__tab.is-active {
-    color: var(--ex-accent);
-  }
-
-  .tabbar__tab.is-active::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 28%;
-    right: 28%;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background-color: var(--ex-accent);
-  }
-
-  .tabbar__dot {
-    position: absolute;
-    top: var(--space-2);
-    right: 30%;
-    width: 9px;
-    height: 9px;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--home-banner);
+    background-color: var(--ex-banner-ink);
     border-radius: 50%;
-    background-color: var(--color-secondary);
   }
 
-  .tabbar__dot[hidden] {
-    display: none;
-  }
-
-  .toast {
-    bottom: calc(var(--tabbar-height) + var(--space-3) + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-/* ვიწრო ტელეფონი: ლოგოს ადგილს კურსის ღილაკი და ქულები იკავებს */
-@media (max-width: 400px) {
-  .topbar__logo {
-    display: none;
-  }
+  .today-card__go > span { display: none; }
+  .today-card--continue .today-card__go .ims-icon { display: block; }
 }
 
 /* ----------------------------------------------------------

@@ -1,0 +1,362 @@
+/* ==========================================================
+   Edubba - ტელეფონის ზედა ზოლი და ბურგერ მენიუ (js/drawer.js)
+   ----------------------------------------------------------
+   <html data-drawer> სვამს js/drawer.js ადრე, <head>-შივე: გვერდი ზოლისთვის ადგილს თავიდანვე ტოვებს.
+   თამაშის ეკრანზე (data-playing, .tc-game პარამეტრების გარეშე) ზოლი არ ჩანს.
+   ფერები - --ex-* (variables.css), პუნქტის ფერი - --mc, როგორც ფართო მენიუში.
+   ========================================================== */
+
+:root {
+  --dr-bar: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+}
+
+.dr-top { display: none; }
+
+html[data-drawer] body { padding-top: var(--dr-bar); }
+
+/* ზოლის ფონი სკრიპტის ჩატვირთვამდეც ჩანს - გვერდი არ „ხტება“ */
+html[data-drawer] body::before,
+html[data-drawer] .dr-top {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  height: var(--dr-bar);
+  background-color: var(--ex-surface);
+  border-bottom: 1px solid var(--ex-border);
+}
+
+html[data-drawer] body::before { content: ""; }
+
+html[data-drawer] .dr-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: env(safe-area-inset-top, 0px) var(--space-2) 0;
+}
+
+/* თამაშისას - სრული ეკრანი */
+html[data-drawer][data-playing] body,
+html[data-drawer] body.tc-game:not(:has(#setup:not([hidden]))) { padding-top: 0; }
+
+html[data-drawer][data-playing] body::before,
+html[data-drawer][data-playing] .dr-top,
+html[data-drawer] body.tc-game:not(:has(#setup:not([hidden])))::before,
+html[data-drawer] body.tc-game:not(:has(#setup:not([hidden]))) .dr-top { display: none; }
+
+/* რასაც ბურგერი ცვლის: ფართო მენიუ, „დაფაზე“ ბმული და ზედა კუთხე */
+html[data-drawer] :is(.ex-nav, .ex-topbar, .side--left, .pg-top, .kt-top, .eg-top, .t-top, .tc-head .theme-switch) { display: none; }
+
+/* სათაური ზოლშია; გვერდის h1 ეკრანის წამკითხველისთვის რჩება */
+html[data-drawer] :is(.pg-head, .tc-head__title, .kt-hero__title, .eg-hero__title) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html[data-drawer] .eg-hero__icon { display: none; }
+html[data-drawer] :is(.kt-hero, .eg-hero) { margin-top: var(--space-4); }
+html[data-drawer] :is(.pg-head + *, .pg-head + .pg-narrow > :first-child) { margin-top: var(--space-1); }
+
+html[data-drawer] :is(.layout, .ex-app) { min-height: calc(100dvh - var(--dr-bar)); }
+
+/* ---------- ზოლი ---------- */
+
+.dr-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--ex-text);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dr-btn .ims-icon { --icon-size: 24px; }
+.dr-btn:hover { background-color: var(--ex-surface-2); }
+
+.dr-top__dot {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  background-color: var(--ex-bad);
+  border: 2px solid var(--ex-surface);
+  border-radius: 50%;
+}
+
+.dr-top__dot[hidden] { display: none; }
+
+.dr-top__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.dr-top__title b,
+.dr-top__title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* საკლასო თამაში: ზოლში გვერდის სახელის ნაცვლად - დაბრუნება */
+.dr-top__title a {
+  --icon-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--ex-text);
+  text-decoration: none;
+}
+
+.dr-top__title b { font-family: var(--font-serif); font-size: var(--fs-md); }
+.dr-top__title small { font-size: var(--fs-xs); color: var(--ex-muted); }
+
+.dr-top__hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--ex-text);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.dr-top__hearts[hidden] { display: none; }
+.dr-top__hearts .ims-icon { --icon-size: 20px; }
+
+/* ---------- მენიუ ---------- */
+
+.dr {
+  position: fixed;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: min(312px, 86vw);
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  color: var(--ex-text);
+  background-color: var(--ex-surface);
+  border: 0;
+}
+
+.dr[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: dr-in 0.2s ease-out;
+}
+
+.dr::backdrop { background-color: var(--scrim); }
+html:has(.dr[open]) { overflow: hidden; }
+
+@keyframes dr-in { from { transform: translateX(-100%); } }
+
+.dr__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-left: var(--space-2);
+}
+
+.dr__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+.dr__who { flex: 1; min-width: 0; line-height: 1.35; }
+.dr__who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr__who small { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
+
+.dr__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--ex-surface-2);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+}
+
+.dr__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dr__stat .ims-icon { --icon-size: 19px; }
+.dr__refill { font-size: var(--fs-sm); font-weight: 600; text-decoration: underline; color: var(--ex-accent-ink); }
+
+.dr__courses { display: grid; gap: var(--space-2); }
+
+.dr-course {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  text-align: left;
+  color: var(--ex-text);
+  background: none;
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+  cursor: pointer;
+}
+
+.dr-course[aria-pressed="true"] { background-color: var(--ex-accent-soft); border-color: var(--ex-accent); }
+
+.dr-course__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ex-on-accent);
+  background-color: var(--ex-accent);
+  border-radius: 50%;
+}
+
+.dr-course__text { min-width: 0; line-height: 1.3; }
+.dr-course__text b { display: block; font-size: var(--fs-sm); }
+.dr-course__text small { font-size: var(--fs-xs); color: var(--ex-muted); }
+
+.dr__stats[hidden],
+.dr__courses[hidden],
+.dr__row[hidden] { display: none; }
+
+.dr__nav { display: grid; gap: 2px; }
+
+.dr-link {
+  --mc: var(--ex-accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 46px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--ex-text);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+}
+
+.dr-link:hover { text-decoration: none; background-color: var(--ex-surface-2); }
+.dr-link.is-on { font-weight: 600; background-color: var(--ex-accent-soft); }
+
+.dr-link__icon {
+  --icon-size: 18px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--side-icon-size);
+  height: var(--side-icon-size);
+  color: var(--mc);
+  background-color: color-mix(in srgb, var(--mc) 13%, var(--ex-surface));
+  border-radius: 50%;
+}
+
+.dr-link__count { margin-left: auto; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--ex-faint); }
+
+.dr-link__count.is-alert,
+.dr-link__badge {
+  min-width: 22px;
+  margin-left: auto;
+  padding: 1px var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-inverse);
+  background-color: var(--ex-bad);
+  border-radius: var(--radius-pill);
+}
+
+.dr-link__badge { color: var(--tr-badge-ink); background-color: var(--gem-gold-mid); }
+
+.dr-link--path   { --mc: var(--ex-ok); }
+.dr-link--games  { --mc: var(--color-purple); }
+.dr-link--jar    { --mc: var(--color-accent-dark); }
+.dr-link--redo,
+.dr-link--days   { --mc: var(--ex-bad); }
+.dr-link--class  { --mc: color-mix(in srgb, var(--color-slate) 78%, var(--ex-text)); }
+.dr-link--crown,
+.dr-link--test   { --mc: var(--color-terra); }
+.dr-link--chart,
+.dr-link--guide,
+.dr-link--course { --mc: var(--color-teal); }
+
+.dr__foot {
+  display: grid;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--ex-border);
+}
+
+.dr__row {
+  --icon-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 46px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  color: var(--ex-text);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+button.dr__row { cursor: pointer; }
+button.dr__row:hover { background-color: var(--ex-surface-2); }
+.dr__row > .ims-icon { color: var(--ex-muted); }
+.dr__row .theme-switch { margin-left: auto; }
+.dr__row--out,
+.dr__row--out > .ims-icon { color: var(--ex-bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr[open] { animation: none; }
+}

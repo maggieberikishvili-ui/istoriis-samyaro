@@ -59,10 +59,6 @@ body.tc-game .ex-nav { display: none; }
   :root[data-cabinet] body.tc-game:has(#setup:not([hidden])) .ex-nav { display: block; }
 }
 
-@media (max-width: 859px) {
-  :root[data-cabinet] body.tc-game:has(#setup:not([hidden])) .ex-nav { display: block; }
-}
-
 :root[data-cabinet] .teacher-app { width: 100%; }
 
 /* ---------- საერთო ნაწილები ---------- */
@@ -564,7 +560,6 @@ a.tc-item__title:hover { text-decoration: underline; }
 }
 
 @media (max-width: 859px) {
-  .tc-who { display: none; }
   .tc-cols, .tc-scope__fields, .tc-newclass { grid-template-columns: minmax(0, 1fr); }
   .tc-body, .tc-doc__body { padding: var(--space-4); }
   .tc-doc__head, .tc-doc__switch, .tc-item, .tc-empty, .tc .ex-panel__head, .tc .ex-empty { padding-inline: var(--space-4); }

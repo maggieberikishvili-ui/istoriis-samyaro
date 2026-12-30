@@ -7,7 +7,8 @@
      <script src="js/teacher-frame.js"></script>                - თამაში: ანგარიშის გარეშეც იხსნება, მენიუს გარეშე
    HTML: <nav class="ex-nav" id="tcNav" data-active="lessons" aria-label="მენიუ"></nav>
    <html data-cabinet> = შესულია მასწავლებელი. სტილი - css/exam.css (.ex-*) და css/cabinet.css (.tc-*).
-   ახალი გვერდი → ერთი ჩანაწერი MENU-ში + ფერი .ex-link--t-<id> (css/cabinet.css).
+   js/drawer.js (ტელეფონის ბურგერი) - ამ ფაილამდე. ახალი გვერდი → ერთი ჩანაწერი MENU-ში + ფერი .ex-link--t-<id> (css/cabinet.css)
+   და .dr-link--<ხატულა> (css/drawer.css).
    ========================================================== */
 (function () {
   "use strict";
@@ -18,6 +19,7 @@
   const profile = store.loadProfile();
   const isTeacher = Boolean(profile && profile.role === "teacher");
   const MAX_TESTS = 40;
+  const LOGOUT_TEXT = "კლასები, დავალებები და ტესტები შენახულია - დაბრუნებისას ისევ შეხვალ შენი ელფოსტით.";
 
   root.toggleAttribute("data-cabinet", isTeacher);
   if (required && !isTeacher) store.redirect(profile ? store.homeUrl() : store.URLS.login);
@@ -111,7 +113,7 @@
   /* ---------- მენიუ ---------- */
 
   function buildNav(nav) {
-    const { createEl, iconEl, confirmAction } = window.IMS_UTILS;
+    const { createEl, iconEl } = window.IMS_UTILS;
     const brand = createEl("a", "ex-brand");
     brand.href = store.URLS.teacher;
     const mark = createEl("img", "ex-brand__mark");
@@ -134,14 +136,7 @@
     logout.type = "button";
     logout.id = "tcLogout";
     logout.append(iconEl("ex-link__ic", "logout"), "გასვლა");
-    logout.addEventListener("click", () => {
-      confirmAction({
-        title: "გახვალ ანგარიშიდან?",
-        text: "კლასები, დავალებები და ტესტები შენახულია - დაბრუნებისას ისევ შეხვალ შენი ელფოსტით.",
-        ok: "დიახ, გავალ",
-        cancel: "არა",
-      }).then((ok) => { if (ok) store.logout(); });
-    });
+    logout.addEventListener("click", () => window.IMS_DRAWER.askLogout(LOGOUT_TEXT));
     links.append(logout);
 
     const who = createEl("div", "tc-who");
@@ -152,15 +147,24 @@
     who.append(avatar, text);
 
     nav.append(brand, who, links);
-    // ტელეფონზე მენიუ გვერდზე სქროლავს - მიმდინარე პუნქტი ხედში უნდა იყოს
-    const active = links.querySelector(".ex-link--on");
-    if (active && links.scrollWidth > links.clientWidth) links.scrollLeft = active.offsetLeft - links.offsetLeft - 16;
+  }
+
+  /** ტელეფონი: იგივე მენიუ ბურგერში (js/drawer.js). */
+  function mountDrawer(active) {
+    window.IMS_DRAWER.mount({
+      title: MENU.find((m) => m.id === active).text,
+      back: required ? "" : "teacher-activities.html", // საკლასო თამაშიდან
+      meta: "მასწავლებელი",
+      menu: MENU.map((m) => ({ icon: m.icon, text: m.text, href: m.href, on: m.id === active })),
+      logoutText: LOGOUT_TEXT,
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const nav = document.getElementById("tcNav");
     if (!isTeacher || !nav) return;
     buildNav(nav);
+    mountDrawer(nav.dataset.active);
     if (required) store.bindThemeToggle(document.getElementById("themeToggle"));
     // თამაშის გვერდზე „მთავარი“ → აქტივობების სია
     const back = document.querySelector(".t-top__back");

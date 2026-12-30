@@ -554,7 +554,7 @@ a {
 .update-note {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--author-badge-bottom) + var(--space-2));   /* ტელეფონზე - ქვედა ჩანართების ზემოთ */
+  bottom: calc(var(--author-badge-bottom) + var(--space-2));
   transform: translateX(-50%);
   z-index: 49;
   display: flex;

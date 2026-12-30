@@ -1197,3 +1197,66 @@ button.pg-scope__pick {
     transition: none;
   }
 }
+
+/* ტელეფონი: თამაშები ერთ სიად, თითოს ერთი ხაზი - რეკორდი, თუ არის, თორემ აღწერა
+   (დრაფტი brand/ui-drafts/student-phone/). მხოლოდ ტელეფონზე: კომპიუტერის ვიწრო შუა სვეტი არ იცვლება. */
+@media (max-width: 759px) {
+  .pg-daily {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    margin-top: 0;
+    padding: var(--space-3);
+  }
+
+  .pg-daily .btn {
+    grid-column: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .pg-seg:not([hidden]) ~ .pg-daily { margin-top: var(--space-3); }
+  .pg-daily .pg-kicker { display: none; }
+  .pg-daily .pg-name { font-size: var(--fs-md); }
+  .pg-daily ~ .pg-sec { margin-top: var(--space-3); }
+
+  .pg-scope__btn { padding: var(--space-3); }
+
+  .pg-games {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: var(--space-3);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--ex-radius);
+    box-shadow: var(--ex-shadow);
+  }
+
+  .pg-games .pg-game {
+    flex-wrap: nowrap;
+    padding: var(--space-3);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .pg-games .pg-game + .pg-game { border-top: 1px solid var(--color-border); }
+  .pg-game .pg-go::after { border-radius: 0; }
+  .pg-game .pg-go:focus-visible::after { outline-offset: -3px; }
+
+  :is(.pg-daily, .pg-scope__btn, .pg-game) .pg-ico {
+    --icon-size: 20px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .pg-game .pg-meta {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pg-game__record { margin: 0; }
+  .pg-game:not(.is-locked) .pg-game__record.is-none,
+  .pg-game:is(.is-locked, :has(.pg-game__record:not(.is-none))) .pg-meta { display: none; }
+}
