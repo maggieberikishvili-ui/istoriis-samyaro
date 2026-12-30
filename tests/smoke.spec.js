@@ -807,6 +807,46 @@ test("თამაშები, საგანძური, რვეული,
   expect(errors).toEqual([]);
 });
 
+test("თამაშები: ახალ მოსწავლეს უხსნის, როდის გაიხსნება; თავი და ქვეთავი ჩამოსაშლელი ღილაკიდან", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await page.goto("games.html");
+  await expect(page.locator("#firstNote")).toContainText("დროსთან რბოლა");
+  await expect(page.locator("#scopePick")).toBeHidden();
+  const wait = Number(await page.locator("#memoryCard").getAttribute("data-wait"));
+  await expect(page.locator("#memoryRecord")).toContainText("გაიხსნება " + wait + " გაკვეთილის შემდეგ");
+  const pass = (n) => page.evaluate(async (k) => {
+    await window.IMS_DATA.load(["grade-8"]);
+    const ids = window.IMS_DATA.getCourse("grade-8").lessons.slice(0, k).map((l) => l.id);
+    window.IMS_STORE.updateProfile((p) => { p.completedLessons = ids; });
+  }, n);
+  await pass(wait - 1);
+  await page.reload();
+  await expect(page.locator("#memoryCard")).toHaveAttribute("data-wait", "1");
+  await pass(wait);
+  await page.reload();
+  await expect(page.locator("#memoryStart")).toBeEnabled();
+  // 12 გაკვეთილი: სია იშლება, ქვეთავი ირჩევა და სია იხურება
+  await pass(12);
+  await page.reload();
+  await expect(page.locator("#firstCard")).toBeHidden();
+  await expect(page.locator("#scopeList")).toBeHidden();
+  await page.click("#scopeBtn");
+  await expect(page.locator("#scopeList button.pg-scope__pick")).toHaveCount(2); // ყველა და I თავი
+  await expect(page.locator("#scopeList .is-off")).toHaveCount(1);
+  await page.click(".pg-scope__more");
+  await page.locator(".pg-scope__row--sub button").first().click();
+  await expect(page.locator("#scopeList")).toBeHidden();
+  await expect(page.locator("#scopeName")).toContainText("1.1.");
+  await expect(page.locator("#scopeBtn")).toBeFocused();
+  await page.click("#raceCard");
+  await page.click(".confirm-dialog .btn >> nth=1");
+  await expect(page.locator("#race")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
 test("თამაშები ავტორის რეჟიმში: ახალ ანგარიშსაც ყველა ეხსნება, შედეგი არ ინახება", async ({ page }) => {
   const errors = watchErrors(page);
   // პაუზები პასუხებს შორის - მოკლედ, თორემ ათი კითხვა დიდხანს გრძელდება

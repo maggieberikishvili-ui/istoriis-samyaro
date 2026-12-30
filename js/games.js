@@ -90,9 +90,10 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     hub: $("hub"),               // მენიუ სვეტებიანად (.layout); თამაშის დროს დამალულია
     gameArea: $("gameArea"),
     hubCourse: $("hubCourse"),
+    scopeBtn: $("scopeBtn"),
+    scopeName: $("scopeName"),
+    scopeMeta: $("scopeMeta"),
     scopeList: $("scopeList"),
-    sectionList: $("sectionList"),
-    scopeNote: $("scopeNote"),
     raceCard: $("raceCard"),
     raceRecord: $("raceRecord"),
     raceStart: $("raceStart"),
@@ -196,9 +197,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   // ავტორის რეჟიმი: მთელი კურსი ღიაა (როგორც გაკვეთილებში), შედეგი, XP და მძივი არ ინახება
   const isPreview = store.isAuthor();
 
-  function unlockedLessons() {
+  function unlockedLessons(profile = store.loadProfile()) {
     if (isPreview) return course.lessons.slice();
-    const profile = store.loadProfile();
     const done = new Set(profile ? profile.completedLessons : []);
     const currentIndex = course.lessons.findIndex((l) => !done.has(l.id));
     return course.lessons.filter((l, i) => done.has(l.id) || i === currentIndex);
@@ -210,10 +210,12 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     lastGame: null,      // "race" | "memory"
   };
 
-  function scopeLessons() {
-    const lessons = unlockedLessons();
-    return state.scope === "all" ? lessons : lessons.filter((l) => l.chapterId === state.scope || l.sectionId === state.scope);
+  /** გაკვეთილები, რომლებიც ამ თავს/ქვეთავს ეკუთვნის; "all" - ყველა. */
+  function inScope(lessons, id) {
+    return id === "all" ? lessons : lessons.filter((l) => l.chapterId === id || l.sectionId === id);
   }
+
+  const scopeLessons = () => inScope(unlockedLessons(), state.scope);
 
   function questionPool(lessons) {
     const pool = [];
@@ -377,59 +379,161 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
      მენიუ
      ========================================================== */
 
-  /** ღილაკების რიგი; კლავიატურით არჩევისას ფოკუსი არჩეულზე რჩება. */
-  function fillScopeRow(box, options, selected) {
-    const hadFocus = box.contains(document.activeElement);
-    box.replaceChildren(...options.map((opt) => {
-      const on = opt.id === selected;
-      const btn = createEl("button", "pg-chip" + (on ? " is-on" : ""), opt.label);
-      btn.type = "button";
-      btn.title = opt.title;
-      btn.setAttribute("aria-label", opt.name);
-      btn.setAttribute("aria-pressed", String(on));
-      btn.addEventListener("click", () => {
-        state.scope = opt.id;
-        renderHub();
-      });
-      return btn;
-    }));
-    if (hadFocus) box.querySelector(".is-on").focus();
+  /* ---------- „რომელი თავით ითამაშებ?“: ღილაკი ჩამოშლის თავებს, თავი - ქვეთავებს ----------
+     state.scope - "all", თავის id ან ქვეთავის id. დახურულები, თუ ერთზე მეტია, ერთ ხაზადაა. */
+
+  const picker = { open: false, unfolded: "" };   // unfolded - თავი, რომლის ქვეთავებიც ჩანს
+
+  /** არჩეული თავი და ქვეთავი: { chapter, section }; "all"-ზე ორივე ცარიელია. */
+  function currentScope() {
+    for (const chapter of course.chapters) {
+      if (chapter.id === state.scope) return { chapter: chapter, section: null };
+      const section = (chapter.sections || []).find((sec) => sec.id === state.scope);
+      if (section) return { chapter: chapter, section: section };
+    }
+    return { chapter: null, section: null };
   }
 
-  /** ზედა რიგი - თავები; თუ არჩეულ თავს ქვეთავები აქვს - მეორე რიგი. ქვემოთ - არჩეულის სათაური. */
+  function setPickerOpen(open) {
+    picker.open = open;
+    el.scopeList.hidden = !open;
+    el.scopeBtn.setAttribute("aria-expanded", String(open));
+  }
+
   function renderScope() {
     const unlocked = unlockedLessons();
-    const chapters = course.chapters.filter((ch) => unlocked.some((l) => l.chapterId === ch.id));
-    const sectionsOf = (ch) => (ch.sections || []).filter((sec) => unlocked.some((l) => l.sectionId === sec.id));
-    const inChapter = (ch) => ch.id === state.scope || sectionsOf(ch).some((sec) => sec.id === state.scope);
-    const chapter = chapters.find(inChapter) || null;
-    if (!chapter) state.scope = "all";
+    const done = new Set(store.loadProfile().completedLessons);
+    const isOpen = (item) => inScope(unlocked, item.id).length > 0;
+    const count = (id) => {
+      const lessons = inScope(course.lessons, id);
+      const passed = lessons.filter((l) => done.has(l.id)).length;
+      if (isPreview) return lessons.length + " გაკვეთილი";
+      return id === "all" ? passed + " გაკვეთილი" : "გავლილია " + passed + " / " + lessons.length;
+    };
+    const allName = isPreview ? "ყველა გაკვეთილი" : "ყველა გავლილი გაკვეთილი";
 
-    fillScopeRow(el.scopeList, [{ id: "all", label: "ყველა", name: "ყველა გავლილი გაკვეთილი", title: "" }]
-      .concat(chapters.map((ch) => {
-        const label = toRoman(ch.number);
-        return { id: ch.id, label: label, name: "თავი " + label + ": " + ch.title, title: ch.title };
-      })), chapter ? chapter.id : "all");
+    const now = currentScope();
+    const chapterLabel = now.chapter ? "თავი " + toRoman(now.chapter.number) : "";
+    el.scopeName.textContent = now.section ? now.section.number + ". " + now.section.title
+      : now.chapter ? chapterLabel + ". " + now.chapter.title : allName;
+    el.scopeMeta.textContent = (now.section ? chapterLabel + " · " : "") + count(state.scope);
 
-    const sections = chapter ? sectionsOf(chapter) : [];
-    el.sectionList.hidden = sections.length === 0;
-    if (sections.length) {
-      fillScopeRow(el.sectionList, [{ id: chapter.id, label: "მთელი თავი", name: "მთელი თავი", title: chapter.title }]
-        .concat(sections.map((sec) => ({ id: sec.id, label: sec.number, name: "ქვეთავი " + sec.number + ": " + sec.title, title: sec.title }))), state.scope);
-    }
+    const rows = [];
+    const addRow = (box, num, sub, modifier) => {
+      const row = createEl("li", "pg-scope__row" + (sub ? " pg-scope__row--sub" : "") + modifier);
+      const badge = createEl("span", "pg-scope__num");
+      badge.setAttribute("aria-hidden", "true");
+      badge.append(num);
+      box.prepend(badge);
+      row.append(box);
+      rows.push(row);
+      return row;
+    };
+    const addPick = (id, num, name, sub) => {
+      const btn = createEl("button", "pg-scope__pick");
+      const text = createEl("span", "pg-body", name);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(id === state.scope));
+      text.append(createEl("span", "pg-meta", count(id)));
+      btn.append(text);
+      btn.addEventListener("click", () => {
+        state.scope = id;
+        setPickerOpen(false);
+        renderHub();
+        el.scopeBtn.focus();
+      });
+      return addRow(btn, num, sub, id === state.scope ? " is-on" : "");
+    };
+    const addLocked = (items, one, sub) => {
+      const locked = items.filter((item) => !isOpen(item));
+      if (!locked.length) return;
+      const line = createEl("div", "pg-scope__pick");
+      const text = createEl("span", "pg-body", locked.length === 1 ? locked[0].title : "კიდევ " + locked.length + " " + one);
+      text.append(createEl("span", "pg-meta", "ჯერ არ გაგივლია"));
+      line.append(text);
+      addRow(line, window.IMS_ICONS.el("lock"), sub, " is-off");
+    };
 
-    const section = sections.find((sec) => sec.id === state.scope);
-    el.scopeNote.textContent = section ? section.title : chapter ? chapter.title : "ყველა გავლილი გაკვეთილი";
+    addPick("all", window.IMS_ICONS.el("course"), allName, false);
+    course.chapters.filter(isOpen).forEach((ch) => {
+      const row = addPick(ch.id, toRoman(ch.number), ch.title, false);
+      const sections = ch.sections || [];
+      if (!sections.length) return;
+      const unfolded = picker.unfolded === ch.id;
+      const more = createEl("button", "pg-scope__more", unfolded ? "დაკეცვა" : "ქვეთავები");
+      more.type = "button";
+      more.setAttribute("aria-expanded", String(unfolded));
+      more.setAttribute("aria-label", (unfolded ? "ქვეთავების დაკეცვა: " : "ქვეთავები: ") + ch.title);
+      more.addEventListener("click", () => {
+        picker.unfolded = unfolded ? "" : ch.id;
+        renderScope();
+        el.scopeList.querySelector('[data-more="' + ch.id + '"]').focus();
+      });
+      more.dataset.more = ch.id;
+      row.append(more);
+      if (!unfolded) return;
+      sections.filter(isOpen).forEach((sec) => addPick(sec.id, sec.number, sec.title, true));
+      addLocked(sections, "ქვეთავი", true);
+    });
+    addLocked(course.chapters, "თავი", false);
+    el.scopeList.replaceChildren(...rows);
   }
 
-  /** თამაშის ბარათი: ღია - რეკორდი (record - ტექსტი ან null), დახურული - მიზეზი (lockedText). */
-  function setCardState(card, button, recordEl, enabled, record, lockedText) {
+  el.scopeBtn.addEventListener("click", () => setPickerOpen(!picker.open));
+  $("scopePick").addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !picker.open) return;
+    setPickerOpen(false);
+    el.scopeBtn.focus();
+  });
+
+  /* ---------- როდის გაიხსნება თამაში ---------- */
+
+  /** რამდენი გაკვეთილი აკლია პირობას ready(გაკვეთილები, პროფილი); 0 - კლასს ამდენი მასალა ჯერ არ აქვს. */
+  function lessonsUntil(ready) {
+    const profile = store.loadProfile();
+    const done = profile.completedLessons.slice();
+    const left = course.lessons.filter((l) => !done.includes(l.id));
+    for (let i = 0; i < left.length; i += 1) {
+      done.push(left[i].id);
+      const later = Object.assign({}, profile, { completedLessons: done });
+      if (ready(unlockedLessons(later), later)) return i + 1;
+    }
+    return 0;
+  }
+
+  const opensAfter = (n) => (n ? "გაიხსნება " + n + " გაკვეთილის შემდეგ" : "მალე");
+
+  /**
+   * თამაშის ბარათი: ღია - რეკორდი (record - ტექსტი ან null), დახურული - როდის გაიხსნება.
+   * ready(გაკვეთილები, პროფილი) → boolean: ჰყოფნის თუ არა ამ თამაშს მასალა.
+   */
+  function setCardState(card, button, recordEl, ready, record) {
+    const profile = store.loadProfile();
+    const enabled = ready(scopeLessons(), profile);
+    const needsAll = !enabled && ready(unlockedLessons(), profile); // სხვა თავებთან ერთად ეყოფა
+    const wait = enabled || needsAll ? 0 : lessonsUntil(ready);
     card.classList.toggle("is-locked", !enabled);
+    card.dataset.wait = String(wait);
     button.disabled = !enabled;
     recordEl.classList.toggle("is-none", !enabled || !record);
-    if (!enabled) recordEl.replaceChildren(window.IMS_ICONS.el("lock"), lockedText);
-    else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("star"), record);
+    if (!enabled) {
+      recordEl.replaceChildren(window.IMS_ICONS.el("lock"),
+        needsAll ? "ამ " + (currentScope().section ? "ქვეთავში" : "თავში") + " მასალა ცოტაა" : opensAfter(wait));
+    } else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("star"), record);
     else recordEl.textContent = "ჯერ არ გითამაშია";
+  }
+
+  /** ჯერ არც ერთი გაკვეთილი: არჩევანის ნაცვლად - ახსნა და ბმული პირველ გაკვეთილზე. */
+  function renderFirst() {
+    const done = store.loadProfile().completedLessons;
+    const first = !isPreview && !course.lessons.some((l) => done.includes(l.id));
+    $("firstCard").hidden = !first;
+    $("scopePick").hidden = first;
+    if (!first) return;
+    const next = Array.from(document.querySelectorAll('.pg-game[data-wait="1"] .pg-name'), (n) => "„" + n.textContent + "“");
+    $("firstNote").textContent = next.length
+      ? "გაიარე პირველი გაკვეთილი და გაიხსნება " + next.join(" და ") + "."
+      : "კითხვები გავლილი გაკვეთილებიდან მოდის.";
   }
 
   const stars = (n) => " " + "★".repeat(n);
@@ -470,46 +574,39 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     renderDaily();
     renderScope();
 
-    const lessons = scopeLessons();
-    const questions = questionPool(lessons);
-    const pairs = pairPool(lessons);
+    /** თამაშის მასალა (დათარიღებული მოვლენა, გმირი) მხოლოდ ამ გაკვეთილებიდან. */
+    const fromLessons = (items, lessons) => items.filter((x) => lessons.some((l) => l.id === x.lesson));
 
     const race = getRecord("race");
     setCardState(
       el.raceCard, el.raceStart, el.raceRecord,
-      questions.length >= RACE_MIN_QUESTIONS,
-      race ? "რეკორდი: " + race.score + " ქულა" : null,
-      "ჯერ გაიარე მეტი გაკვეთილი ამ კურსში"
+      (lessons) => questionPool(lessons).length >= RACE_MIN_QUESTIONS,
+      race ? "რეკორდი: " + race.score + " ქულა" : null
     );
 
     const mem = getRecord("memory");
     setCardState(
       el.memoryCard, el.memoryStart, el.memoryRecord,
-      pairs.length >= MEMORY_PAIRS,
-      mem ? "რეკორდი: " + mem.moves + " სვლა" + stars(mem.stars) : null,
-      "ჯერ გაიარე მეტი გაკვეთილი - საკმარისი წყვილი არ არის"
+      (lessons) => pairPool(lessons).length >= MEMORY_PAIRS,
+      mem ? "რეკორდი: " + mem.moves + " სვლა" + stars(mem.stars) : null
     );
 
-    const lessonIds = new Set(lessons.map((l) => l.id));
-    const tlEvents = timelineEvents().filter((e) => lessonIds.has(e.lesson));
     const tlRec = getRecord("timeline");
     setCardState(
       el.timelineCard, el.timelineStart, el.timelineRecord,
-      maxDisjoint(tlEvents) >= TIMELINE_SIZE,
-      tlRec ? "რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + stars(tlRec.stars) : null,
-      "ჯერ გაიარე მეტი გაკვეთილი - თარიღიანი მოვლენები არ ჰყოფნის"
+      (lessons) => maxDisjoint(fromLessons(timelineEvents(), lessons)) >= TIMELINE_SIZE,
+      tlRec ? "რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + stars(tlRec.stars) : null
     );
 
-    const heroes = whoHeroes().filter((h) => lessonIds.has(h.lesson));
     const whoRec = getRecord("who");
     setCardState(
       el.whoCard, el.whoStart, el.whoRecord,
-      heroes.length >= WHO_ROUNDS,
-      whoRec ? "რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + stars(whoRec.stars) : null,
-      "ჯერ გაიარე მეტი გაკვეთილი - გმირები ჯერ არ ჰყოფნის"
+      (lessons) => fromLessons(whoHeroes(), lessons).length >= WHO_ROUNDS,
+      whoRec ? "რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + stars(whoRec.stars) : null
     );
 
     plugins.forEach((p) => p.renderCard());
+    renderFirst();
 
     // XP თამაშებიდან: ტელეფონზე - სათაურთან, კომპიუტერზე - მარჯვენა სვეტის ბარათი
     const earned = Math.min(xpEarnedToday(), GAMES_XP_DAILY_CAP);
@@ -1270,7 +1367,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.dailyStart.classList.toggle("btn--outline", enough && Boolean(rec));
     el.dailyStart.textContent = enough && rec ? "ვარჯიში" : "დაწყება";
     if (!enough) {
-      el.dailyStatus.replaceChildren(window.IMS_ICONS.el("lock"), " ჯერ გაიარე მეტი გაკვეთილი - საჭიროა მინიმუმ " + DAILY_SIZE + " კითხვა");
+      el.dailyStatus.replaceChildren(window.IMS_ICONS.el("lock"), " " + opensAfter(lessonsUntil((lessons) => questionPool(lessons).length >= DAILY_SIZE)));
     } else if (rec) {
       el.dailyStatus.replaceChildren(window.IMS_ICONS.el("check"), " შესრულებულია: " + rec.correct + " / " + DAILY_SIZE + " · " + formatTime(rec.seconds) + ". ახალი - ხვალ!");
     } else {
@@ -1454,6 +1551,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     getRecord: getRecord,
     saveRecord: saveRecord,
     awardXp: awardXp,
+    /** ბარათი: setCardState(card, button, recordEl, ready(lessons, profile), record) - როდის გაიხსნება, თვითონ ითვლის. */
     setCardState: setCardState,
     /** პირველ გახსნაზე - წესი: playWithRules(id, { title, text }, start). */
     playWithRules: playWithRules,
@@ -1472,6 +1570,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   /* ---------- სტარტი ---------- */
 
   store.bindThemeToggle(document.getElementById("themeToggle"));
+  window.IMS_SIDE.linkNextLesson($("firstLink")); // მისამართი და „სიცოცხლე არ გაქვს“ ფანჯარა
   renderHub();
   show("hub");
 }, window.IMS_DATA.showLoadError);

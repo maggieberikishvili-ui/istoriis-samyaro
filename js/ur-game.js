@@ -171,20 +171,18 @@
 
     /* ---------- გახსნა: პირველი დასრულებული ბლოკი (js/treasure.js) ---------- */
 
-    function unlocked() {
-      return host.isPreview || window.IMS_TREASURE.firstBlockDone(host.course, store.loadProfile());
+    function unlocked(profile) {
+      return host.isPreview || window.IMS_TREASURE.firstBlockDone(host.course, profile);
     }
 
     function renderCard() {
       const rec = host.getRecord("ur");
-      const hasSections = host.course.chapters.some((ch) => (ch.sections || []).length);
       host.setCardState(
         el.card, el.start, el.record,
-        unlocked(),
+        (lessons, profile) => unlocked(profile),
         rec && rec.played
           ? "კომპიუტერთან მოგება: " + rec.wins + " / " + rec.played
-          : null,
-        "დაასრულე პირველი " + (hasSections ? "ქვეთავი" : "თავი") + " - და თამაში გაიხსნება"
+          : null
       );
     }
 
@@ -619,7 +617,7 @@
     }
 
     function start() {
-      if (!unlocked()) {
+      if (!unlocked(store.loadProfile())) {
         host.goHub();
         return;
       }

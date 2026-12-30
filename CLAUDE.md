@@ -37,6 +37,9 @@
   ბარათი, რომელიც კომპიუტერზე მარჯვნივ გადადის, HTML-ში ერთხელ წერია შუა სვეტში, მარჯვნივ - `<div data-side-slot="<id>">`.
   „აღდგენის“ ღილაკი მხოლოდ დაფაზეა. საგნის გადამრთველი - `IMS_UTILS.fillSwitch`, თარიღი - `IMS_UTILS.dayLabel`.
   თამაშის ბარათზე - ერთი მოკლე ხაზი; გრძელი წესი - `playWithRules` (პირველ გახსნაზე, `ims_games` → `rulesSeen`).
+  „რომელი თავით ითამაშებ?“ (`games.js` → `renderScope`, კლასები `pg-scope*`; დრაფტი `brand/ui-drafts/games-chapter/`, ვარიანტი A) - ღილაკი,
+  რომელიც ჩამოშლის თავებს სრული სახელით, თავი - ქვეთავებს; დახურულები ერთ ხაზადაა. ჯერ არც ერთი გავლილი გაკვეთილი → `#firstCard`
+  (ახსნა და „პირველი გაკვეთილი“). დახურულ ბარათზე ზუსტად წერია „გაიხსნება N გაკვეთილის შემდეგ“ (`lessonsUntil`).
 - **თავის გამოცდა - „კარიბჭე“** (`js/chapter-test.js`, `window.IMS_CHAPTER_TEST`): ბილიკზე თავის ბოლო გაკვეთილის
   შემდეგ - იშთარის კარიბჭე (`assets/images/gate-{locked,ready,passed}.svg`, ხატავს `python3 tools/make-gate.py`;
   ფერები ფიქსირებულია, ორივე რეჟიმში ერთი). იხსნება, როცა თავის ყველა გაკვეთილი გავლილია; კითხვები (20) ავტომატურად
@@ -217,7 +220,8 @@
 - **მოსწავლის ახალი თამაში `games.html`-ში - პლაგინით:** ცალკე ფაილი
   (`js/<სახელი>-game.js`) `window.IMS_GAME_PLUGINS`-ში ამატებს `{ id, init(host) }`-ს;
   `init` აბრუნებს `{ renderCard(), start() }`. `host` იძლევა `course`, `scopeLessons`,
-  `getRecord`, `saveRecord`, `awardXp`, `setCardState` (რეკორდი - ტექსტი ან `null`), `playWithRules`, `statBox`, `showResult`,
+  `getRecord`, `saveRecord`, `awardXp`, `setCardState(card, button, recordEl, ready(lessons, profile), record)` (`ready` - ჰყოფნის თუ არა მასალა; როდის გაიხსნება,
+  თვითონ ითვლის; რეკორდი - ტექსტი ან `null`), `playWithRules`, `statBox`, `showResult`,
   `goHub`, `open(id)`. HTML-ში - ბარათი (`pg-game`, ხატულა `icons.js`-დან, ფერი `pg-game--…`) + `<section data-game-screen="<id>">`;
   სკრიპტი ჩაერთოს `games.js`-მდე. ნიმუში - `js/detective-game.js`.
 - **საგანძური** (`treasury.html` + `js/treasury.js` + `css/treasury.css`, ჩარჩო - `pg-*`: შუაში თარო, ლითონების ახსნა და ყელსაბამი,

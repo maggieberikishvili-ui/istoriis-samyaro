@@ -41,8 +41,8 @@
 
     const game = { rounds: [], round: 0, board: null, checked: false, score: 0, max: 0, found: 0, wrong: 0, mistakes: [] };
 
-    function casesInScope() {
-      const ids = new Set(host.scopeLessons().map((l) => l.id));
+    function casesIn(lessons) {
+      const ids = new Set(lessons.map((l) => l.id));
       return cases.forCourse(host.course.id).filter((c) => ids.has(c.lesson));
     }
 
@@ -50,14 +50,13 @@
       const rec = host.getRecord("detective");
       host.setCardState(
         el.card, el.start, el.record,
-        casesInScope().length >= MIN_CASES,
-        rec ? "რეკორდი: " + rec.score + " / " + rec.max + " " + "★".repeat(rec.stars) : null,
-        "ჯერ გაიარე მეტი გაკვეთილი - საქმეები ჯერ არ ჰყოფნის"
+        (lessons) => casesIn(lessons).length >= MIN_CASES,
+        rec ? "რეკორდი: " + rec.score + " / " + rec.max + " " + "★".repeat(rec.stars) : null
       );
     }
 
     function start() {
-      const pool = casesInScope();
+      const pool = casesIn(host.scopeLessons());
       if (pool.length < MIN_CASES) {
         host.goHub();
         return;
