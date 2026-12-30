@@ -92,9 +92,9 @@ a {
    translateY(4px)-ით და ჩრდილი ქრება.
    ---------------------------------------------------------- */
 .btn {
-  --btn-bg: var(--color-primary);
-  --btn-shadow: var(--color-primary-dark);
-  --btn-color: var(--color-text-inverse);
+  --btn-bg: var(--btn-main, var(--color-primary));
+  --btn-shadow: var(--btn-main-dark, var(--color-primary-dark));
+  --btn-color: var(--btn-ink, var(--color-text-inverse));
   --btn-border: transparent;
 
   display: inline-flex;
@@ -105,13 +105,13 @@ a {
   padding: var(--space-3) var(--space-5);
   font-family: inherit;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-heavy);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: var(--btn-weight, var(--fw-heavy));
+  letter-spacing: var(--btn-spacing, 0.04em);
+  text-transform: var(--btn-case, uppercase);
   color: var(--btn-color);
   background-color: var(--btn-bg);
   border: var(--border-width) solid var(--btn-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--btn-radius, var(--radius-md));
   box-shadow: 0 var(--shadow-depth) 0 var(--btn-shadow);
   cursor: pointer;
   user-select: none;
@@ -167,7 +167,7 @@ a {
 .btn--outline {
   --btn-bg: var(--color-surface);
   --btn-shadow: var(--color-border);
-  --btn-color: var(--color-secondary);
+  --btn-color: var(--btn-main-dark, var(--color-secondary));
   --btn-border: var(--color-border);
 }
 

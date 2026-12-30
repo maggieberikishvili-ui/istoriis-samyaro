@@ -51,7 +51,7 @@
 </head>
 <body>
   <!-- ტელეფონი (< 760px): ზედა ზოლი - ლოგო, კლასის ღილაკი, სტატისტიკა -->
-  <header class="topbar">
+  <header class="topbar skin">
     <a class="topbar__logo" href="dashboard.html" aria-label="Edubba - მთავარი">
       <img src="icons/logo-mark.svg" alt="" width="64" height="64">
     </a>
@@ -68,10 +68,13 @@
     </button>
   </header>
 
-  <div class="layout">
+  <div class="layout layout--home">
     <!-- მარცხენა სვეტი: „სად ვარ“ - ლოგო, კურსები, მენიუ, პროფილი.
          ტელეფონზე ეს სვეტი ქვემოდან ამომავალი ფანჯარაა (კლასის ღილაკი / „მე“). -->
-    <aside class="side side--left" id="sideMenu" aria-label="მენიუ"></aside>
+    <aside class="side side--left skin" id="sideMenu" aria-label="მენიუ"></aside>
+
+    <!-- თავი: დღე/ღამე და პროფილი, ბანერი, ოთხი ციფრი (js/side.js → buildHome). ტელეფონზე არ ჩანს - ციფრები ზედა ზოლშია -->
+    <section class="home-top skin" aria-label="შენი დღე"><div data-side-part="home"></div></section>
 
     <!-- შუა: „რას ვსწავლობ“ - მხოლოდ თავები, ქვეთავები და ბილიკი -->
     <main class="dashboard" id="main">
@@ -84,10 +87,9 @@
 
     <!-- მარჯვენა სვეტი: „დღეს“ - სტატისტიკა, გაგრძელება, დავალებები.
          ტაბლეტსა და ტელეფონზე ეს ბარათები ბილიკის თავში ჩანს. -->
-    <aside class="side side--right" aria-label="დღეს">
+    <aside class="side side--right skin" aria-label="დღეს">
       <h1 class="visually-hidden">სასწავლო დაფა</h1>
-      <!-- დღე/ღამის გადამრთველი, პროფილის ნიშანი და სტატისტიკა (js/side.js) -->
-      <div data-side-part="today"></div>
+      <!-- აღდგენა - მხოლოდ ტელეფონზე; უფრო ფართოზე ბმული „სიცოცხლის“ ციფრთანაა -->
       <div class="today__refill" id="refillItem" hidden>
         <a class="btn btn--danger btn--refill" id="refillBtn" href="lesson.html?mode=practice"
            title="გაიარე 3 კითხვა და აღიდგინე 1 სიცოცხლე">+ <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg> აღდგენა</a>
@@ -147,7 +149,7 @@
   </div>
 
   <!-- ტელეფონი: ქვედა ჩანართები -->
-  <nav class="tabbar" aria-label="ჩანართები">
+  <nav class="tabbar skin" aria-label="ჩანართები">
     <a class="tabbar__tab is-active" href="dashboard.html" aria-current="page"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-path"></use></svg></span>ბილიკი</a>
     <a class="tabbar__tab" id="gamesTab" href="games.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-games"></use></svg></span>თამაშები</a>
     <a class="tabbar__tab" href="progress.html"><span class="tabbar__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-chart"></use></svg></span>პროგრესი</a>

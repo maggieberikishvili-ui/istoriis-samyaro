@@ -31,7 +31,7 @@
 
 .lesson-progress {
   flex: 1;
-  height: 16px;
+  height: 8px;
   background-color: var(--color-border);
   border-radius: var(--radius-pill);
   overflow: hidden;
@@ -41,7 +41,7 @@
   position: relative;
   width: 0;
   height: 100%;
-  background-color: var(--color-primary);
+  background-color: var(--ex-accent);
   border-radius: inherit;
   transition: width 450ms cubic-bezier(0.3, 1.3, 0.6, 1);
 }
@@ -272,13 +272,13 @@
 .option.is-matched {
   --o-border: var(--color-primary);
   --o-bg: var(--color-primary-light);
-  --o-color: var(--color-primary-dark);
+  --o-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-text)); /* იკითხება ბნელ რეჟიმშიც */
 }
 
 .option.is-wrong {
   --o-border: var(--color-danger);
   --o-bg: var(--color-danger-light);
-  --o-color: var(--color-danger-dark);
+  --o-color: color-mix(in srgb, var(--color-danger) 50%, var(--color-text));
 }
 
 .option.is-matched {
@@ -325,8 +325,8 @@
   border-bottom-color: var(--color-secondary);
 }
 
-.fill-blank.is-correct { color: var(--color-primary-dark); border-bottom-color: var(--color-primary); }
-.fill-blank.is-wrong   { color: var(--color-danger-dark);  border-bottom-color: var(--color-danger); }
+.fill-blank.is-correct { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.fill-blank.is-wrong   { color: var(--color-danger);  border-bottom-color: var(--color-danger); }
 
 /* --- წყვილების დაკავშირება --- */
 .match-grid {
@@ -457,6 +457,7 @@
 .feedback__text {
   margin: 0;
   font-weight: var(--fw-bold);
+  color: color-mix(in srgb, currentColor 40%, var(--color-text));
 }
 
 [data-state="correct"] .feedback { color: var(--color-primary); }
@@ -871,23 +872,9 @@
 
 /* ----------------------------------------------------------
    გამოცდის რეჟიმი (აბიტურიენტები, <html data-mode="exam">, js/lesson.js):
-   „მოსამზადებელი კაბინეტის“ ფერები (--ex-*), სიცოცხლის, XP-ის, ქვისა და
-   თასის გარეშე. სწორი/მცდარის ფერები ჩვეულებრივია.
+   სიცოცხლის, XP-ის, ქვისა და თასის გარეშე.
+   ფერები ყველა კლასში კაბინეტისაა (<body class="skin">); სწორი/მცდარი - მწვანე/წითელი.
    ---------------------------------------------------------- */
-:root[data-mode="exam"] {
-  --color-bg: var(--ex-bg);
-  --color-bg-soft: var(--ex-surface-2);
-  --color-surface: var(--ex-surface);
-  --color-border: var(--ex-border);
-  --color-text: var(--ex-text);
-  --color-text-muted: var(--ex-muted);
-  --page-lamp: none;
-}
-
-:root[data-mode="exam"] body { background: var(--ex-bg); }
-:root[data-mode="exam"] .lesson-progress { height: 8px; }
-:root[data-mode="exam"] .lesson-progress__fill { background-color: var(--ex-accent); }
-
 :root[data-mode="exam"] .lesson-hearts,
 :root[data-mode="exam"] .result__emblem,
 :root[data-mode="exam"] .result__gate,

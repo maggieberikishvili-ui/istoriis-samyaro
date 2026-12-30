@@ -60,7 +60,7 @@
   <script src="js/ur-game.js" defer></script>
   <script src="js/games.js" defer></script>
 </head>
-<body>
+<body class="skin">
   <!-- ============ თამაშების მენიუ ============ -->
   <div class="layout" id="hub">
     <!-- მარცხენა სვეტი: კურსები და მენიუ (js/side.js; მხოლოდ კომპიუტერზე) -->
@@ -134,7 +134,7 @@
               <p class="pg-meta">60 წამი - რაც შეიძლება მეტი სწორი პასუხი</p>
               <p class="pg-game__record" id="raceRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="raceStart" aria-label="თამაში: დროსთან რბოლა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="raceStart" aria-label="თამაში: დროსთან რბოლა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
           <article class="pg-tile pg-game pg-game--memory" id="memoryCard">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-cards"></use></svg></span>
@@ -143,7 +143,7 @@
               <p class="pg-meta">დააწყვილე ცნება და მისი განმარტება</p>
               <p class="pg-game__record" id="memoryRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="memoryStart" aria-label="თამაში: მეხსიერების ბარათები"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="memoryStart" aria-label="თამაში: მეხსიერების ბარათები"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
           <article class="pg-tile pg-game pg-game--time" id="timelineCard">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-bricks"></use></svg></span>
@@ -152,7 +152,7 @@
               <p class="pg-meta">დაალაგე მოვლენები ძველიდან ახლისკენ</p>
               <p class="pg-game__record" id="timelineRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="timelineStart" aria-label="თამაში: დროის ხაზის არქიტექტორი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="timelineStart" aria-label="თამაში: დროის ხაზის არქიტექტორი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
           <article class="pg-tile pg-game pg-game--who" id="whoCard">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-mask"></use></svg></span>
@@ -161,7 +161,7 @@
               <p class="pg-meta">გამოიცანი პიროვნება, ადგილი ან ნივთი</p>
               <p class="pg-game__record" id="whoRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="whoStart" aria-label="თამაში: ვინ ვარ მე?"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="whoStart" aria-label="თამაში: ვინ ვარ მე?"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
           <article class="pg-tile pg-game pg-game--det" id="detectiveCard">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-doc"></use></svg></span>
@@ -170,7 +170,7 @@
               <p class="pg-meta">იპოვე ყალბი დეტალები ძველ დოკუმენტში</p>
               <p class="pg-game__record" id="detectiveRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="detectiveStart" aria-label="თამაში: დროში მოგზაურის დეტექტივი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="detectiveStart" aria-label="თამაში: დროში მოგზაურის დეტექტივი"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
           <article class="pg-tile pg-game pg-game--ur" id="urCard">
             <span class="pg-ico" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-ur"></use></svg></span>
@@ -179,7 +179,7 @@
               <p class="pg-meta">4500 წლის სამაგიდო თამაში შუმერიდან</p>
               <p class="pg-game__record" id="urRecord"></p>
             </div>
-            <button type="button" class="pg-go" id="urStart" aria-label="თამაში: ურის სამეფო თამაში"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></button>
+            <button type="button" class="pg-go" id="urStart" aria-label="თამაში: ურის სამეფო თამაში"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg><span class="pg-go__text">დაწყება</span></button>
           </article>
         </div>
       </section>

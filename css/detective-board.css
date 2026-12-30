@@ -159,10 +159,6 @@
 
 /* ---------------- მოსწავლის ეკრანი (games.html) ---------------- */
 
-#detectiveCard {
-  border-left-color: var(--color-slate);
-}
-
 .dt-top__title {
   flex: 1;
   margin: 0;

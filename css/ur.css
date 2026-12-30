@@ -7,10 +7,6 @@
    ფირფიტის ზომას (--ur-sq) და დაშორებას (--ur-gap) JS ითვლის.
    ========================================================== */
 
-#urCard {
-  border-left-color: var(--ur-me);
-}
-
 .ur-screen {
   --ur-sq: 64px;
   --ur-gap: 6px;
@@ -408,7 +404,7 @@
   position: absolute;
   inset: -5px;
   z-index: 3;
-  border: var(--ur-ring) solid var(--color-secondary);
+  border: var(--ur-ring) solid var(--color-terra);
   border-radius: calc(var(--ur-sq) * 0.12);
   animation: ur-pulse 0.8s ease-in-out infinite;
   pointer-events: none;
@@ -422,9 +418,9 @@
   top: 19%;
   width: 62%;
   height: 62%;
-  border: var(--ur-ring) dashed var(--color-secondary);
+  border: var(--ur-ring) dashed var(--color-terra);
   border-radius: 50%;
-  background-color: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  background-color: color-mix(in srgb, var(--color-terra) 14%, transparent);
   pointer-events: none;
 }
 
@@ -436,7 +432,7 @@
   top: 27%;
   width: 46%;
   height: 46%;
-  border: 3px dotted var(--color-secondary);
+  border: 3px dotted var(--color-terra);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -453,7 +449,7 @@
   font-size: calc(var(--ur-sq) * 0.24);
   line-height: 1;
   background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-secondary);
+  border: var(--border-width) solid var(--color-terra);
   border-radius: 50%;
 }
 
@@ -534,7 +530,7 @@
 }
 
 .ur-hint.is-ai .ur-hint__big {
-  color: var(--color-secondary);
+  color: var(--color-terra);
 }
 
 .ur-hint__small {

@@ -3,8 +3,141 @@
    ========================================================== */
 
 .dashboard > .path-section {
+  --color-bg: var(--ex-bg);   /* ბილიკის ერთადერთი შეხება კაბინეტის იერთან: სახელების ფონი გვერდის ფონს ერწყმის */
   max-width: var(--layout-center-max);
   margin-inline: auto;
+}
+
+/* ----------------------------------------------------------
+   თავი (.home-top, js/side.js → buildHome): კუთხე, ლაჟვარდის ბანერი ფრიზით და ოთხი ციფრი -
+   იგივე, რაც აბიტურიენტის კაბინეტში (.ex-banner, .ex-kpis). ტელეფონზე არ ჩანს.
+   ---------------------------------------------------------- */
+.layout--home {
+  grid-template-areas:
+    "left . top top ."
+    "left . center right .";
+  grid-template-rows: auto 1fr;
+}
+
+.layout--home .side--left { grid-row: 1 / span 2; }
+
+.home-top {
+  grid-area: top;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: var(--space-4);
+}
+
+.home-top .today__corner {
+  justify-self: end;
+  margin-bottom: calc(-1 * var(--space-1));
+}
+
+.layout--home .dashboard,
+.layout--home .side--right {
+  padding-top: var(--space-4);
+}
+
+.home-banner {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--ex-frieze-h) + var(--space-4)) var(--space-5) var(--space-5);
+  color: var(--ex-banner-ink);
+  background-color: var(--home-banner);
+  border-radius: var(--ex-radius);
+}
+
+.home-banner__frieze {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--ex-frieze-h);
+  background-color: var(--ex-frieze);
+  opacity: var(--ex-frieze-opacity);
+  -webkit-mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+  mask: url("../assets/images/frieze-top.svg") repeat-x left top / auto 100%;
+  pointer-events: none;
+}
+
+.home-banner__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.home-banner__sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ex-banner-muted);
+}
+
+.home-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-kpi {
+  --kc: var(--ex-accent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--kc);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-shadow);
+}
+
+.home-kpi--done   { --kc: var(--ex-ok); }
+.home-kpi--streak { --kc: var(--color-streak); }
+.home-kpi--xp     { --kc: var(--color-accent-dark); }
+
+.home-kpi__label,
+.home-kpi__note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.home-kpi__value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-kpi__value .ims-icon { --icon-size: 20px; }
+
+.home-kpi__link {
+  font-weight: 600;
+  color: var(--ex-accent-ink);
+}
+
+.home-kpi__bar {
+  display: block;
+  height: 5px;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  background-color: var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.home-kpi__bar > span {
+  display: block;
+  width: var(--progress, 0%);
+  height: 100%;
+  background-color: var(--ex-accent);
 }
 
 /* ----------------------------------------------------------
@@ -16,7 +149,8 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   padding: var(--space-3);
-  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-surface));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--side-card-shadow);
 }
@@ -65,21 +199,26 @@
   .layout {
     grid-template-columns: var(--layout-left-narrow) minmax(0, 1fr);
     grid-template-areas:
+      "left top"
       "left right"
       "left center";
-    column-gap: var(--space-6);
-    row-gap: 0;
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-5);
+    padding-right: var(--space-5);
   }
 
-  .dashboard {
+  .home-kpis { gap: var(--space-3); }
+  .home-kpi { padding-inline: var(--space-3); }
+  .home-kpi__value { gap: var(--space-1); font-size: var(--fs-md); }
+
+  .layout--home .dashboard {
     padding-top: var(--space-6); /* „დღეს“ ბარათებსა და პირველ თავს შორის - როგორც თავებს შორის */
-    padding-inline: 0; /* თავის ბარათი - ზედა ბარათების სიგანეზე */
-    border-inline: 0;
+    padding-right: 0; /* თავის ბარათი - ზედა ბარათების სიგანეზე */
   }
 
   /* მარცხნივ - მხოლოდ ხატულები */
-  .side--left {
-    grid-row: 1 / span 2;
+  .layout--home .side--left {
+    grid-row: 1 / span 3;
     align-items: center;
   }
 
@@ -114,6 +253,11 @@
     right: 0;
     min-width: 20px;
     padding: 0 var(--space-1);
+    background-color: var(--color-surface);
+  }
+
+  .side-link__count--tasks {
+    background-color: var(--color-danger);
   }
 
   /* ვიწრო მენიუში „ახალი“ - მხოლოდ ოქროსფერი წერტილი */
@@ -122,6 +266,7 @@
     height: 12px;
     padding: 0;
     font-size: 0;
+    background-color: var(--gem-gold-mid);
   }
 
   /* „დღეს“ - ბილიკის თავში, ერთ რიგად */
@@ -133,19 +278,6 @@
     flex-wrap: wrap;
     align-items: stretch;
     padding-bottom: 0;
-  }
-
-  .today__head {
-    flex-basis: 100%;
-  }
-
-  .today__stats {
-    flex: 1 1 240px;
-  }
-
-  .today__refill {
-    flex: 0 1 auto;
-    align-items: center;
   }
 
   .today-card,
@@ -168,8 +300,8 @@
     min-height: var(--topbar-height);
     padding: var(--space-2) var(--space-4);
     padding-top: calc(var(--space-2) + env(safe-area-inset-top, 0px));
-    background-color: var(--color-bg);
-    border-bottom: var(--border-width) solid var(--color-border);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .topbar__logo {
@@ -262,6 +394,11 @@
     flex-direction: column;
     gap: 0;
     padding-inline: var(--space-4);
+    padding-bottom: calc(var(--tabbar-height) + var(--space-6));
+  }
+
+  .home-top {
+    display: none;
   }
 
   /* „დღეს“ ბარათები - ბილიკის თავში, ერთმანეთის ქვეშ */
@@ -276,19 +413,13 @@
     order: 2;
   }
 
-  /* ტელეფონზე სტატისტიკა, გადამრთველი და პროფილი ზედა ზოლშია */
-  .today__head,
-  .today__stats {
-    display: none;
-  }
-
   .today-card,
   .install-banner {
     flex: none;
   }
 
   /* მენიუ - ქვემოდან ამომავალი ფანჯარა */
-  .side--left {
+  .layout--home .side--left {
     position: fixed;
     left: 0;
     right: 0;
@@ -296,10 +427,11 @@
     top: auto;
     z-index: 60;
     align-items: stretch;
+    height: auto;
     max-height: 85vh;
     max-height: 85dvh;
     padding: var(--space-2) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
-    background-color: var(--color-surface);
+    border-right: 0;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     box-shadow: 0 -10px 30px var(--sheet-shadow);
     transform: translateY(105%);
@@ -307,7 +439,7 @@
     transition: transform var(--transition), visibility var(--transition);
   }
 
-  body.menu-open .side--left {
+  body.menu-open .layout--home .side--left {
     transform: none;
     visibility: visible;
   }
@@ -397,7 +529,7 @@
     min-height: var(--tabbar-height);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background-color: var(--color-surface);
-    border-top: var(--border-width) solid var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 
   .tabbar__tab {
@@ -428,7 +560,7 @@
   }
 
   .tabbar__tab.is-active {
-    color: var(--color-primary);
+    color: var(--ex-accent);
   }
 
   .tabbar__tab.is-active::before {
@@ -439,7 +571,7 @@
     right: 28%;
     height: 3px;
     border-radius: 0 0 3px 3px;
-    background-color: var(--color-primary);
+    background-color: var(--ex-accent);
   }
 
   .tabbar__dot {

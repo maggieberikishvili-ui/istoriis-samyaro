@@ -918,6 +918,30 @@ test("დაფა: „შეცდომები“ კომპიუტე�
   expect(errors).toEqual([]);
 });
 
+test("დაფა კაბინეტის იერით: ბანერი სახელით, ოთხი ციფრი, აღდგენის ბმული; ტელეფონზე ბანერი არ არის", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await expect(page.locator("#homeTitle")).toHaveText("გამარჯობა, ლუკა");
+  await expect(page.locator("#homeSub")).toHaveText("მე-8 კლასი");
+  await expect(page.locator(".home-kpi:visible")).toHaveCount(4);
+  await expect(page.locator("#homeStreakNote")).toHaveText("დღეს ჯერ არ გისწავლია");
+  await expect(page.locator("#homeHeartsNote")).toHaveText("სავსეა");
+  await expect(page.locator(".today-card--continue .today-card__go")).toBeVisible();
+
+  await page.evaluate(() => window.IMS_STORE.updateProfile((p) => { p.hearts = 2; }));
+  await page.reload();
+  await expect(page.locator("#homeHearts")).toHaveText("2 / 5");
+  await expect(page.locator("#refillItem")).toBeHidden(); // ღილაკი მხოლოდ ტელეფონზეა
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".home-top")).toBeHidden();
+  await expect(page.locator("#refillItem")).toBeVisible();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.locator("#homeHeartsNote a").click();
+  await expect(page).toHaveURL(/mode=practice/);
+  expect(errors).toEqual([]);
+});
+
 test("თამაშები, როცა ბრაუზერში კლასი არსებობს: თავების სია იშლება და კლასი თამაშების გვერდიდანაც იცვლება", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1366, height: 768 });

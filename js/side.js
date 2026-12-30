@@ -10,7 +10,8 @@
    მენიუს ახალი პუნქტი → ერთი ჩანაწერი MENU-ში (+ ფერი .side-link--<ხატულა> css/side.css-ში).
    HTML-ში:
      <aside class="side side--left" id="sideMenu">     - ცარიელია, აქედან ივსება
-     <div data-side-part="today"> / "continue">        - ამის ადგილას ჯდება თავი / ბარათი
+     <div data-side-part="home">                       - დაფა: კუთხე, ბანერი „გამარჯობა“ და ოთხი ციფრი (css/dashboard.css)
+     <div data-side-part="today"> / "continue">        - სხვა გვერდები: კუთხე და სამი ციფრი / „გააგრძელე“ ბარათი
      <div data-side-slot="<id>">                       - კომპიუტერზე აქ გადმოდის <id> ელემენტი (კლასით pg-moves)
                                                          შუა სვეტიდან, ვიწროზე - თავის ადგილას ბრუნდება
    ტექსტი DOM-ში მხოლოდ textContent-ით.
@@ -164,10 +165,9 @@
     aside.append(sheet, logo, courses, nav);
   }
 
-  /** „დღეს“-ის თავი: კუთხე (დღე/ღამე + პროფილის ნიშანი) და სამი ციფრი. */
-  function buildToday() {
+  /** ზედა მარჯვენა კუთხე: დღე/ღამე და პროფილის ნიშანი. */
+  function buildCorner() {
     const { createEl } = window.IMS_UTILS;
-    const head = createEl("div", "today__head");
     const corner = createEl("div", "today__corner");
     const theme = themeSwitch($("themeToggle") ? "themeToggleSide" : "themeToggle");
     theme.setAttribute("aria-label", "ღამის რეჟიმი");
@@ -182,7 +182,46 @@
     avatar.setAttribute("data-avatar", "");
     profile.append(avatar, window.IMS_UTILS.iconEl("profile-btn__caret", "caret"));
     corner.append(theme, profile);
-    head.append(corner);
+    return corner;
+  }
+
+  /** დაფის თავი: კუთხე, ბანერი და ოთხი ციფრი (ავსებს renderHome). */
+  function buildHome() {
+    const { createEl } = window.IMS_UTILS;
+    const banner = createEl("section", "home-banner");
+    const title = createEl("p", "home-banner__title");
+    title.id = "homeTitle";
+    const sub = createEl("p", "home-banner__sub");
+    sub.id = "homeSub";
+    banner.append(hiddenEl("span", "home-banner__frieze"), title, sub);
+
+    const list = createEl("ul", "home-kpis");
+    list.setAttribute("aria-label", "შენი სტატისტიკა");
+    [
+      { id: "Done", mod: "done", label: "გავლილი გაკვეთილები" },
+      { id: "Streak", mod: "streak", label: "ზედიზედ", icon: "streak" },
+      { id: "Xp", mod: "xp", label: "ქულები", icon: "xp" },
+      { id: "Hearts", mod: "hearts", label: "სიცოცხლე", icon: "heart" },
+    ].forEach((k) => {
+      const li = createEl("li", "home-kpi home-kpi--" + k.mod);
+      const value = createEl("span", "home-kpi__value");
+      const number = createEl("span");
+      number.id = "home" + k.id;
+      if (k.icon) value.append(window.IMS_ICONS.el(k.icon));
+      value.append(number);
+      const note = createEl("span", "home-kpi__note");
+      note.id = "home" + k.id + "Note";
+      li.append(createEl("span", "home-kpi__label", k.label), value, note);
+      list.append(li);
+    });
+    return [buildCorner(), banner, list];
+  }
+
+  /** „დღეს“-ის თავი: კუთხე და სამი ციფრი. */
+  function buildToday() {
+    const { createEl } = window.IMS_UTILS;
+    const head = createEl("div", "today__head");
+    head.append(buildCorner());
 
     const stats = createEl("ul", "today__stats");
     stats.setAttribute("aria-label", "შენი სტატისტიკა");
@@ -220,14 +259,14 @@
     const meta = createEl("span", "today-card__meta");
     meta.id = "continueMeta";
     body.append(createEl("span", "today-card__kicker", "გააგრძელე"), title, meta);
-    card.append(gem, body, window.IMS_UTILS.iconEl("today-card__arrow", "play"));
+    card.append(gem, body, hiddenEl("span", "today-card__go", "გაგრძელება"));
     return [card];
   }
 
   /** პროფილის მენიუ - იხსნება პროფილის ნიშნიდან (კუთხეში ან ტელეფონის ზედა ზოლში). */
   function buildProfileMenu() {
     const { createEl } = window.IMS_UTILS;
-    const menu = createEl("div", "profile-menu");
+    const menu = createEl("div", "profile-menu skin");
     menu.id = "profileMenu";
     menu.setAttribute("role", "menu");
     menu.setAttribute("aria-label", "პროფილი");
@@ -377,7 +416,41 @@
       const unlimited = store.hasUnlimitedHearts(p);
       const values = { streak: String(p.streak), xp: String(p.xp), hearts: unlimited ? "∞" : String(p.hearts) };
       document.querySelectorAll("[data-stat]").forEach((node) => { node.textContent = values[node.dataset.stat]; });
-      $("heartsStat").title = unlimited ? "Pro - ულიმიტო სიცოცხლე" : "სიცოცხლეები";
+      if ($("heartsStat")) $("heartsStat").title = unlimited ? "Pro - ულიმიტო სიცოცხლე" : "სიცოცხლეები";
+    }
+
+    /** დაფის ბანერი და ოთხი ციფრი (მხოლოდ dashboard.html-ზე). */
+    function renderHome() {
+      const course = data.getCourse(state.courseId);
+      if (!$("homeTitle") || !course) return;
+      const p = state.profile;
+      const today = p.activity[store.todayKey()] || { xp: 0, lessons: 0, correct: 0, wrong: 0 };
+      const progress = courseProgress(course);
+      $("homeTitle").textContent = "გამარჯობა, " + p.name;
+      $("homeSub").textContent = course.title;
+
+      $("homeDone").textContent = progress.completed + " / " + progress.total;
+      const bar = hiddenEl("span", "home-kpi__bar");
+      const fill = createEl("span");
+      fill.style.setProperty("--progress", Math.round(progress.completed / Math.max(progress.total, 1) * 100) + "%");
+      bar.append(fill);
+      $("homeDoneNote").replaceChildren(bar);
+
+      $("homeStreak").textContent = p.streak + " დღე";
+      $("homeStreakNote").textContent = today.lessons || today.correct || today.wrong ? "დღეს უკვე ისწავლე" : "დღეს ჯერ არ გისწავლია";
+      $("homeXp").textContent = p.xp + " XP";
+      $("homeXpNote").textContent = "დღეს +" + today.xp;
+
+      const unlimited = store.hasUnlimitedHearts(p);
+      $("homeHearts").textContent = unlimited ? "∞" : p.hearts + " / " + store.MAX_HEARTS;
+      if (unlimited || p.hearts >= store.MAX_HEARTS) {
+        $("homeHeartsNote").textContent = unlimited ? "Pro - ულიმიტო" : "სავსეა";
+      } else {
+        const refill = createEl("a", "home-kpi__link", "აღდგენა");
+        refill.href = modeUrl("practice", course.id);
+        refill.title = "გაიარე 3 კითხვა და აღიდგინე 1 სიცოცხლე";
+        $("homeHeartsNote").replaceChildren(refill);
+      }
     }
 
     /* ---------- კურსების ბარათები ---------- */
@@ -506,6 +579,7 @@
     function render() {
       if (!state.built || !state.profile) return;
       renderStats();
+      renderHome();
       renderCourses();
       renderMenu();
       renderContinue();
@@ -515,8 +589,9 @@
       if (state.built || !state.profile) return;
       state.built = true;
       buildMenu($("sideMenu"), opts.active, opts.courses === "tabs");
+      const parts = { home: buildHome, today: buildToday, continue: buildContinue };
       document.querySelectorAll("[data-side-part]").forEach((spot) => {
-        spot.replaceWith(...(spot.dataset.sidePart === "today" ? buildToday() : buildContinue()));
+        spot.replaceWith(...parts[spot.dataset.sidePart]());
       });
       const menu = buildProfileMenu();
       document.body.append(menu);

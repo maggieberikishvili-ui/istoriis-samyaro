@@ -1,5 +1,5 @@
 /* ==========================================================
-   Edubba - გვერდის ჩარჩო: მარცხენა სვეტი, „დღეს“, ფრიზი, პროფილის მენიუ
+   Edubba - გვერდის ჩარჩო: მარცხენა სვეტი, „დღეს“, პროფილის მენიუ (იერი - კაბინეტებივით)
    ----------------------------------------------------------
    ავსებს js/side.js. იყენებს: dashboard.html (ყოველთვის) და games.html, treasury.html, notebook.html,
    progress.html (მხოლოდ <html data-frame> - კომპიუტერზე, იხ. css/pages.css).
@@ -15,30 +15,45 @@
 [data-color="teal"]   { --c: var(--color-teal);      --c-dark: var(--color-teal-dark); }
 [data-color="gold"]   { --c: var(--color-accent);    --c-dark: var(--color-accent-dark); }
 
+/* კაბინეტის ფონი; ფერები და ბარათების იერი - .skin (css/variables.css) */
+body {
+  background: var(--ex-bg);
+}
+
+/* კაბინეტში სათაურები ნაკლებად მსხვილია, აღწერა - ჩვეულებრივი სისქის */
+.side,
+.home-top,
+.pg {
+  --fw-heavy: 700;
+  --fw-bold: var(--fw-regular);
+}
+
 /* ----------------------------------------------------------
    განლაგება - სამი სვეტი
-   კომპიუტერი (≥ 1100px): მარცხნივ მენიუ | შუაში გვერდი | მარჯვნივ „დღეს“
-   დაფის ტაბლეტისა და ტელეფონის განლაგება - css/dashboard.css
+   კომპიუტერი (≥ 1100px): მარცხნივ მენიუ (ეკრანის კიდესთან) | შუაში გვერდი | მარჯვნივ „დღეს“
+   დაფის ბანერი, ტაბლეტისა და ტელეფონის განლაგება - css/dashboard.css
    ---------------------------------------------------------- */
 .layout {
   display: grid;
-  grid-template-columns: var(--layout-left) minmax(0, 1fr) var(--layout-right);
-  grid-template-areas: "left center right";
-  gap: var(--layout-gap);
-  max-width: var(--layout-max);
-  margin-inline: auto;
-  padding-inline: var(--space-6);
+  grid-template-columns:
+    var(--ex-nav-w) minmax(var(--space-6), 1fr)
+    minmax(0, calc(var(--layout-center-max) + var(--space-5))) var(--layout-right)
+    minmax(var(--space-6), 1fr);
+  grid-template-areas: "left . center right .";
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .side--left  { grid-area: left; }
 .dashboard   { grid-area: center; }
 .side--right { grid-area: right; }
 
-/* გვერდითი სვეტები ადგილზე რჩება, სქროლავს მხოლოდ ბილიკი */
+/* გვერდითი სვეტები ადგილზე რჩება, სქროლავს მხოლოდ შუა ნაწილი */
 .side {
   position: sticky;
   top: 0;
   align-self: start;
+  box-sizing: border-box;
   max-height: 100vh;
   max-height: 100dvh;
   overflow-y: auto;
@@ -46,8 +61,16 @@
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
-  padding-block: var(--space-5);
+  padding-block: var(--space-4) var(--space-5);
   scrollbar-width: thin;
+}
+
+.side--left {
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--space-5) var(--space-3);
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
 }
 
 /* ---------- მარცხენა სვეტი ---------- */
@@ -59,6 +82,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  margin-inline: var(--space-2);
   font-family: var(--font-brand);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
@@ -99,6 +123,7 @@
 }
 
 .course-card {
+  --c: var(--ex-accent);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -109,10 +134,10 @@
   color: var(--color-text);
   text-align: left;
   background-color: transparent;
-  border: var(--border-width) solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-xl);
   cursor: pointer;
-  transition: background-color var(--transition), box-shadow var(--transition);
+  transition: background-color var(--transition);
 }
 
 .course-card:hover {
@@ -121,8 +146,8 @@
 
 .course-card[aria-selected="true"],
 .course-card[aria-pressed="true"] {
-  background-color: color-mix(in srgb, var(--c) 12%, var(--color-surface));
-  box-shadow: var(--side-tile-shadow);
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
 }
 
 .course-card__badge {
@@ -133,15 +158,9 @@
   height: var(--side-badge-size);
   font-size: var(--fs-md);
   font-weight: var(--fw-heavy);
-  color: var(--color-text-inverse);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--badge-sheen) 22%, var(--c)) 0%, var(--c) 60%);
+  color: var(--ex-on-accent);
+  background-color: var(--c);
   border-radius: 50%;
-  box-shadow: 0 3px 0 var(--c-dark);
-  transition: transform var(--transition-fast);
-}
-
-.course-card:hover .course-card__badge {
-  transform: translateY(-2px);
 }
 
 .course-card__title {
@@ -179,8 +198,8 @@
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  font-weight: var(--fw-heavy);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-sm);
   color: var(--color-text);
   text-decoration: none;
   border-radius: var(--radius-pill);
@@ -193,7 +212,7 @@
 .side-link--redo   { --mc: var(--color-danger); }
 .side-link--class  { --mc: color-mix(in srgb, var(--color-slate) 78%, var(--color-text)); }
 .side-link--scroll { --mc: var(--color-hearts); }   /* ლაჟვარდი; ბნელში თავისით ღიდება */
-.side-link--crown  { --mc: var(--color-secondary); }
+.side-link--crown  { --mc: var(--color-terra); }
 .side-link--chart  { --mc: var(--color-teal); }
 
 .side-link:hover {
@@ -202,8 +221,9 @@
 }
 
 .side-link.is-active {
+  font-weight: 600;
   color: var(--color-text);
-  background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 12%, var(--color-surface));
+  background-color: var(--ex-accent-soft);
 }
 
 .side-link[hidden] {
@@ -211,7 +231,7 @@
 }
 
 .side-link__icon {
-  --icon-size: 20px;
+  --icon-size: 18px;
   display: grid;
   place-items: center;
   flex: none;
@@ -220,47 +240,31 @@
   color: var(--mc, var(--color-primary));
   background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 13%, transparent);
   border-radius: 50%;
-  transition: transform var(--transition-fast), background-color var(--transition);
 }
 
-.side-link:hover .side-link__icon {
-  transform: scale(1.08);
-  background-color: color-mix(in srgb, var(--mc, var(--color-primary)) 22%, transparent);
-}
-
-.side-link.is-active .side-link__icon {
-  color: var(--color-text-inverse);
-  background-color: var(--mc, var(--color-primary));
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--mc, var(--color-primary)) 70%, var(--color-text));
-}
-
+/* რაოდენობა - წყნარი ციფრი; ფერადი მხოლოდ ახალი განძი და შეუსრულებელი დავალებაა */
 .side-link__count {
   margin-left: auto;
-  min-width: 24px;
-  padding: 0 var(--space-2);
   font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
   text-align: center;
-  color: var(--color-text-inverse);
-  background-color: var(--color-secondary);
+  color: var(--ex-faint);
   border-radius: var(--radius-pill);
 }
 
 .side-link__count--tasks {
+  min-width: 24px;
+  padding: 0 var(--space-2);
   color: var(--color-text-inverse);
   background-color: var(--color-danger);
 }
 
-.side-link__count--notes {
-  color: var(--nb-white);
-  background-color: var(--nb-lapis);
-}
-
-/* ---------- შუა: ბილიკი (თხელი ხაზებით გამოყოფილი სვეტი) ---------- */
+/* ---------- შუა: ბილიკი / გვერდი ---------- */
 .dashboard {
+  box-sizing: border-box;
   min-width: 0;
   width: 100%;
-  padding-inline: var(--space-6);
-  border-inline: 1px solid var(--color-border);
+  padding: var(--space-5) var(--space-5) var(--space-7) 0;
 }
 
 /* ---------- მარჯვენა სვეტი: „დღეს“ ---------- */
@@ -280,7 +284,7 @@
 
 .today__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1.35fr 1.15fr;  /* XP - ხუთნიშნა რიცხვიც ეტევა */
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -289,40 +293,30 @@
 
 .today-stat {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: var(--space-2) var(--space-1);
-  background-color: color-mix(in srgb, var(--sc) 9%, var(--color-surface));
+  flex-direction: column-reverse;      /* წარწერა ზემოთ, ციფრი ქვემოთ - როგორც კაბინეტში */
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--sc);
   border-radius: var(--radius-xl);
-  box-shadow: var(--side-tile-shadow);
-  transition: transform var(--transition-fast);
+  box-shadow: var(--side-card-shadow);
 }
 
-.today-stat:hover {
-  transform: translateY(-2px);
-}
-
-/* ხატულა ფერად წრეში, რიცხვი ქვემოთ */
 .today-stat__value {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  font-size: var(--fs-xl);
+  gap: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
   font-weight: var(--fw-heavy);
-  line-height: 1.1;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.today-stat__value .ims-icon {
-  --icon-size: 30px;
-  padding: 5px;
-  box-sizing: border-box;
-  background-color: color-mix(in srgb, var(--sc) 16%, transparent);
-  border-radius: 50%;
-}
+.today-stat__value .ims-icon { --icon-size: 18px; }
 
 .today-stat__label {
   font-size: var(--fs-xs);
@@ -334,10 +328,6 @@
 .today-stat--xp     { --sc: var(--color-accent); }
 .today-stat--hearts { --sc: var(--color-hearts); }
 
-.today-stat--streak .today-stat__value { color: var(--color-streak); }
-.today-stat--xp     .today-stat__value { color: var(--color-accent-dark); }
-.today-stat--hearts .today-stat__value { color: var(--color-hearts); }
-
 .today__refill {
   display: flex;
 }
@@ -346,15 +336,18 @@
   width: 100%;
 }
 
-/* „+ სიცოცხლის აღდგენა“ ღილაკი (ჩანს, როცა სიცოცხლე < 5) */
+/* „+ სიცოცხლის აღდგენა“ ღილაკი - ტელეფონზე, როცა სიცოცხლე < 5 (უფრო ფართოზე ბმულია ბანერის ქვეშ, .home-kpi) */
 .btn--refill {
-  --shadow-depth: 3px;
+  --btn-bg: var(--color-surface);
+  --btn-color: var(--ex-bad);
+  --btn-border: var(--color-border);
   min-height: 40px;
   padding: var(--space-1) var(--space-3);
-  font-size: var(--fs-sm);
-  letter-spacing: 0;
-  text-transform: none;
   white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .today__refill { display: none; }
 }
 
 .btn--refill:hover {
@@ -362,7 +355,7 @@
 }
 
 /* ბარათები: გააგრძელე / ბოლო ჩანაწერი / შეცდომები / საგანძური.
-   ერთი ფორმა ყველასთვის, ჩარჩოს გარეშე (რბილი ჩრდილი), კუთხეები ბილიკის ბარათებივით;
+   ერთი ფორმა ყველასთვის: თეთრი, თხელი ხაზით, როგორც კაბინეტში;
    ფერი (--tc) მხოლოდ ხატულის წრეში, წარწერასა და ისარში. */
 .today-card {
   --tc: var(--color-secondary);
@@ -373,9 +366,10 @@
   color: var(--color-text);
   text-decoration: none;
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--side-card-shadow);
-  transition: transform var(--transition-fast), background-color var(--transition), box-shadow var(--transition);
+  transition: background-color var(--transition);
 }
 
 .today-card[hidden] {
@@ -389,20 +383,33 @@
 
 .today-card:hover {
   text-decoration: none;
-  transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--tc) 5%, var(--color-surface));
-  box-shadow: var(--side-card-shadow-hover);
+  background-color: var(--color-bg-soft);
 }
 
-.today-card:active {
-  transform: none;
-}
-
-.today-card--continue { --tc: var(--color-secondary); background-color: color-mix(in srgb, var(--tc) 8%, var(--color-surface)); }
+.today-card--continue { --tc: var(--color-text-muted); flex-wrap: wrap; row-gap: var(--space-3); padding: var(--space-4); }
 .today-card--notes    { --tc: var(--color-hearts); }
 .today-card--treasure { --tc: var(--gem-gold-mid); }
 .today-card--mistakes { --tc: var(--color-danger); }
-.today-card--treasure.is-new { background-color: color-mix(in srgb, var(--tc) 10%, var(--color-surface)); }
+
+/* „გაგრძელება“ - ბარათის ღილაკი: დაფაზე სავსე, სხვა გვერდებზე ხაზით (იქ მთავარი ღილაკი სხვაა) */
+.today-card__go {
+  flex: 1 0 100%;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: center;
+  color: var(--ex-accent-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.layout--home .today-card__go {
+  color: var(--ex-on-accent);
+  background-color: var(--ex-accent);
+  border-color: transparent;
+}
+
+.today-card:hover .today-card__go { filter: brightness(1.08); }
 
 .today-card__icon {
   --icon-size: 22px;
@@ -464,7 +471,8 @@
   transform: translateX(3px);
 }
 
-.today-card__title--clamp {
+.today-card__title--clamp,
+.today-card__title--clamp + .today-card__meta {
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 2;
@@ -477,81 +485,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .side-link__icon,
-  .course-card__badge,
-  .today-stat,
   .today-card,
   .today-card__arrow { transition: none; }
 }
 
 .side-link__count--new {
+  min-width: 24px;
+  padding: 0 var(--space-2);
+  font-weight: var(--fw-heavy);
   color: var(--tr-badge-ink);
   background-color: var(--gem-gold-mid);
-}
-
-/* ----------------------------------------------------------
-   შუმერული ფონი: ძლივს შესამჩნევი ლურსმნული ჩანაწერი +
-   საბეჭდავის ფრიზი გვერდის თავში და ბოლოში (ფერი - variables.css)
-   ---------------------------------------------------------- */
-body {
-  overflow-x: clip;                  /* ფრიზი ეკრანის მთელ სიგანეზეა */
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--wedge-bg);
-  opacity: var(--wedge-bg-opacity);
-  -webkit-mask: url("../assets/images/cuneiform-tile.svg") repeat 0 0 / 200px 200px;
-  mask: url("../assets/images/cuneiform-tile.svg") repeat 0 0 / 200px 200px;
-}
-
-/* ფრიზი - ეკრანის მთელ სიგანეზე, ზემოთ და ქვემოთ (სამივე სვეტის მიღმა) */
-.layout {
-  position: relative;
-  padding-top: calc(var(--frieze-height) * 0.72);
-  padding-bottom: calc(var(--frieze-height) + var(--space-5));
-}
-
-.layout::before,
-.layout::after {
-  content: "";
-  position: absolute;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  height: var(--frieze-height);
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--frieze-color);
-  opacity: var(--frieze-opacity);
-  /* ნახატი (ზოლად მეორდება) × გამჭვირვალობის გრადიენტი - შიგთავსისკენ ქრება */
-  -webkit-mask-repeat: repeat-x, no-repeat;
-  mask-repeat: repeat-x, no-repeat;
-  -webkit-mask-size: auto 100%, 100% 100%;
-  mask-size: auto 100%, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-.layout::before {
-  top: 0;
-  -webkit-mask-image: url("../assets/images/frieze-top.svg"), linear-gradient(#000 60%, transparent);
-  mask-image: url("../assets/images/frieze-top.svg"), linear-gradient(#000 60%, transparent);
-}
-
-.layout::after {
-  bottom: 0;
-  -webkit-mask-image: url("../assets/images/frieze-bottom.svg"), linear-gradient(transparent, #000 40%);
-  mask-image: url("../assets/images/frieze-bottom.svg"), linear-gradient(transparent, #000 40%);
-}
-
-@media (max-width: 600px) {
-  .layout {
-    --frieze-height: 96px;
-  }
 }
 
 /* ==========================================================

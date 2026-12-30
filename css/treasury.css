@@ -124,7 +124,7 @@
   order: 1; /* ფერის ამრჩევი - სიის ბოლოს, რომ დანარჩენი ერთ რიგში დარჩეს */
 }
 
-/* ფრიზის ფერი: პატარა ნიმუში (იგივე ორნამენტი, რაც დაფაზე) + ფერის ქვები */
+/* ბანერის ფერი: პატარა ნიმუში (როგორც დაფის თავში) + ფერის ქვები */
 .tsy-frieze {
   display: flex;
   flex-wrap: wrap;
@@ -134,17 +134,22 @@
 }
 
 .tsy-frieze__preview {
+  position: relative;
   flex: 1 1 160px;
   height: 44px;
-  background-color: var(--frieze-color);
-  opacity: calc(var(--frieze-opacity) + 0.25);
-  -webkit-mask: url("../assets/images/frieze-top.svg") repeat-x left center / auto 100%;
-  mask: url("../assets/images/frieze-top.svg") repeat-x left center / auto 100%;
+  overflow: hidden;
+  background-color: var(--home-banner);
+  border-radius: var(--radius-md);
 }
 
-/* კომპიუტერზე ნიმუში ზედმეტია - ფრიზი თვითონ გვერდის თავშია და ფერს მაშინვე იცვლის */
-html[data-frame] .tsy-frieze__preview {
-  display: none;
+.tsy-frieze__preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--ex-frieze);
+  opacity: calc(var(--ex-frieze-opacity) + 0.1);
+  -webkit-mask: url("../assets/images/frieze-top.svg") repeat-x left center / auto 100%;
+  mask: url("../assets/images/frieze-top.svg") repeat-x left center / auto 100%;
 }
 
 .tsy-frieze__swatches {

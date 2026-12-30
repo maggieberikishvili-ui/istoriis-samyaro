@@ -20,7 +20,7 @@
 
   function choose(currentId) {
     return new Promise((resolve) => {
-      const dialog = createEl("dialog", "confirm-dialog");
+      const dialog = createEl("dialog", "confirm-dialog skin");
       dialog.setAttribute("aria-labelledby", "gradePickTitle");
       const title = createEl("h2", "confirm-dialog__title", "რომელ კლასში ხარ?");
       title.id = "gradePickTitle";

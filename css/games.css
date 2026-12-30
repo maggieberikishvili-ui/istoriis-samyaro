@@ -262,10 +262,6 @@
 /* ----------------------------------------------------------
    დროის ხაზი
    ---------------------------------------------------------- */
-#timelineCard {
-  border-left-color: var(--color-accent);
-}
-
 .tl-round {
   min-width: 3.2em;
 }
@@ -324,10 +320,6 @@
 .btn--purple {
   --btn-bg: var(--color-purple);
   --btn-shadow: var(--color-purple-dark);
-}
-
-#whoCard {
-  border-left-color: var(--color-purple);
 }
 
 .who-stage {

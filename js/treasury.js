@@ -74,7 +74,7 @@
     const items = [
       { icon: "ur", title: "ურის სამეფო თამაში", on: T.firstBlockDone(course, profile), lockText: "პირველი დასრულებული " + unit, href: "games.html?course=" + course.id },
       { icon: "star", title: "ურის დაფაზე ლაჟვარდის ჩასმები", on: p.pct >= T.UNLOCK_INLAY, lockText: T.UNLOCK_INLAY + "% · კიდევ " + need(T.UNLOCK_INLAY) + " გაკვეთილი" },
-      { icon: "tune", title: "ფრიზის ფერის არჩევა", on: T.friezeUnlocked(profile), lockText: T.UNLOCK_FRIEZE + "% · კიდევ " + need(T.UNLOCK_FRIEZE) + " გაკვეთილი", picker: true },
+      { icon: "tune", title: "ბანერის ფერის არჩევა", on: T.friezeUnlocked(profile), lockText: T.UNLOCK_FRIEZE + "% · კიდევ " + need(T.UNLOCK_FRIEZE) + " გაკვეთილი", picker: true },
       { icon: "dingir", title: "ურის დაფა სრულად მოჭედილი", on: p.pct >= T.UNLOCK_FULL, lockText: T.UNLOCK_FULL + "% · კიდევ " + need(T.UNLOCK_FULL) + " გაკვეთილი" },
     ];
     el.unlocks.replaceChildren(...items.map((u) => {
@@ -94,7 +94,7 @@
     }));
   }
 
-  /* ---------- ფრიზის ფერი (დაფის ზედა და ქვედა ორნამენტი) ---------- */
+  /* ---------- ბანერის ფერი (დაფის თავი) ---------- */
 
   const FRIEZE_NAMES = { lapis: "ლაჟვარდი", carnelian: "სარდიონი", gold: "ოქრო", clay: "თიხა" };
 
@@ -103,7 +103,7 @@
     box.append(createEl("span", "tsy-frieze__preview"));
     const group = createEl("span", "tsy-frieze__swatches");
     group.setAttribute("role", "radiogroup");
-    group.setAttribute("aria-label", "ფრიზის ფერი");
+    group.setAttribute("aria-label", "ბანერის ფერი");
     store.FRIEZE_COLORS.forEach((color) => {
       const btn = createEl("button", "tsy-swatch tsy-swatch--" + color);
       btn.type = "button";

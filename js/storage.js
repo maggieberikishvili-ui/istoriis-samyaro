@@ -592,7 +592,7 @@
     applyFrieze(profile && profile.friezeColor);
   }
 
-  /* ფრიზის ფერი (საგანძურში იხსნება კლასის 50%-ზე): profile.friezeColor.
+  /* ბანერის ფერი (საგანძურში იხსნება კლასის 50%-ზე): profile.friezeColor.
      ადრე ვსვამთ <html data-frieze>-ს, რომ გვერდმა ფერი არ „გადართოს“ ჩატვირთვისას. */
   const FRIEZE_COLORS = ["lapis", "carnelian", "gold", "clay"];
 

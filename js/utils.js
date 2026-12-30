@@ -92,7 +92,7 @@
   function confirmAction(opts) {
     const o = opts || {};
     return new Promise((resolve) => {
-      const dialog = createEl("dialog", "confirm-dialog");
+      const dialog = createEl("dialog", "confirm-dialog skin");
       dialog.setAttribute("aria-labelledby", "confirmTitle");
       // icon: "broken" → ხატულა სათაურის ზემოთ (გვერდს სჭირდება js/icons.js)
       if (o.icon && window.IMS_ICONS) {

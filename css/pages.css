@@ -1,7 +1,8 @@
 /* ==========================================================
    Edubba - თამაშები, საგანძური, ჩემი რვეული, პროგრესი (games.html, treasury.html, notebook.html, progress.html)
    ----------------------------------------------------------
-   ოთხივე გვერდი დაფის იერით: ჩარჩოს გარეშე ბარათები, ხატულა ფერად წრეში, ფერი - მენიუს პუნქტისა (--pc).
+   გვერდები კაბინეტების იერით (<body class="skin">, ფერები - variables.css): თეთრი ბარათი თხელი ხაზით,
+   ხატულა ფერად წრეში, ფერი - მენიუს პუნქტისა (--pc).
    კომპიუტერზე (<html data-frame>, js/side.js) - სამი სვეტი (css/side.css); ვიწრო ეკრანზე და
    აბიტურიენტთან - ერთი სვეტი „დაფაზე/კაბინეტში“ ბმულით.
    .pg-narrow - ჩანს მხოლოდ ერთ სვეტად; .pg-wide - მხოლოდ სამ სვეტად.
@@ -14,6 +15,20 @@
 .pg--notes { --pc: var(--color-hearts); }
 .pg--stats { --pc: var(--color-teal); }
 
+/* ლაჟვარდი მწვანის ნაცვლად (ბმულები, დიაგრამა); სწორი/მცდარის ფერები თამაშის ეკრანზე უცვლელია */
+.pg,
+.side--right {
+  --color-primary: var(--ex-accent);
+  --color-primary-dark: var(--ex-accent-ink);
+  --color-primary-light: var(--ex-accent-soft);
+}
+
+.pg .btn,
+.side--right .btn {
+  min-height: 40px;
+  padding-block: var(--space-2);
+}
+
 /* ----------------------------------------------------------
    განლაგება
    ---------------------------------------------------------- */
@@ -22,8 +37,6 @@ html:not([data-frame]) .layout {
   padding: 0;
 }
 
-html:not([data-frame]) .layout::before,
-html:not([data-frame]) .layout::after,
 html:not([data-frame]) .side,
 html:not([data-frame]) .pg-wide,
 html[data-frame] .pg-narrow {
@@ -37,39 +50,8 @@ html:not([data-frame]) .pg {
   border: 0;
 }
 
-/* ლურსმნული ფონი: ტელეფონზე და თამაშის დროს არ ჩანს, ერთ სვეტად - მხოლოდ კიდეებში */
-html[data-playing] body::before {
-  display: none;
-}
-
-@media (max-width: 899px) {
-  body::before {
-    display: none;
-  }
-}
-
-html:not([data-frame]) body::before {
-  -webkit-mask: url("../assets/images/cuneiform-tile.svg") repeat 0 0 / 200px 200px,
-    linear-gradient(to right, black calc(50% - 460px), transparent calc(50% - 380px), transparent calc(50% + 380px), black calc(50% + 460px));
-  mask: url("../assets/images/cuneiform-tile.svg") repeat 0 0 / 200px 200px,
-    linear-gradient(to right, black calc(50% - 460px), transparent calc(50% - 380px), transparent calc(50% + 380px), black calc(50% + 460px));
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-/* სამი სვეტი: მოკლე გვერდზეც ქვედა ფრიზი ეკრანის ბოლოშია */
-html[data-frame] .layout {
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
 .pg {
   container-type: inline-size;
-}
-
-html[data-frame] .pg {
-  padding-block: var(--space-5) var(--space-7);
 }
 
 .pg-top {
@@ -90,6 +72,11 @@ html[data-frame] .pg {
 
 html[data-frame] .pg-head {
   margin-top: 0;
+}
+
+/* კომპიუტერზე ხატულა უკვე მენიუშია - სათაური სადაა, როგორც კაბინეტის გვერდებზე */
+html[data-frame] .pg-head .pg-ico {
+  display: none;
 }
 
 .pg-head__body,
@@ -160,6 +147,7 @@ html[data-frame] .pg-head {
 
 .pg-tile {
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--side-card-shadow);
 }
@@ -287,9 +275,8 @@ html[data-frame] .pg-head {
   font-weight: var(--fw-heavy);
   color: var(--color-text-muted);
   background-color: var(--color-surface);
-  border: 0;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  box-shadow: var(--side-tile-shadow), 0 1px 2px var(--side-shadow-edge);
   cursor: pointer;
 }
 
@@ -315,16 +302,13 @@ html[data-frame] .pg-head {
   color: var(--color-text);
   text-align: left;
   text-decoration: none;
-  border: 0;
   cursor: pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition), background-color var(--transition);
+  transition: background-color var(--transition);
 }
 
 .pg-act:hover {
   text-decoration: none;
-  transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--c) 5%, var(--color-surface));
-  box-shadow: var(--side-card-shadow-hover);
+  background-color: var(--color-bg-soft);
 }
 
 .pg-act:hover .pg-go,
@@ -419,7 +403,6 @@ html[data-frame] .pg .pg-moves {
   gap: var(--space-3) var(--space-4);
   margin-top: var(--space-4);
   padding: var(--space-4);
-  background-color: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
 }
 
 .pg-daily .btn {
@@ -637,13 +620,11 @@ button.pg-scope__pick {
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  transition: transform var(--transition-fast), box-shadow var(--transition), background-color var(--transition);
+  transition: background-color var(--transition);
 }
 
 .pg-game:hover {
-  transform: translateY(-2px);
-  background-color: color-mix(in srgb, var(--c) 5%, var(--color-surface));
-  box-shadow: var(--side-card-shadow-hover);
+  background-color: var(--color-bg-soft);
 }
 
 /* ღილაკი პატარაა, დასაჭერი - მთელი ბარათი (::after). ღილაკს transform არ დაადო -
@@ -696,7 +677,11 @@ button.pg-scope__pick {
 .pg-game.is-locked {
   background-color: color-mix(in srgb, var(--color-surface) 60%, var(--color-bg));
   box-shadow: none;
-  transform: none;
+}
+
+/* წარწერა „დაწყება“ მხოლოდ ფართო სვეტში ჩანს (@container ბოლოში), ვიწროში - ხატულა */
+.pg-go__text {
+  display: none;
 }
 
 .pg-game.is-locked .pg-ico {
@@ -707,8 +692,8 @@ button.pg-scope__pick {
   display: none;
 }
 
-.pg-game--race   { --c: var(--color-primary); }
-.pg-game--memory { --c: var(--color-secondary); }
+.pg-game--race   { --c: var(--ex-ok); }
+.pg-game--memory { --c: var(--color-terra); }
 .pg-game--time   { --c: var(--color-accent-dark); }
 .pg-game--who    { --c: var(--page-purple); }
 .pg-game--det    { --c: var(--color-slate); }
@@ -745,8 +730,8 @@ button.pg-scope__pick {
   font: inherit;
   color: var(--color-text);
   background-color: var(--color-surface);
-  border: 0;
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
   box-shadow: var(--side-card-shadow);
 }
 
@@ -942,8 +927,9 @@ button.pg-scope__pick {
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-3);
-  background-color: color-mix(in srgb, var(--c) 8%, var(--color-surface));
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--c);
+  border-radius: var(--radius-xl);
 }
 
 .pg-stat .pg-ico {
@@ -955,11 +941,11 @@ button.pg-scope__pick {
 
 .pg-stat__value {
   display: block;
+  font-family: var(--font-serif);
   font-size: var(--fs-lg);
   font-weight: var(--fw-heavy);
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--c) 85%, var(--color-text));
 }
 
 .pg-stat__label {
@@ -971,7 +957,7 @@ button.pg-scope__pick {
 }
 
 .pg-stat--days     { --c: var(--color-streak); }
-.pg-stat--lessons  { --c: var(--color-primary); }
+.pg-stat--lessons  { --c: var(--ex-ok); }
 .pg-stat--xp       { --c: var(--color-accent-dark); }
 .pg-stat--accuracy { --c: var(--color-slate); }
 
@@ -1105,7 +1091,6 @@ button.pg-scope__pick {
 
 .pg-act--share {
   --c: var(--color-primary);
-  background-color: color-mix(in srgb, var(--c) 10%, var(--color-surface));
 }
 
 .pg-share__status {
@@ -1157,7 +1142,36 @@ button.pg-scope__pick {
 
   .pg-games {
     grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
   }
+
+  /* თამაში - ბარათი ღილაკით „დაწყება“, როგორც მასწავლებლის „აქტივობებში“ */
+  .pg-game {
+    flex-wrap: wrap;
+    align-content: space-between;
+    padding: var(--space-4);
+  }
+
+  .pg-game .pg-body {
+    flex-basis: calc(100% - var(--today-icon-size) - var(--space-3)); /* ხატულა და ტექსტი ერთ ხაზზე, ღილაკი - ქვემოთ */
+  }
+
+  .pg-game .pg-go {
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ex-on-accent);
+    background-color: var(--ex-accent);
+    border-radius: var(--radius-pill);
+  }
+
+  /* filter აქ არ გამოიყენო: ღილაკის ::after (მთელი ბარათის დასაჭერი არე) ღილაკამდე პატარავდება */
+  .pg-game:hover .pg-go { background-color: color-mix(in srgb, var(--ex-accent) 88%, var(--ex-on-accent)); }
+  .pg-game .pg-go .ims-icon { display: none; }
+  .pg-go__text { display: inline; }
 
   .pg-first .btn {
     flex: none;
@@ -1168,8 +1182,9 @@ button.pg-scope__pick {
     align-items: center;
   }
 
-  .pg-tools > :only-child {
-    grid-column: 1 / -1;
+  /* გადამრთველი არ ჩანს (ერთი საგანი) - ძებნა მთელ სიგანეზე */
+  .pg-tools:not(:has(> [role="group"]:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

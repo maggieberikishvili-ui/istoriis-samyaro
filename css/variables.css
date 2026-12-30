@@ -14,6 +14,7 @@
   --color-secondary: #b85d3b;        /* ტერაკოტა: მონიშვნა, მიმდინარე, ბმულები */
   --color-secondary-dark: #93472c;
   --color-secondary-light: #f4e3da;
+  --color-terra: var(--color-secondary);  /* ტერაკოტა ყველგან (.skin-ში --color-secondary ლაჟვარდია): მეფეების ხე, მეხსიერების თამაში, ურის რგოლი */
 
   --color-accent: #c39a4e;           /* მქრქალი ოხრა (XP) */
   --color-accent-dark: #97763a;
@@ -73,8 +74,7 @@
   --side-card-shadow: 0 1px 2px var(--side-shadow-edge), 0 8px 18px -10px var(--card-shadow);
   --side-card-shadow-hover: 0 1px 2px var(--side-shadow-edge), 0 12px 22px -10px var(--card-shadow);
   --side-tile-shadow: 0 6px 14px -9px var(--card-shadow);
-  --badge-sheen: #ffffff;            /* კლასის ნომრის პრიალი (ორივე რეჟიმში ერთი) */
-  --side-icon-size: 34px;
+  --side-icon-size: 30px;
   --side-badge-size: 38px;
   --today-icon-size: 44px;
   --today-arrow-size: 28px;
@@ -123,17 +123,13 @@
   --gem-socket-edge: #c9bca6;
   --wedge-done: #5a4636;                  /* ლურსმნული სოლი: გავლილი გზა */
   --wedge-ahead: #d3c6b0;                 /*                  წინ მდებარე */
-  --wedge-bg: #7a5a3c;                    /* ფონის ლურსმნული ჩანაწერი */
-  --wedge-bg-opacity: 0.07;
-  /* საბეჭდავის ფრიზი: ფერს მოსწავლე ირჩევს საგანძურში (კლასის 50%); ნაგულისხმევი - ლაჟვარდი.
+  /* ბანერის ფერი: მოსწავლე ირჩევს საგანძურში (კლასის 50%); ნაგულისხმევი - ლაჟვარდი.
      ამორჩეული ფერი: <html data-frieze="…"> (იხ. ამ ფაილის ბოლო). */
   --frieze-lapis: #2b4a9e;
   --frieze-carnelian: #a8432a;
   --frieze-gold: #9a7420;
   --frieze-clay: #7a4a2c;
-  --frieze-color: var(--frieze-lapis);
-  --frieze-opacity: 0.42;
-  --frieze-height: 130px;
+  --home-banner: var(--ex-banner);        /* მოსწავლის დაფის ბანერი; ბნელში თავისით მუქდება */
 
   /* „ურის სამეფო თამაში“ (css/ur.css): დაფა ფიზიკური ნივთია - ხე, თიხის ფირფიტები, ძვირფასი ქვები -
      ამიტომ მისი ფერები ბნელ რეჟიმშიც იგივეა (ბნელ ბლოკებში განზრახ არ მეორდება). */
@@ -220,14 +216,9 @@
   --bead-toast-size: 52px;  /* მძივი შეტყობინებაში */
 
   /* --- დაფის განლაგება (სამი სვეტი / ტელეფონის ზოლები) --- */
-  --layout-max: 1640px;                   /* ფართო ეკრანზე შუა სვეტი იზრდება ~820px-მდე */
-  --layout-left: 248px;                   /* მარცხენა სვეტი: კურსები და მენიუ */
   --layout-left-narrow: 84px;             /* ტაბლეტზე - მხოლოდ ხატულები */
   --layout-right: 300px;                  /* მარჯვენა სვეტი: „დღეს“ */
   --layout-center-max: 760px;             /* ბილიკის მაქსიმალური სიგანე */
-  /* სვეტებს შორის - რომ გვერდმა „ისუნთქოს“. 1440px-მდე 3.5rem (შუა სვეტი არ პატარავდება),
-     უფრო ფართოზე ზედმეტი ადგილი ჯერ დაშორებას ემატება (6.5rem-მდე), მერე - შუა სვეტს */
-  --layout-gap: clamp(3.5rem, calc((100vw - 1440px) / 2 + 3.5rem), 6.5rem);
   --path-step: 80px;                      /* ბილიკის კლაკნილის ნაბიჯი (× --offset) */
   --path-step-sm: 26px;                   /* ტელეფონზე */
   --gate-width: 240px;                    /* კარიბჭე ბილიკზე */
@@ -368,13 +359,10 @@
     --gem-socket-edge: #6e5539;
     --wedge-done: #e3cdb4;
     --wedge-ahead: #54412d;
-    --wedge-bg: #e8d5bf;
-    --wedge-bg-opacity: 0.06;
     --frieze-lapis: #9fb4f2;
     --frieze-carnelian: #f0a088;
     --frieze-gold: #e6c46a;
     --frieze-clay: #d0a07c;
-    --frieze-opacity: 0.22;
     --route-done: #cf7a55;
     --route-ahead: #4f3d2a;
     --brick: #4c3626;
@@ -459,13 +447,10 @@
   --gem-socket-edge: #6e5539;
   --wedge-done: #e3cdb4;
   --wedge-ahead: #54412d;
-  --wedge-bg: #e8d5bf;
-  --wedge-bg-opacity: 0.06;
   --frieze-lapis: #9fb4f2;
   --frieze-carnelian: #f0a088;
   --frieze-gold: #e6c46a;
   --frieze-clay: #d0a07c;
-  --frieze-opacity: 0.22;
   --route-done: #cf7a55;
   --route-ahead: #4f3d2a;
   --brick: #4c3626;
@@ -502,7 +487,41 @@
   --kt-sheet: #172c63;     --kt-rule: rgba(242, 210, 122, 0.12); --kt-tab-on-ink: #0f1e47; --kt-leaf: #3f9a6a;
 }
 
-/* --- ფრიზის ფერი (საგანძური → „ფრიზის ფერის არჩევა“; storage.js სვამს data-frieze-ს) --- */
-:root[data-frieze="carnelian"] { --frieze-color: var(--frieze-carnelian); }
-:root[data-frieze="gold"]      { --frieze-color: var(--frieze-gold); }
-:root[data-frieze="clay"]      { --frieze-color: var(--frieze-clay); }
+/* --- ბანერის ფერი (საგანძური → „ბანერის ფერის არჩევა“; storage.js სვამს data-frieze-ს) --- */
+:root[data-frieze="carnelian"] { --home-banner: color-mix(in srgb, var(--frieze-carnelian) 72%, black); }
+:root[data-frieze="gold"]      { --home-banner: color-mix(in srgb, var(--frieze-gold) 66%, black); }
+:root[data-frieze="clay"]      { --home-banner: color-mix(in srgb, var(--frieze-clay) 78%, black); }
+
+/* --- .skin - „კაბინეტის“ იერი მოსწავლის გვერდებზე (აბიტურიენტისა და მასწავლებლის კაბინეტებივით) ---
+   საერთო ცვლადებს --ex-* ფერებზე გადაამისამართებს: ცივი ფონი, თეთრი ბარათი თხელი ხაზით, ლაჟვარდის ღილაკი.
+   სად დევს: <body> - თამაშები, საგანძური, ჩემი კლასი, რვეული, პროგრესი, გაკვეთილი; დაფაზე - მხოლოდ მენიუ,
+   ბანერი, მარჯვენა სვეტი და ტელეფონის ზოლები. ბილიკს (.path-section) თავისი ფერები რჩება - მას .skin არ ედება. */
+.skin {
+  --color-bg: var(--ex-bg);
+  --color-bg-soft: var(--ex-surface-2);
+  --color-surface: var(--ex-surface);
+  --color-border: var(--ex-border);
+  --color-border-strong: color-mix(in srgb, var(--ex-text) 24%, var(--ex-surface));
+  --color-text: var(--ex-text);
+  --color-text-muted: var(--ex-muted);
+  --color-brand-ink: var(--ex-text);
+  --color-secondary: var(--ex-accent);      /* ბმული, ფოკუსის ჩარჩო, არჩეული პასუხი */
+  --color-secondary-dark: var(--ex-accent-ink);
+  --color-secondary-light: var(--ex-accent-soft);
+  --page-lamp: none;
+  --page-line: var(--ex-border);
+  --radius-xl: var(--ex-radius);
+  --side-card-shadow: var(--ex-shadow);
+  --side-card-shadow-hover: var(--ex-shadow);
+  --side-tile-shadow: 0 0 0 transparent;
+  /* ღილაკი: ბრტყელი, მრგვალი კიდეებით, ჩვეულებრივი ასოებით (css/global.css → .btn) */
+  --btn-main: var(--ex-accent);
+  --btn-main-dark: var(--ex-accent-ink);
+  --btn-ink: var(--ex-on-accent);
+  --btn-radius: var(--radius-pill);
+  --btn-case: none;
+  --btn-spacing: 0;
+  --btn-weight: 600;
+  --shadow-depth: 0px;
+  color: var(--color-text);
+}
