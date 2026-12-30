@@ -891,6 +891,33 @@ test("თამაშები ავტორის რეჟიმში: ა�
   expect(errors).toEqual([]);
 });
 
+test("დაფა: „შეცდომები“ კომპიუტერზე მხოლოდ მარცხენა მენიუშია, ტელეფონზე - ბარათად", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await registerAs(page, "student", "ლუკა", "grade-8");
+  await page.evaluate(async () => {
+    const data = window.IMS_DATA;
+    const lesson = (await data.load(["grade-8"]))[0].lessons[0];
+    const i = lesson.steps.findIndex((s) => data.isQuestion(s));
+    window.IMS_STORE.updateProfile((p) => {
+      p.completedLessons = [lesson.id];
+      p.mistakes = [{ c: "grade-8", l: lesson.id, i: i, q: data.stepFingerprint(lesson.steps[i]), d: window.IMS_STORE.todayKey() }];
+    });
+  });
+  const links = page.locator('a[href*="mode=mistakes"]:visible');
+  for (const url of ["dashboard.html", "progress.html"]) {
+    await page.goto(url);
+    await expect(page.locator("#mistakesNav")).toBeVisible();
+    await expect(links).toHaveCount(1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("dashboard.html");
+  await expect(page.locator("#mistakesLink")).toBeVisible();
+  await page.goto("progress.html");
+  await expect(page.locator("#fixCard")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("თამაშები, როცა ბრაუზერში კლასი არსებობს: თავების სია იშლება და კლასი თამაშების გვერდიდანაც იცვლება", async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1366, height: 768 });

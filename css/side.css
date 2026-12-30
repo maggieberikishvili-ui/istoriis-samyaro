@@ -382,6 +382,11 @@
   display: none;
 }
 
+/* შეცდომები მარცხენა მენიუშია - ბარათი მხოლოდ ტელეფონზე, სადაც მარცხენა სვეტი არ ჩანს */
+@media (min-width: 760px) {
+  .today-card--mistakes { display: none; }
+}
+
 .today-card:hover {
   text-decoration: none;
   transform: translateY(-2px);
@@ -395,8 +400,8 @@
 
 .today-card--continue { --tc: var(--color-secondary); background-color: color-mix(in srgb, var(--tc) 8%, var(--color-surface)); }
 .today-card--notes    { --tc: var(--color-hearts); }
-.today-card--mistakes { --tc: var(--color-danger); }
 .today-card--treasure { --tc: var(--gem-gold-mid); }
+.today-card--mistakes { --tc: var(--color-danger); }
 .today-card--treasure.is-new { background-color: color-mix(in srgb, var(--tc) 10%, var(--color-surface)); }
 
 .today-card__icon {

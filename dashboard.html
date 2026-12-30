@@ -82,7 +82,7 @@
       </section>
     </main>
 
-    <!-- მარჯვენა სვეტი: „დღეს“ - სტატისტიკა, გაგრძელება, შეცდომები.
+    <!-- მარჯვენა სვეტი: „დღეს“ - სტატისტიკა, გაგრძელება, დავალებები.
          ტაბლეტსა და ტელეფონზე ეს ბარათები ბილიკის თავში ჩანს. -->
     <aside class="side side--right" aria-label="დღეს">
       <h1 class="visually-hidden">სასწავლო დაფა</h1>
@@ -99,7 +99,6 @@
       <!-- მასწავლებლის დავალებები (js/tasks-card.js; ჩანს, როცა შეუსრულებელი დავალებაა) -->
       <section class="tasks-card" id="tasksCard" aria-label="დავალებები" hidden></section>
 
-      <!-- ჩემი შეცდომები (ჩანს, როცა არჩეულ კურსში შეცდომები გაქვს) -->
       <!-- რვეული: ბოლო ჩანაწერი (js/notebook.js) -->
       <a class="today-card today-card--notes" id="notebookCard" href="notebook.html" hidden>
         <span class="today-card__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-scroll"></use></svg></span>
@@ -111,6 +110,7 @@
         <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
       </a>
 
+      <!-- ჩემი შეცდომები - მხოლოდ ტელეფონზე (კომპიუტერსა და ტაბლეტზე მარცხენა მენიუშია) -->
       <a class="today-card today-card--mistakes" id="mistakesLink" href="lesson.html?mode=mistakes" hidden>
         <span class="today-card__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></span>
         <span class="today-card__body">
