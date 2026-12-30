@@ -26,8 +26,8 @@ const MAX_IMAGES = 120;
 
 const DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
-// ნელ ქსელზე რამდენ ხანს ველოდოთ, სანამ ქეშს გამოვიყენებთ (მხოლოდ localhost)
-const NETWORK_TIMEOUT_MS = 4000;
+// localhost: თუ სერვერი ამდენ ხანს არ პასუხობს, ძველი ასლის ნაცვლად ჩნდება ახსნა (stuckPage)
+const NETWORK_TIMEOUT_MS = 8000;
 
 const CORE_FILES = [
   "./",
@@ -260,24 +260,23 @@ function timeout(ms) {
   return new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
 }
 
-/** Network-First (localhost): ქსელი → ქეში. ცვლილებები მაშინვე ჩანს. */
+/** სერვერი „გაიჭედა“: ბრაუზერი უკავშირდება, პასუხი კი არ მოდის (მაგ. Chrome-ს ძველი კავშირები შერჩა). */
+function stuckPage() {
+  const text = "<!DOCTYPE html><html lang=\"ka\"><meta charset=\"utf-8\"><title>სერვერი არ პასუხობს</title>" +
+    "<h1>სერვერი არ პასუხობს</h1><p>ახალი ვერსია ვერ ჩაიტვირთა, ძველს კი განზრახ არ გაჩვენებთ.</p>" +
+    "<p>დახურე ბრაუზერი მთლიანად (Mac: Cmd+Q), გახსენი თავიდან და VS Code-ში ისევ ჩართე Live Server.</p></html>";
+  return new Response(text, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
+/** Network-First (localhost): ყოველთვის ახალი ფაილი; ქეში - მხოლოდ თუ სერვერი გამორთულია.
+    ნელი პასუხის გამო ქეშს არ ვიყენებთ: ასე ძველი ვერსია ჩუმად გამოჩნდებოდა და განახლებაც ვერ უშველიდა. */
 async function networkFirst(request) {
   const cache = await caches.open(STATIC_CACHE);
   const key = cacheKey(request);
-  const network = fetchAndStore(request, cache, key);
-  // თუ ქეშიდან უკვე ვუპასუხეთ, ქსელის შეცდომა კონსოლში "Uncaught" არ გამოჩნდეს
-  network.catch(() => {});
-  try {
-    return await Promise.race([network, timeout(NETWORK_TIMEOUT_MS)]);
-  } catch (err) {
-    const cached = await cache.match(key);
-    if (cached) return cached;
-    try {
-      return await network;
-    } catch (networkErr) {
-      return offlineFallback(request, cache);
-    }
-  }
+  const network = fetchAndStore(request, cache, key).catch(async () =>
+    (await cache.match(key)) || offlineFallback(request, cache));
+  if (request.mode !== "navigate") return network;
+  return Promise.race([network, timeout(NETWORK_TIMEOUT_MS).catch(stuckPage)]);
 }
 
 /** Stale-While-Revalidate: ქეშიდან მაშინვე, ფონურად - განახლება. */

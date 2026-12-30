@@ -89,10 +89,15 @@ test("მოსწავლე მხოლოდ თავის კლას�
   const profile = await page.evaluate(() => window.IMS_STORE.loadProfile());
   expect(profile.grade).toBe("grade-8");
   expect(profile.completedLessons).toContain("g7-l1");
-  // ავტორის რეჟიმი - ყველა კურსი
-  await page.goto("dashboard.html?author=1");
-  const total = await page.evaluate(() => window.IMS_DATA.courses.length);
-  await expect(page.locator("#courseList .course-card")).toHaveCount(total);
+  // ავტორის რეჟიმშიც მხოლოდ თავისი კლასი ჩანს; ნიშანი „გამორთვით“ თამაშების გვერდზეცაა
+  await page.goto("games.html?author=1");
+  await expect(page.locator("#courseList .course-card")).toHaveCount(1);
+  await expect(page.locator(".author-badge")).toBeVisible();
+  await page.goto("dashboard.html");
+  await expect(page.locator("#courseList .course-card")).toHaveCount(1);
+  await page.click(".author-badge__off");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".author-badge")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -173,7 +178,7 @@ test("ერთ ბრაუზერში ორი ანგარიში: 
   expect(await cardIds(page)).toEqual(["grade-7", "grade-7-world"]);
   // ავტორის რეჟიმი შემდეგ შესვლას არ გადაჰყვება: ისევ მხოლოდ თავისი კლასი
   await page.goto("dashboard.html?author=1");
-  expect((await cardIds(page)).length).toBeGreaterThan(2);
+  await expect(page.locator(".author-badge")).toBeVisible();
   await logout();
   await signIn(first);
   await expect(page.locator("#courseList .course-card")).toHaveCount(2);
@@ -581,7 +586,6 @@ test("აბიტურიენტის კაბინეტი: ბილ�
   // პროფილის მენიუ → „კლასის შეცვლა“ → აბიტურიენტი → exam.html
   await pickGrade(page, "[data-profile-btn]:visible", "#gradeBtn", exam.id);
   await page.waitForURL(/exam\.html/);
-  await expect(page.locator("#exCourseBox")).toBeHidden(); // სხვა კლასები აღარ ჩანს
   await expect(page.locator(".ex-ch").first()).toBeVisible();
   // გამოცდის ტიპის ტესტები (practice: true) - თავის ბოლოს ცალკე ბლოკად, გაკვეთილების სიაში აღარ მეორდება
   const practice = await page.evaluate((id) => window.IMS_DATA.getCourse(id).lessons.filter((l) => l.practice).length, exam.id);
@@ -725,7 +729,7 @@ test("ქვეთავის შეჯამება (ლომი): ბი�
   await page.goto(url);
   await page.waitForURL(/dashboard\.html/);
   // დაფაზე ლომი ჩანს იმ კურსში
-  await page.evaluate((c) => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, c), target.course);
+  await page.evaluate((c) => window.IMS_DATA.setGrade(c), target.course);
   await page.goto("dashboard.html?author=1");
   await expect(page.locator(".path__item--summary").first()).toBeAttached();
   await page.goto(url);
@@ -964,7 +968,7 @@ async function checkSectionPin({ page }) {
   const errors = watchErrors(page);
   await register(page);
   // მე-9 კლასს ქვეთავები აქვს; ავტორის რეჟიმში ყველა თავი გახსნილია
-  await page.evaluate(() => window.IMS_STORE.writeString(window.IMS_STORE.KEYS.selectedCourse, "grade-9"));
+  await page.evaluate(() => window.IMS_DATA.setGrade("grade-9"));
   await page.goto("dashboard.html?author=1");
   await page.waitForLoadState("networkidle");
   const pin = page.locator(".section-pin");

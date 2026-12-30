@@ -519,6 +519,12 @@ a {
   box-shadow: 0 2px 8px var(--scrim);
 }
 
+.author-badge__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 /* ვიწრო ეკრანზე - მხოლოდ „ავტორის რეჟიმი“ */
 @media (max-width: 560px) {
   .author-badge__note {
@@ -571,6 +577,11 @@ a {
   flex: none;
   min-height: var(--rd-size);
   padding: var(--space-2) var(--space-4);
+}
+
+/* თამაშის დროს ავტორის ნიშანი ღილაკებს არ ფარავს */
+[data-playing] .author-badge {
+  display: none;
 }
 
 /* თამაშის დროს და რვეულში წერისას არ ჩანს - განახლება მათ გააწყვეტინებდა */

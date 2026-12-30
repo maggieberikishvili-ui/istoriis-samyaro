@@ -1013,7 +1013,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   runDailyCheck();
   renderStats();
   renderTasks();
-  store.renderAuthorBadge();
   data.rememberGrade();
   selectCourse(data.myCourseId());
   setupInstallBanner();

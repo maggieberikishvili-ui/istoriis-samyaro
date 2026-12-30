@@ -47,16 +47,9 @@
 
   /* ---------- საგნის გადამრთველი (ერთ სვეტად; კომპიუტერზე - მარცხენა სვეტი) ---------- */
 
-  /** მოსწავლეს - თავისი კლასის საგნები; ვინც ყველა კლასს ხედავს (მასწავლებელი, ავტორი) - სადაც რამე გავლილია + მიმდინარე. */
-  function tabCourses() {
-    const courses = data.myCourses();
-    if (!data.seesAllCourses()) return courses;
-    return courses.filter((c) => c.id === courseId || profile.completedLessons.some((id) => id.startsWith(c.lessonPrefix)));
-  }
-
   function renderTabs() {
-    const courses = tabCourses();
-    const brief = courses.length < 4 && courses.every((c) => c.short);
+    const courses = data.myCourses(); // თავისი კლასის საგნები
+    const brief = courses.every((c) => c.short);
     const focused = el.tabs.contains(document.activeElement);
     el.tabs.hidden = courses.length < 2;
     fillSwitch(el.tabs, courses.map((c) => ({ id: c.id, text: brief ? c.short[1] : c.title })), courseId, openCourse);

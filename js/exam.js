@@ -47,25 +47,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     node.style.setProperty("--p", Math.round(Math.min(1, Math.max(0, ratio)) * 100) + "%");
   }
 
-  /* ---------- კურსის არჩევა ---------- */
-
-  function renderCourseSelect() {
-    const select = $("exCourse");
-    const courses = data.myCourses();
-    $("exCourseBox").hidden = courses.length < 2; // აბიტურიენტი მხოლოდ თავის კურსს ხედავს
-    select.replaceChildren();
-    courses.forEach((c) => {
-      const option = createEl("option", "", c.title);
-      option.value = c.id;
-      option.selected = c.id === course.id;
-      select.append(option);
-    });
-    select.addEventListener("change", () => {
-      data.selectCourse(select.value);
-      window.location.href = data.homeUrl(select.value);
-    });
-  }
-
   /* ---------- ბანერი და ციფრები ---------- */
 
   function renderHead() {
@@ -367,8 +348,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     renderAll();
   });
 
-  renderCourseSelect();
   renderAll();
-  store.renderAuthorBadge();
   store.bindThemeToggle($("themeToggle"));
 }, window.IMS_DATA.showLoadError);

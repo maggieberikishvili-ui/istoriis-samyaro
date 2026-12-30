@@ -1517,8 +1517,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   function renderCourseChips() {
     const courses = data.myCourses();
     $("courseScope").hidden = courses.length < 2;
-    // ერთი კლასის ორი საგანი - მოკლედ („საქართველო“ / „მსოფლიო“); ავტორს და მასწავლებელს - ყველა კლასი სრულად
-    const brief = courses.length < 4 && courses.every((c) => c.short);
+    // ერთი კლასის ორი საგანი - მოკლედ („საქართველო“ / „მსოფლიო“)
+    const brief = courses.every((c) => c.short);
     el.hubCourse.classList.toggle("pg-wide", brief && courses.length > 1); // გადამრთველი უკვე ამბობს, რომელი საგანია
     fillSwitch(el.courseChips, courses.map((c) => ({ id: c.id, text: brief ? c.short[1] : c.title })), course.id, openCourse);
   }

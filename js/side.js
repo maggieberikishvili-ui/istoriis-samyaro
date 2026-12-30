@@ -326,7 +326,7 @@
     });
     window.addEventListener("resize", () => close(false));
 
-    $("gradeBtn").hidden = getProfile().role === "teacher"; // მასწავლებელი ყველა კლასს ხედავს
+    $("gradeBtn").hidden = getProfile().role === "teacher" && !store.isAuthor(); // მასწავლებელს კლასი კაბინეტში აქვს
     $("gradeBtn").addEventListener("click", () => {
       close(true);
       window.IMS_GRADE_PICKER.change();

@@ -1466,7 +1466,6 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
      ========================================================== */
 
   renderHearts(false);
-  store.renderAuthorBadge();
   preloadImages();
   renderProgress();
 

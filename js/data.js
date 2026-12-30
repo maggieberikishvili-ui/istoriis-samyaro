@@ -270,7 +270,7 @@
   /* ----------------------------------------------------------
      ჩემი კლასი: მოსწავლე მხოლოდ თავისი კლასის კურსებს ხედავს (profile.grade).
      კლასის კურსები - ერთი badge (მე-7: საქართველოს და მსოფლიოს ისტორია); მთავარი - subject-ის გარეშე.
-     ყველა კურსს ხედავს მასწავლებელი და ავტორის რეჟიმი.
+     მასწავლებელი ყველა კლასს თავის კაბინეტში ხედავს (data.courses).
      ---------------------------------------------------------- */
 
   /** კლასები არჩევისთვის: თითო კლასი ერთხელ + აბიტურიენტები. */
@@ -298,15 +298,9 @@
     return gradeOf(profile && profile.grade) || gradeOf(savedCourseId()) || COURSES[0].id;
   }
 
-  function seesAllCourses() {
-    const store = window.IMS_STORE;
-    const profile = store ? store.loadProfile() : null;
-    return !profile || profile.role === "teacher" || store.isAuthor();
-  }
-
-  /** კურსები, რომლებსაც ეს მომხმარებელი ხედავს. */
+  /** კურსები მოსწავლის გვერდებზე: მხოლოდ ჩემი კლასის საგნები. ავტორის რეჟიმშიც ასეა -
+      სხვა კლასი იხსნება პროფილის მენიუდან („კლასის შეცვლა“). */
   function myCourses() {
-    if (seesAllCourses()) return COURSES.slice();
     const grade = myGrade();
     return COURSES.filter((c) => gradeOf(c.id) === grade);
   }
@@ -323,7 +317,8 @@
   /** ძველი ანგარიში კლასის გარეშე → კლასი ერთხელ ჩაიწერება (დაფა, კაბინეტი). */
   function rememberGrade() {
     const store = window.IMS_STORE;
-    if (!store || seesAllCourses() || gradeOf(store.loadProfile().grade)) return;
+    const profile = store ? store.loadProfile() : null;
+    if (!profile || profile.role === "teacher" || gradeOf(profile.grade)) return;
     const grade = myGrade();
     store.updateProfile((p) => { p.grade = grade; });
   }
@@ -380,7 +375,6 @@
     grades: grades,
     gradeOf: gradeOf,
     myGrade: myGrade,
-    seesAllCourses: seesAllCourses,
     myCourses: myCourses,
     myCourseId: myCourseId,
     setGrade: setGrade,

@@ -785,6 +785,8 @@
      ანგარიშში შესვლა რეჟიმს თიშავს (js/auth.js → beginSession): ახალი ანგარიში ჩვეულებრივი მოსწავლეა.
      ========================================================== */
 
+  const AUTHOR_BADGE_PAGES = UPDATE_NOTE_PAGES.concat(URLS.lesson, "my-class.html", "teacher-tests.html", "teacher-tasks.html");
+
   function isAuthor() {
     return readString(KEYS.author) === "1";
   }
@@ -804,22 +806,18 @@
     else if (value === "0") setAuthor(false);
   })();
 
-  /** პატარა ნიშანი ეკრანის ქვედა კუთხეში + გამორთვის ღილაკი (dashboard / lesson). */
+  /** პატარა ნიშანი ეკრანის ქვედა კუთხეში + გამორთვის ღილაკი. ჩანს ყველა სასიარულო გვერდზე და გაკვეთილში,
+      თორემ რეჟიმი ჩართული რჩება და არსად ეტყობა (თამაშის დროს მალავს css/global.css). */
   function renderAuthorBadge() {
-    if (!isAuthor() || document.querySelector(".author-badge")) return;
-    const badge = document.createElement("div");
-    badge.className = "author-badge";
+    const page = window.location.pathname.split("/").pop();
+    if (!isAuthor() || !AUTHOR_BADGE_PAGES.includes(page)) return;
+    const { createEl, iconEl } = window.IMS_UTILS;
+    const badge = createEl("div", "author-badge");
     badge.setAttribute("role", "status");
-    const label = document.createElement("span");
-    label.textContent = "✎ ავტორის რეჟიმი";
-    const note = document.createElement("span");
-    note.className = "author-badge__note";
-    note.textContent = " - პროგრესი არ ინახება";
-    label.append(note);
-    const off = document.createElement("button");
+    const label = createEl("span", "author-badge__label");
+    label.append(iconEl("", "pencil"), "ავტორის რეჟიმი", createEl("span", "author-badge__note", " - პროგრესი არ ინახება"));
+    const off = createEl("button", "author-badge__off", "გამორთვა");
     off.type = "button";
-    off.className = "author-badge__off";
-    off.textContent = "გამორთვა";
     off.addEventListener("click", () => {
       setAuthor(false);
       window.location.replace(homeUrl());
@@ -827,6 +825,9 @@
     badge.append(label, off);
     document.body.append(badge);
   }
+
+  // defer სკრიპტები (utils.js, icons.js) ამ დროს უკვე ჩატვირთულია
+  document.addEventListener("DOMContentLoaded", renderAuthorBadge);
 
   /* ==========================================================
      „სახლი“: სადაც ბრუნდება ყველა „დაფაზე“ ღილაკი
@@ -956,7 +957,6 @@
     // ავტორის რეჟიმი
     isAuthor: isAuthor,
     setAuthor: setAuthor,
-    renderAuthorBadge: renderAuthorBadge,
 
     // თემა
     bindThemeToggle: bindThemeToggle,
