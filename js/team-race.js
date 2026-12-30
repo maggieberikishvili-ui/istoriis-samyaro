@@ -11,7 +11,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const quiz = window.IMS_QUIZ;
   const team = window.IMS_TEAM_GAME;
   const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
@@ -94,7 +94,7 @@ window.IMS_DATA.loadAll().then(function () {
     $("turnTeam").textContent = "";
     $("turnTeam").className = "t-play__counter t-turn";
     $("turnInfo").textContent = settings.rounds > 1 ? "წრე " + (Math.floor(game.turn / game.teams.length) + 1) + " / " + settings.rounds : "";
-    ["timer", "timebar", "combo", "run"].forEach((id) => { $(id).hidden = true; });
+    ["timerBox", "timebar", "combo", "run"].forEach((id) => { $(id).hidden = true; });
     $("ready").hidden = false;
     renderScores();
     $("goBtn").focus({ preventScroll: true });
@@ -107,7 +107,7 @@ window.IMS_DATA.loadAll().then(function () {
     $("turnTeam").textContent = now.name;
     $("turnTeam").className = "t-play__counter t-turn is-on team-" + now.index;
     $("ready").hidden = true;
-    ["timer", "timebar", "run"].forEach((id) => { $(id).hidden = false; });
+    ["timerBox", "timebar", "run"].forEach((id) => { $(id).hidden = false; });
     $("timebar").max = settings.seconds * 1000;
     nextQuestion();
     tick();
@@ -116,8 +116,8 @@ window.IMS_DATA.loadAll().then(function () {
 
   function tick() {
     const left = Math.max(0, run.endsAt - Date.now());
-    $("timer").textContent = "⏱ " + Math.ceil(left / 1000);
-    $("timer").classList.toggle("is-low", left <= LOW_MS);
+    $("timer").textContent = String(Math.ceil(left / 1000));
+    $("timerBox").classList.toggle("is-low", left <= LOW_MS);
     $("timebar").value = left;
     if (left <= 0 && !run.locked) endRun(); // თუ პასუხი უკვე ჩანს - დასრულება მის შემდეგ (answer)
   }
@@ -132,7 +132,7 @@ window.IMS_DATA.loadAll().then(function () {
     $("qOptions").replaceChildren(...q.options.map((text, i) => {
       const btn = createEl("button", "t-option r-option opt-" + (i % 4));
       btn.type = "button";
-      btn.append(createEl("span", "t-option__letter", q.kind === "truefalse" ? (i === 0 ? "✓" : "✗") : String(i + 1)), createEl("span", "t-option__text", text));
+      btn.append(q.kind === "truefalse" ? iconEl("t-option__letter", i === 0 ? "tick" : "close") : createEl("span", "t-option__letter", String(i + 1)), createEl("span", "t-option__text", text));
       btn.addEventListener("click", () => answer(i));
       return btn;
     }));

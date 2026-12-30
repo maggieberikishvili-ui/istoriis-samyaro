@@ -68,8 +68,13 @@
   border-bottom: var(--border-width) solid var(--color-secondary);
 }
 
-.dt-detail.is-marked::before {
-  content: "🔍 ";
+.dt-detail__lens {
+  display: none;
+  margin-right: var(--space-1);
+}
+
+.dt-detail.is-marked .dt-detail__lens {
+  display: inline;
 }
 
 .dt-detail.is-caught {

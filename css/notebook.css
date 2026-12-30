@@ -238,6 +238,7 @@
   height: var(--nb-icon);
   padding: 0;
   font-size: var(--fs-lg);
+  color: var(--nb-lapis-ink);
   background-color: var(--nb-paper);
   border: var(--border-width) solid var(--nb-gold-deep);
   border-radius: var(--radius-md);

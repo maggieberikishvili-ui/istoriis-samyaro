@@ -106,9 +106,10 @@
     const inner = createEl("div", "nbk__inner");
     const head = createEl("div", "nbk__head");
     const title = createEl("h2", "nbk__title");
-    const close = createEl("button", "nbk__close", "×");
+    const close = createEl("button", "nbk__close");
     close.type = "button";
     close.setAttribute("aria-label", "რვეულის დახვევა");
+    close.append(window.IMS_ICONS.el("close"));
     head.append(title, close);
 
     const list = createEl("ol", "nbk__list");
@@ -129,11 +130,11 @@
     paper.append(inner);
     root.append(rodStart, paper, rodEnd);
 
-    // ვიწრო ეკრანი: 📜 სიცოცხლეების გვერდით
+    // ვიწრო ეკრანი: გრაგნილის ღილაკი სიცოცხლეების გვერდით
     const icon = createEl("button", "nbk-icon");
     icon.type = "button";
     const badge = createEl("span", "nbk-icon__badge");
-    icon.append(createEl("span", "nbk-icon__glyph", "📜"), badge);
+    icon.append(window.IMS_UTILS.iconEl("nbk-icon__glyph", "scroll"), badge);
     icon.setAttribute("aria-controls", "notebook");
     root.id = "notebook";
     const scrim = createEl("div", "nbk-scrim");
@@ -178,7 +179,7 @@
       const items = forLesson(store.loadProfile(), ctx.lesson.id);
       const here = ctx.cardLabel();
       const hide = hiddenForQuestion();
-      title.textContent = "📜 რვეული · " + ctx.lesson.title;
+      window.IMS_UTILS.iconText(title, "scroll", "რვეული · " + ctx.lesson.title);
       label.textContent = "რვეული · " + items.length;
       badge.textContent = String(items.length);
       badge.hidden = items.length === 0;
@@ -196,9 +197,10 @@
         const li = createEl("li", "nbk__item nbk__item--c" + (i % 4) + (item.card === here ? " is-here" : ""));
         li.append(createEl("span", "nbk__card", item.card === here ? "ამ ბარათზე" : item.card));
         li.append(createEl("p", "nbk__text", item.text));
-        const del = createEl("button", "nbk__del", "×");
+        const del = createEl("button", "nbk__del");
         del.type = "button";
         del.setAttribute("aria-label", "ჩანაწერის წაშლა");
+        del.append(window.IMS_ICONS.el("close"));
         del.addEventListener("click", () => {
           remove(ctx.lesson.id, i);
           refresh();
@@ -221,13 +223,11 @@
     const n = forLesson(store.loadProfile(), ui.lesson.id).length;
     button.hidden = n === 0;
     if (!n) return;
-    const { createEl } = window.IMS_UTILS;
+    const { createEl, iconEl, iconText } = window.IMS_UTILS;
     const body = createEl("span", "result-notes__body");
     body.append(createEl("span", "result-notes__title", "ამ გაკვეთილზე " + n + " ჩანაწერი გაქვს"),
-      createEl("span", "result-notes__text", "ნახე და შეავსე რვეულში →"));
-    const glyph = createEl("span", "result-notes__icon", "📜");
-    glyph.setAttribute("aria-hidden", "true");
-    button.replaceChildren(glyph, body);
+      iconText(createEl("span", "result-notes__text"), "next", "ნახე და შეავსე რვეულში", true));
+    button.replaceChildren(iconEl("result-notes__icon", "scroll"), body);
     button.onclick = () => ui.open();
   }
 

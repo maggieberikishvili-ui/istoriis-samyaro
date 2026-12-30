@@ -54,14 +54,14 @@
   /**
    * წარწერა კარიბჭის ქვეშ - ყოველთვის შემდეგი მიზანი:
    * ჯერ არ უცდია → კითხვები, დრო, XP; ვერ ჩააბარა → რამდენია საჭირო;
-   * ბრინჯაო/ვერცხლი → რამდენია შემდეგ ბეჭედამდე; ოქრო → ✦
+   * ბრინჯაო/ვერცხლი → რამდენია შემდეგ ბეჭედამდე; ოქრო → მხოლოდ შედეგი
    */
   function goal(pct) {
     if (pct === null) return SIZE + " კითხვა · ~10 წთ · +" + XP_FIRST + " XP";
     const got = seal(pct);
     if (!got) return "ბოლო ცდა: " + pct + "% · ჩასაბარებლად საჭიროა " + PASS + "%";
     const next = nextSeal(pct);
-    return got.label + " · " + pct + "%" + (next ? " · " + next.until + " " + next.min + "%" : " ✦");
+    return got.label + " · " + pct + "%" + (next ? " · " + next.until + " " + next.min + "%" : "");
   }
 
   function questionsOf(lesson) {
@@ -142,7 +142,7 @@
   function sectionGoal(pct) {
     if (pct === null) return SECTION_SIZE + " კითხვა · +" + SECTION_XP_FIRST + " XP";
     if (pct < PASS) return "ბოლო ცდა: " + pct + "% · საჭიროა " + PASS + "%";
-    return "გავლილია ✓";
+    return "გავლილია";
   }
 
   /** ქვეთავი და მისი თავი id-ით (კურსის ფარგლებში) ან null. */

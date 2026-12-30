@@ -128,7 +128,7 @@ test("0 სიცოცხლე: ფანჯარა შუაში, უა�
     const primary = document.getElementById("primaryBtn");
     for (const step of window.IMS_DATA.getLesson("grade-7", id).steps) {
       if (!["choice", "fill", "truefalse"].includes(step.type)) { primary.click(); continue; }
-      const right = step.type === "truefalse" ? (step.answer ? "✓ სწორია" : "✕ მცდარია") : step.options[step.answer];
+      const right = step.type === "truefalse" ? (step.answer ? "სწორია" : "მცდარია") : step.options[step.answer];
       Array.from(document.querySelectorAll("#stage .option")).find((o) => !o.textContent.includes(right)).click();
       primary.click(); // „შემოწმება“ - არასწორია
       primary.click(); // „გაგრძელება“

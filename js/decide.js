@@ -11,7 +11,7 @@
 (function () {
   "use strict";
 
-  const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconEl, iconText, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const data = window.IMS_DATA;
   const decide = window.IMS_DECIDE;
   const start = window.IMS_GAME_START; // კლასი და სცენარების სია - js/game-start.js
@@ -25,17 +25,17 @@
   const SWIPE_PICK = 110;    // px - არჩევანი მიღებულია
 
   const SCALE_INFO = {
-    economy: { icon: "💰", label: "ხაზინა" },
-    army: { icon: "⚔️", label: "ლაშქარი" },
-    legitimacy: { icon: "🏛️", label: "ნდობა" },
+    economy: { icon: "coins", label: "ხაზინა" },
+    army: { icon: "swords", label: "ლაშქარი" },
+    legitimacy: { icon: "temple", label: "ნდობა" },
   };
 
   const ENDING_INFO = {
-    economy: { icon: "🪙", title: "ხაზინა დაცარიელდა" },
-    army: { icon: "🏳️", title: "ლაშქარი დამარცხდა" },
-    legitimacy: { icon: "⚡", title: "ნდობა დაიკარგა" },
-    survived: { icon: "🛡️", title: "სამეფო გადარჩა" },
-    triumph: { icon: "👑", title: "ტრიუმფი!" },
+    economy: { icon: "coins", title: "ხაზინა დაცარიელდა" },
+    army: { icon: "flag", title: "ლაშქარი დამარცხდა" },
+    legitimacy: { icon: "split", title: "ნდობა დაიკარგა" },
+    survived: { icon: "shield", title: "სამეფო გადარჩა" },
+    triumph: { icon: "trophy", title: "ტრიუმფი!" },
   };
 
   /** სცენარს შეუძლია სკალებსა და დასასრულებს თავისი სახელები მისცეს (scales / endingTitles). */
@@ -167,7 +167,7 @@
     el.choices.hidden = true;
     el.result.hidden = true;
     el.hint.textContent = "წაიკითხეთ შესავალი ერთად.";
-    setMain("▶ დავიწყოთ");
+    setMain("play", "დავიწყოთ");
   }
 
   function scenario() {
@@ -219,7 +219,7 @@
     el.rightBtn.classList.remove("is-picked");
     renderScales(el.scales, null);
     window.scrollTo(0, 0);
-    el.hint.textContent = "იმსჯელეთ და აირჩიეთ: ← ან →";
+    el.hint.textContent = "იმსჯელეთ და აირჩიეთ ორიდან ერთი გზა.";
     setMain(null);
   }
 
@@ -258,24 +258,24 @@
     const fallen = decide.scales.find((k) => game.values[k] <= 0);
     if (fallen) {
       game.fallen = fallen;
-      setMain("დასასრული ▶");
+      setMain("flag", "დასასრული");
     } else {
-      setMain("შემდეგი ▶");
+      setMain("next", "შემდეგი", true);
     }
     el.hint.textContent = "";
   }
 
   function renderResult(card, side, option) {
     el.result.hidden = false;
-    el.resultChoice.textContent = (side === "left" ? "← " : "→ ") + option.label;
+    iconText(el.resultChoice, side === "left" ? "back" : "next", option.label);
     el.resultOutcome.textContent = option.outcome;
 
     el.historyBadge.className = "d-history__badge";
     if (card.historical === side) {
-      el.historyBadge.textContent = "✓ ისტორიული არჩევანი";
+      iconText(el.historyBadge, "tick", "ისტორიული არჩევანი");
       el.historyBadge.classList.add("is-match");
     } else if (card.historical) {
-      el.historyBadge.textContent = "✗ სინამდვილეში სხვა გზა აირჩიეს";
+      iconText(el.historyBadge, "close", "სინამდვილეში სხვა გზა აირჩიეს");
       el.historyBadge.classList.add("is-miss");
     } else {
       el.historyBadge.textContent = "";
@@ -295,7 +295,7 @@
 
       const head = createEl("span", "d-scale__head");
       head.append(
-        createEl("span", "d-scale__icon", info.icon),
+        iconEl("d-scale__icon", info.icon),
         createEl("span", "d-scale__label", info.label),
         createEl("span", "d-scale__value", String(value))
       );
@@ -324,7 +324,7 @@
     const key = fallen || (allGood ? "triumph" : "survived");
 
     el.end.dataset.ending = fallen ? "fail" : key;
-    el.endIcon.textContent = endingInfo(key).icon;
+    el.endIcon.replaceChildren(window.IMS_ICONS.el(endingInfo(key).icon));
     el.endTitle.textContent = endingInfo(key).title;
     el.endText.textContent = scenario().endings[key];
     renderScales(el.endScales, null);
@@ -342,9 +342,9 @@
 
   /* ---------- მთავარი ღილაკი ---------- */
 
-  function setMain(text) {
+  function setMain(icon, text, after) {
     el.mainBtn.hidden = !text;
-    if (text) el.mainBtn.textContent = text;
+    if (text) iconText(el.mainBtn, icon, text, after);
   }
 
   function advance() {

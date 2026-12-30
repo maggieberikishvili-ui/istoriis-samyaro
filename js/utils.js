@@ -138,5 +138,26 @@
     });
   }
 
-  window.IMS_UTILS = Object.freeze({ createEl, shuffle, toRoman, dayLabel, iconEl, fillSwitch, toggleFullscreen, confirmAction });
+  /** ხატულა და ტექსტი ერთ ელემენტში: iconText(btn, "redo", "კიდევ ერთხელ"); after - ხატულა ბოლოში („შემდეგი →“). */
+  function iconText(node, icon, text, after) {
+    const svg = window.IMS_ICONS.el(icon);
+    node.replaceChildren(...(after ? [text + " ", svg] : [svg, " " + text]));
+    return node;
+  }
+
+  /** შეფასება ვარსკვლავებით: n სავსე, დანარჩენი (max-მდე) - ცარიელი. */
+  function starRow(n, max) {
+    const row = createEl("span", "ims-stars");
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", n + " ვარსკვლავი");
+    for (let i = 0; i < Math.max(n, max || 0); i += 1) row.append(window.IMS_ICONS.el(i < n ? "star-full" : "star"));
+    return row;
+  }
+
+  /** კურსის ნიშანი: კლასის ნომერი, აბიტურიენტებს - ხატულა. */
+  function courseBadge(className, course) {
+    return course.mode === "exam" ? iconEl(className, "exam") : createEl("span", className, course.badge);
+  }
+
+  window.IMS_UTILS = Object.freeze({ createEl, shuffle, toRoman, dayLabel, iconEl, iconText, starRow, courseBadge, fillSwitch, toggleFullscreen, confirmAction });
 })();

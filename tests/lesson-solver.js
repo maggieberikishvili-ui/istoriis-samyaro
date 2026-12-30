@@ -54,7 +54,7 @@ function solveLesson(item) {
     if (type === "choice" || type === "fill") {
       if (!pickOption(step.options[step.answer])) return fail(i, step, "სწორი ვარიანტი ვერ ვიპოვე: " + step.options[step.answer]);
     } else if (type === "truefalse") {
-      if (!pickOption(step.answer ? "✓ სწორია" : "✕ მცდარია")) return fail(i, step, "სწორია/მცდარია ღილაკი ვერ ვიპოვე");
+      if (!pickOption(step.answer ? "სწორია" : "მცდარია")) return fail(i, step, "სწორია/მცდარია ღილაკი ვერ ვიპოვე");
     } else if (type === "match") {
       const cols = document.querySelectorAll("#stage .match-col");
       if (cols.length !== 2) return fail(i, step, "წყვილების სვეტები ვერ ვიპოვე");

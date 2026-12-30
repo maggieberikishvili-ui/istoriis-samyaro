@@ -70,7 +70,7 @@
       <div class="ex-panel gs gs--decide">
         <div class="gs-intro">
           <div class="gs-intro__frieze" aria-hidden="true"></div>
-          <span class="gs-intro__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-map"></use></svg></span>
+          <span class="gs-intro__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-fork"></use></svg></span>
           <h1 class="gs-intro__title" id="setupTitle">ისტორიული არჩევანი</h1>
           <p class="gs-intro__line">კლასი სახელმწიფოს მართავს და ერთად იღებს გადაწყვეტილებებს.</p>
           <ol class="gs-rules">
@@ -113,19 +113,19 @@
 
       <!-- გადაწყვეტილების ბარათი -->
       <article class="d-card" id="card" hidden aria-live="polite">
-        <p class="d-card__tag" id="cardTag" hidden>🔀 ალტერნატიული ისტორია</p>
+        <p class="d-card__tag" id="cardTag" hidden><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-fork"></use></svg> ალტერნატიული ისტორია</p>
         <p class="d-card__who" id="cardWho"></p>
         <p class="d-card__text" id="cardSituation"></p>
       </article>
 
       <div class="d-choices" id="choices" hidden>
         <button type="button" class="d-choice d-choice--left" id="leftBtn">
-          <span class="d-choice__arrow" aria-hidden="true">←</span>
+          <span class="d-choice__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg></span>
           <span class="d-choice__label" id="leftLabel"></span>
         </button>
         <button type="button" class="d-choice d-choice--right" id="rightBtn">
           <span class="d-choice__label" id="rightLabel"></span>
-          <span class="d-choice__arrow" aria-hidden="true">→</span>
+          <span class="d-choice__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
         </button>
       </div>
 
@@ -134,7 +134,7 @@
         <p class="d-result__choice" id="resultChoice"></p>
         <p class="d-result__outcome" id="resultOutcome"></p>
         <div class="d-history" id="history">
-          <p class="d-history__title">📜 სინამდვილეში <span class="d-history__badge" id="historyBadge"></span></p>
+          <p class="d-history__title"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-source"></use></svg> სინამდვილეში <span class="d-history__badge" id="historyBadge"></span></p>
           <p class="d-history__text" id="historyText"></p>
         </div>
       </div>
@@ -153,15 +153,15 @@
       <ul class="d-scales d-scales--end" id="endScales" aria-label="საბოლოო მდგომარეობა"></ul>
       <p class="d-end__match" id="endMatch"></p>
       <div class="d-history d-end__reality">
-        <p class="d-history__title">📜 რით დასრულდა სინამდვილეში</p>
+        <p class="d-history__title"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-source"></use></svg> რით დასრულდა სინამდვილეში</p>
         <p class="d-history__text" id="endReality"></p>
       </div>
       <div class="d-discuss">
-        <p class="d-discuss__title">💬 განვიხილოთ</p>
+        <p class="d-discuss__title"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-talk"></use></svg> განვიხილოთ</p>
         <ol class="d-discuss__list" id="endDiscussion"></ol>
       </div>
       <div class="t-results__actions">
-        <button type="button" class="btn" id="againBtn">↻ თავიდან</button>
+        <button type="button" class="btn" id="againBtn"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg> თავიდან</button>
         <button type="button" class="rd-link" id="setupBtn"><span class="rd rd--primary" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-tune"></use></svg></span>სხვა სცენარი</button>
       </div>
     </section>

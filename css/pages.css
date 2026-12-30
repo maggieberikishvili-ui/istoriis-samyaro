@@ -483,7 +483,7 @@ html[data-frame] .pg-head {
 }
 
 .pg-scope__arrow {
-  --icon-size: 14px;
+  --icon-size: 20px;
   display: grid;
   place-items: center;
   flex: none;
@@ -495,12 +495,11 @@ html[data-frame] .pg-head {
 }
 
 .pg-scope__arrow .ims-icon {
-  transform: rotate(90deg);
   transition: transform var(--transition-fast);
 }
 
 [aria-expanded="true"] > .pg-scope__arrow .ims-icon {
-  transform: rotate(-90deg);
+  transform: rotate(180deg);
 }
 
 .pg-scope__list {

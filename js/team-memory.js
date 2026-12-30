@@ -12,7 +12,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconText, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const pairs = window.IMS_PAIRS;
   const team = window.IMS_TEAM_GAME;
   const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
@@ -104,7 +104,8 @@ window.IMS_DATA.loadAll().then(function () {
     $("status").textContent = status;
     $("found").textContent = "ნაპოვნია " + game.found + " / " + game.pairs;
     $("mainBtn").disabled = !wait && !done;
-    $("mainBtn").textContent = done ? "🏆 შედეგები" : "დახურვა → " + game.teams[(game.turn + 1) % game.teams.length].name;
+    if (done) iconText($("mainBtn"), "trophy", "შედეგები");
+    else $("mainBtn").replaceChildren("დახურვა ", window.IMS_ICONS.el("next"), " " + game.teams[(game.turn + 1) % game.teams.length].name);
     team.scoreboard($("scoreboard"), game.teams, done ? -1 : current().index);
   }
 

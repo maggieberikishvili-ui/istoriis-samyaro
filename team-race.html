@@ -111,7 +111,7 @@
         <span class="t-play__counter t-turn" id="turnTeam"></span>
         <span class="t-play__source" id="turnInfo"></span>
         <span class="r-combo" id="combo" hidden></span>
-        <span class="t-timer" id="timer" hidden></span>
+        <span class="t-timer" id="timerBox" hidden><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-timer"></use></svg><span class="t-timer__value" id="timer"></span></span>
         <button type="button" class="rd" id="fullscreenBtn" aria-label="მთელ ეკრანზე"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-full"></use></svg></button>
         <button type="button" class="rd" id="exitBtn" aria-label="თამაშის დასრულება"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
       </header>
@@ -123,7 +123,7 @@
         <p class="r-ready__label">ახლა თამაშობს</p>
         <h2 class="r-ready__team" id="readyTeam"></h2>
         <p class="r-ready__hint" id="readyHint"></p>
-        <button type="button" class="btn r-ready__go" id="goBtn">▶ დრო დაიწყოს</button>
+        <button type="button" class="btn r-ready__go" id="goBtn"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg> დრო დაიწყოს</button>
       </div>
 
       <!-- კითხვა -->
@@ -139,14 +139,14 @@
 
     <!-- ============ შედეგები ============ -->
     <section class="t-results" id="results" hidden aria-labelledby="resultsTitle">
-      <h2 class="t-results__title" id="resultsTitle">🏆 შედეგები</h2>
+      <h2 class="t-results__title" id="resultsTitle"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-trophy"></use></svg> შედეგები</h2>
       <ol class="t-podium" id="podium"></ol>
       <section class="r-review" id="review" hidden aria-labelledby="reviewTitle">
         <h3 class="r-review__title" id="reviewTitle">გასამეორებელი კითხვები</h3>
         <ol class="r-review__list" id="reviewList"></ol>
       </section>
       <div class="t-results__actions">
-        <button type="button" class="btn" id="againBtn">↻ კიდევ ერთხელ (ახალი კითხვები)</button>
+        <button type="button" class="btn" id="againBtn"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg> კიდევ ერთხელ (ახალი კითხვები)</button>
         <button type="button" class="rd-link" id="setupBtn"><span class="rd rd--primary" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-tune"></use></svg></span>პარამეტრები</button>
       </div>
     </section>

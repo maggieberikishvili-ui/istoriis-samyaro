@@ -3315,13 +3315,19 @@
 
   /** ტიპის წარწერა ბარათზე. */
   const KINDS = Object.freeze({
-    person: "👤 პიროვნება",
-    ancient: "🦴 უძველესი ადამიანი",
-    place: "📍 ადგილი",
-    state: "🏛️ სახელმწიფო",
-    object: "🏺 ნივთი",
-    people: "👥 ხალხი",
+    person: { icon: "user", text: "პიროვნება" },
+    ancient: { icon: "bone", text: "უძველესი ადამიანი" },
+    place: { icon: "place", text: "ადგილი" },
+    state: { icon: "temple", text: "სახელმწიფო" },
+    object: { icon: "jar", text: "ნივთი" },
+    people: { icon: "class", text: "ხალხი" },
   });
+
+  function showKind(node, hero) {
+    const kind = KINDS[hero.kind];
+    if (kind) window.IMS_UTILS.iconText(node, kind.icon, kind.text);
+    else node.textContent = "";
+  }
 
   /**
    * 3 არასწორი ვარიანტი: ჯერ იმავე ტიპის გმირები არჩეული მასალიდან (scopePool),
@@ -3351,6 +3357,7 @@
 
   window.IMS_WHOAMI = Object.freeze({
     kinds: KINDS,
+    showKind: showKind,
     distractors: distractors,
     /** მოცემული კურსის ყველა გმირი (ცარიელი სია, თუ კურსისთვის ჯერ არ არსებობს). */
     forCourse: function (courseId) {

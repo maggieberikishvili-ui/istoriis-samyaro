@@ -143,7 +143,7 @@
     if (st.tier === "progress") return (st.total - st.done) + " გაკვეთილი დარჩა ბრინჯაომდე.";
     if (st.tier === "bronze") return "ვერცხლამდე: გააპრიალე " + st.rough + " ნატეხი ქვა (გაიარე უშეცდომოდ).";
     if (st.tier === "silver") return "ოქრომდე: გაიმეორე კიდევ " + (st.total - st.reviewed) + " გაკვეთილი.";
-    return "სრულად ბრწყინავს! ✦";
+    return "სრულად ბრწყინავს!";
   }
 
   function itemCard(course, block) {
@@ -154,7 +154,7 @@
     const art = createEl("div", "tsy-item__art");
     art.append(T.art(block.item.id, st.tier, { locked: !metal, question: st.tier === "locked" }));
     if (st.tier === "gold") {
-      for (let k = 0; k < 3; k++) art.append(createEl("span", "tsy-sparkle tsy-sparkle--" + (k + 1), "✦"));
+      for (let k = 0; k < 3; k++) art.append(iconEl("tsy-sparkle tsy-sparkle--" + (k + 1), "spark"));
     }
     art.append(createEl("span", "tr-badge tsy-item__badge" + (metal ? " tr-badge--" + st.tier : ""), T.TIER_NAMES[st.tier]));
     card.append(art);
@@ -283,8 +283,8 @@
     if (!st) return;
     const name = createEl("b", "", st.bead.name);
     const rest = st.got
-      ? "მიღებულია ✓"
-      : st.need && st.have >= st.need ? st.bead.cond + " ✓ - მძივი შემდეგი გაკვეთილის ან თამაშის ბოლოს დაემატება"
+      ? "მიღებულია"
+      : st.need && st.have >= st.need ? st.bead.cond + " - მძივი შემდეგი გაკვეთილის ან თამაშის ბოლოს დაემატება"
       : st.need ? st.bead.cond + " · ახლა " + st.have + " / " + st.need : st.bead.cond;
     tip.append(name, " - " + rest);
   }

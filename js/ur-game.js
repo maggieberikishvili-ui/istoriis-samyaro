@@ -243,28 +243,29 @@
 
     /* ---------- მინიშნება ---------- */
 
-    function say(big, small, ai) {
-      el.hintBig.textContent = big;
+    function say(icon, big, small) {
+      if (icon) window.IMS_UTILS.iconText(el.hintBig, icon, big);
+      else el.hintBig.textContent = big;
       el.hintSmall.textContent = small || "";
-      el.hint.classList.toggle("is-ai", Boolean(ai));
+      el.hint.classList.toggle("is-ai", icon === "screen"); // კომპიუტერის სვლა
     }
 
     function hint() {
       const p = S.turn;
       if (S.over) {
         const meWon = S.me.every((x) => x === FINISH);
-        say(vsAi() ? (meWon ? "🏆 შენ მოიგე!" : "ამჯერად კომპიუტერმა მოიგო") : (meWon ? "🏆 ლაჟვარდისფერმა მოიგო!" : "🏆 ლალისფერმა მოიგო!"), "");
+        say(vsAi() && !meWon ? null : "trophy", vsAi() ? (meWon ? "შენ მოიგე!" : "ამჯერად კომპიუტერმა მოიგო") : (meWon ? "ლაჟვარდისფერმა მოიგო!" : "ლალისფერმა მოიგო!"));
       } else if (!human(p)) {
-        say("🤖 კომპიუტერის ჯერია…", "", true);
+        say("screen", "კომპიუტერის ჯერია…");
       } else if (S.roll === null) {
-        say(vsAi() ? "🎲 შენი ჯერია" : p === "me" ? "🔵 ლაჟვარდისფრის ჯერია" : "🔴 ლალისფრის ჯერია", "დააჭირე „აგდებას“.");
+        say("die", vsAi() ? "შენი ჯერია" : p === "me" ? "ლაჟვარდისფრის ჯერია" : "ლალისფრის ჯერია", "დააჭირე „აგდებას“.");
       } else {
         const n = S.roll;
         const moves = legalMoves(p, n);
-        if (n === 0) say("0 გამოვიდა 😕", "ვერცერთ კამათელს არ აქვს თეთრი წვერი ზემოთ - ჯერი გადადის.");
-        else if (!moves.length) say(n + " გამოვიდა, მაგრამ სვლა არ არის", "ყველა გზა ჩაკეტილია - ჯერი გადადის.");
+        if (n === 0) say(null, "0 გამოვიდა", "ვერცერთ კამათელს არ აქვს თეთრი წვერი ზემოთ - ჯერი გადადის.");
+        else if (!moves.length) say(null, n + " გამოვიდა, მაგრამ სვლა არ არის", "ყველა გზა ჩაკეტილია - ჯერი გადადის.");
         else {
-          say("გამოვიდა " + n + " → " + n + " უჯრა",
+          say(null, "გამოვიდა " + n + " → " + n + " უჯრა",
             moves.length === 1 && moves[0].from === 0
               ? "დააჭირე მოციმციმე ქვას „სახლში“ - ის დაფაზე შევა."
               : "დააჭირე მოციმციმე ქვას - ის მწვანე რგოლამდე წავა.");
@@ -272,8 +273,8 @@
       }
     }
 
-    async function pop(text, sub, ms) {
-      el.pop.replaceChildren(text);
+    async function pop(icon, text, sub, ms) {
+      window.IMS_UTILS.iconText(el.pop, icon, text);
       if (sub) el.pop.append(window.IMS_UTILS.createEl("small", null, sub));
       el.pop.classList.add("is-show");
       await sleep(ms || 1300);
@@ -349,21 +350,21 @@
         if (j !== -1) {
           opp[j] = 0;
           if (vsAi()) {
-            events.push(p === "me" ? ["💥 დაარტყი!", "კომპიუტერის ქვა სახლში დაბრუნდა."] : ["😮 შენი ქვა სახლში დაბრუნდა", "არაუშავს - ხელახლა შეიყვან."]);
+            events.push(p === "me" ? ["burst", "დაარტყი!", "კომპიუტერის ქვა სახლში დაბრუნდა."] : ["burst", "შენი ქვა სახლში დაბრუნდა", "არაუშავს - ხელახლა შეიყვან."]);
           } else {
-            events.push(["💥 დარტყმა!", "ქვა სახლში დაბრუნდა."]);
+            events.push(["burst", "დარტყმა!", "ქვა სახლში დაბრუნდა."]);
           }
         }
       }
       if (mv.to === FINISH) {
         const left = S[p].filter((x) => x !== FINISH).length;
-        events.push(["🏁 ქვა მივიდა ბოლომდე!", left ? "კიდევ " + left + " დარჩა." : ""]);
+        events.push(["flag", "ქვა მივიდა ბოლომდე!", left ? "კიდევ " + left + " დარჩა." : ""]);
       }
       const rosette = ROSETTES.includes(mv.to);
-      if (rosette) events.push(["✿ ვარდული!", human(p) ? "კიდევ ერთხელ ააგდებ." : NAME(p) + " კიდევ ერთხელ აგდებს."]);
+      if (rosette) events.push(["rosette", "ვარდული!", human(p) ? "კიდევ ერთხელ ააგდებ." : NAME(p) + " კიდევ ერთხელ აგდებს."]);
       S.roll = null;
       render();
-      for (const [t, s] of events) await pop(t, s);
+      for (const e of events) await pop(...e);
 
       if (S[p].every((x) => x === FINISH)) {
         S.over = true;
@@ -412,15 +413,15 @@
       S.busy = true;
       S.aiLast = null;
       render();
-      say("🤖 კომპიუტერის ჯერია", "", true);
+      say("screen", "კომპიუტერის ჯერია");
       await aiWait(1000);
       await throwDice();
       render();
       const moves = legalMoves("ai", S.roll);
-      say("🤖 კომპიუტერს გამოუვიდა " + S.roll, "", true);
+      say("screen", "კომპიუტერს გამოუვიდა " + S.roll);
       if (!moves.length) {
         await aiWait(1800);
-        await pop(S.roll === 0 ? "🤖 0 გამოუვიდა" : "🤖 სვლა ვერ გააკეთა", "ახლა შენი ჯერია!");
+        await pop("screen", S.roll === 0 ? "0 გამოუვიდა" : "სვლა ვერ გააკეთა", "ახლა შენი ჯერია!");
         S.busy = false;
         endTurn(false);
         return;
@@ -450,7 +451,7 @@
       }
       const rec = host.getRecord("ur");
       host.showResult({
-        emblem: meWon ? "🏆" : vsAi() ? "🎲" : "🏆",
+        emblem: vsAi() && !meWon ? "die" : "trophy",
         title: vsAi() ? (meWon ? "შენ მოიგე!" : "ამჯერად კომპიუტერმა მოიგო") : (meWon ? "ლაჟვარდისფერმა მოიგო!" : "ლალისფერმა მოიგო!"),
         subtitle: vsAi()
           ? (meWon ? "ურის მეფეც მოგილოცავდა! " : "არაუშავს - ამ თამაშში იღბალიც ბევრს წყვეტს. ") + "ბოლომდე მიიყვანე " + mine + " ქვა " + PIECES + "-დან."
@@ -477,7 +478,7 @@
     }
 
     function render() {
-      const { createEl } = window.IMS_UTILS;
+      const { createEl, iconEl, iconText } = window.IMS_UTILS;
       el.board.replaceChildren();
       const moves = S.roll && human(S.turn) && !S.busy ? legalMoves(S.turn, S.roll) : [];
       const at = (key, lane, idx) => moves.filter((m) => {
@@ -505,7 +506,7 @@
             } else {
               const done = S[p].filter((x) => x === FINISH).length;
               d.classList.add("ur-fin");
-              d.append(createEl("span", "ur-flag", "🏁"), createEl("span", "ur-lbl", done + "/" + PIECES));
+              d.append(iconEl("ur-flag", "flag"), createEl("span", "ur-lbl", done + "/" + PIECES));
               d.setAttribute("aria-label", NAME(p) + ": ფინიშში " + done + " ქვა");
             }
           } else {
@@ -530,7 +531,7 @@
           }
           if (S.aiLast && !S.busy) {
             if (same(S.aiLast.from, lane, idx) && idx !== HOME_IDX) d.classList.add("is-ailast-from");
-            if (same(S.aiLast.to, lane, idx)) d.classList.add("is-ailast-to");
+            if (same(S.aiLast.to, lane, idx)) d.append(iconEl("ur-ailast", "screen"));
           }
 
           const src = at("from", lane, idx);
@@ -571,7 +572,7 @@
       const canRoll = S.over || (!S.busy && S.roll === null && human(S.turn));
       el.roll.disabled = !canRoll;
       el.roll.classList.toggle("is-pulse", canRoll);
-      el.roll.textContent = S.over ? "↺ ახალი თამაში" : "🎲 აგდება";
+      iconText(el.roll, S.over ? "redo" : "die", S.over ? "ახალი თამაში" : "აგდება");
     }
 
     function drawRoute() {

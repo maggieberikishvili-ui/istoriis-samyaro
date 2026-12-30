@@ -11,7 +11,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconEl, iconText, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const quiz = window.IMS_QUIZ;
   const team = window.IMS_TEAM_GAME; // გუნდები, ქულების დაფა, ადგილები - js/team-game.js
   const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
@@ -126,7 +126,7 @@ window.IMS_DATA.loadAll().then(function () {
       let cls = "t-option opt-" + (i % 4);
       if (revealed) cls += i === q.correct ? " is-correct" : " is-dim";
       const li = createEl("li", cls);
-      li.append(createEl("span", "t-option__letter", q.kind === "truefalse" ? (i === 0 ? "✓" : "✗") : LETTERS[i]));
+      li.append(q.kind === "truefalse" ? iconEl("t-option__letter", i === 0 ? "tick" : "close") : createEl("span", "t-option__letter", LETTERS[i]));
       li.append(createEl("span", "t-option__text", text));
       el.options.append(li);
     });
@@ -139,7 +139,9 @@ window.IMS_DATA.loadAll().then(function () {
     renderScoreboard();
 
     const last = game.index === game.questions.length - 1;
-    el.mainBtn.textContent = revealed ? (last ? "🏆 შედეგები" : "შემდეგი კითხვა →") : "პასუხის ჩვენება";
+    if (!revealed) iconText(el.mainBtn, "eye", "პასუხის ჩვენება");
+    else if (last) iconText(el.mainBtn, "trophy", "შედეგები");
+    else iconText(el.mainBtn, "next", "შემდეგი კითხვა", true);
     el.mainBtn.classList.toggle("btn--secondary", !revealed);
 
     if (game.phase === "question" && restartTimer !== false) startTimer();
@@ -155,7 +157,8 @@ window.IMS_DATA.loadAll().then(function () {
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(on));
       btn.append(createEl("span", "t-award__key", String(i + 1)));
-      btn.append(createEl("span", "", (on ? "✓ " : "") + team.name));
+      btn.append(createEl("span", "", team.name));
+      if (on) btn.append(iconEl("", "tick"));
       btn.addEventListener("click", () => update(quiz.toggleAward(game, i)));
       el.awardList.append(btn);
     });
@@ -189,13 +192,13 @@ window.IMS_DATA.loadAll().then(function () {
   function tick() {
     const left = Math.max(0, deadline - Date.now());
     const seconds = Math.ceil(left / 1000);
-    el.timerValue.textContent = "⏱ " + seconds;
+    el.timerValue.textContent = String(seconds);
     el.timebar.value = left;
     el.timer.classList.toggle("is-low", seconds <= 5);
     if (left <= 0) {
       stopTimer();
       el.timer.classList.add("is-over");
-      el.timerValue.textContent = "⏰ დრო!";
+      el.timerValue.textContent = "დრო!";
       update(quiz.reveal(game));
     }
   }

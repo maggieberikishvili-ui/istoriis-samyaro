@@ -440,8 +440,7 @@
 }
 
 .game-result .result__emblem {
-  font-size: 3.2rem;
-  letter-spacing: -0.05em;
+  color: var(--color-accent-dark);
 }
 
 .game-result__record {

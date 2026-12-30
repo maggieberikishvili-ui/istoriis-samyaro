@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  const { createEl, iconEl, dayLabel } = window.IMS_UTILS; // js/utils.js
+  const { createEl, iconEl, iconText, courseBadge, dayLabel } = window.IMS_UTILS; // js/utils.js
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
 
@@ -158,7 +158,7 @@
       bar.append(fill);
       const body = createEl("div", "pg-body");
       body.append(row, bar);
-      li.append(createEl("span", "pg-course__badge", r.course.badge), body);
+      li.append(courseBadge("pg-course__badge", r.course), body);
       return li;
     }));
   }
@@ -224,12 +224,12 @@
 
   function shareText() {
     const lines = [
-      "📊 " + profile.name + " - Edubba",
+      "📊 " + profile.name + " - Edubba", // ემოჯი: გასაზიარებელი ტექსტი
       period + ":",
       "• აქტიური დღე: " + totals.active + " / " + WEEK,
       "• ახალი გაკვეთილი: " + totals.lessons,
       "• XP: +" + totals.xp + (accuracy === null ? "" : " · სწორი პასუხი: " + accuracy + "%"),
-      "• 🔥 " + profile.streak + " დღე ზედიზედ",
+      "• 🔥 " + profile.streak + " დღე ზედიზედ", // ემოჯი
     ];
     if (weakTopics.length) {
       lines.push("გასამეორებელი: " + weakTopics.map((t) => t.lesson.title).join("; "));
@@ -249,7 +249,7 @@
           return;
         }
         await navigator.clipboard.writeText(text);
-        status.textContent = "✓ ტექსტი დაკოპირდა - ჩასვი მესიჯში.";
+        iconText(status, "tick", "ტექსტი დაკოპირდა - ჩასვი მესიჯში.");
       } catch (e) {
         if (e && e.name === "AbortError") return; // მომხმარებელმა გააუქმა
         // ბრაუზერმა კოპირება არ დაუშვა - ტექსტს ვაჩენთ მონიშნულს, ხელით დასაკოპირებლად

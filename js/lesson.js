@@ -35,7 +35,7 @@
 window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   "use strict";
 
-  const { createEl, shuffle, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
+  const { createEl, iconEl, iconText, shuffle, toRoman, confirmAction } = window.IMS_UTILS; // js/utils.js
 
   const store = window.IMS_STORE;
 
@@ -354,7 +354,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function setFooter(options) {
     el.footer.dataset.state = options.state || "idle";
     el.feedback.hidden = true;
-    el.primaryBtn.textContent = options.label;
+    if (options.iconAfter) iconText(el.primaryBtn, options.iconAfter, options.label, true);
+    else el.primaryBtn.textContent = options.label;
     el.primaryBtn.disabled = !options.enabled;
     el.primaryBtn.classList.toggle("btn--danger", options.state === "wrong");
     state.onPrimary = options.onPrimary || null;
@@ -414,7 +415,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       enabled: true,
       onPrimary: isOutOfHearts() ? showGameOver : nextStep,
     });
-    el.feedbackIcon.textContent = result.isCorrect ? "✓" : "✕";
+    el.feedbackIcon.replaceChildren(window.IMS_ICONS.el(result.isCorrect ? "tick" : "close"));
     el.feedbackTitle.textContent = result.title;
     el.feedbackText.textContent = result.text;
     el.feedback.hidden = false;
@@ -497,7 +498,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
   function buildTheory(step) {
     const wrap = createEl("article", "theory");
-    wrap.append(createEl("div", "theory__icon", step.icon || "📖"));
+    wrap.append(createEl("div", "theory__icon", step.icon || "📖")); // ემოჯი: თეორიის ბარათის ნახატი (data ფაილებიდან)
     wrap.firstChild.setAttribute("aria-hidden", "true");
     wrap.append(createEl("h1", "theory__title", step.title || ""));
 
@@ -513,15 +514,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     if (step.fact) {
       const fact = createEl("aside", "theory__fact");
-      const icon = createEl("span", "theory__fact-icon", "💡");
-      icon.setAttribute("aria-hidden", "true");
-      fact.append(icon, createEl("p", "theory__fact-text", step.fact));
+      fact.append(iconEl("theory__fact-icon", "lamp"), createEl("p", "theory__fact-text", step.fact));
       wrap.append(fact);
     }
     return wrap;
   }
 
-  /* ---------- 🔊 მოსმენა (ხელოვნური ხმა) ---------- */
+  /* ---------- მოსმენა (ხელოვნური ხმა) ---------- */
 
   let audio = null;
 
@@ -539,14 +538,13 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     const btn = createEl("button", "theory__listen");
     btn.type = "button";
-    const icon = createEl("span", "theory__listen-icon", "🔊");
-    icon.setAttribute("aria-hidden", "true");
+    const icon = iconEl("theory__listen-icon", "sound");
     const label = createEl("span", "theory__listen-label", "მოუსმინე");
     btn.append(icon, label, createEl("span", "theory__listen-note", "ხელოვნური ხმა"));
     btn.setAttribute("aria-pressed", "false");
 
     function render(playing) {
-      icon.textContent = playing ? "⏸️" : "🔊";
+      icon.replaceChildren(window.IMS_ICONS.el(playing ? "pause" : "sound"));
       label.textContent = playing ? "პაუზა" : "მოუსმინე";
       btn.setAttribute("aria-pressed", String(playing));
       btn.classList.toggle("is-playing", playing);
@@ -574,6 +572,12 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
    * ზოგადი „აირჩიე ერთი“ სავარჯიშო (choice / truefalse / fill).
    * options: [{ text, correct }], onSelect: არჩევისას დამატებითი მოქმედება
    */
+  /** ვარიანტის ტექსტი; სწორია/მცდარია - ხატულითაც. */
+  function optionText(opt) {
+    const text = createEl("span", "option__text", opt.text);
+    return opt.icon ? iconText(text, opt.icon, opt.text) : text;
+  }
+
   function renderOptionExercise(config) {
     let selected = null;
 
@@ -590,7 +594,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
         key.setAttribute("aria-hidden", "true");
         btn.append(key);
       }
-      btn.append(createEl("span", "option__text", opt.text));
+      btn.append(optionText(opt));
 
       btn.addEventListener("click", () => {
         selected = i;
@@ -634,7 +638,9 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   }
 
   function exerciseHeader(label, question, image, step) {
-    el.stage.append(createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "🔁 ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "🧹 მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? (testSection ? "შეჯამება · " : "თავის გამოცდა · ") + (state.index + 1) + " / " + steps.length + " · " : "") + label));
+    const head = createEl("p", "exercise__label", (isPractice ? "სიცოცხლის აღდგენა · " + practiceCourse.title + " · " : isMistakes ? "ჩემი შეცდომები · " + practiceCourse.title + " · " : isClean ? "მტვრის გაწმენდა · " + lesson.title + " · " : isTest ? (testSection ? "შეჯამება · " : "თავის გამოცდა · ") + (state.index + 1) + " / " + steps.length + " · " : "") + label);
+    if (isMistakes || isClean) head.prepend(window.IMS_ICONS.el(isMistakes ? "redo" : "brush"), " ");
+    el.stage.append(head);
     if (question) el.stage.append(createEl("h1", "exercise__question", question));
     const figure = buildFigure(image);
     if (figure) el.stage.append(figure);
@@ -662,8 +668,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     renderOptionExercise({
       layout: "options--row",
       options: [
-        { text: "✓ სწორია", correct: step.answer === true },
-        { text: "✕ მცდარია", correct: step.answer === false },
+        { text: "სწორია", icon: "tick", correct: step.answer === true },
+        { text: "მცდარია", icon: "close", correct: step.answer === false },
       ],
       showKeys: false,
       explanation: step.explanation,
@@ -837,7 +843,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     setFooter({ label: "კითხვებზე გადასვლა", enabled: true, onPrimary: nextStep });
   }
 
-  /** კითხვა ref: true - მის წინ ბოლო source გასაშლელად („📄 დოკუმენტი“ / „🗺 რუკა“). */
+  /** კითხვა ref: true - მის წინ ბოლო source გასაშლელად (დოკუმენტი ან რუკა). */
   function buildSourcePeek(step) {
     const at = steps.indexOf(step);
     let source = null;
@@ -847,7 +853,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     if (!source) return null;
     const isMap = !(source.paragraphs || []).length;
     const box = createEl("details", "source-peek");
-    box.append(createEl("summary", "source-peek__toggle", isMap ? "🗺 რუკის ნახვა" : "📄 დოკუმენტის ნახვა"));
+    box.append(iconText(createEl("summary", "source-peek__toggle"), isMap ? "map" : "source", isMap ? "რუკის ნახვა" : "დოკუმენტის ნახვა"));
     box.append(buildSource(source, true));
     return box;
   }
@@ -912,8 +918,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function buildPreviousAnswer(item) {
     const box = createEl("details", "source-peek open-previous");
     const date = item.at ? new Date(item.at).toLocaleDateString("ka-GE") : ""; // რიცხვებით - ქართული თვის სახელები ბრაუზერში არ არის
-    box.append(createEl("summary", "source-peek__toggle",
-      "📝 შენი წინა პასუხი · " + item.score + " / " + item.total + (date ? " · " + date : "")));
+    box.append(iconText(createEl("summary", "source-peek__toggle"), "pencil",
+      "შენი წინა პასუხი · " + item.score + " / " + item.total + (date ? " · " + date : "")));
     box.append(createEl("p", "open-answer open-answer--done open-previous__text", item.text));
     return box;
   }
@@ -1002,7 +1008,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const nextIsLive = index + 1 >= state.index;
     setFooter({
       state: "review",
-      label: nextIsLive ? "გაგრძელება" : "შემდეგი →",
+      label: nextIsLive ? "გაგრძელება" : "შემდეგი",
+      iconAfter: nextIsLive ? "" : "next",
       enabled: true,
       onPrimary: () => (nextIsLive ? returnToLive() : showPast(index + 1)),
     });
@@ -1032,8 +1039,8 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     } else if (step.type === "truefalse") {
       exerciseHeader("სწორია თუ მცდარი?", step.statement, step.image, step);
       answeredOptions([
-        { text: "✓ სწორია", correct: step.answer === true },
-        { text: "✕ მცდარია", correct: step.answer === false },
+        { text: "სწორია", icon: "tick", correct: step.answer === true },
+        { text: "მცდარია", icon: "close", correct: step.answer === false },
       ], "options--row", picked);
     } else if (step.type === "fill") {
       exerciseHeader("შეავსე გამოტოვებული სიტყვა", "", step.image, step);
@@ -1065,9 +1072,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
 
     if (step.explanation) {
       const note = createEl("aside", "theory__fact lesson-review__note");
-      const icon = createEl("span", "theory__fact-icon", "✓");
-      icon.setAttribute("aria-hidden", "true");
-      note.append(icon, createEl("p", "theory__fact-text", step.explanation));
+      note.append(iconEl("theory__fact-icon", "tick"), createEl("p", "theory__fact-text", step.explanation));
       el.stage.append(note);
     }
   }
@@ -1078,7 +1083,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       const btn = createEl("button", "option");
       btn.type = "button";
       btn.disabled = true;
-      btn.append(createEl("span", "option__text", opt.text));
+      btn.append(optionText(opt));
       if (opt.correct) btn.classList.add("is-correct");
       else if (picked !== null && opt.text === picked) btn.classList.add("is-wrong");
       list.append(btn);
@@ -1179,11 +1184,11 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
       text = (gem.before ? name + " ჯერ ისევ ნატეხია." : "ახალი ქვა - " + name + ", ჯერ ნატეხი.") +
         " გაიარე გაკვეთილი უშეცდომოდ და გაპრიალდება.";
     } else if (gem.before === "rough") {
-      text = name + " გაპრიალდა! ✦";
+      text = name + " გაპრიალდა!";
     } else if (gem.before === "polished") {
       text = name + " ისევ ბრწყინავს.";
     } else {
-      text = "ახალი ქვა - " + name + ", უშეცდომოდ და უკვე გაპრიალებული! ✦";
+      text = "ახალი ქვა - " + name + ", უშეცდომოდ და უკვე გაპრიალებული!";
     }
     const box = el.victoryGem;
     const art = box.querySelector(".result__gem-art");
@@ -1202,7 +1207,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
   function finishPreview() {
     const accuracy = questionTotal ? Math.round((state.correct / questionTotal) * 100) : 100;
     hideLesson();
-    el.victoryEmblem.textContent = "✎";
+    el.victoryEmblem.replaceChildren(window.IMS_ICONS.el("pencil"));
     el.victoryTitle.textContent = "გადახედვა დასრულდა";
     el.victorySubtitle.textContent = "„" + lesson.title + "“ - " + previewNote;
     el.victoryXp.textContent = "0";
@@ -1321,7 +1326,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const accuracy = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 100;
 
     hideLesson();
-    el.victoryEmblem.textContent = "✨";
+    el.victoryEmblem.replaceChildren(window.IMS_ICONS.el("spark"));
     el.victoryTitle.textContent = gems.NAMES[kind] + (quality === "rough" ? " მტვრისგან გაიწმინდა!" : " ისევ ბრწყინავს!");
     el.victorySubtitle.textContent = "„" + lesson.title + "“ - " + practiceTarget + " კითხვა გაიმეორე.";
     el.victoryXp.textContent = "+" + CLEAN_XP;
@@ -1379,7 +1384,7 @@ window.IMS_DATA.load([window.IMS_DATA.currentCourseId()]).then(function () {
     const accuracy = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 100;
 
     hideLesson();
-    el.victoryEmblem.textContent = "🔁";
+    el.victoryEmblem.replaceChildren(window.IMS_ICONS.el("redo"));
     el.victoryTitle.textContent = "შეცდომები გამოსწორებულია!";
     el.victorySubtitle.textContent = practiceTarget + " კითხვა გაიმეორე. " +
       (left ? "სიაში კიდევ " + left + " კითხვა დარჩა." : "სია ცარიელია - ყოჩაღ!");

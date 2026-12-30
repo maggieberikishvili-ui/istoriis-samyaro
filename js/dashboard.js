@@ -10,7 +10,7 @@
 window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
-  const { createEl, toRoman } = window.IMS_UTILS; // js/utils.js
+  const { createEl, iconText, toRoman } = window.IMS_UTILS; // js/utils.js
 
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
@@ -64,8 +64,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   let toastTimer = null;
 
-  function showToast(text) {
-    el.toast.textContent = text;
+  function showToast(icon, text) {
+    iconText(el.toast, icon, text);
     el.toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -96,7 +96,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     }
 
     if (result.heartsRefilled) {
-      showToast("☀️ ახალი დღე - სიცოცხლეები 5-მდე შეივსო!");
+      showToast("heart", "ახალი დღე - სიცოცხლეები 5-მდე შეივსო!");
     }
   }
 
@@ -154,7 +154,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const metal = shown && T.isMetal(shown.st.tier);
     el.treasureArt.replaceChildren(T.art(shown.block.item.id, metal ? shown.st.tier : "bronze", { locked: !metal }));
 
-    el.treasureKicker.textContent = fresh.length ? "✦ ახალი განძი!" : "საგანძური";
+    if (fresh.length) iconText(el.treasureKicker, "spark", "ახალი განძი!");
+    else el.treasureKicker.textContent = "საგანძური";
     el.treasureTitle.textContent = metals.length + " / " + list.length + " განძი";
     el.treasureMeta.textContent = fresh.length
       ? "ნახე, რა შექმნეს შენმა ქვებმა"
@@ -274,11 +275,11 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const title = createEl("h2", "chapter-banner__title", chapter.title);
     title.id = titleId;
     body.append(title);
-    let status = "ახალი თავი - დაიწყე";
-    if (chapterState === "completed") status = "✓ დასრულებულია";
-    else if (chapterState === "locked") status = total ? "🔒 დალუქულია" : "⏳ მალე გამოიფინება";
-    else if (completed) status = "მიმდინარე · " + Math.round((completed / total) * 100) + "%";
-    body.append(createEl("span", "chapter-banner__status", status));
+    const status = createEl("span", "chapter-banner__status", "ახალი თავი - დაიწყე");
+    if (chapterState === "completed") iconText(status, "tick", "დასრულებულია");
+    else if (chapterState === "locked") iconText(status, total ? "lock" : "sand", total ? "დალუქულია" : "მალე გამოიფინება");
+    else if (completed) status.textContent = "მიმდინარე · " + Math.round((completed / total) * 100) + "%";
+    body.append(status);
     if (exhibit && exhibit.period) body.append(createEl("p", "chapter-banner__period", "პერიოდი: " + exhibit.period));
     if (chapter.description) body.append(createEl("p", "chapter-banner__desc", chapter.description));
 
@@ -411,7 +412,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
     btn.addEventListener("click", () => {
       if (gate === "locked" && !author) {
-        showToast("🔒 კარიბჭე გაიხსნება, როცა თავის ყველა გაკვეთილს გაივლი");
+        showToast("lock", "კარიბჭე გაიხსნება, როცა თავის ყველა გაკვეთილს გაივლი");
         return;
       }
       window.location.href = exam.url(course.id, chapter.id);
@@ -451,7 +452,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     if (status === "locked" && !author) btn.setAttribute("aria-disabled", "true");
     btn.addEventListener("click", () => {
       if (status === "locked" && !author) {
-        showToast("🔒 შეჯამება გაიხსნება, როცა ქვეთავის ყველა გაკვეთილს გაივლი");
+        showToast("lock", "შეჯამება გაიხსნება, როცა ქვეთავის ყველა გაკვეთილს გაივლი");
         return;
       }
       window.location.href = summary.url(course.id, sec.id);
@@ -541,15 +542,14 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const badge = createEl("span", "path__section-badge", section.number);
     badge.setAttribute("aria-hidden", "true");
 
-    // სტატუსი ნომრის გვერდით; ტელეფონზე მოკლე ფორმა (data-short, css)
+    // სტატუსი ნომრის გვერდით; ტელეფონზე მოკლედ - მხოლოდ ხატულა ან data-short (css)
     const percent = total ? Math.round((completed / total) * 100) : 0;
-    let status = "დაიწყე";
-    let short = "დაიწყე";
-    if (state === "completed") { status = "✓ დასრულებულია"; short = "✓"; }
-    else if (state === "locked") { status = "🔒 დალუქულია"; short = "🔒"; }
-    else if (completed) { status = "მიმდინარე · " + percent + "%"; short = percent + "%"; }
-    const statusEl = createEl("span", "path__section-status", status);
-    statusEl.dataset.short = short;
+    const statusEl = createEl("span", "path__section-status", completed ? "მიმდინარე · " + percent + "%" : "დაიწყე");
+    statusEl.dataset.short = completed ? percent + "%" : "დაიწყე";
+    if (state === "completed" || state === "locked") {
+      iconText(statusEl, state === "completed" ? "tick" : "lock", state === "completed" ? "დასრულებულია" : "დალუქულია");
+      statusEl.dataset.short = "";
+    }
     const eyebrow = createEl("span", "path__section-eyebrow", "ქვეთავი " + section.number);
     eyebrow.append(statusEl);
 
@@ -639,7 +639,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       // ავტორის რეჟიმში ნებისმიერი გაკვეთილი იხსნება (სიცოცხლის გარეშეც)
       const author = store.isAuthor();
       if (status === "locked" && !author) {
-        showToast("🔒 ჯერ დაასრულე წინა გაკვეთილი");
+        showToast("lock", "ჯერ დაასრულე წინა გაკვეთილი");
         return;
       }
       if (side.stopWithoutHearts()) return;
@@ -658,14 +658,14 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     item.append(wrap, label);
     // მტვრიანი ქვა: ღილაკი - 5 სწრაფი კითხვა ამ გაკვეთილიდან (lesson.html?mode=clean)
     if (dusty) {
-      const clean = createEl("a", "path__polish path__polish--dust", "🧹 გაწმინდე · 5 კითხვა");
+      const clean = iconText(createEl("a", "path__polish path__polish--dust"), "brush", "გაწმინდე · 5 კითხვა");
       clean.href = store.URLS.lesson + "?" +
         new URLSearchParams({ mode: "clean", course: course.id, lesson: lesson.id }).toString();
       clean.setAttribute("aria-label", lesson.title + " - მტვრის გაწმენდა, 5 კითხვა");
       item.append(clean);
     } else if (quality === "rough") {
     // ნატეხი ქვა: მინიშნება, რომ განმეორებით უშეცდომოდ გავლა ქვას გააპრიალებს
-      const tag = createEl("span", "path__polish", "✦ გააპრიალე");
+      const tag = iconText(createEl("span", "path__polish"), "spark", "გააპრიალე");
       tag.setAttribute("aria-hidden", "true");
       item.append(tag);
     }
@@ -975,7 +975,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       installBtn.hidden = installState !== "available";
       text.textContent =
         installState === "ios"
-          ? "Safari-ში დააჭირე „გაზიარებას“ (⬆️) და აირჩიე „მთავარ ეკრანზე დამატება“."
+          ? "Safari-ში დააჭირე „გაზიარებას“ და აირჩიე „მთავარ ეკრანზე დამატება“."
           : "გახსენი ერთი შეხებით, მთელ ეკრანზე - ინტერნეტის გარეშეც.";
     });
 

@@ -56,7 +56,7 @@
       <img src="icons/logo-mark.svg" alt="" width="64" height="64">
     </a>
     <button type="button" class="topbar__course" id="courseBtn" aria-controls="sideMenu" aria-expanded="false">
-      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span class="topbar__course-arrow" aria-hidden="true">▾</span>
+      <span class="topbar__course-text"><span id="courseBtnText">კლასი</span><span class="topbar__course-subject" id="courseBtnSubject" hidden></span></span> <span class="topbar__course-arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-caret"></use></svg></span>
     </button>
     <ul class="topbar__stats" aria-label="შენი სტატისტიკა">
       <li class="mini-stat mini-stat--streak"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-streak"></use></svg><span data-stat="streak">0</span><span class="visually-hidden">უწყვეტი დღე</span></li>
@@ -78,7 +78,7 @@
       <!-- თავები: ყოველ თავს - პერგამენტის ბანერი + გაკვეთილების ბილიკი (რუკის მარშრუტით) -->
       <section class="path-section" id="pathSection" role="tabpanel">
         <div class="chapter-list" id="chapterList"></div>
-        <p class="path-note">ახალი თავები მალე დაემატება 📜</p>
+        <p class="path-note"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-sand"></use></svg> ახალი თავები მალე დაემატება</p>
       </section>
     </main>
 
@@ -108,7 +108,7 @@
           <span class="today-card__title today-card__title--clamp" id="notebookText"></span>
           <span class="today-card__meta" id="notebookMeta"></span>
         </span>
-        <span class="today-card__arrow" aria-hidden="true">→</span>
+        <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
       </a>
 
       <a class="today-card today-card--mistakes" id="mistakesLink" href="lesson.html?mode=mistakes" hidden>
@@ -117,7 +117,7 @@
           <span class="today-card__title">ჩემი შეცდომები</span>
           <span class="today-card__meta" id="mistakesText"></span>
         </span>
-        <span class="today-card__arrow" aria-hidden="true">→</span>
+        <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
       </a>
 
       <!-- საგანძური: არჩეული კლასის განძები (js/treasure.js) -->
@@ -128,12 +128,12 @@
           <span class="today-card__title" id="treasureTitle"></span>
           <span class="today-card__meta" id="treasureMeta"></span>
         </span>
-        <span class="today-card__arrow" aria-hidden="true">→</span>
+        <span class="today-card__arrow" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-next"></use></svg></span>
       </a>
 
       <!-- აპლიკაციის დაყენების მინიშნება (PWA) -->
       <section class="install-banner" id="installBanner" aria-labelledby="installTitle" hidden>
-        <span class="install-banner__icon" aria-hidden="true">📲</span>
+        <span class="install-banner__icon" aria-hidden="true"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-install"></use></svg></span>
         <div class="install-banner__body">
           <p class="install-banner__title" id="installTitle">დააყენე აპლიკაცია</p>
           <p class="install-banner__text" id="installText"></p>

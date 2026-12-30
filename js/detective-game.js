@@ -18,7 +18,7 @@
   window.IMS_GAME_PLUGINS.push({ id: "detective", init: init });
 
   function init(host) {
-    const { shuffle } = window.IMS_UTILS;
+    const { shuffle, starRow } = window.IMS_UTILS;
     const cases = window.IMS_DETECTIVE;
     const boardApi = window.IMS_DETECTIVE_BOARD;
 
@@ -51,7 +51,7 @@
       host.setCardState(
         el.card, el.start, el.record,
         (lessons) => casesIn(lessons).length >= MIN_CASES,
-        rec ? "რეკორდი: " + rec.score + " / " + rec.max + " " + "★".repeat(rec.stars) : null
+        rec ? ["რეკორდი: " + rec.score + " / " + rec.max + " ", starRow(rec.stars)] : null
       );
     }
 
@@ -108,7 +108,7 @@
       el.task.textContent = "საქმე „" + game.caseData.title + "“ დახურულია.";
       el.footer.dataset.state = perfect ? "correct" : "wrong";
       el.feedback.hidden = false;
-      el.feedbackIcon.textContent = perfect ? "✓" : r.found ? "≈" : "✗";
+      el.feedbackIcon.replaceChildren(window.IMS_ICONS.el(perfect ? "tick" : r.found ? "almost" : "close"));
       el.feedbackTitle.textContent = perfect ? "ყველა ყალბი დეტალი იპოვე!" : "ნაპოვნია " + r.found + " / " + r.needed;
       el.feedbackText.textContent = r.wrong
         ? "ტყუილი ეჭვი: " + r.wrong + " (−" + r.wrong + " ქულა). ქვემოთ - განმარტებები."
@@ -130,7 +130,7 @@
       const xp = host.awardXp(game.score * 2);
 
       host.showResult({
-        emblem: "★".repeat(s) + "☆".repeat(3 - s),
+        emblem: starRow(s, 3),
         title: s === 3 ? "ნამდვილი დეტექტივი!" : s === 2 ? "კარგი გამოძიებაა!" : "ყალბები ჯერ გამორბიან - სცადე კიდევ!",
         subtitle: "იპოვე " + game.found + " ყალბი დეტალი " + game.max + "-დან" + (game.wrong ? ", ტყუილი ეჭვი - " + game.wrong + "." : "."),
         newRecord: newRecord,

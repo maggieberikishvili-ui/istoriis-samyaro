@@ -16,7 +16,6 @@
   const { createEl } = window.IMS_UTILS;
   const { chips } = window.IMS_GAME_START;
   const TEAM_COUNTS = [2, 3, 4];
-  const MEDALS = ["🥇", "🥈", "🥉"];
 
   function teams(countBox, namesBox, onChange) {
     const defaults = [1, 2, 3, 4].map((n) => "გუნდი " + n);
@@ -69,7 +68,7 @@
       const li = createEl("li", "t-podium__row team-" + row.index + " place-" + row.place);
       const text = createEl("span", "t-podium__text");
       text.append(createEl("strong", "t-podium__name", row.name), createEl("span", "t-podium__meta", meta(row)));
-      li.append(createEl("span", "t-podium__medal", MEDALS[row.place - 1] || row.place + "."), text, createEl("strong", "t-podium__score", String(row.score)));
+      li.append(createEl("span", "t-podium__medal", String(row.place)), text, createEl("strong", "t-podium__score", String(row.score)));
       return li;
     }));
   }

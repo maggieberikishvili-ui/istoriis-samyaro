@@ -7,7 +7,7 @@
 
    ორი გზა:
      • გადათრევა (თითი / მაუსი) - აგური ჩაჯდება იქ, სადაც გაუშვებ;
-     • შეხება - შეეხე აგურს, მერე „＋ აქ“ ადგილს (კლავიატურითაც).
+     • შეხება - შეეხე აგურს, შემდეგ „＋ აქ“ ადგილს (კლავიატურითაც).
 
    გამოყენება:
      const board = IMS_TL_BOARD.create({ wall, pool, events, onChange });
@@ -18,7 +18,7 @@
 (function () {
   "use strict";
 
-  const { createEl } = window.IMS_UTILS;
+  const { createEl, iconText } = window.IMS_UTILS;
 
   const DRAG_START = 8;     // px - ამდენი გადაადგილების შემდეგ იწყება გადათრევა
   const DROP_MARGIN = 48;   // px - კედლის გარშემო, სადაც გაშვება ჯერ კიდევ ითვლება
@@ -75,7 +75,7 @@
           const body = createEl("span", "tl-brick__body");
           body.append(
             createEl("span", "tl-brick__text", ev.text),
-            createEl("span", "tl-brick__date", (ok ? "✓ " : "✗ ") + ev.date)
+            iconText(createEl("span", "tl-brick__date"), ok ? "tick" : "close", ev.date)
           );
           li.append(body);
           wall.append(li);
@@ -110,7 +110,8 @@
       });
       bindDrag(main, ev);
 
-      const remove = createEl("button", "tl-brick__remove", "✕");
+      const remove = createEl("button", "tl-brick__remove");
+      remove.append(window.IMS_ICONS.el("close"));
       remove.type = "button";
       remove.setAttribute("aria-label", "ამოიღე კედლიდან: " + ev.text);
       remove.addEventListener("click", () => {

@@ -48,6 +48,10 @@
 .ic-line--thin { stroke-width: 1.6; }
 .ic-fill { fill: currentColor; stroke: none; }
 
+/* შეფასება ვარსკვლავებით - IMS_UTILS.starRow */
+.ims-stars { display: inline-flex; color: var(--color-accent-dark); vertical-align: middle; }
+.ims-stars .ims-icon { vertical-align: 0; }
+
 /* გატეხილი გული: ნახევრები ქვედა წერტილიდან გადაიხრება */
 .ic-crack { fill: none; stroke: var(--gem-lapis-edge); stroke-width: 0.8; stroke-linejoin: round; }
 .ic-half { transform-box: fill-box; transform-origin: 50% 100%; }

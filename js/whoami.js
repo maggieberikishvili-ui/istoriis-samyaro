@@ -11,7 +11,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconText, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const whoami = window.IMS_WHOAMI;
   const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
   const store = window.IMS_STORE;
@@ -110,7 +110,7 @@ window.IMS_DATA.loadAll().then(function () {
     const last = game.index === game.heroes.length - 1;
 
     el.counter.textContent = "გმირი " + (game.index + 1) + " / " + game.heroes.length;
-    el.kind.textContent = whoami.kinds[hero.kind] || "";
+    whoami.showKind(el.kind, hero);
 
     el.clues.replaceChildren();
     // ანიმაცია - მხოლოდ ახლად გახსნილ მინიშნებას (დანარჩენი არ „ციმციმებს“)
@@ -118,7 +118,8 @@ window.IMS_DATA.loadAll().then(function () {
       const open = game.revealed || i < game.shown; // პასუხის შემდეგ - ყველა მინიშნება
       const li = createEl("li", "w-clue" + (open ? "" : " is-locked") + (i === game.fresh ? " is-new" : ""));
       li.append(createEl("span", "w-clue__num", String(i + 1)));
-      li.append(createEl("span", "w-clue__text", open ? clue : "🔒 მინიშნება " + (i + 1)));
+      const clueText = createEl("span", "w-clue__text", clue);
+      li.append(open ? clueText : iconText(clueText, "lock", "მინიშნება " + (i + 1)));
       el.clues.append(li);
     });
 
@@ -126,7 +127,8 @@ window.IMS_DATA.loadAll().then(function () {
     if (game.revealed) {
       el.answerName.textContent = hero.answer;
       const lesson = currentCourse().lessons.find((l) => l.id === hero.lesson);
-      el.answerSource.textContent = lesson ? "📖 " + lesson.title : "";
+      if (lesson) iconText(el.answerSource, "course", lesson.title);
+      else el.answerSource.textContent = "";
     }
 
     el.options.hidden = !game.options;
@@ -140,10 +142,12 @@ window.IMS_DATA.loadAll().then(function () {
     });
 
     const left = total - game.shown;
-    el.clueBtn.textContent = game.revealed || !left ? "🔍 ყველა მინიშნება ჩანს" : "🔍 შემდეგი მინიშნება (" + left + ")";
+    iconText(el.clueBtn, "lens", game.revealed || !left ? "ყველა მინიშნება ჩანს" : "შემდეგი მინიშნება (" + left + ")");
     el.clueBtn.disabled = game.revealed || !left;
     el.optionsBtn.disabled = game.revealed || !!game.options;
-    el.mainBtn.textContent = game.revealed ? (last ? "🏁 დასრულება" : "შემდეგი გმირი →") : "👁 პასუხის ჩვენება";
+    if (!game.revealed) iconText(el.mainBtn, "eye", "პასუხის ჩვენება");
+    else if (last) iconText(el.mainBtn, "flag", "დასრულება");
+    else iconText(el.mainBtn, "next", "შემდეგი გმირი", true);
     game.fresh = -1;
   }
 

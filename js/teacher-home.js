@@ -21,7 +21,7 @@
   const ACTIONS = [
     { css: "lesson", icon: "course", title: "გაკვეთილის ნახვა", text: "მასალა, რუკები, კითხვები პასუხებით", page: "teacher-lessons.html" },
     { css: "game", icon: "games", title: "აქტივობა კლასში", text: "შვიდი თამაში ეკრანისთვის", page: "teacher-activities.html" },
-    { css: "test", icon: "doc", title: "ტესტის შედგენა", text: "ორი ვარიანტი დასაბეჭდად", page: "teacher-tests.html" },
+    { css: "test", icon: "test", title: "ტესტის შედგენა", text: "ორი ვარიანტი დასაბეჭდად", page: "teacher-tests.html" },
     { css: "task", icon: "days", title: "დავალების მიცემა", text: "თეორია, პირობა და ვადა", page: "teacher-tasks.html" },
   ];
 

@@ -13,6 +13,8 @@
      ic-close, ic-full, ic-back, ic-next, ic-tune - მრგვალი ღილაკების ნიშნები (.rd, css/global.css)
      ic-student, ic-exam, ic-teacher, ic-mail, ic-lock, ic-eye, ic-eye-off, ic-guest, ic-install,
      ic-course, ic-source, ic-map, ic-dingir - შესვლის გვერდისა და ზოგადი ხაზოვანი ნიშნები (24×24, თხელი ხაზი)
+     ic-tick … ic-star-full - ემოჯისა და აკრეფილი სიმბოლოების (✓ ▾ 🔊 💡 🏆 🎲 …) ნაცვლად
+   ერთი მნიშვნელობა - ერთი ხატულა ყველა გვერდზე; სია - CLAUDE.md, „ხატულები“.
    HTML-ში:  <svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-heart"></use></svg>
    JS-ში:    IMS_ICONS.el("heart")  - იგივე <svg> ელემენტი
    ფერები - css/icons.css (--gem-lapis-*, --gem-gold-*, --ic-*), ორივე რეჟიმში ერთი (ფიზიკური ნივთებია).
@@ -137,6 +139,47 @@
     '<symbol id="ic-check" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8.5 12.3l2.4 2.4 4.6-5"/></symbol>' +
     '<symbol id="ic-days" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 6h14v13.5H5zM5 10.5h14M8.5 3.5V7M15.5 3.5V7M9 14.8l2 2 4-3.8"/></symbol>' +
     '<symbol id="ic-send" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 15V4M8 7.5l4-4 4 4M6 12H5v8h14v-8h-1"/></symbol>' +
+    // ნიშნები ემოჯისა და აკრეფილი სიმბოლოების ნაცვლად (გაკვეთილი, თამაშები, საკლასო თამაშები)
+    '<symbol id="ic-tick" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 12.8l4.4 4.4L19 7.5"/></symbol>' +
+    '<symbol id="ic-almost" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4.5 10c2.4-2.6 5-2.6 7.5-.6s5.1 2 7.5-.6M4.5 15.6c2.4-2.6 5-2.6 7.5-.6s5.1 2 7.5-.6"/></symbol>' +
+    '<symbol id="ic-caret" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M7 10l5 5 5-5"/></symbol>' +
+    '<symbol id="ic-up" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 19V5M6 11l6-6 6 6"/></symbol>' +
+    '<symbol id="ic-down" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 5v14M6 13l6 6 6-6"/></symbol>' +
+    '<symbol id="ic-sound" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>' +
+    '<symbol id="ic-pause" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M8.5 5.5v13M15.5 5.5v13"/></symbol>' +
+    '<symbol id="ic-lamp" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M3.5 13h12.2c1.9 0 3.6-.9 4.8-2.4-.3 4.6-3.7 7.9-8.6 7.9-4.6 0-8-2.2-8.4-5.5zM8.5 21h7M20 7.8c-1.1-1-1-2.4.1-4.3 1.2 1.9 1.2 3.3-.1 4.3zM8.3 13c0-1.6 1.1-2.6 2.6-2.6s2.6 1 2.6 2.6"/></symbol>' +
+    '<symbol id="ic-trophy" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M7.5 4h9v5.2a4.5 4.5 0 0 1-9 0zM7.5 5.8H4.3c0 3 1.3 4.9 3.8 5.3M16.5 5.8h3.2c0 3-1.3 4.9-3.8 5.3M12 13.8v3.4M8.3 20.2c0-1.9 1.5-3 3.7-3s3.7 1.1 3.7 3z"/></symbol>' +
+    '<symbol id="ic-flag" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6 21V3.5M6 4.5c4-2 7.5 2 12.5 0v8.8c-5 2-8.5-2-12.5 0"/></symbol>' +
+    '<symbol id="ic-die" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5 3 18.5c5.5 2.3 12.5 2.3 18 0z"/><path class="ic-fill" d="M12 3.5 8 10.2l4 1.6 4-1.6z"/></symbol>' +
+    '<symbol id="ic-sand" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.7 4 5.5 4 8.5s-4 3.8-4 8.5M16 3.5c0 4.7-4 5.5-4 8.5s4 3.8 4 8.5"/></symbol>' +
+    '<symbol id="ic-duo" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M8.5 5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM2.8 19.5c.4-3.6 2.7-5.4 5.7-5.4s5.3 1.8 5.7 5.4M15.2 5.3a3.2 3.2 0 1 1 1 6M17.3 14.3c2.2.5 3.6 2.2 3.9 5.2"/></symbol>' +
+    '<symbol id="ic-tap" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9.5 12.5V6a1.6 1.6 0 0 1 3.2 0v5l4.6 1.1c1.3.3 2 1.4 1.8 2.7L18.3 20h-7.2l-4.2-5c-.9-1.2.7-2.6 1.9-1.6zM6.8 7.6a4.4 4.4 0 0 1 8.6 0"/></symbol>' +
+    '<symbol id="ic-burst" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3v4.3M12 16.7V21M3 12h4.3M16.7 12H21M5.6 5.6l3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></symbol>' +
+    '<symbol id="ic-screen" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4.5 4.5h15a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1zM12 16v4M8 20h8M8.5 9v1.5M15.5 9v1.5"/></symbol>' +
+    '<symbol id="ic-rosette" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 9.3a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4zM12 9.3c-1.9-2-1.9-4.3 0-6 1.9 1.7 1.9 4 0 6zM12 14.7c1.9 2 1.9 4.3 0 6-1.9-1.7-1.9-4 0-6zM9.3 12c-2 1.9-4.3 1.9-6 0 1.7-1.9 4-1.9 6 0zM14.7 12c2-1.9 4.3-1.9 6 0-1.7 1.9-4 1.9-6 0z"/></symbol>' +
+    '<symbol id="ic-temple" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M3.5 9.5 12 4l8.5 5.5zM5.8 9.5V17M10 9.5V17M14 9.5V17M18.2 9.5V17M4.5 17h15M3 20h18"/></symbol>' +
+    '<symbol id="ic-coins" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 4c4 0 6.5 1.2 6.5 2.8S16 9.6 12 9.6 5.5 8.4 5.5 6.8 8 4 12 4zM5.5 6.8v5.1c0 1.6 2.5 2.8 6.5 2.8s6.5-1.2 6.5-2.8V6.8M5.5 11.9V17c0 1.7 2.5 2.9 6.5 2.9s6.5-1.2 6.5-2.9v-5.1"/></symbol>' +
+    '<symbol id="ic-swords" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M4 3.5h3l10 11.5M20 3.5h-3L7 15M5 13.5l5.5 5M19 13.5l-5.5 5M7.5 16.2 4 20.5M16.5 16.2l3.5 4.3"/></symbol>' +
+    '<symbol id="ic-shield" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5c2.3 1.6 4.8 2.3 7.5 2.3 0 7-2 11.7-7.5 14.7-5.5-3-7.5-7.7-7.5-14.7 2.7 0 5.2-.7 7.5-2.3zM12 8v8M8.5 11.5h7"/></symbol>' +
+    '<symbol id="ic-fork" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 21v-6c0-4.5-6-3.5-6-10M12 15c0-4.5 6-3.5 6-10M3 8l3-3 3 3M15 8l3-3 3 3"/></symbol>' +
+    '<symbol id="ic-talk" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5.5 4.5h13A1.5 1.5 0 0 1 20 6v8.5a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 4v-4h-2A1.5 1.5 0 0 1 4 14.5V6a1.5 1.5 0 0 1 1.5-1.5zM8 8.7h8M8 12h5"/></symbol>' +
+    '<symbol id="ic-list" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20M4.8 6.5h.01M4.8 12h.01M4.8 17.5h.01"/></symbol>' +
+    '<symbol id="ic-brush" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M20 4l-7.5 7.5M9.3 9.8l4.9 4.9-3.4 5.8c-3 .3-5.8-.8-7.3-3.3 2.5-1.3 4.3-3.8 5.8-7.4zM7 15.5l2.5 4.7"/></symbol>' +
+    '<symbol id="ic-place" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 21c-4.3-4.3-6.5-7.7-6.5-11a6.5 6.5 0 0 1 13 0c0 3.3-2.2 6.7-6.5 11zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>' +
+    '<symbol id="ic-ask" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM9.6 9.7a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1-1.3 1.9M12 16.7h.01"/></symbol>' +
+    '<symbol id="ic-guide" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></symbol>' +
+    '<symbol id="ic-test" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5zM8 8.5l1.2 1.2L11.3 7.5M8 14.5l1.2 1.2 2.1-2.2M14 8.7h2M14 14.7h2"/></symbol>' +
+    '<symbol id="ic-warn" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 4.2 3.2 19.5h17.6zM12 10v4.5M12 17h.01"/></symbol>' +
+    '<symbol id="ic-fort" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M5 20.5V8.5h14v12zM5 8.5V4.5h3v2h2.5v-2h3v2H16v-2h3v4M10 20.5v-4a2 2 0 0 1 4 0v4"/></symbol>' +
+    '<symbol id="ic-book" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 6.5C10 5 7.3 4.5 3.5 4.5v13.5c3.8 0 6.5.5 8.5 2 2-1.5 4.7-2 8.5-2V4.5c-3.8 0-6.5.5-8.5 2zM12 6.5V20"/></symbol>' +
+    '<symbol id="ic-union" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M9 7a5 5 0 1 1 0 10A5 5 0 0 1 9 7zM15 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></symbol>' +
+    '<symbol id="ic-split" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M6.8 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM17.2 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM13.2 4l-2.4 16"/></symbol>' +
+    '<symbol id="ic-globe" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></symbol>' +
+    '<symbol id="ic-scales" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.5h5zM19 7l-2.5 6.5h5zM2.5 13.5a2.5 2.5 0 0 0 5 0M16.5 13.5a2.5 2.5 0 0 0 5 0"/></symbol>' +
+    '<symbol id="ic-leaf" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M19.5 4.5C11 4 5.5 8 5.5 14.5c0 1.2.2 2.3.5 3.3 7.5.7 13-3.3 13.5-13.3zM4 21c1.5-5 5-8.5 10-11"/></symbol>' +
+    '<symbol id="ic-bone" viewBox="0 0 24 24"><path class="ic-line ic-line--24" d="M8.3 13.3l5-5a2.4 2.4 0 1 1 3.7-2.2 2.4 2.4 0 1 1-1 4.6l-5 5a2.4 2.4 0 1 1-3.7 2.2 2.4 2.4 0 1 1 1-4.6z"/></symbol>' +
+    '<symbol id="ic-spark" viewBox="0 0 24 24"><path class="ic-fill" d="M12 2.5c.9 5.7 3.2 8 9 9.5-5.8 1.5-8.1 3.8-9 9.5-.9-5.7-3.2-8-9-9.5 5.8-1.5 8.1-3.8 9-9.5z"/></symbol>' +
+    '<symbol id="ic-star-full" viewBox="0 0 24 24"><path class="ic-fill" d="M12 3l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 17l-5.7 3.2 1.4-6.3-4.8-4.3 6.4-.7z"/></symbol>' +
     '<symbol id="ic-play" viewBox="0 0 24 24"><path class="ic-fill" d="M8 5.5v13l11-6.5z"/></symbol>';
 
   function inject() {

@@ -441,8 +441,7 @@
   pointer-events: none;
 }
 
-.ur-cell.is-ailast-to::before {
-  content: "🤖";
+.ur-ailast {
   position: absolute;
   left: -8px;
   top: -10px;

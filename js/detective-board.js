@@ -17,7 +17,7 @@
 (function () {
   "use strict";
 
-  const { createEl } = window.IMS_UTILS;
+  const { createEl, iconEl, iconText } = window.IMS_UTILS;
 
   function create(opts) {
     const parts = window.IMS_DETECTIVE.parse(opts.caseData.text);
@@ -34,7 +34,7 @@
     opts.doc.replaceChildren();
     opts.doc.classList.add("dt-doc");
     opts.doc.append(
-      createEl("p", "dt-doc__source", "📜 " + opts.caseData.source),
+      iconText(createEl("p", "dt-doc__source"), "source", opts.caseData.source),
       createEl("h2", "dt-doc__title", opts.caseData.title)
     );
 
@@ -49,7 +49,7 @@
       btn.setAttribute("role", "button");
       btn.tabIndex = 0;
       btn.setAttribute("aria-pressed", "false");
-      btn.append(createEl("span", "dt-detail__text", part.text));
+      btn.append(iconEl("dt-detail__lens", "lens"), createEl("span", "dt-detail__text", part.text)); // ლუპა ჩანს მონიშნულზე (css)
       btn.addEventListener("click", () => toggle(part));
       btn.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
@@ -97,7 +97,7 @@
         if (part.kind === "fake") {
           if (isMarked) found += 1;
           btn.classList.add(isMarked ? "is-caught" : "is-missed");
-          btn.append(createEl("span", "dt-detail__fix", part.anachronism ? "🕰️" : "→ " + part.fix));
+          btn.append(iconText(createEl("span", "dt-detail__fix"), part.anachronism ? "sand" : "next", part.anachronism ? "" : part.fix));
         } else if (isMarked) {
           wrong += 1;
           btn.classList.add("is-false-alarm");
@@ -109,8 +109,8 @@
         const caught = marked.has(part);
         const li = createEl("li", "dt-clue " + (caught ? "is-caught" : "is-missed"));
         li.append(
-          createEl("span", "dt-clue__status", caught ? "✓ ნაპოვნია" : "✗ გამოგრჩა"),
-          createEl("span", "dt-clue__kind", part.anachronism ? "🕰️ ანაქრონიზმი" : "📜 ფაქტის შეცდომა"),
+          iconText(createEl("span", "dt-clue__status"), caught ? "tick" : "close", caught ? "ნაპოვნია" : "გამოგრჩა"),
+          iconText(createEl("span", "dt-clue__kind"), part.anachronism ? "sand" : "source", part.anachronism ? "ანაქრონიზმი" : "ფაქტის შეცდომა"),
           createEl("span", "dt-clue__fake", "„" + part.text + "“"),
           createEl("span", "dt-clue__why", part.why)
         );
@@ -119,7 +119,7 @@
       parts.filter((p) => p.kind === "true" && marked.has(p)).forEach((part) => {
         const li = createEl("li", "dt-clue is-false-alarm");
         li.append(
-          createEl("span", "dt-clue__status", "⚠ ტყუილი ეჭვი"),
+          iconText(createEl("span", "dt-clue__status"), "warn", "ტყუილი ეჭვი"),
           createEl("span", "dt-clue__fake", "„" + part.text + "“"),
           createEl("span", "dt-clue__why", "ეს დეტალი სწორია - ასე წერია გაკვეთილში.")
         );

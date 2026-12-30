@@ -92,6 +92,7 @@
   --section-badge-d: 48px;                    /* ქვეთავის ნომრის რგოლი */
   --medal-pad: 14px;  --medal-pad-sm: 10px;
   --author-badge-bottom: 0.75rem;    /* ავტორის რეჟიმის ნიშანი (dashboard/lesson ცვლის) */
+  --author-badge-top: 4.25rem;       /* იგივე გაკვეთილში: ზედა ზოლის ქვემოთ */
   --update-note-step: 3rem;          /* „ახალი ვერსია მზადაა“ - ავტორის ნიშნის ზემოთ */
 
   /* --- ძვირფასი ქვები ბილიკზე (js/gems.js, css/gems.css) ---

@@ -180,7 +180,7 @@
     profile.setAttribute("aria-label", "პროფილის მენიუ");
     const avatar = hiddenEl("span", "profile-avatar");
     avatar.setAttribute("data-avatar", "");
-    profile.append(avatar, hiddenEl("span", "profile-btn__caret", "▾"));
+    profile.append(avatar, window.IMS_UTILS.iconEl("profile-btn__caret", "caret"));
     corner.append(theme, profile);
     head.append(corner);
 
@@ -220,7 +220,7 @@
     const meta = createEl("span", "today-card__meta");
     meta.id = "continueMeta";
     body.append(createEl("span", "today-card__kicker", "გააგრძელე"), title, meta);
-    card.append(gem, body, hiddenEl("span", "today-card__arrow", "▶"));
+    card.append(gem, body, window.IMS_UTILS.iconEl("today-card__arrow", "play"));
     return [card];
   }
 
@@ -419,7 +419,7 @@
         bar.append(fill);
         card.title = course.title;
         card.append(
-          createEl("span", "course-card__badge", course.badge),
+          window.IMS_UTILS.courseBadge("course-card__badge", course),
           createEl("span", "course-card__title", course.title),
           createEl("span", "course-card__meta", progress.completed + " / " + progress.total + " გაკვეთილი"),
           bar

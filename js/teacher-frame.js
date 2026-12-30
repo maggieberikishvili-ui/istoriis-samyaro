@@ -26,8 +26,8 @@
     { id: "home", icon: "teacher", text: "მთავარი", href: "teacher.html" },
     { id: "lessons", icon: "course", text: "გაკვეთილები", href: "teacher-lessons.html" },
     { id: "activities", icon: "games", text: "აქტივობები", href: "teacher-activities.html" },
-    { id: "tests", icon: "doc", text: "ტესტის შედგენა", href: "teacher-tests.html" },
-    { id: "classes", icon: "student", text: "ჩემი კლასები", href: "teacher-classes.html" },
+    { id: "tests", icon: "test", text: "ტესტის შედგენა", href: "teacher-tests.html" },
+    { id: "classes", icon: "class", text: "ჩემი კლასები", href: "teacher-classes.html" },
     { id: "tasks", icon: "days", text: "დავალებები", href: "teacher-tasks.html" },
   ];
 

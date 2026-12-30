@@ -812,7 +812,7 @@
     const page = window.location.pathname.split("/").pop();
     if (!isAuthor() || !AUTHOR_BADGE_PAGES.includes(page)) return;
     const { createEl, iconEl } = window.IMS_UTILS;
-    const badge = createEl("div", "author-badge");
+    const badge = createEl("div", "author-badge" + (page === URLS.lesson ? " author-badge--lesson" : ""));
     badge.setAttribute("role", "status");
     const label = createEl("span", "author-badge__label");
     label.append(iconEl("", "pencil"), "ავტორის რეჟიმი", createEl("span", "author-badge__note", " - პროგრესი არ ინახება"));

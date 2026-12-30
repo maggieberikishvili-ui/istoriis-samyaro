@@ -1537,6 +1537,7 @@
 
   /* ვიწრო ეკრანზე სტატუსი მოკლედ (✓ / 🔒 / 67%), რომ ბარათი არ გაიზარდოს */
   .path__section-status { font-size: 0; }
+  .path__section-status .ims-icon { font-size: var(--fs-xs); }
   .path__section-status::after {
     content: attr(data-short);
     font-size: var(--fs-xs);

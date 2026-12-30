@@ -11,7 +11,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { createEl, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { createEl, iconText, shuffle, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const timeline = window.IMS_TIMELINE;
   const board = window.IMS_TL_BOARD;
   const start = window.IMS_GAME_START; // თემა და პარამეტრები - js/game-start.js
@@ -112,8 +112,8 @@ window.IMS_DATA.loadAll().then(function () {
     el.counter.textContent = "რაუნდი " + game.round + " / " + game.rounds;
     el.verdict.hidden = true;
     el.yardLabel.hidden = false;
-    el.hint.textContent = "საძირკველში - ყველაზე ძველი. აგური გადაათრიე ან შეეხე მას და მერე „＋ აქ“ ადგილს.";
-    el.mainBtn.textContent = "🧱 შემოწმება";
+    el.hint.textContent = "საძირკველში - ყველაზე ძველი. აგური გადაათრიე ან შეეხე მას და შემდეგ „＋ აქ“ ადგილს.";
+    iconText(el.mainBtn, "check", "შემოწმება");
     el.mainBtn.disabled = true;
     renderScore();
 
@@ -145,9 +145,8 @@ window.IMS_DATA.loadAll().then(function () {
     const perfect = right === game.size;
     el.verdict.hidden = false;
     el.verdict.classList.toggle("is-perfect", perfect);
-    el.verdictTitle.textContent = perfect
-      ? "🏆 კედელი მყარია - ყველა აგური თავის ადგილზეა!"
-      : "სწორ ადგილზეა " + right + " / " + game.size + ". სწორი რიგი - ძველიდან ახლისკენ:";
+    if (perfect) iconText(el.verdictTitle, "trophy", "კედელი მყარია - ყველა აგური თავის ადგილზეა!");
+    else el.verdictTitle.textContent = "სწორ ადგილზეა " + right + " / " + game.size + ". სწორი რიგი - ძველიდან ახლისკენ:";
     el.verdictList.replaceChildren();
     el.verdictList.hidden = perfect;
     if (!perfect) {
@@ -160,7 +159,8 @@ window.IMS_DATA.loadAll().then(function () {
 
     const last = game.round >= game.rounds;
     el.hint.textContent = perfect ? "" : "განიხილეთ: რომელმა აგურმა „დაბზარა“ კედელი და რატომ?";
-    el.mainBtn.textContent = last ? "🏁 დასრულება" : "შემდეგი რაუნდი →";
+    if (last) iconText(el.mainBtn, "flag", "დასრულება");
+    else iconText(el.mainBtn, "next", "შემდეგი რაუნდი", true);
     el.mainBtn.disabled = false;
   }
 

@@ -353,6 +353,24 @@
     if (n) err(f + ": " + n + " გრძელი ტირე „\u2014“ - გამოიყენე „-“");
   });
 
+  /* ---------- 8. ხატულები: მხოლოდ არსებული სახელი და ემოჯის გარეშე (CLAUDE.md, „ხატულები“) ---------- */
+  const icons = new Set(Array.from(readText("js/icons.js").matchAll(/<symbol id="ic-([a-z-]+)"/g), (m) => m[1]));
+  const EMOJI = /[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u25A0-\u27BF\u2B00-\u2BFF]/u; // ისრები (→) წინადადებაში დასაშვებია
+  new Set([...core, ...linked, ...PAGES.map((p) => p + ".html")]).forEach((f) => {
+    if (!/\.(js|html|css)$/.test(f) || /^js\/data\//.test(f) || !exists(f)) return;
+    const src = readText(f);
+    const names = [/#ic-([a-z-]+)"/g, /IMS_ICONS\.el\("([a-z-]+)"/g, /icon: "([a-z-]+)"/g, /icon(?:El|Text)\([^"\n]*(?:"[^"\n]*"\)?)?, "([a-z-]+)"/g];
+    names.forEach((re) => Array.from(src.matchAll(re)).forEach((m) => {
+      if (!icons.has(m[1])) err(f + ": ხატულა ic-" + m[1] + " js/icons.js-ში არ არის");
+    }));
+    // კომენტარები არ ითვლება; ნებადართული ხაზი მონიშნულია „// ემოჯი“ (გასაზიარებელი ტექსტი, თეორიის ბარათი)
+    const code = src.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ""));
+    code.split("\n").forEach((line, i) => {
+      if (line.includes("// ემოჯი")) return;
+      if (EMOJI.test(line.replace(/(^|\s)\/\/.*$/, ""))) err(f + ":" + (i + 1) + ": ემოჯი ან აკრეფილი სიმბოლო - გამოიყენე ხატულა (js/icons.js)");
+    });
+  });
+
   return finish();
 
   function finish() {

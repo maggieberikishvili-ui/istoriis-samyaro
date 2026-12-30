@@ -27,7 +27,7 @@
 window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
   "use strict";
 
-  const { createEl, shuffle, toRoman, dayLabel, fillSwitch, confirmAction } = window.IMS_UTILS; // js/utils.js
+  const { createEl, iconEl, iconText, starRow, shuffle, toRoman, dayLabel, fillSwitch, confirmAction } = window.IMS_UTILS; // js/utils.js
 
   const store = window.IMS_STORE;
   const data = window.IMS_DATA;
@@ -519,7 +519,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     if (!enabled) {
       recordEl.replaceChildren(window.IMS_ICONS.el("lock"),
         needsAll ? "ამ " + (currentScope().section ? "ქვეთავში" : "თავში") + " მასალა ცოტაა" : opensAfter(wait));
-    } else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("star"), record);
+    } else if (record) recordEl.replaceChildren(window.IMS_ICONS.el("trophy"), ...[].concat(record));
     else recordEl.textContent = "ჯერ არ გითამაშია";
   }
 
@@ -535,8 +535,6 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       ? "გაიარე პირველი გაკვეთილი და გაიხსნება " + next.join(" და ") + "."
       : "კითხვები გავლილი გაკვეთილებიდან მოდის.";
   }
-
-  const stars = (n) => " " + "★".repeat(n);
 
   /* ---------- წესები: თამაშის პირველ გახსნაზე, ერთხელ ----------
      ვისაც ამ თამაშში რეკორდი უკვე აქვს, წესი იცის - აღარ ვაჩვენებთ. */
@@ -588,21 +586,21 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     setCardState(
       el.memoryCard, el.memoryStart, el.memoryRecord,
       (lessons) => pairPool(lessons).length >= MEMORY_PAIRS,
-      mem ? "რეკორდი: " + mem.moves + " სვლა" + stars(mem.stars) : null
+      mem ? ["რეკორდი: " + mem.moves + " სვლა ", starRow(mem.stars)] : null
     );
 
     const tlRec = getRecord("timeline");
     setCardState(
       el.timelineCard, el.timelineStart, el.timelineRecord,
       (lessons) => maxDisjoint(fromLessons(timelineEvents(), lessons)) >= TIMELINE_SIZE,
-      tlRec ? "რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + stars(tlRec.stars) : null
+      tlRec ? ["რეკორდი: " + tlRec.score + " / " + TIMELINE_ROUNDS * TIMELINE_SIZE + " ", starRow(tlRec.stars)] : null
     );
 
     const whoRec = getRecord("who");
     setCardState(
       el.whoCard, el.whoStart, el.whoRecord,
       (lessons) => fromLessons(whoHeroes(), lessons).length >= WHO_ROUNDS,
-      whoRec ? "რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + stars(whoRec.stars) : null
+      whoRec ? ["რეკორდი: " + whoRec.score + " / " + WHO_ROUNDS * WHO_CLUES + " ", starRow(whoRec.stars)] : null
     );
 
     plugins.forEach((p) => p.renderCard());
@@ -636,7 +634,8 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
   function showResult(opts) {
     stopTimer();
-    el.resultEmblem.textContent = opts.emblem;
+    // emblem - ხატულის სახელი ან ელემენტი (ვარსკვლავები)
+    el.resultEmblem.replaceChildren(typeof opts.emblem === "string" ? window.IMS_ICONS.el(opts.emblem) : opts.emblem);
     el.resultTitle.textContent = opts.title;
     el.resultSubtitle.textContent = opts.subtitle;
     el.resultRecord.hidden = !opts.newRecord;
@@ -650,7 +649,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.resultReview.hidden = mistakes.length === 0;
     mistakes.forEach((m) => {
       const li = createEl("li", "game-result__mistake");
-      li.append(createEl("p", "game-result__q", m.question), createEl("p", "game-result__a", "✓ " + m.answer));
+      li.append(createEl("p", "game-result__q", m.question), iconText(createEl("p", "game-result__a"), "tick", m.answer));
       el.resultMistakes.append(li);
     });
     show("result");
@@ -827,7 +826,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.raceScore.textContent = String(race.score);
     const mult = multiplier(race.streak);
     el.raceCombo.hidden = mult === 1;
-    el.raceCombo.textContent = "🔥 ×" + mult;
+    iconText(el.raceCombo, "streak", "×" + mult);
 
     setTimeout(() => {
       if (race.finished) return;
@@ -847,7 +846,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const accuracy = race.answered ? Math.round((race.correct / race.answered) * 100) : 0;
 
     showResult({
-      emblem: race.score > 0 ? "⏱️" : "⌛",
+      emblem: race.score > 0 ? "timer" : "sand",
       title: race.score > 0 ? "დრო ამოიწურა!" : "დრო ამოიწურა - სცადე კიდევ!",
       subtitle: "სწორი პასუხი: " + race.correct + " / " + race.answered + " · საუკეთესო სერია: " + race.bestStreak,
       newRecord: newRecord,
@@ -909,7 +908,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
       btn.setAttribute("aria-label", "დახურული ბარათი " + (i + 1));
       const inner = createEl("span", "mem-card__inner");
       const back = createEl("span", "mem-card__face mem-card__back");
-      back.append(createEl("span", "mem-card__emblem", "🏛️"));
+      back.append(iconEl("mem-card__emblem", "dingir"));
       const front = createEl("span", "mem-card__face mem-card__front");
       front.append(
         createEl("span", "mem-card__kind", card.kind === "term" ? "ცნება" : "განმარტება"),
@@ -987,7 +986,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const xp = awardXp(MEMORY_XP[stars]);
 
     showResult({
-      emblem: "★".repeat(stars) + "☆".repeat(3 - stars),
+      emblem: starRow(stars, 3),
       title: stars === 3 ? "ბრწყინვალე მეხსიერება!" : stars === 2 ? "კარგი შედეგია!" : "ყველა წყვილი იპოვე!",
       subtitle: "იდეალური შედეგი - " + MEMORY_PAIRS + " სვლა. 3 ვარსკვლავისთვის საკმარისია " + (MEMORY_PAIRS + 3) + " სვლა.",
       newRecord: newRecord,
@@ -1078,7 +1077,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
 
     el.timelineFooter.dataset.state = perfect ? "correct" : "wrong";
     el.timelineFeedback.hidden = false;
-    el.timelineFeedbackIcon.textContent = perfect ? "✓" : right >= 3 ? "≈" : "✗";
+    el.timelineFeedbackIcon.replaceChildren(window.IMS_ICONS.el(perfect ? "tick" : right >= 3 ? "almost" : "close"));
     el.timelineFeedbackTitle.textContent = perfect ? "ყველაფერი სწორად დაალაგე!" : "სწორ ადგილზეა " + right + " / " + TIMELINE_SIZE;
     el.timelineFeedbackText.textContent = perfect ? "თარიღები ახლა თითოეულ მოვლენასთან ჩანს." : "ქვემოთ ნახე სწორი თანმიმდევრობა თარიღებით.";
     el.timelineBtn.textContent = tl.round < TIMELINE_ROUNDS ? "შემდეგი რაუნდი" : "შედეგების ნახვა";
@@ -1102,7 +1101,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const xp = awardXp(Math.min(TIMELINE_XP_CAP, tl.score));
 
     showResult({
-      emblem: "★".repeat(stars) + "☆".repeat(3 - stars),
+      emblem: starRow(stars, 3),
       title: stars === 3 ? "ნამდვილი ისტორიკოსი!" : stars === 2 ? "კარგი შედეგია!" : "სცადე კიდევ ერთხელ!",
       subtitle: "სწორ ადგილზე დასვი " + tl.score + " მოვლენა " + max + "-დან.",
       newRecord: newRecord,
@@ -1170,7 +1169,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.whoRound.textContent = who.round + " / " + WHO_ROUNDS;
     el.whoProgress.setAttribute("aria-valuenow", String(who.round - 1));
     el.whoProgressFill.style.width = ((who.round - 1) / WHO_ROUNDS) * 100 + "%";
-    el.whoKind.textContent = window.IMS_WHOAMI.kinds[who.hero.kind] || "";
+    window.IMS_WHOAMI.showKind(el.whoKind, who.hero);
     el.whoHint.textContent = "";
     el.whoFeedback.hidden = true;
     el.whoFooter.dataset.state = "idle";
@@ -1204,7 +1203,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.whoPoints.textContent = who.done ? "" : "შესაძლო ქულა: " + whoPoints();
     el.whoMore.hidden = who.done;
     el.whoMore.disabled = who.shown >= WHO_CLUES;
-    el.whoMore.textContent = who.shown >= WHO_CLUES ? "🔍 ყველა მინიშნება გახსნილია" : "🔍 კიდევ ერთი მინიშნება (−1 ქულა)";
+    iconText(el.whoMore, "lens", who.shown >= WHO_CLUES ? "ყველა მინიშნება გახსნილია" : "კიდევ ერთი მინიშნება (−1 ქულა)");
   }
 
   el.whoMore.addEventListener("click", () => {
@@ -1225,7 +1224,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     el.whoHint.textContent = "";
     el.whoFooter.dataset.state = gained > 0 ? "correct" : "wrong";
     el.whoFeedback.hidden = false;
-    el.whoFeedbackIcon.textContent = gained > 0 ? "✓" : "✗";
+    el.whoFeedbackIcon.replaceChildren(window.IMS_ICONS.el(gained > 0 ? "tick" : "close"));
     el.whoFeedbackTitle.textContent = gained > 0 ? "სწორია! +" + gained + " ქულა" : "ვერ გამოიცანი";
     el.whoFeedbackText.textContent = (gained > 0 ? "" : "სწორი პასუხი: ") + who.hero.answer + (gained > 0 ? " - ქვემოთ ყველა მინიშნება ჩანს." : "");
     el.whoNext.disabled = false;
@@ -1271,7 +1270,7 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     const xp = awardXp(Math.min(WHO_XP_CAP, who.score));
 
     showResult({
-      emblem: "★".repeat(stars) + "☆".repeat(3 - stars),
+      emblem: starRow(stars, 3),
       title: stars === 3 ? "ისტორიის ნამდვილი მცოდნე!" : stars === 2 ? "კარგი შედეგია!" : "სცადე კიდევ ერთხელ!",
       subtitle: "ქულა მით მეტია, რაც ნაკლები მინიშნებით გამოიცნობ.",
       newRecord: newRecord,
@@ -1465,12 +1464,12 @@ window.IMS_DATA.load([window.IMS_DATA.myCourseId()]).then(function () {
     }
 
     const perfect = daily.correct === DAILY_SIZE;
-    state.shareText = "📅 Edubba - დღის გამოწვევა\n" + todayLabel() + " · " + course.title + "\n" +
-      "✅ " + daily.correct + " / " + DAILY_SIZE + " · ⏱ " + formatTime(seconds) +
-      (streak >= 2 ? " · 🔥 " + streak + " დღე ზედიზედ" : "");
+    state.shareText = "📅 Edubba - დღის გამოწვევა\n" + todayLabel() + " · " + course.title + "\n" + // ემოჯი: გასაზიარებელი ტექსტი
+      "✅ " + daily.correct + " / " + DAILY_SIZE + " · ⏱ " + formatTime(seconds) + // ემოჯი
+      (streak >= 2 ? " · 🔥 " + streak + " დღე ზედიზედ" : ""); // ემოჯი
 
     showResult({
-      emblem: perfect ? "🏆" : daily.correct >= 7 ? "🎯" : "📅",
+      emblem: perfect ? "trophy" : "star",
       title: daily.practice ? "ვარჯიში დასრულდა" : perfect ? "იდეალური შედეგი!" : "დღის გამოწვევა შესრულდა!",
       subtitle: isPreview ? "ავტორის რეჟიმი: შედეგი არ შეინახა." : daily.practice
         ? "დღევანდელი ქულა უკვე შენახულია - ეს ვარჯიში იყო. ახალი გამოწვევა ხვალ გელოდება!"

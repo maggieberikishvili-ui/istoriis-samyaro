@@ -519,6 +519,12 @@ a {
   box-shadow: 0 2px 8px var(--scrim);
 }
 
+/* გაკვეთილში ქვემოთ ღილაკები და პასუხის ახსნაა - ნიშანი ზედა ზოლის ქვეშ დგას */
+.author-badge--lesson {
+  top: calc(var(--author-badge-top) + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
+
 .author-badge__label {
   display: inline-flex;
   align-items: center;

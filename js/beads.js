@@ -36,7 +36,7 @@
       { id: "f100", name: "მოხატული სარდიონი", shape: "etched", kind: "carnelian", cond: "100 გასწორებული შეცდომა", need: 100, count: "fixedCount",
         fact: "ასეთი თეთრად მოხატული სარდიონის მძივები ურის სამეფო სამარხებშია ნაპოვნი. მათი მოხატვის ტექნიკა ინდის ველზე გამოიგონეს." },
     ] },
-    { id: "rec", icon: "crown", title: "რეკორდები", lead: "თითო თამაშზე ერთი მძივი: დაამყარე რეკორდი და შემდეგ ერთხელ მაინც გააუმჯობესე.", beads: [
+    { id: "rec", icon: "trophy", title: "რეკორდები", lead: "თითო თამაშზე ერთი მძივი: დაამყარე რეკორდი და შემდეგ ერთხელ მაინც გააუმჯობესე.", beads: [
       { id: "r1", name: "აქატი · დროსთან რბოლა", shape: "banded", kind: "agate", cond: "გააუმჯობესე რბოლის რეკორდი", game: "race" },
       { id: "r2", name: "აქატი · მეხსიერების ბარათები", shape: "banded", kind: "agate", cond: "გააუმჯობესე მეხსიერების რეკორდი", game: "memory" },
       { id: "r3", name: "აქატი · დროის ხაზის არქიტექტორი", shape: "banded", kind: "agate", cond: "გააუმჯობესე არქიტექტორის რეკორდი", game: "timeline" },
@@ -197,7 +197,7 @@
       toast.href = store.URLS.treasury + "#beads";
       const text = document.createElement("div");
       const kicker = document.createElement("small");
-      kicker.textContent = "✦ ახალი მძივი";
+      window.IMS_UTILS.iconText(kicker, "spark", "ახალი მძივი");
       const name = document.createElement("b");
       name.textContent = b.name;
       const line = document.createElement("span");

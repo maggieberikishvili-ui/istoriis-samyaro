@@ -11,7 +11,7 @@
 window.IMS_DATA.loadAll().then(function () {
   "use strict";
 
-  const { toggleFullscreen, confirmAction } = window.IMS_UTILS;
+  const { iconText, toggleFullscreen, confirmAction } = window.IMS_UTILS;
   const detective = window.IMS_DETECTIVE;
   const boardApi = window.IMS_DETECTIVE_BOARD;
   const start = window.IMS_GAME_START; // თემა და საქმეების სია - js/game-start.js
@@ -82,9 +82,9 @@ window.IMS_DATA.loadAll().then(function () {
     const c = list[index];
 
     el.counter.textContent = "საქმე " + (index + 1) + " / " + list.length;
-    el.lesson.textContent = "📖 " + lessonTitle(c.lesson);
+    iconText(el.lesson, "course", lessonTitle(c.lesson));
     el.listBtn.hidden = true;
-    el.mainBtn.textContent = "🔍 შემოწმება";
+    iconText(el.mainBtn, "check", "შემოწმება");
 
     play.board = boardApi.create({
       doc: el.doc,
@@ -103,12 +103,12 @@ window.IMS_DATA.loadAll().then(function () {
   function check() {
     play.checked = true;
     const r = play.board.reveal();
-    el.task.textContent = r.found === r.needed && !r.wrong
-      ? "🏆 კლასმა ყველა ყალბი დეტალი იპოვა!"
-      : "ნაპოვნია " + r.found + " / " + r.needed + (r.wrong ? " · ტყუილი ეჭვი: " + r.wrong : "") + ". განიხილეთ განმარტებები:";
+    if (r.found === r.needed && !r.wrong) iconText(el.task, "trophy", "კლასმა ყველა ყალბი დეტალი იპოვა!");
+    else el.task.textContent = "ნაპოვნია " + r.found + " / " + r.needed + (r.wrong ? " · ტყუილი ეჭვი: " + r.wrong : "") + ". განიხილეთ განმარტებები:";
     const last = play.index >= play.list.length - 1;
     el.listBtn.hidden = false;
-    el.mainBtn.textContent = last ? "☰ საქმეების სია" : "შემდეგი საქმე →";
+    if (last) iconText(el.mainBtn, "list", "საქმეების სია");
+    else iconText(el.mainBtn, "next", "შემდეგი საქმე", true);
     el.evidence.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
