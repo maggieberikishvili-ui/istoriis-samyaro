@@ -4,13 +4,18 @@
    მხოლოდ მონაცემები და წესები, DOM-ის გარეშე. სერვერამდე ყველაფერი ამ ბრაუზერშია:
      ims_classes = { "<კოდი>": { code, name, course, teacher, at, demo,
        students: [{ id, email, at }]  (სანიმუშო კლასში: { id, name, profile }),
-       tasks: [{ id, kind: "lessons" | "test", lessons: [id], chapter,   - თეორია
+       tasks: [{ id, kind: "lessons" | "test", lessons: [id], chapter,   - თეორია (test - თავის გამოცდა)
                  text,                                                  - პირობა მასწავლებლის სიტყვებით („“ - წერა არ სჭირდება)
                  due, at,
                  done:    { "<მოსწავლის id>": "YYYY-MM-DD" },            - როდის გაიარა თეორია
                  early:   { "<მოსწავლის id>": true },                    - თეორია დავალებამდე ჰქონდა გავლილი
                  answers: { "<მოსწავლის id>": { text, at, last, state: "sent" | "accepted" | "redo", comment } },
                  drafts:  { "<მოსწავლის id>": "დაწყებული, ჯერ გაუგზავნელი პასუხი" } }] } }
+     ტესტი (kind: "quiz") და კითხვების გამეორება (kind: "repeat") თეორიისა და პირობის გარეშეა:
+                 quiz:     { title, course, seed, items }                - კითხვები (იხ. IMS_DATA.resolveItems), ტესტის ასლი
+                 results:  { "<მოსწავლის id>": { at, points, total, picks: { "<n>": პასუხი } } }  - ჩაბარებული ტესტი
+                 progress: { "<მოსწავლის id>": პასუხები ჩაბარებამდე, ან გამეორებისას - უკვე ნასწავლი კითხვების ნომრები }
+     ტესტი ერთხელ ბარდება; სწორ პასუხებს მოსწავლე ვადის გასვლის შემდეგ ხედავს (answersOpen).
    დავალება შესრულებულია, როცა თეორია გავლილია და (თუ პირობა აქვს) პასუხი გაგზავნილია.
    მოსწავლე კლასში შედის 6-ნიშნა კოდით იმავე ბრაუზერის სხვა ანგარიშიდან (my-class.html).
    სერვერის ეტაპზე იცვლება მხოლოდ ეს ფაილი: read/write → ბაზა; გვერდები იგივე რჩება.
@@ -26,14 +31,24 @@
   const TEXT_MAX = 1000;    // დავალების პირობა
   const ANSWER_MAX = 4000;  // მოსწავლის პასუხი
   const COMMENT_MAX = 600;  // მასწავლებლის კომენტარი
-  const DEMO_VERSION = 2;   // გაიზარდა → ძველი სანიმუშო კლასი თავისით განახლდება
+  const DEMO_VERSION = 3;   // გაიზარდა → ძველი სანიმუშო კლასი თავისით განახლდება
   const STATES = ["sent", "accepted", "redo"];
 
   /* ---------- საცავი ---------- */
 
   const map = (value) => (value && typeof value === "object" && !Array.isArray(value) ? value : {});
 
-  function cleanTask(t) {
+  const isTest = (task) => task.kind === "quiz" || task.kind === "repeat";
+
+  function cleanQuiz(raw, course) {
+    const q = map(raw);
+    return {
+      title: String(q.title || "ტესტი"), course: data.getCourse(q.course) ? q.course : course, seed: Number(q.seed) || 1,
+      items: (Array.isArray(q.items) ? q.items : []).filter((x) => x && typeof x === "object"),
+    };
+  }
+
+  function cleanTask(t, course) {
     const answers = {};
     Object.keys(map(t.answers)).forEach((id) => {
       const a = t.answers[id];
@@ -41,7 +56,8 @@
       answers[id] = { text: a.text, at: a.at, last: String(a.last || a.at), state: STATES.includes(a.state) ? a.state : "sent", comment: String(a.comment || "") };
     });
     return Object.assign({ lessons: [], chapter: "", at: t.due }, t,
-      { text: String(t.text || "").slice(0, TEXT_MAX), done: map(t.done), early: map(t.early), answers: answers, drafts: map(t.drafts) });
+      { text: String(t.text || "").slice(0, TEXT_MAX), done: map(t.done), early: map(t.early), answers: answers, drafts: map(t.drafts) },
+      isTest(t) ? { lessons: [], text: "", quiz: cleanQuiz(t.quiz, course), results: map(t.results), progress: map(t.progress) } : {});
   }
 
   function clean(raw) {
@@ -49,7 +65,7 @@
     return Object.assign({}, raw, {
       name: String(raw.name || "კლასი").slice(0, NAME_MAX),
       students: (Array.isArray(raw.students) ? raw.students : []).filter((s) => s && typeof s.id === "string"),
-      tasks: (Array.isArray(raw.tasks) ? raw.tasks : []).filter((t) => t && typeof t.id === "string" && typeof t.due === "string").map(cleanTask),
+      tasks: (Array.isArray(raw.tasks) ? raw.tasks : []).filter((t) => t && typeof t.id === "string" && typeof t.due === "string").map((t) => cleanTask(t, raw.course)),
     });
   }
 
@@ -118,7 +134,7 @@
   /** მოსწავლე კლასიდან მიდის - მისი პასუხები და თარიღებიც იშლება. */
   function dropStudent(cls, id) {
     cls.students = cls.students.filter((s) => s.id !== id);
-    cls.tasks.forEach((t) => ["done", "early", "answers", "drafts"].forEach((field) => { delete t[field][id]; }));
+    cls.tasks.forEach((t) => ["done", "early", "answers", "drafts", "results", "progress"].forEach((field) => { if (t[field]) delete t[field][id]; }));
   }
 
   /** მოსწავლეები სახელითა და პროგრესით (ელფოსტის გარეშე), ანბანის რიგით. */
@@ -153,7 +169,7 @@
     };
   }
 
-  /** კითხვები, რომლებზეც ყველაზე ბევრი მოსწავლე ცდება: [{ lesson, step, count }]. */
+  /** კითხვები, რომლებზეც ყველაზე ბევრი მოსწავლე ცდება: [{ lesson, step, item: { l, i, q }, count }]. */
   function weakQuestions(cls, course) {
     const found = new Map();
     students(cls).forEach((s) => {
@@ -166,7 +182,7 @@
           const lesson = data.getLesson(course.id, m.l);
           const step = lesson && data.findStep(m.c, m.l, m.i, m.q);
           if (!step) return;
-          found.set(key, { lesson: lesson, step: step, count: 0 });
+          found.set(key, { lesson: lesson, step: step, item: { l: m.l, i: m.i, q: m.q }, count: 0 });
         }
         found.get(key).count += 1;
       });
@@ -181,7 +197,7 @@
       const cls = all[code];
       if (!cls) return null;
       const item = Object.assign({ id: newId(), at: store.todayKey(), lessons: [], chapter: "" }, task,
-        { text: String(task.text || "").trim().slice(0, TEXT_MAX), done: {}, early: {}, answers: {}, drafts: {} });
+        { text: String(task.text || "").trim().slice(0, TEXT_MAX), done: {}, early: {}, answers: {}, drafts: {}, results: {}, progress: {} });
       // ვინც თეორია უკვე გაიარა - „ადრე გაიარა“ (მასწავლებელი ხედავს, რომ ამ დავალების გამო არ უმუშავია)
       students(cls).filter((s) => theoryDone(s.profile, item)).forEach((s) => {
         item.done[s.id] = item.at;
@@ -217,7 +233,7 @@
       if (cls.demo && cls.version !== DEMO_VERSION && data.getCourse(cls.course).loaded) {
         const own = cls.tasks.filter((t) => t.id.indexOf("demo-") !== 0);
         Object.assign(cls, demoContent(data.getCourse(cls.course)));
-        cls.tasks = cls.tasks.map(cleanTask).concat(own);
+        cls.tasks = cls.tasks.map((t) => cleanTask(t, cls.course)).concat(own);
         changed = true;
       }
       const people = students(cls);
@@ -234,6 +250,7 @@
 
   /** როდის შეასრულა მთლიანად: თეორია + (თუ პირობა აქვს) პირველად გაგზავნილი პასუხი. null - ჯერ არა. */
   function finishedOn(task, id) {
+    if (task.kind === "quiz") return task.results[id] ? task.results[id].at : null;
     const theory = task.done[id];
     const answer = task.answers[id];
     if (!theory || (task.text && !answer)) return null;
@@ -266,6 +283,7 @@
       answer: (task.text && task.answers[s.id]) || null,
       theory: Boolean(task.done[s.id]),
       early: Boolean(task.early[s.id]),
+      result: (task.kind === "quiz" && task.results[s.id]) || null,
     }));
     return {
       rows: rows,
@@ -274,6 +292,27 @@
       toCheck: rows.filter((r) => r.answer && r.answer.state === "sent").length,
     };
   }
+
+  /** ტესტის კითხვები, რომლებიც ყველაზე ბევრს შეეშალა: [{ item, count }] (item - resolveItems-იდან). */
+  function missedQuestions(task, rows) {
+    const results = rows.map((r) => r.result).filter(Boolean);
+    return data.resolveItems(task.quiz.course, task.quiz.items).map((item) => ({
+      item: item,
+      count: results.filter((r) => data.stepScore(item.step, map(r.picks)[item.n]) < data.stepPoints(item.step)).length,
+    })).filter((x) => x.count).sort((a, b) => b.count - a.count);
+  }
+
+  /** შედგენილი ტესტის ასლი დავალებისთვის; წერითი კითხვა არ შედის (აპი ვერ შეაფასებს). კურსი ჩატვირთული უნდა იყოს. */
+  function quizFrom(test) {
+    const items = data.resolveItems(test.course, test.items).filter((x) => x.type !== "open").map((x) => test.items[x.n]);
+    return { title: test.title, course: test.course, seed: test.seed, items: items };
+  }
+
+  /** ეს კითხვა კლასს გასამეორებლად უკვე აქვს მიცემული. */
+  const isRepeating = (cls, item) => cls.tasks.some((t) => t.kind === "repeat" && isActive(t) && t.quiz.items.some((x) => data.sameItem(x, item)));
+
+  /** კურსები, რომელთა მასალა ამ კლასებს სჭირდება (ტესტი იმავე კლასის სხვა საგნიდანაც შეიძლება იყოს). */
+  const coursesOf = (classes) => Array.from(new Set(classes.flatMap((c) => [c.course].concat(c.tasks.filter(isTest).map((t) => t.quiz.course)))));
 
   /** მასწავლებლის შეფასება: state - "accepted" ან "redo". */
   function review(code, taskId, studentId, state, comment) {
@@ -288,9 +327,19 @@
   }
 
   const isActive = (task) => task.due >= store.todayKey();
+  const answersOpen = (task) => !isActive(task);
+  /** დღე, როცა ტესტის პასუხები იხსნება - ვადის მომდევნო. */
+  function opensOn(task) {
+    const day = new Date(task.due + "T00:00:00");
+    day.setDate(day.getDate() + 1);
+    return day;
+  }
+  const percentOf = (result) => (result.total ? Math.round((result.points / result.total) * 100) : 0);
 
   /** დავალების სახელი (კურსი ჩატვირთული უნდა იყოს). */
   function taskTitle(cls, task) {
+    if (task.kind === "quiz") return "ტესტი: " + task.quiz.title;
+    if (task.kind === "repeat") return "გამეორება: " + task.quiz.items.length + " კითხვა";
     const course = data.getCourse(cls.course);
     if (task.kind === "test") {
       const chapter = data.getChapter(course.id, task.chapter);
@@ -327,7 +376,7 @@
     });
   }
 
-  /** მოსწავლის ყველა დავალება, უახლოესი ვადით: [{ cls, task, status, early, answer, draft }]. */
+  /** მოსწავლის ყველა დავალება, უახლოესი ვადით: [{ cls, task, me, status, early, answer, draft, result, progress }]. */
   function allTasksFor(email) {
     sync();
     const out = [];
@@ -336,10 +385,13 @@
       cls.tasks.filter((task) => applies(me, task)).forEach((task) => out.push({
         cls: cls,
         task: task,
+        me: me.id,
         status: statusOf(task, me.id),
         early: Boolean(task.early[me.id]),
         answer: (task.text && task.answers[me.id]) || null,
         draft: String(task.drafts[me.id] || ""),
+        result: (task.kind === "quiz" && task.results[me.id]) || null,
+        progress: (isTest(task) && task.progress[me.id]) || null,
       }));
     });
     return out.sort((a, b) => (a.task.due < b.task.due ? -1 : 1));
@@ -354,14 +406,14 @@
       const cls = all[code];
       const me = cls && cls.students.find((s) => s.email === email);
       const task = me && cls.tasks.find((t) => t.id === taskId);
-      if (!task || !task.text) return false;
-      return change(task, me.id);
+      return task ? change(task, me.id) : false;
     });
   }
 
   /** დაწყებული პასუხი - რომ გაკვეთილზე გადასვლისას არ დაიკარგოს. */
   function saveDraft(code, taskId, email, text) {
     return updateMine(code, taskId, email, (task, id) => {
+      if (!task.text) return false;
       if (text.trim()) task.drafts[id] = text.slice(0, ANSWER_MAX);
       else delete task.drafts[id];
       return true;
@@ -373,11 +425,46 @@
     return updateMine(code, taskId, email, (task, id) => {
       const old = task.answers[id];
       const value = text.trim().slice(0, ANSWER_MAX);
-      if (!value || (old && old.state === "accepted")) return false;
+      if (!task.text || !value || (old && old.state === "accepted")) return false;
       const today = store.todayKey();
       // at - პირველი გაგზავნა: „გადასაკეთებლის“ გასწორება ვადის შემდეგ დაგვიანებად არ ითვლება
       task.answers[id] = { text: value, at: old ? old.at : today, last: today, state: "sent", comment: old ? old.comment : "" };
       delete task.drafts[id];
+      return true;
+    });
+  }
+
+  /** დაწყებული ტესტი ან გამეორება: value ინახება, სანამ მოსწავლე არ დაასრულებს. */
+  function saveProgress(code, taskId, email, value) {
+    return updateMine(code, taskId, email, (task, id) => {
+      if (!isTest(task) || finishedOn(task, id)) return false;
+      task.progress[id] = value;
+      return true;
+    });
+  }
+
+  /** ტესტის ჩაბარება - ერთხელ. აბრუნებს შედეგს (კურსი ჩატვირთული უნდა იყოს). */
+  function submitQuiz(code, taskId, email, picks) {
+    return updateMine(code, taskId, email, (task, id) => {
+      if (task.kind !== "quiz") return null;
+      if (task.results[id]) return task.results[id];
+      const items = data.resolveItems(task.quiz.course, task.quiz.items);
+      const sum = (value) => items.reduce((n, x) => n + value(x), 0);
+      task.results[id] = {
+        at: store.todayKey(), picks: picks,
+        points: sum((x) => data.stepScore(x.step, picks[x.n])), total: sum((x) => data.stepPoints(x.step)),
+      };
+      delete task.progress[id];
+      return task.results[id];
+    });
+  }
+
+  /** გამეორება დასრულდა: ყველა კითხვას სწორი პასუხი აქვს. */
+  function finishRepeat(code, taskId, email) {
+    return updateMine(code, taskId, email, (task, id) => {
+      if (task.kind !== "repeat") return false;
+      if (!task.done[id]) task.done[id] = store.todayKey();
+      delete task.progress[id];
       return true;
     });
   }
@@ -408,6 +495,29 @@
       .filter((p) => typeof p === "string").flatMap((p) => p.split("\n")).map((p) => p.replace(/^•\s*/, "").replace(/\*\*/g, "").trim())
       .filter((p) => p.length > 60 && p.length < 400 && !/:$/.test(p));
     return "ჩემი აზრით, ყველაზე მნიშვნელოვანი ეს იყო: " + (texts[index] || list.map((l) => l.title).join(", ") + ".");
+  }
+
+  /** გამოგონილი ტესტი და შედეგები: კითხვები გაკვეთილებიდან, ზოგი კითხვა უფრო ბევრს ეშლება. */
+  function demoQuiz(course, from) {
+    const plain = (s) => (s.type === "choice" || s.type === "truefalse") && !s.ref && !s.image;
+    const items = from.flatMap((l) => l.steps.map((s, i) => ({ s: s, l: l.id, i: i })).filter((x) => plain(x.s)).slice(0, 4))
+      .map((x) => ({ l: x.l, i: x.i, q: data.stepFingerprint(x.s) }));
+    if (!items.length) return null;
+    const list = data.resolveItems(course.id, items);
+    const hard = (n) => (n === 5 ? 90 : n % 4 === 1 ? 87 : n % 4 === 3 ? 80 : 0); // ვისი სიზუსტეც ნაკლებია, შეეშალა
+    const results = {};
+    DEMO.forEach(([, passed, accuracy], k) => {
+      if (passed < 7 || k === DEMO.length - 1) return; // ზოგს ჯერ არ ჩაუბარებია
+      const picks = {};
+      list.forEach(({ n, step }) => {
+        const right = accuracy >= hard(n);
+        picks[n] = right ? step.answer : step.type === "truefalse" ? !step.answer : (step.answer + 1) % step.options.length;
+      });
+      results["demo" + k] = { at: dayKey(-1), picks: picks, points: list.filter((x) => data.stepScore(x.step, picks[x.n])).length, total: list.length };
+    });
+    const chapter = data.getChapter(course.id, from[0].chapterId);
+    return { id: "demo-t3", kind: "quiz", due: dayKey(2), at: dayKey(-3), results: results,
+      quiz: { title: chapter ? chapter.title : from[0].title, course: course.id, seed: 1, items: items } };
   }
 
   /** { version, students, tasks } - სანიმუშო კლასის შიგთავსი ამ კურსის გაკვეთილებით. */
@@ -451,7 +561,8 @@
           demo5: answer(3, 0, "sent"),
         },
       },
-    ].filter((t) => t.lessons.length).map((t) => Object.assign({ kind: "lessons" }, t));
+    ].filter((t) => t.lessons.length).map((t) => Object.assign({ kind: "lessons" }, t))
+      .concat((lessons.length > 2 && demoQuiz(course, lessons.slice(2, 5))) || []);
     return { version: DEMO_VERSION, students: people, tasks: tasks };
   }
 
@@ -464,6 +575,7 @@
   window.IMS_CLASSROOM = Object.freeze({
     NAME_MAX, TEXT_MAX, ANSWER_MAX, COMMENT_MAX, FINISHED, list, get, create, rename, remove, students, removeStudent, summary, weakQuestions, average,
     addTask, removeTask, sync, taskProgress, taskTitle, isActive, isLate, applies, statusOf, review,
-    mine, join, leave, allTasksFor, tasksFor, saveDraft, submitAnswer, isAssigned, createDemo,
+    isTest, quizFrom, missedQuestions, isRepeating, coursesOf, answersOpen, opensOn, percentOf,
+    mine, join, leave, allTasksFor, tasksFor, saveDraft, submitAnswer, saveProgress, submitQuiz, finishRepeat, isAssigned, createDemo,
   });
 })();

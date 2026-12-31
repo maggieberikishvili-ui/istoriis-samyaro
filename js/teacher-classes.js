@@ -17,6 +17,7 @@
   const me = tc.profile.email;
   const $ = (id) => document.getElementById(id);
   const WEAK_SHOWN = 5;
+  const WEAK_CHECKED = 3; // რამდენია თავიდანვე მონიშნული გასამეორებლად
   const MISTAKES_SHOWN = 8;
 
   const percent = (n) => (n === null ? "-" : n + "%");
@@ -116,10 +117,16 @@
       li.append(box);
       return li;
     }));
+    $("weakFoot").hidden = !weak.length;
+    if (weak.length) {
+      $("weakFoot").replaceChildren(view.repeatPicker(cls, course.id, $("weakList"), weak.map((w) => w.item), (i) => i < WEAK_CHECKED,
+        (target) => { view.given(target); renderClass(code); }));
+    }
 
     const tasks = cls.tasks.slice().sort((a, b) => (a.due < b.due ? 1 : -1));
     $("tasksNone").hidden = tasks.length > 0;
-    $("classTasks").replaceChildren(...tasks.map((t) => view.taskItem(cls, t, () => renderClass(code))));
+    const open = view.openTasks();
+    $("classTasks").replaceChildren(...tasks.map((t) => view.taskItem(cls, t, () => renderClass(code), open.has(t.id))));
     $("classNewTask").href = tc.url("teacher-tasks.html", { class: code });
 
     $("copyCode").onclick = () => {
@@ -262,5 +269,5 @@
     renderList();
     return;
   }
-  data.load([cls.course]).then(() => { room.sync(); renderClass(cls.code); }, data.showLoadError);
+  data.load(room.coursesOf([cls])).then(() => { room.sync(); renderClass(cls.code); }, data.showLoadError);
 })();

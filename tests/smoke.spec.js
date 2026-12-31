@@ -5,7 +5,7 @@ const { test, expect } = require("@playwright/test");
 const { solveLesson } = require("./lesson-solver");
 
 const PAGES = ["dashboard", "lesson", "games", "quiz", "team-race", "team-memory", "decide", "whoami", "architect",
-  "detective", "treasury", "progress", "notebook", "my-class", "kings", "exam-guide", "exam"];
+  "detective", "treasury", "progress", "notebook", "my-class", "class-test", "kings", "exam-guide", "exam"];
 
 /** აგროვებს JS შეცდომებს, console.error-ს და CSP-ის დარღვევებს. */
 function watchErrors(page) {
@@ -305,6 +305,17 @@ async function registerAs(page, role, name, course) {
   return email;
 }
 
+/** სხვა ანგარიშით შესვლა ფორმიდან; url - სად უნდა გაიხსნას. */
+async function loginAs(page, email, url) {
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+  await page.click("#tabLogin");
+  await page.fill("#email", email);
+  await page.fill("#password", "test-password-123");
+  await page.click("#submitBtn");
+  await page.waitForURL(url);
+}
+
 /** ტელეფონის ბურგერ მენიუს გახსნა (js/drawer.js). */
 async function openDrawer(page) {
   await page.click(".dr-top__burger");
@@ -494,15 +505,7 @@ test("ტესტის შედგენა: ორი ვარიანტ�
 
 test("კლასი და დავალება: კოდი → თეორია და პასუხი → მასწავლებელი აფასებს → მოსწავლე ხედავს", async ({ page }) => {
   const errors = watchErrors(page);
-  const login = async (email, url) => {
-    await page.evaluate(() => window.IMS_STORE.logout());
-    await page.waitForURL(/index\.html/);
-    await page.click("#tabLogin");
-    await page.fill("#email", email);
-    await page.fill("#password", "test-password-123");
-    await page.click("#submitBtn");
-    await page.waitForURL(url);
-  };
+  const login = (email, url) => loginAs(page, email, url);
   const teacher = await registerAs(page, "teacher", "მასწავლებელი");
   await page.goto("teacher-classes.html");
   await page.fill("#newName", "8ბ");
@@ -1164,6 +1167,125 @@ test("ყველა გაკვეთილი ბოლომდე გა�
     if (errors.length) failed.push(item.lesson + ": " + errors.splice(0).join(" | "));
   }
   expect(failed, "გაკვეთილები შეცდომით").toEqual([]);
+});
+
+/** ტესტის ან გამეორების კითხვა ეკრანზე: საკუთარი მონაცემებიდან პოულობს პასუხს; right = false - განზრახ მცდარი. */
+async function answerClassTest(page, right) {
+  await page.evaluate((good) => {
+    const { IMS_DATA: data, IMS_TEST_REVIEW: review, IMS_CLASSROOM: room, IMS_STORE: store } = window;
+    const id = new URLSearchParams(location.search).get("task");
+    const { quiz } = room.allTasksFor(store.loadProfile().email).find((x) => x.task.id === id).task;
+    const shown = document.querySelector(".exercise__question").textContent;
+    const pairs = Array.from(document.querySelectorAll(".ct-pair"));
+    const { step } = data.resolveItems(quiz.course, quiz.items).find((x) => review.prompt(x.step) === shown &&
+      (x.step.type !== "match" || x.step.pairs[0][0] === pairs[0].querySelector("b").textContent));
+    if (step.type === "match") {
+      pairs.forEach((row, i) => {
+        const select = row.querySelector("select");
+        select.value = String(good ? i : (i + 1) % step.pairs.length);
+        select.dispatchEvent(new Event("change"));
+      });
+      return;
+    }
+    const text = step.type === "truefalse" ? review.TRUE_FALSE[step.answer ? 0 : 1] : step.options[step.answer];
+    Array.from(document.querySelectorAll(".option")).find((b) => (b.querySelector(".option__text").textContent === text) === good).click();
+  }, right);
+}
+
+test("ტესტი აპში: საკუთარი კითხვა → კლასს → მოსწავლე აბარებს → შედეგები → გამეორება → პასუხები", async ({ page }) => {
+  const errors = watchErrors(page);
+  const student = await registerAs(page, "student", "ნინო", "grade-9");
+  await page.evaluate(() => window.IMS_STORE.logout());
+  await page.waitForURL(/index\.html/);
+  const teacher = await registerAs(page, "teacher", "მასწავლებელი");
+  const code = await page.evaluate(([t, s]) => {
+    const cls = window.IMS_CLASSROOM.create({ name: "9ა", course: "grade-9", teacher: t });
+    window.IMS_CLASSROOM.join(cls.code, s);
+    return cls.code;
+  }, [teacher, student]);
+
+  // ტესტის შედგენა და საკუთარი კითხვა
+  await page.goto("teacher-tests.html?course=grade-9");
+  await page.locator("#testLessons .t-check--chapter input").first().check();
+  await page.click("#testBuild");
+  await expect(page.locator("#testSheet .tc-task")).toHaveCount(12);
+  await page.click("#testOwn");
+  await page.click(".tc-dialog__foot .ex-btn");
+  await expect(page.locator(".tc-dialog .tc-error")).toBeVisible();
+  await page.fill(".tc-dialog textarea", "ჩემი <b>კითხვა</b>?");
+  for (const [i, text] of ["ა1", "ბ2", "გ3", "დ4"].entries()) await page.locator(".tc-own-answer .tc-input").nth(i).fill(text);
+  await page.locator(".tc-own-answer input[type=radio]").nth(2).check();
+  await page.click(".tc-dialog__foot .ex-btn");
+  await expect(page.locator("#testSheet .tc-task--own")).toHaveCount(1);
+  await expect(page.locator("#testSheet .tc-task--own")).toContainText("ჩემი <b>კითხვა</b>?");
+  await page.click("#testGive");
+  await page.click(".tc-dialog__foot .ex-btn");
+  await expect(page.locator(".tc-toast")).toContainText("9ა");
+  const id = await page.evaluate((c) => window.IMS_CLASSROOM.get(c, window.IMS_TEACHER.profile.email).tasks[0].id, code);
+
+  // მოსწავლე: პირველი კითხვა მცდარი, გვერდის განახლების შემდეგ პასუხი შენახულია, დანარჩენი სწორი
+  await loginAs(page, student, /dashboard\.html/);
+  await expect(page.locator("#tasksCard")).toContainText("ტესტი:");
+  await page.goto("my-class.html");
+  await page.locator("#nowList .mc-task a.btn", { hasText: "დაწყება" }).click();
+  await page.waitForURL(/class-test\.html/);
+  await expect(page.locator("#testCount")).toHaveText("1 / 13");
+  await answerClassTest(page, false);
+  await expect(page.locator(".is-correct, .is-wrong")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator("#testCount")).toHaveText("2 / 13");
+  for (let i = 0; i < 12; i += 1) {
+    await answerClassTest(page, true);
+    await page.click("#primaryBtn");
+  }
+  await page.locator(".btn", { hasText: "გაგზავნა" }).last().click();
+  await expect(page.locator(".ct-end__score")).toBeVisible();
+  await expect(page.locator(".ct-end__open")).toBeVisible();
+  await expect(page.locator(".tr-list")).toHaveCount(0);
+  const score = await page.locator(".ct-end__score").textContent();
+  await page.goto("my-class.html");
+  await expect(page.locator("#doneList .mc-badge")).toHaveText(score);
+
+  // მასწავლებელი: შედეგი და „გაამეორებინე“
+  await loginAs(page, teacher, /teacher\.html/);
+  await page.goto("teacher-tasks.html");
+  await page.click("#activeTasks .tc-item__more > summary");
+  await expect(page.locator(".tc-score")).toContainText("ნინო");
+  await expect(page.locator(".tc-score")).toContainText(score);
+  expect(await page.content()).not.toContain(student);
+  await expect(page.locator(".tc-missed .tc-item")).toHaveCount(1);
+  await page.click(".tc-repeat");
+  await page.click(".tc-dialog__foot .ex-btn");
+  await expect(page.locator("#activeTasks .tc-item__title").filter({ hasText: "გამეორება: 1 კითხვა" })).toHaveCount(1);
+  await expect(page.locator(".tc-missed input")).toBeDisabled();
+
+  // მოსწავლე: მცდარი პასუხი → კითხვა ბრუნდება → სწორი → დასრულდა
+  await loginAs(page, student, /dashboard\.html/);
+  await page.goto("my-class.html");
+  await page.locator("#nowList .mc-task a.btn").click();
+  await answerClassTest(page, false);
+  await page.click("#primaryBtn");
+  await expect(page.locator("#feedbackTitle")).toHaveText("მცდარია");
+  await page.click("#primaryBtn");
+  await answerClassTest(page, true);
+  await page.click("#primaryBtn");
+  await expect(page.locator("#feedbackTitle")).toHaveText("სწორია");
+  await page.click("#primaryBtn");
+  await expect(page.locator(".ct-end__title")).toHaveText("გამეორება დასრულდა");
+
+  // ვადის გასვლის შემდეგ პასუხები იხსნება
+  await page.evaluate((c) => {
+    const all = JSON.parse(localStorage.getItem("ims_classes"));
+    all[c].students.forEach((x) => { x.at = "2020-01-01"; }); // ვადის შემდეგ შემოსულს დავალება არ ეხება
+    all[c].tasks.forEach((t) => { t.due = "2020-01-02"; });
+    localStorage.setItem("ims_classes", JSON.stringify(all));
+  }, code);
+  await page.goto("class-test.html?task=" + id);
+  await expect(page.locator(".tr-item")).toHaveCount(13);
+  await expect(page.locator(".tr-item").first().locator(".tr-line--bad").first()).toBeVisible();
+  await page.goto("class-test.html?task=სხვა");
+  await page.waitForURL(/my-class\.html/);
+  expect(errors).toEqual([]);
 });
 
 test("ტელეფონი: გვერდები ეკრანზე ეტევა (გვერდითი სქროლის გარეშე) @phone", async ({ page }) => {

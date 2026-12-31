@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="მასწავლებლის მიცემული ტესტი და კითხვების გამეორება.">
+  <title>ტესტი - Edubba</title>
+  <!-- პირადი გვერდი (შესვლის შემდეგ) - საძიებოში არ ჩანს -->
+  <meta name="robots" content="noindex">
+
+  <!-- საერთო საცავი: ავტორიზაციის შემოწმება + თემის ადრეული ჩატვირთვა -->
+  <script src="js/storage.js" data-auth="required"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2e6f5e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Edubba">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/noto-sans-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/lesson.css">
+  <link rel="stylesheet" href="css/test-review.css">
+  <link rel="stylesheet" href="css/class-test.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/test-review.js" defer></script>
+  <script src="js/class-test.js" defer></script>
+</head>
+<body class="skin">
+  <div class="lesson-app">
+    <header class="lesson-top">
+      <a class="rd lesson-top__close" href="my-class.html" aria-label="დახურვა"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></a>
+      <div class="lesson-progress" role="progressbar" id="progressBar"
+           aria-label="პროგრესი" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="lesson-progress__fill" id="progressFill"></div>
+      </div>
+      <span class="ct-count" id="testCount"></span>
+    </header>
+
+    <!-- კითხვა (js/class-test.js) -->
+    <main class="lesson-stage" id="stage"></main>
+
+    <footer class="lesson-footer" id="footer" data-state="idle">
+      <div class="lesson-footer__inner">
+        <div class="feedback" id="feedback" role="status" hidden>
+          <span class="feedback__icon" id="feedbackIcon" aria-hidden="true"></span>
+          <div class="feedback__body">
+            <p class="feedback__title" id="feedbackTitle"></p>
+            <p class="feedback__text" id="feedbackText"></p>
+          </div>
+        </div>
+        <button type="button" class="btn btn--outline lesson-footer__back" id="backBtn" hidden><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-back"></use></svg> წინა</button>
+        <button type="button" class="btn lesson-footer__btn" id="primaryBtn" disabled>შემდეგი</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

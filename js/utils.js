@@ -29,6 +29,25 @@
     return arr;
   }
 
+  /** შერევა seed-ით (mulberry32): ერთი seed ყოველთვის ერთსა და იმავე რიგს იძლევა. აბრუნებს shuffle-ის მსგავს ფუნქციას. */
+  function seededShuffle(seed) {
+    let a = seed >>> 0;
+    const next = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    return (list) => {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(next() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+  }
+
   /** რიცხვი რომაულად (1–39): 4 → IV. */
   function toRoman(n) {
     const map = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
@@ -159,5 +178,5 @@
     return course.mode === "exam" ? iconEl(className, "exam") : createEl("span", className, course.badge);
   }
 
-  window.IMS_UTILS = Object.freeze({ createEl, shuffle, toRoman, dayLabel, iconEl, iconText, starRow, courseBadge, fillSwitch, toggleFullscreen, confirmAction });
+  window.IMS_UTILS = Object.freeze({ createEl, shuffle, seededShuffle, toRoman, dayLabel, iconEl, iconText, starRow, courseBadge, fillSwitch, toggleFullscreen, confirmAction });
 })();

@@ -3,7 +3,7 @@
    ----------------------------------------------------------
    კლასის გარეშე - 6-ნიშნა კოდის ველი. კლასში - მასწავლებლის დავალებები: მიმდინარე, ვადაგასული,
    შესრულებული. დავალებაში ჯერ თეორიის ბმულებია, შემდეგ პირობა და პასუხის ველი; დაწყებული პასუხი
-   თავისით ინახება. ?task=<id> - ეს დავალება გახსნილია.
+   თავისით ინახება. ტესტი და კითხვების გამეორება ცალკე გვერდზე იხსნება (class-test.html). ?task=<id> - ეს დავალება გახსნილია.
    კომპიუტერზე - ბილიკის ჩარჩო (js/side.js), კლასის ბარათი მარჯვნივ. სტილი - css/my-class.css.
    მონაცემები - js/classroom.js. მასწავლებლის და მოსწავლის ტექსტი DOM-ში მხოლოდ textContent-ით.
    ========================================================== */
@@ -115,7 +115,8 @@
   }
 
   /** ნიშანი დავალების სათაურთან: [ტექსტი, ფერი]. */
-  function badge({ task, status }) {
+  function badge({ task, status, result }) {
+    if (result) return [result.points + " / " + result.total, "ok"];
     if (status === "todo") {
       const text = daysLeft(task.due);
       return [text, text.indexOf("დარჩა") === 0 ? "" : "warn"];
@@ -261,6 +262,26 @@
     return h;
   }
 
+  /** ტესტი და გამეორება: „დაწყება“, ჩაბარების შემდეგ - ქულა და პასუხები. */
+  function testPart({ task, me, status, result, progress }) {
+    const link = (text) => {
+      const a = createEl("a", "btn mc-go", text);
+      a.href = card.classTestUrl(task);
+      return a;
+    };
+    if (result) {
+      const score = createEl("p", "mc-score");
+      score.append(createEl("b", "", result.points + " / " + result.total), createEl("span", "pg-meta", room.percentOf(result) + "%"));
+      return [score, room.answersOpen(task) ? link("პასუხები") : createEl("p", "pg-meta", "პასუხები გაიხსნება: " + dayLabel(room.opensOn(task)))];
+    }
+    if (room.FINISHED.includes(status)) return [createEl("p", "pg-meta", "შესრულებულია: " + dateText(task.done[me]))];
+    const start = link(progress ? "გაგრძელება" : "დაწყება");
+    if (task.kind === "repeat") return [start];
+    const count = createEl("p", "mc-count");
+    count.append(window.IMS_ICONS.el("test"), createEl("span", "", task.quiz.items.length + " კითხვა"));
+    return [count, start];
+  }
+
   function taskCard(x, many, isOpen) {
     const { cls, task } = x;
     const box = createEl("details", "pg-tile mc-task");
@@ -269,13 +290,15 @@
     const head = createEl("summary");
     const text = createEl("span", "mc-task__text");
     text.append(createEl("span", "pg-name", room.taskTitle(cls, task)),
-      createEl("span", "pg-meta", "ვადა: " + dateText(task.due) + (many ? " · " + cls.name : "")));
+      createEl("span", "pg-meta", (x.result ? "ჩაბარებულია: " + dateText(x.result.at) : "ვადა: " + dateText(task.due)) + (many ? " · " + cls.name : "")));
     const [label, tone] = badge(x);
     head.append(text, createEl("span", "mc-badge" + (tone ? " mc-badge--" + tone : ""), label));
 
     const body = createEl("div", "mc-task__body");
     if (x.status === "overdue") body.append(createEl("p", "mc-hint", "ვადა გავიდა, მაგრამ დავალების შესრულება ახლაც შეგიძლია."));
-    if (task.text) {
+    if (room.isTest(task)) {
+      body.append(...testPart(x));
+    } else if (task.text) {
       body.append(stepTitle(1, "ჯერ თეორია"), theoryList(x), stepTitle(2, "შემდეგ დავალება"),
         createEl("p", "mc-cond", task.text), ...answerPart(x));
     } else {

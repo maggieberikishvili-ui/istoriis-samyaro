@@ -389,7 +389,9 @@ a.tc-item__title:hover { text-decoration: underline; }
 .tc-count small { display: block; font-size: var(--fs-xs); color: var(--ex-muted); }
 .tc-count .tc-input { width: 76px; text-align: center; }
 
-.tc-sheet-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.tc-sheet-bar { display: grid; gap: var(--space-3); justify-items: start; margin-bottom: var(--space-3); }
+.tc-sheet-bar .tc-row { justify-content: flex-end; width: 100%; }
+.tc-sheet-bar__own { --icon-size: 18px; gap: var(--space-2); margin-right: auto; }
 
 /* ფურცელი - ქაღალდი: ორივე რეჟიმში თეთრი, როგორც დაიბეჭდება */
 .tc-sheet {
@@ -427,6 +429,13 @@ a.tc-item__title:hover { text-decoration: underline; }
 .tc-task__tools { display: flex; gap: var(--space-3); padding: var(--space-2) 0 0 var(--space-5); }
 .tc-task__tools .tc-link { color: var(--tc-link); }
 .tc-task__tools .tc-link--bad { color: var(--tc-link-bad); }
+.tc-task--own { margin-inline: calc(-1 * var(--space-3)); padding: var(--space-3); background: var(--tc-own); border-radius: var(--radius-md); }
+.tc-own-mark { margin-right: auto; font-size: var(--fs-xs); font-weight: 600; color: var(--tc-ink-soft); }
+
+/* საკუთარი კითხვის ფანჯარა */
+.tc-own-answers { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.tc-own-answer { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; }
+.tc-own-answer input[type="radio"] { flex: none; width: 20px; height: 20px; accent-color: var(--ex-accent); }
 
 .tc-key { width: 100%; font-size: var(--fs-sm); border-collapse: collapse; }
 .tc-key th, .tc-key td { padding: var(--space-1) var(--space-2); text-align: left; vertical-align: top; border: 1px solid var(--tc-ink-soft); }
@@ -480,6 +489,52 @@ a.tc-item__title:hover { text-decoration: underline; }
 .tc-dialog__head { position: sticky; top: 0; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--ex-surface); border-bottom: 1px solid var(--ex-border); }
 .tc-dialog__head h2 { flex: 1; margin: 0; font-family: var(--font-serif); font-size: var(--fs-lg); }
 .tc-dialog__title { margin: var(--space-5) 0 var(--space-2); font-size: var(--fs-sm); font-weight: 700; }
+
+.tc-dialog--form { width: min(520px, calc(100vw - 2 * var(--space-4))); }
+.tc-dialog .tc-stack { gap: var(--space-4); }
+.tc-dialog__foot { display: flex; justify-content: flex-end; }
+
+/* მოკლე შეტყობინება: „მიეცა: 7ბ“ */
+.tc-toast {
+  position: fixed;
+  z-index: 40;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: calc(100vw - 2 * var(--space-5));
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--ex-surface);
+  border: 1px solid var(--ex-border);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-shadow);
+}
+
+/* კითხვების გამეორება: მოსანიშნი ხაზები და „გაამეორებინე“ */
+.tc-pick { display: flex; align-items: flex-start; gap: var(--space-3); }
+.tc-pick > :not(.tc-check-box) { flex: 1; min-width: 0; }
+.tc-pick .tc-item__row { align-items: flex-start; }
+.tc-pick .ex-pill { margin-top: var(--space-1); }
+.tc-check-box { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ex-accent); }
+.tc-list__foot { display: flex; justify-content: flex-end; padding: var(--space-3) var(--space-5) var(--space-4); border-top: 1px solid var(--ex-border); }
+.tc-list__foot[hidden] { display: none; }
+.tc-repeat { --icon-size: 16px; gap: var(--space-2); }
+.tc-repeat:disabled { cursor: default; opacity: 0.5; }
+
+/* ტესტის შედეგები */
+.tc-average { margin: var(--space-3) 0 var(--space-2); font-size: var(--fs-sm); font-weight: 700; }
+.tc-dialog .tc-average { margin: 0; }
+.tc-scores { margin: 0; padding: 0; list-style: none; }
+.tc-score { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 60px; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); }
+.tc-item .tc-score .ex-bar { margin: 0; }
+.tc-score > .tc-table__num { text-align: right; }
+.tc-score__name { min-height: 34px; padding: 0; font: inherit; color: inherit; text-align: left; overflow-wrap: anywhere; background: none; border: 0; cursor: pointer; }
+.tc-score__name:hover { text-decoration: underline; }
+.tc-missed { border-top: 1px solid var(--ex-border); }
+.tc-missed .tc-item, .tc-missed + .tc-list__foot { padding-inline: 0; }
 
 .tc-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
 .tc-facts div { padding: var(--space-3); background: var(--ex-surface-2); border-radius: var(--radius-md); }
@@ -565,11 +620,23 @@ a.tc-item__title:hover { text-decoration: underline; }
   .tc-doc__head, .tc-doc__switch, .tc-item, .tc-empty, .tc .ex-panel__head, .tc .ex-empty { padding-inline: var(--space-4); }
   .tc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tc-sheet { padding: var(--space-4); }
+  .tc-sheet-bar .ex-btn { flex: 1 1 40%; padding-inline: var(--space-3); }
+  .tc-list__foot { padding-inline: var(--space-4); }
+  .tc-toast { right: var(--space-4); left: var(--space-4); bottom: var(--space-4); }
   .tc-task__options { grid-template-columns: minmax(0, 1fr); }
   .tc-q__pairs { grid-template-columns: minmax(0, 1fr); }
   .tc-q__pairs dd { margin-bottom: var(--space-2); }
   .tc-table th:first-child, .tc-table td:first-child { padding-left: var(--space-4); }
 }
+
+/* გადამრთველი პანელს არ სცდება */
+@media (max-width: 480px) {
+  .tc-seg { display: flex; }
+  .tc-seg__btn { flex: 1 1 auto; min-width: 0; padding-inline: var(--space-2); font-size: var(--fs-xs); white-space: normal; }
+}
+/* სამი ღილაკი ვიწრო სვეტში ეტევა */
+.tc-step { grid-template-columns: minmax(0, 1fr); }
+.tc-step .tc-seg__btn { flex: 1 1 auto; min-width: 0; padding-inline: var(--space-1); }
 
 /* ---------- ბეჭდვა: მხოლოდ ფურცლები, თითო ვარიანტი ახალ გვერდზე ---------- */
 

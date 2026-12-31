@@ -1,0 +1,38 @@
+/* ==========================================================
+   Edubba - ტესტი და გამეორება კლასისთვის (class-test.html)
+   კითხვის იერი გაკვეთილისაა (css/lesson.css), პასუხების სია - css/test-review.css
+   ========================================================== */
+
+.lesson-stage[hidden], .lesson-footer[hidden], .lesson-progress[hidden], .ct-count[hidden] { display: none; }
+
+.ct-count { flex: none; font-weight: var(--fw-heavy); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.exercise__label { color: var(--ex-accent-ink); } /* ღამითაც იკითხება */
+.exercise__question:focus, .ct-end__title:focus { outline: none; }
+
+/* წყვილები: თითო მარცხენას - ჩამოსაშლელი სია */
+.ct-pairs { display: grid; gap: var(--space-4); }
+.ct-pair { display: grid; gap: var(--space-2); }
+.ct-select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.ct-select:disabled { opacity: 1; }
+.ct-pair.is-correct .ct-select { background-color: var(--color-primary-light); border-color: var(--color-primary); }
+.ct-pair.is-wrong .ct-select { background-color: var(--color-danger-light); border-color: var(--color-danger); }
+.ct-pair__right { font-size: var(--fs-sm); color: var(--ex-ok); }
+
+/* შედეგი და პასუხები */
+.ct-end { width: 100%; max-width: 640px; margin-inline: auto; padding: var(--space-6) var(--space-4); }
+.ct-end__head, .ct-end__foot { text-align: center; }
+.ct-end__foot { margin-top: var(--space-5); }
+.ct-end__title { margin: 0 0 var(--space-4); font-family: var(--font-serif); font-size: var(--fs-xl); overflow-wrap: anywhere; }
+.ct-end__score { margin: 0; font-family: var(--font-serif); font-size: 3rem; font-weight: 700; line-height: 1.1; color: var(--ex-accent-ink); }
+.ct-end__note { margin: var(--space-2) 0 var(--space-5); color: var(--color-text-muted); }
+.ct-end__open { margin: calc(-1 * var(--space-3)) 0 var(--space-5); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.ct-end__sub { margin: 0 0 var(--space-3); font-size: var(--fs-md); }

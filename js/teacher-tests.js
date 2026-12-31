@@ -3,7 +3,8 @@
    ----------------------------------------------------------
    მარცხნივ - კლასი, გაკვეთილები, კითხვების რაოდენობა; მარჯვნივ - ფურცელი, როგორც დაიბეჭდება.
    კითხვის შეცვლა ან ამოღება - კითხვის ქვეშ. „ბეჭდვა“: ვარიანტები და პასუხების ფურცელი, ცალ-ცალკე გვერდებზე
-   (დიალოგში PDF-ად შენახვაც შეიძლება). შენახული ტესტები - IMS_TEACHER.save. ფურცელი - js/test-paper.js.
+   (დიალოგში PDF-ად შენახვაც შეიძლება). „საკუთარი კითხვა“ ემატება ტესტს ჩვენებთან ერთად; „მიეცი კლასს“ - ტესტი აპში,
+   დავალებად (js/classroom.js, kind: "quiz"). შენახული ტესტები - IMS_TEACHER.save. ფურცელი - js/test-paper.js.
    ========================================================== */
 (function () {
   "use strict";
@@ -13,9 +14,17 @@
   const { createEl, shuffle, confirmAction, dayLabel } = window.IMS_UTILS;
   const data = window.IMS_DATA;
   const paper = window.IMS_TEST_PAPER;
+  const room = window.IMS_CLASSROOM;
+  const view = window.IMS_CLASS_VIEW;
+  const { sameItem } = data;
+  const { LETTERS } = window.IMS_LESSON_VIEW;
   const $ = (id) => document.getElementById(id);
   const DEFAULTS = { choice: 6, fill: 2, truefalse: 3, match: 1, open: 0 };
   const TITLE_MAX = 80;
+  const QUESTION_MAX = 300;
+  const OPTION_MAX = 120;
+  const OPTIONS = 4;
+  const GIVE_DAYS = 7;
 
   let courseId = tc.courseId();
   let lessonIds = new Set();
@@ -81,22 +90,117 @@
 
   function toolsFor(item) {
     const box = createEl("div", "tc-task__tools");
+    const drop = view.button("tc-link tc-link--bad", "ამოღება", () => change((t) => { t.items = t.items.filter((x) => !sameItem(x, item)); }));
+    if (item.own) {
+      box.append(createEl("span", "tc-own-mark", "შენი კითხვა"), view.button("tc-link", "შეცვლა", () => ownDialog(item.own)), drop);
+      return box;
+    }
     const swap = createEl("button", "tc-link", "სხვა კითხვა");
     swap.type = "button";
     const used = paper.resolve(test);
     const others = paper.pool(data.getCourse(test.course), new Set(test.lessons))
-      .filter((x) => x.type === item.type && !used.some((u) => paper.sameItem(u, x)));
+      .filter((x) => x.type === item.type && !used.some((u) => sameItem(u, x)));
     swap.disabled = !others.length;
     swap.hidden = !others.length;
     swap.addEventListener("click", () => {
       const next = shuffle(others)[0];
-      change((t) => { t.items = t.items.map((x) => (paper.sameItem(x, item) ? { l: next.l, i: next.i, q: next.q } : x)); });
+      change((t) => { t.items = t.items.map((x) => (sameItem(x, item) ? { l: next.l, i: next.i, q: next.q } : x)); });
     });
-    const drop = createEl("button", "tc-link tc-link--bad", "ამოღება");
-    drop.type = "button";
-    drop.addEventListener("click", () => change((t) => { t.items = t.items.filter((x) => !paper.sameItem(x, item)); }));
     box.append(swap, drop);
     return box;
+  }
+
+  /** საკუთარი კითხვის ფანჯარა: own - შესაცვლელი კითხვა ან undefined. */
+  function ownDialog(own) {
+    let type = own ? own.type : "choice";
+    let right = !own ? 0 : own.type === "choice" ? own.answer : own.answer ? 0 : 1;
+    const seg = createEl("div", "tc-seg");
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", "ტიპი");
+    const text = createEl("textarea", "tc-input tc-area tc-area--sm");
+    text.rows = 3;
+    text.maxLength = QUESTION_MAX;
+    text.value = own ? own.question || own.statement : "";
+    const inputs = Array.from({ length: OPTIONS }, (_, i) => {
+      const input = createEl("input", "tc-input");
+      input.type = "text";
+      input.maxLength = OPTION_MAX;
+      input.autocomplete = "off";
+      input.value = (own && own.options && own.options[i]) || "";
+      input.setAttribute("aria-label", "ვარიანტი " + LETTERS[i]);
+      return input;
+    });
+    const answers = createEl("fieldset", "tc-field tc-own-answers");
+    const error = createEl("p", "tc-error");
+    error.setAttribute("role", "alert");
+    error.hidden = true;
+
+    const draw = () => {
+      Array.from(seg.children).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
+      const list = type === "choice" ? inputs : window.IMS_TEST_REVIEW.TRUE_FALSE.map((label) => createEl("span", "", label));
+      if (right >= list.length) right = 0;
+      answers.replaceChildren(createEl("legend", "tc-field__label", "მონიშნე სწორი პასუხი"), ...list.map((node, i) => {
+        const row = createEl(type === "choice" ? "div" : "label", "tc-own-answer");
+        const radio = createEl("input");
+        radio.type = "radio";
+        radio.name = "right";
+        radio.checked = i === right;
+        if (type === "choice") radio.setAttribute("aria-label", "სწორია " + LETTERS[i]);
+        radio.addEventListener("change", () => { right = i; });
+        row.append(radio, node);
+        return row;
+      }));
+    };
+    [["choice", "ოთხი ვარიანტით"], ["truefalse", "სწორია თუ მცდარი"]].forEach(([id, label]) => {
+      const b = view.button("tc-seg__btn", label, () => { type = id; draw(); });
+      b.dataset.type = id;
+      seg.append(b);
+    });
+    draw();
+
+    const read = () => {
+      const question = text.value.trim();
+      const id = own ? own.id : "o" + Date.now().toString(36);
+      if (!question) return null;
+      if (type === "truefalse") return { id: id, type: type, statement: question, answer: right === 0 };
+      const filled = inputs.map((x, i) => ({ text: x.value.trim(), right: i === right })).filter((x) => x.text);
+      const answer = filled.findIndex((x) => x.right);
+      return filled.length > 1 && answer !== -1 ? { id: id, type: type, question: question, options: filled.map((x) => x.text), answer: answer } : null;
+    };
+    view.openDialog("საკუთარი კითხვა", [seg, view.field("კითხვა", text), answers, error], own ? "შენახვა" : "დამატება", () => {
+      const next = read();
+      if (!next) {
+        error.textContent = text.value.trim() ? "შეავსე პასუხები და მონიშნე სწორი." : "დაწერე კითხვა.";
+        error.hidden = false;
+        (text.value.trim() ? inputs.find((x) => !x.value.trim()) || inputs[0] : text).focus();
+        return false;
+      }
+      if (tab === "key") tab = "0";
+      change((t) => { t.items = own ? t.items.map((x) => (sameItem(x, { own: own }) ? { own: next } : x)) : t.items.concat({ own: next }); });
+      const marks = document.querySelectorAll("#testSheet .tc-task--own");
+      if (!own && marks.length) Array.from(marks).find((n) => n.textContent.includes(next.question || next.statement)).scrollIntoView({ behavior: "smooth", block: "center" });
+      return true;
+    });
+    text.focus();
+  }
+
+  /** ტესტი აპში: კლასი და ვადა → დავალება (ტესტის ასლი - შემდეგი ცვლილება მიცემულს არ ეხება). */
+  function give() {
+    const classes = room.list(tc.profile.email).filter((c) => data.gradeOf(c.course) === data.gradeOf(test.course));
+    if (!classes.length) {
+      const link = createEl("a", "ex-btn", "კლასის შექმნა");
+      link.href = "teacher-classes.html";
+      view.openDialog("ტესტის მიცემა", [createEl("p", "tc-muted", "ამ კლასისთვის ჯგუფი ჯერ არ გაქვს."), link]);
+      return;
+    }
+    if (!saved) save();
+    view.giveDialog({
+      title: "ტესტის მიცემა", classes: classes, days: GIVE_DAYS, action: "მიცემა",
+      onGive: (cls, due) => {
+        room.addTask(cls.code, { kind: "quiz", quiz: room.quizFrom(test), due: due });
+        view.given(cls);
+      },
+    });
   }
 
   function change(apply) {
@@ -116,6 +220,7 @@
     $("sheetB").hidden = test.variants < 2;
     $("testSave").textContent = saved ? "შენახულია" : "შენახვა";
     $("testSave").disabled = saved;
+    $("testGive").disabled = !room.quizFrom(test).items.length;
     $("testSheet").replaceChildren(tab === "key" ? paper.key(test) : paper.sheet(test, Number(tab), toolsFor));
   }
 
@@ -219,6 +324,8 @@
   [["sheetA", "0"], ["sheetB", "1"], ["sheetKey", "key"]].forEach(([id, value]) => $(id).addEventListener("click", () => { tab = value; renderSheet(); }));
   $("testSave").addEventListener("click", save);
   $("testPrintBtn").addEventListener("click", print);
+  $("testOwn").addEventListener("click", () => ownDialog());
+  $("testGive").addEventListener("click", give);
 
   renderSaved();
   const asked = tc.load().tests.find((t) => t.id === new URLSearchParams(window.location.search).get("test"));

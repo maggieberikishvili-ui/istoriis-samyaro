@@ -2,7 +2,8 @@
    Edubba - ტესტის ფურცელი (window.IMS_TEST_PAPER)
    ----------------------------------------------------------
    ტესტი = { id, title, course, lessons: [id], items: [{ l, i, q }], variants: 1 | 2, seed, at }
-   კითხვა ინახება ბმულად (გაკვეთილი, ნაბიჯი, ანაბეჭდი - როგორც profile.mistakes), ტექსტი მოდის გაკვეთილიდან.
+   კითხვა ინახება ბმულად (გაკვეთილი, ნაბიჯი, ანაბეჭდი - როგორც profile.mistakes), ტექსტი მოდის გაკვეთილიდან;
+   მასწავლებლის საკუთარი კითხვა - { own: {…} } (იხ. IMS_DATA.resolveItems).
      pool(course, lessonIds)      - ყველა შესაფერისი კითხვა: [{ l, i, q, type, step }]
      pick(pool, counts)           - შემთხვევითი კითხვები, გაკვეთილებზე თანაბრად
      resolve(test)                - შენახული ტესტის კითხვები (გაქრობილი კითხვა გამოტოვდება)
@@ -14,7 +15,7 @@
 (function () {
   "use strict";
 
-  const { createEl, shuffle, toRoman } = window.IMS_UTILS;
+  const { createEl, shuffle, seededShuffle, toRoman } = window.IMS_UTILS;
   const data = window.IMS_DATA;
   const { LETTERS, prompt } = window.IMS_LESSON_VIEW;
 
@@ -27,25 +28,6 @@
     { id: "open", label: "წერითი პასუხი", title: "უპასუხე კითხვას წერილობით." },
   ];
 
-  /** ფსევდო-შემთხვევითი რიგი seed-ით (mulberry32): shuffle, რომელიც ყოველთვის ერთსა და იმავეს აბრუნებს. */
-  function seeded(seed) {
-    let a = seed >>> 0;
-    const next = () => {
-      a = (a + 0x6d2b79f5) >>> 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-    return (list) => {
-      const arr = list.slice();
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(next() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    };
-  }
-
   function pool(course, lessonIds) {
     const out = [];
     course.lessons.filter((l) => lessonIds.has(l.id)).forEach((l) => (l.steps || []).forEach((step, i) => {
@@ -56,8 +38,6 @@
     }));
     return out;
   }
-
-  const sameItem = (a, b) => a.l === b.l && a.q === b.q;
 
   /** counts = { choice: 6, … }: ყოველი ტიპიდან რიგრიგობით თითო გაკვეთილიდან, რომ ტესტმა ყველა თემა მოიცვას. */
   function pick(items, counts) {
@@ -75,16 +55,8 @@
     });
   }
 
-  function resolve(test) {
-    return test.items.map((x) => {
-      const lesson = data.getLesson(test.course, x.l);
-      const steps = lesson ? lesson.steps : [];
-      const step = [steps[x.i]].concat(steps).find((s) => s && data.stepFingerprint(s) === x.q);
-      return step ? { l: x.l, i: x.i, q: x.q, type: step.type, step: step } : null;
-    }).filter(Boolean);
-  }
-
-  const points = (step) => (step.type === "match" ? step.pairs.length : step.type === "open" ? Math.max(1, (step.criteria || []).length) : 1);
+  const resolve = (test) => data.resolveItems(test.course, test.items);
+  const points = data.stepPoints;
   const total = (items) => items.reduce((sum, x) => sum + points(x.step), 0);
 
   /**
@@ -92,7 +64,7 @@
    * right - სწორი ასო ("ბ") ან წყვილები ("1-გ, 2-ა"); წერითზე - "".
    */
   function layout(test, k) {
-    const mix = seeded(test.seed + k * 7919);
+    const mix = seededShuffle(test.seed + k * 7919);
     let number = 0;
     const items = resolve(test);
     return TYPES.map((type) => {
@@ -127,7 +99,7 @@
 
   function taskEl(task, tools) {
     const step = task.item.step;
-    const li = createEl("li", "tc-task");
+    const li = createEl("li", "tc-task" + (tools && task.item.own ? " tc-task--own" : ""));
     const head = createEl("p", "tc-task__head");
     const text = step.type === "match" && !(step.question || step.prompt) ? "" : prompt(step);
     head.append(createEl("span", "tc-task__num", task.number + "."), createEl("span", "", text),
@@ -215,5 +187,5 @@
     return box;
   }
 
-  window.IMS_TEST_PAPER = Object.freeze({ TYPES, pool, pick, resolve, sameItem, sheet, key, layout });
+  window.IMS_TEST_PAPER = Object.freeze({ TYPES, pool, pick, resolve, sheet, key, layout });
 })();

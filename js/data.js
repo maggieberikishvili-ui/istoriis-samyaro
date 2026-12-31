@@ -268,6 +268,45 @@
   }
 
   /* ----------------------------------------------------------
+     ტესტის კითხვები (დასაბეჭდი ფურცელი, ტესტი აპში, გამეორება). ელემენტი:
+       { l, i, q }  - ბმული გაკვეთილის კითხვაზე (ანაბეჭდით, როგორც შეცდომებში)
+       { own: { id, type: "choice", question, options, answer } } ან { own: { id, type: "truefalse", statement, answer } }
+                    - მასწავლებლის საკუთარი კითხვა
+     პასუხი (pick): choice, fill - ვარიანტის ნომერი; truefalse - true/false; match - თითო მარცხენას მარჯვენის ნომერი.
+     ---------------------------------------------------------- */
+  function ownStep(own) {
+    if (!own || typeof own.id !== "string") return null;
+    if (own.type === "truefalse") return typeof own.statement === "string" && typeof own.answer === "boolean" ? own : null;
+    const ok = own.type === "choice" && typeof own.question === "string" && Array.isArray(own.options) &&
+      own.options.length > 1 && own.options.every((o) => typeof o === "string") && Number.isInteger(own.answer) && own.answer in own.options;
+    return ok ? own : null;
+  }
+
+  /** [{ n, l, i, q, own, type, step }]; n - ნომერი სიაში. გაკვეთილიდან წაშლილი კითხვა გამოტოვდება. */
+  function resolveItems(courseId, items) {
+    return items.map((x, n) => {
+      if (!x) return null;
+      if (x.own) return ownStep(x.own) && { n: n, own: x.own, type: x.own.type, step: x.own };
+      const lesson = getLesson(courseId, x.l);
+      const steps = lesson ? lesson.steps : [];
+      const step = [steps[x.i]].concat(steps).find((s) => s && stepFingerprint(s) === x.q);
+      return step ? { n: n, l: x.l, i: x.i, q: x.q, type: step.type, step: step } : null;
+    }).filter(Boolean);
+  }
+
+  const sameItem = (a, b) => (a.own || b.own ? Boolean(a.own && b.own && a.own.id === b.own.id) : a.l === b.l && a.q === b.q);
+
+  /** კითხვის ქულა: წყვილებში - თითო წყვილზე, წერითში - თითო კრიტერიუმზე, სხვაგან - 1. */
+  const stepPoints = (step) => (step.type === "match" ? step.pairs.length : step.type === "open" ? Math.max(1, (step.criteria || []).length) : 1);
+
+  /** რამდენი ქულა დააგროვა პასუხმა. */
+  function stepScore(step, pick) {
+    // მარჯვენა ტექსტი შეიძლება მეორდებოდეს, ამიტომ დარდება ტექსტი და არა ნომერი
+    if (step.type === "match") return step.pairs.filter((p, i) => Array.isArray(pick) && step.pairs[pick[i]] && step.pairs[pick[i]][1] === p[1]).length;
+    return pick === step.answer ? 1 : 0;
+  }
+
+  /* ----------------------------------------------------------
      ჩემი კლასი: მოსწავლე მხოლოდ თავისი კლასის კურსებს ხედავს (profile.grade).
      კლასის კურსები - ერთი badge (მე-7: საქართველოს და მსოფლიოს ისტორია); მთავარი - subject-ის გარეშე.
      მასწავლებელი ყველა კლასს თავის კაბინეტში ხედავს (data.courses).
@@ -385,5 +424,9 @@
     isQuestion: isQuestion,
     stepFingerprint: stepFingerprint,
     findStep: findStep,
+    resolveItems: resolveItems,
+    sameItem: sameItem,
+    stepPoints: stepPoints,
+    stepScore: stepScore,
   });
 })();

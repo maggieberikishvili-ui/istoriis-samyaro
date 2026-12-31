@@ -296,7 +296,7 @@
   });
 
   const PAGES = ["index", "dashboard", "lesson", "games", "quiz", "team-race", "team-memory", "decide", "whoami", "architect",
-    "detective", "treasury", "progress", "notebook", "my-class", "kings", "exam-guide", "exam",
+    "detective", "treasury", "progress", "notebook", "my-class", "class-test", "kings", "exam-guide", "exam",
     "teacher", "teacher-lessons", "teacher-activities", "teacher-tests", "teacher-classes", "teacher-tasks"].map((n) => n + ".html");
   // CSP: ყველა გვერდზე ერთი და იგივე წესი (იხ. CLAUDE.md → უსაფრთხოება)
   const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; " +

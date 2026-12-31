@@ -38,6 +38,10 @@
   <script src="js/utils.js" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/chapter-test.js" defer></script>
+  <script src="js/classroom.js" defer></script>
+  <script src="js/test-review.js" defer></script>
+  <script src="js/class-view.js" defer></script>
   <script src="js/lesson-picker.js" defer></script>
   <script src="js/lesson-view.js" defer></script>
   <script src="js/test-paper.js" defer></script>
@@ -85,14 +89,16 @@
           <div class="ex-panel tc-empty" id="testEmpty"><p>აქ გამოჩნდება ფურცელი ისე, როგორც დაიბეჭდება. ნებისმიერ კითხვას შეცვლი ან ამოიღებ.</p></div>
           <div id="testPreview" hidden>
             <div class="tc-sheet-bar">
+              <div class="tc-row">
+                <button type="button" class="ex-btn ex-btn--ghost tc-sheet-bar__own" id="testOwn"><svg class="ims-icon" aria-hidden="true" focusable="false"><use href="#ic-pencil"></use></svg> საკუთარი კითხვა</button>
+                <button type="button" class="ex-btn ex-btn--ghost" id="testSave">შენახვა</button>
+                <button type="button" class="ex-btn ex-btn--ghost" id="testPrintBtn">ბეჭდვა</button>
+                <button type="button" class="ex-btn" id="testGive">მიეცი კლასს</button>
+              </div>
               <div class="tc-seg" role="group" aria-label="რომელი ფურცელი">
                 <button type="button" class="tc-seg__btn" id="sheetA" aria-pressed="true"></button>
                 <button type="button" class="tc-seg__btn" id="sheetB" aria-pressed="false">II ვარიანტი</button>
                 <button type="button" class="tc-seg__btn" id="sheetKey" aria-pressed="false">პასუხები</button>
-              </div>
-              <div class="tc-row">
-                <button type="button" class="ex-btn ex-btn--ghost" id="testSave">შენახვა</button>
-                <button type="button" class="ex-btn" id="testPrintBtn">ბეჭდვა ან PDF</button>
               </div>
             </div>
             <div id="testSheet"></div>

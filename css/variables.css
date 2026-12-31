@@ -301,7 +301,7 @@
   --ex-radius: 14px;       --ex-nav-w: 250px;       --ex-frieze-h: 60px;
   /* მასწავლებლის კაბინეტი (cabinet.css): ტესტის ფურცელი ქაღალდია - ორივე რეჟიმში ერთი */
   --tc-paper: #ffffff;     --tc-ink: #1a1a1a;       --tc-ink-soft: #6b6b6b;
-  --tc-link: #233d84;      --tc-link-bad: #b0443b;  --tc-backdrop: rgba(12, 18, 36, 0.55);
+  --tc-link: #233d84;      --tc-link-bad: #b0443b;  --tc-own: #e7ecf8;       --tc-backdrop: rgba(12, 18, 36, 0.55);
   --au-input-h: 3rem;      /* შესვლის გვერდის ველების სიმაღლე (მეილი, პაროლი, სახელი) */
 
   --page-lamp: none;                 /* ბნელ რეჟიმში - თბილი ლამპის შუქი კუთხიდან */

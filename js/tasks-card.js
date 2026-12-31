@@ -2,7 +2,8 @@
    Edubba - ბარათი „დავალებები“ დაფაზე და კაბინეტში (window.IMS_TASKS_CARD)
    ----------------------------------------------------------
      render(box)  - შეუსრულებელი დავალებები (box - ცარიელი <section id="tasksCard">)
-     lessonUrl(cls, id), testUrl(cls, chapter) - თეორიის ბმულები (js/my-class.js-იც იყენებს)
+     lessonUrl(cls, id), testUrl(cls, chapter) - თეორიის ბმულები, classTestUrl(task) - მასწავლებლის ტესტი
+     და გამეორება (js/my-class.js-იც იყენებს)
    სრული გვერდი - my-class.html. მონაცემები - js/classroom.js. სტილი - css/tasks-card.css.
    ========================================================== */
 (function () {
@@ -17,8 +18,11 @@
   const lessonUrl = (cls, id) => store.URLS.lesson + "?" + new URLSearchParams({ course: cls.course, lesson: id }).toString();
   const testUrl = (cls, chapter) => window.IMS_CHAPTER_TEST.url(cls.course, chapter);
 
+  const classTestUrl = (task) => "class-test.html?" + new URLSearchParams({ task: task.id }).toString();
+
   /** პირობიანი დავალება - კლასის გვერდზე; მხოლოდ თეორია - პირდაპირ პირველ გაუვლელ გაკვეთილზე ან გამოცდაზე. */
   function taskUrl(cls, task, profile) {
+    if (room.isTest(task)) return classTestUrl(task);
     if (task.text) return "my-class.html?" + new URLSearchParams({ task: task.id }).toString();
     if (task.kind === "test") return testUrl(cls, task.chapter);
     return lessonUrl(cls, task.lessons.find((id) => !profile.completedLessons.includes(id)) || task.lessons[0]);
@@ -62,5 +66,5 @@
     }, () => { box.hidden = true; });
   }
 
-  window.IMS_TASKS_CARD = Object.freeze({ render, lessonUrl, testUrl });
+  window.IMS_TASKS_CARD = Object.freeze({ render, lessonUrl, testUrl, classTestUrl });
 })();

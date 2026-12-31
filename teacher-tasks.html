@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="css/teacher.css">
   <link rel="stylesheet" href="css/exam.css">
   <link rel="stylesheet" href="css/cabinet.css">
+  <link rel="stylesheet" href="css/test-review.css">
   <link rel="stylesheet" href="css/drawer.css">
 
   <script src="js/utils.js" defer></script>
@@ -40,6 +41,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/chapter-test.js" defer></script>
   <script src="js/classroom.js" defer></script>
+  <script src="js/test-review.js" defer></script>
   <script src="js/class-view.js" defer></script>
   <script src="js/lesson-picker.js" defer></script>
   <script src="js/teacher-tasks.js" defer></script>
@@ -71,22 +73,27 @@
           <form class="tc-body tc-task-form" id="taskForm" novalidate>
             <label class="tc-field"><span class="tc-field__label">კლასი</span><select class="tc-select" id="taskClass"></select></label>
             <section class="tc-step" aria-labelledby="stepTheory">
-              <h3 class="tc-step__title" id="stepTheory"><span class="tc-step__num" aria-hidden="true">1</span>თეორია</h3>
+              <h3 class="tc-step__title" id="stepTheory"><span class="tc-step__num" aria-hidden="true">1</span><span id="stepTheoryText">თეორია</span></h3>
               <div class="tc-seg" role="group" aria-labelledby="stepTheory">
                 <button type="button" class="tc-seg__btn" id="kindLessons" aria-pressed="true">გაკვეთილები</button>
                 <button type="button" class="tc-seg__btn" id="kindTest" aria-pressed="false">თავის გამოცდა</button>
+                <button type="button" class="tc-seg__btn" id="kindQuiz" aria-pressed="false">ტესტი</button>
               </div>
               <div class="t-chapters" id="taskLessonsBox"><div class="t-chapters" id="taskLessons"></div></div>
               <label class="tc-field" id="taskChapterBox" hidden><span class="tc-field__label">თავი</span><select class="tc-select" id="taskChapter"></select></label>
+              <div class="tc-field" id="taskQuizBox" hidden>
+                <select class="tc-select" id="taskQuiz" aria-label="შენახული ტესტი"></select>
+                <a class="tc-link" id="taskQuizNew" href="teacher-tests.html">ახალი ტესტი</a>
+              </div>
               <p class="tc-muted" id="taskPicked" role="status"></p>
             </section>
-            <section class="tc-step" aria-labelledby="stepText">
+            <section class="tc-step" id="taskTextStep" aria-labelledby="stepText">
               <h3 class="tc-step__title" id="stepText"><span class="tc-step__num" aria-hidden="true">2</span>პირობა</h3>
               <textarea class="tc-input tc-area" id="taskText" rows="4" aria-labelledby="stepText" aria-describedby="taskTextNote" placeholder="მაგალითად: შეადარე დავით IV-ისა და თამარის საგარეო პოლიტიკა, 5-6 წინადადებით."></textarea>
               <p class="tc-muted" id="taskTextNote">მოსწავლე პასუხს აპში დაწერს და შენ შეამოწმებ. თუ მხოლოდ თეორიის გავლა გინდა, ცარიელი დატოვე.</p>
             </section>
             <section class="tc-step" aria-labelledby="stepDue">
-              <h3 class="tc-step__title" id="stepDue"><span class="tc-step__num" aria-hidden="true">3</span>ვადა</h3>
+              <h3 class="tc-step__title" id="stepDue"><span class="tc-step__num" id="stepDueNum" aria-hidden="true">3</span>ვადა</h3>
               <input class="tc-input" id="taskDue" type="date" aria-labelledby="stepDue" required>
               <p class="tc-error" id="taskError" role="alert" hidden>მიუთითე დღევანდელი ან მომავალი თარიღი.</p>
             </section>

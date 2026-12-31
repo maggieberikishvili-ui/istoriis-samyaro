@@ -2,7 +2,7 @@
    Edubba - „დავალებები“ (teacher-tasks.html)
    ----------------------------------------------------------
    ახალი დავალება სამ ნაბიჯად: თეორია (გაკვეთილები ან თავის გამოცდა), პირობა საკუთარი სიტყვებით
-   (არასავალდებულო), ვადა. სია: მიმდინარე და ვადაგასული, პასუხების შემოწმება (js/class-view.js).
+   (არასავალდებულო), ვადა; ან შედგენილი ტესტი და ვადა. სია: მიმდინარე და ვადაგასული, პასუხების შემოწმება (js/class-view.js).
    მოსწავლე დავალებას დაფაზე და my-class.html-ზე ხედავს.
    მისამართი: ?course=…&lesson=… (თემა უკვე არჩეულია) ან ?class=<კოდი>.
    ========================================================== */
@@ -22,11 +22,16 @@
 
   const params = new URLSearchParams(window.location.search);
   const classes = room.list(me);
+  const saved = tc.load().tests.slice().reverse();
   let cls = null;
   let kind = "lessons";
   let lessonIds = new Set();
 
   /* ---------- ახალი დავალება ---------- */
+
+  /** შენახული ტესტები ამ კლასისთვის (მე-7-ს ორივე საგანი აქვს). */
+  const testsFor = () => saved.filter((t) => data.getCourse(t.course) && data.gradeOf(t.course) === data.gradeOf(cls.course));
+  const pickedTest = () => testsFor().find((t) => t.id === $("taskQuiz").value);
 
   function renderKind() {
     const course = data.getCourse(cls.course);
@@ -35,6 +40,16 @@
     if (!chapters.length) kind = "lessons";
     $("kindLessons").setAttribute("aria-pressed", String(kind === "lessons"));
     $("kindTest").setAttribute("aria-pressed", String(kind === "test"));
+    $("kindQuiz").setAttribute("aria-pressed", String(kind === "quiz"));
+    $("taskQuizBox").hidden = kind !== "quiz";
+    $("taskTextStep").hidden = kind === "quiz";
+    $("taskPicked").hidden = kind === "quiz";
+    $("stepTheoryText").textContent = kind === "quiz" ? "ტესტი" : "თეორია";
+    $("stepDueNum").textContent = kind === "quiz" ? "2" : "3";
+    const tests = testsFor();
+    $("taskQuiz").hidden = !tests.length;
+    tc.fillSelect($("taskQuiz"), tests.map((t) => ({ value: t.id, text: t.title + " - " + t.items.length + " კითხვა" })), $("taskQuiz").value);
+    $("taskQuizNew").href = tc.url("teacher-tests.html", { course: cls.course });
     $("taskLessonsBox").hidden = kind !== "lessons";
     $("taskChapterBox").hidden = kind !== "test";
     tc.fillSelect($("taskChapter"), chapters.map((ch) => ({ value: ch.id, text: toRoman(ch.number) + ". " + ch.title })), $("taskChapter").value);
@@ -43,7 +58,7 @@
   }
 
   function renderReady() {
-    const ready = kind === "test" || lessonIds.size > 0;
+    const ready = kind === "quiz" ? Boolean(pickedTest()) : kind === "test" || lessonIds.size > 0;
     $("taskAdd").disabled = !ready;
     $("taskPicked").textContent = kind === "test" ? "მოსწავლემ გამოცდა მინიმუმ " + window.IMS_CHAPTER_TEST.PASS + "%-ით უნდა ჩააბაროს."
       : lessonIds.size ? "არჩეულია " + lessonIds.size + " გაკვეთილი." : "აირჩიე ერთი გაკვეთილი მაინც.";
@@ -51,7 +66,7 @@
 
   function pickClass(code) {
     cls = room.get(code, me);
-    return data.load([cls.course]).then(() => {
+    return data.load(Array.from(new Set([cls.course].concat(testsFor().map((t) => t.course))))).then(() => {
       const course = data.getCourse(cls.course);
       const lesson = tc.lessonIn(course);
       lessonIds = new Set(lesson ? [lesson.id] : []);
@@ -61,6 +76,7 @@
 
   $("kindLessons").addEventListener("click", () => { kind = "lessons"; renderKind(); });
   $("kindTest").addEventListener("click", () => { kind = "test"; renderKind(); });
+  $("kindQuiz").addEventListener("click", () => { kind = "quiz"; renderKind(); });
   $("taskForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const due = $("taskDue").value;
@@ -69,7 +85,9 @@
     if (!valid) { $("taskDue").focus(); return; }
     const order = data.getCourse(cls.course).lessons.map((l) => l.id).filter((id) => lessonIds.has(id));
     const text = $("taskText").value;
-    room.addTask(cls.code, kind === "test"
+    const quiz = kind === "quiz" ? room.quizFrom(pickedTest()) : null;
+    if (quiz && !quiz.items.length) return; // მხოლოდ წერითი კითხვებისგან შედგენილი ტესტი აპში ვერ ბარდება
+    room.addTask(cls.code, quiz ? { kind: "quiz", quiz: quiz, due: due } : kind === "test"
       ? { kind: "test", chapter: $("taskChapter").value, text: text, due: due }
       : { kind: "lessons", lessons: order, text: text, due: due });
     lessonIds = new Set();
@@ -86,7 +104,8 @@
     const all = room.list(me).flatMap((c) => c.tasks.map((t) => ({ c: c, t: t })));
     const active = all.filter((x) => room.isActive(x.t)).sort((a, b) => (a.t.due < b.t.due ? -1 : 1));
     const past = all.filter((x) => !room.isActive(x.t)).sort((a, b) => (a.t.due < b.t.due ? 1 : -1));
-    const items = (list) => list.map((x) => view.taskItem(x.c, x.t, renderTasks));
+    const open = view.openTasks();
+    const items = (list) => list.map((x) => view.taskItem(x.c, x.t, renderTasks, open.has(x.t.id)));
     $("activeTasks").replaceChildren(...items(active));
     $("activeNone").hidden = active.length > 0;
     $("pastPanel").hidden = !past.length;
@@ -109,5 +128,5 @@
   $("taskDue").min = store.todayKey();
   $("taskText").maxLength = room.TEXT_MAX;
 
-  data.load(Array.from(new Set(classes.map((c) => c.course)))).then(() => pickClass(start.code)).then(renderTasks, data.showLoadError);
+  data.load(room.coursesOf(classes)).then(() => pickClass(start.code)).then(renderTasks, data.showLoadError);
 })();
